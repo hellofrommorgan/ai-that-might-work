@@ -524,6 +524,66 @@
           "added": "2026-10-11"
         }
       ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/llm-service.ts",
+      "title": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-service.ts",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "if (result._tag === 'Failed') {",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+      "title": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "const llmMessages: LLMMessage[] = messagesStateValue.messages.map(msg => {",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/ui-display-state.ts",
+      "title": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/ui-display-state.ts",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "messagesValue.queuedUserMessages.map(q => ({",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/server.ts",
+      "title": "raw/upstream/2025-11-05-event-driven-agents/demo/src/server.ts",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "case 'execution_approved':\n            await Effect.runPromise(\n              eventBus.publish({\n                type: 'execution_approved',\n                commandId: data.commandId\n              })\n            )\n            break",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/messages-state.ts",
+      "title": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/messages-state.ts",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "} else if (event.type === 'llm_response_completed') {\n          const state = yield* SubscriptionRef.get(messagesRef)\n          const lastMessage = state.messages[state.messages.length - 1]\n          if (lastMessage?.role === 'user' && lastMessage.type === 'text') {\n            yield* triggerLLMIfIdle\n          }",
+          "added": "2026-10-12"
+        }
+      ]
     }
   ]
 }
