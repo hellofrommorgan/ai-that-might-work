@@ -21,3 +21,7 @@ The evals guide integrates historical invariant checks, evaluator defects, model
 ## 2026-10-12 update | Final integration and private-push gate
 
 The bounded release audit found no blockers to a private push. Corrected the durable guide's stale transcript-availability caveat. Its historical review used notes/code for four early episodes; their archive pages now separately use recovered captions. Preserved worker-time failures in historical audits and recorded the current passing result in `audit/final-integration.json`. Rebuilt the final atlas and reran all 40 browser checks against its exact asset hashes. The temporary servers were stopped. Only the authorized private repository is a publication target.
+
+## 2026-10-12 publish | Private repository verified
+
+Published initial commit `97c1d6e67a16e6cadea6ca33c311c1a93d9f9c64` to the authorized private repository. Large HTTPS pushes timed out, so temporary staging uploads sent the verified Git objects in small batches. GitHub's Git API recreated the exact original commit and set `main` to it. The parent compared all 1,880 remote file blob identities to the local commit. Privacy, default branch, and disabled Pages were read back. The temporary staging branch is removed after final publication checks. GitHub Actions run `38228967703` did not start because an account Actions budget prevents further use. No Linux CI result is claimed. Local checks pass. No site deployment occurred.

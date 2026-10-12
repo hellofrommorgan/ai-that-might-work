@@ -1,0 +1,19 @@
+{
+  "published_at": "2026-10-12",
+  "repository": "https://github.com/hellofrommorgan/ai-that-might-work",
+  "private": true,
+  "default_branch": "main",
+  "initial_verified_commit": "97c1d6e67a16e6cadea6ca33c311c1a93d9f9c64",
+  "initial_tree": "86e13356d534bfeaa64c6a69ef29c49b9fca39b8",
+  "file_blob_identities_verified": 1880,
+  "publication_method": "Chunked temporary Git staging uploads after HTTPS timeouts. GitHub Git API recreated the original commit with identical metadata and tree. Remote main matched the exact original SHA.",
+  "local_checks": "bun run check and 40 real-browser checks passed",
+  "github_actions": {
+    "status": "Job did not start because of account budget",
+    "run_url": "https://github.com/hellofrommorgan/ai-that-might-work/actions/runs/38228967703",
+    "annotation": "The job was not started because an Actions budget is preventing further use.",
+    "linux_ci_executed": false
+  },
+  "deployment": "Not configured. GitHub Pages is disabled. No public site or production deployment exists.",
+  "limits": "Transcript availability includes fragments and explicit gaps. A private repository does not grant redistribution rights or make a future deployed site private."
+}
