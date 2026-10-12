@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-03-31-large-scale-classification/README.md",
+      "title": "aitw-001 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Followup Exercise - Tool Selection from 100s of tools\n\nIf you want to play with this code and try to extend it, you can try this exercise.\n\n1. Skim the file at [./tools.json](./tools.json)\n2. Load in the list of tools as `Category` or create a similar class for `Tool`\n3. Implement `f(tool) -> string` for embedding text and `g(tool) -> string` for LLM text \n4. Update the code to embed and search a user query to select the topk most likely tools\n5. Explore some different use inputs for ambiguous tools, see how accurate you can get it",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-03-31-large-scale-classification/hello.py",
+      "title": "aitw-001 hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "def _narrow_down_categories(text: str, categories: list[Category]) -> list[Category]:\n    embeddings: list[tuple[Category, list[float]]] = []\n    for category in categories:\n        embeddings.append((category, embed(category.embedding_text)))\n    text_embedding = embed(text)\n    best_matches: list[tuple[Category, float]] = []\n    for category, embedding in embeddings:\n        cosine_similarity = np.dot(text_embedding, embedding) / (np.linalg.norm(text_embedding) * np.linalg.norm(embedding))\n        best_matches.append((category, cosine_similarity))\n    max_matches = 5\n    matches = sorted(best_matches, key=lambda x: x[1], reverse=True)[:max_matches]\n    return [match[0] for match in matches]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-03-31-large-scale-classification/baml_src/pick_best_category.baml",
+      "title": "aitw-001 baml_src/pick_best_category.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function PickBestCategory(text: string) -> Category {\n    client \"openai/gpt-4o-mini\"\n    prompt #\"\n        Which category best describes the following text?\n\n        {{ ctx.output_format }}\n\n        {{ _.role('user') }}\n        {{ text }}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-03-31-large-scale-classification/meta.md",
+      "title": "aitw-001 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-001\ntitle: S01E01 – Large Scale Classification\ndescription: LLMs are great at classification from 5, 10, maybe even 50\n  categories. But how do we deal with situations when we have over 1000? Perhaps\n  it's an ever changing list of categories?\nevent_link: https://lu.ma/5tpb6qil\neventDate: 2025-03-31T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/README.md",
+      "title": "aitw-011 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Key Points\n\n1. **Start with infrastructure and basic pipeline before optimizing AI components**\n2. **Use real data for testing rather than synthetic examples**\n3. **Consider breaking complex generations into multiple steps**\n4. **Build systems that allow fast iteration on prompts**\n5. **Think carefully about type safety and data consistency across the stack**",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/README.md",
+      "title": "aitw-011 backend/README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# AI Content Pipeline Backend\n\nA FastAPI backend for the AI Content Pipeline that integrates with Supabase for data persistence and Zoom API for video recordings.\n\n## Features\n\n- **Supabase Integration**: Real-time database with PostgreSQL\n- **Zoom API Integration**: Fetch and manage Zoom recordings\n- **Video Processing**: Queue and track video processing status\n- **Content Generation**: Generate email, X (Twitter), and LinkedIn content\n- **Draft Management**: Save and version content drafts\n- **Feedback System**: Collect feedback on generated content",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/specs/README.md",
+      "title": "aitw-011 specs/README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Automated Video Summarization & Draft Distribution – **V0 Specification**\n\n> **Focus**: Build the thinnest slice that turns a Zoom cloud recording into (1) an unlisted YouTube video and (2) three AI‑generated text drafts (email, X, LinkedIn) that a human can review and edit inside a single web UI. **No auto‑publishing, scheduling, or advanced analytics in V0.**",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/ai_generator.py",
+      "title": "aitw-011 backend/ai_generator.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Step 1: Generate video summary\n            summary = await self.summarize_video(transcript, video_title)\n            \n            # Step 2: Generate all content types in parallel\n            email_task = self.generate_email_draft(summary, transcript, video_title)\n            twitter_task = self.generate_twitter_thread(summary, video_title)\n            linkedin_task = self.generate_linkedin_post(summary, video_title)\n            \n            # Wait for all content generation to complete\n            email_draft, twitter_thread, linkedin_post = await asyncio.gather(\n                email_task, twitter_task, linkedin_task\n            )",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/job_processor.py",
+      "title": "aitw-011 backend/job_processor.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class JobProcessor:\n    def __init__(self):\n        self.jobs: Dict[str, Job] = {}\n        self.task_registry: Dict[str, Callable] = {}\n        self.queue: List[str] = []\n        self.is_processing = False\n        self.max_concurrent_jobs = 1  # V0: Process one job at a time",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/video_processor.py",
+      "title": "aitw-011 backend/video_processor.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "body = {\n                'snippet': {\n                    'title': f'Zoom Meeting {zoom_meeting_id}',\n                    'description': f'Recording from Zoom meeting {zoom_meeting_id}',\n                    'tags': ['zoom', 'meeting', 'recording'],\n                    'categoryId': '22'  # People & Blogs\n                },\n                'status': {\n                    'privacyStatus': 'private'  # Start as private for safety\n                }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/main.py",
+      "title": "aitw-011 backend/main.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Execute all content generation in parallel\n        await asyncio.gather(\n            generate_and_update_email(),\n            generate_and_update_x(),\n            generate_and_update_linkedin(),\n            return_exceptions=True  # Don't fail if one content type fails\n        )\n        \n        print(f\"🎉 All content generation completed for video {video_id}\")\n        \n        # Finalize video status\n        await db.update_video(video_id, {\n            \"status\": \"ready\",\n            \"processing_stage\": \"completed\"\n        })",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/schema.sql",
+      "title": "aitw-011 backend/schema.sql",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "-- Row Level Security (RLS) policies\n-- Enable RLS on all tables\nALTER TABLE videos ENABLE ROW LEVEL SECURITY;\nALTER TABLE drafts ENABLE ROW LEVEL SECURITY;\nALTER TABLE feedback ENABLE ROW LEVEL SECURITY;\n\n-- For now, allow all operations (you can restrict this later based on your auth requirements)\nCREATE POLICY \"Allow all operations on videos\" ON videos FOR ALL USING (true);\nCREATE POLICY \"Allow all operations on drafts\" ON drafts FOR ALL USING (true);\nCREATE POLICY \"Allow all operations on feedback\" ON feedback FOR ALL USING (true);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/backend/models.py",
+      "title": "aitw-011 backend/models.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class Draft(BaseModel):\n    id: str\n    video_id: str\n    email_draft: Optional[EmailDraftContent] = None\n    x_draft: Optional[XDraftContent] = None\n    linkedin_draft: Optional[LinkedInDraftContent] = None\n    created_at: datetime\n    version: int",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-24-ai-content-pipeline/meta.md",
+      "title": "aitw-011 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-011\ntitle: S02E07 – Building an AI Content Pipeline\ndescription: Content creation involves a lot of manual work - uploading videos,\n  sending emails, and other follow-up tasks that are easy to drop. We'll build\n  an agent that integrates YouTube, email, GitHub and human-in-the-loop to fully\n  automate the AI that Works content pipeline, handling all the repetitive work\n  while maintaining quality.\nevent_link: https://lu.ma/zcf5c8yd\neventDate: 2025-06-24T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/README.md",
+      "title": "aitw-023 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "```\nStreaming cache_creation_input_tokens:\n--------------------------------------------------\nLine 2: assistant (text)                         cache_creation: 12672\nLine 5: assistant (tool_use)                     cache_creation: 184\nLine 7: assistant (tool_use)                     cache_creation: 184\nLine 9: assistant (text)                         cache_creation: 185\nLine 10: result                                   cache_creation: 0\n--------------------------------------------------\n\nTotal tool calls: 3\nTotal cache creation tokens: 13225\n```\n\n\n\n#### Adding MCP tools and inspecting context differences\n\nuse mcp-linear.json to add linear mcp tools\n\n```\nclaude -p \"write arg foo to bar.txt\" \\\n    --allowedTools=Write,Read,Edit \\\n    --output-format=stream-json \\\n    --verbose \\\n    --mcp-config=mcp-linear.json \\\n    | bun run src/inspect-logs.ts --stdin\n```\n\n```\nStreaming cache_creation_input_tokens:\n--------------------------------------------------\nLine 2: assistant (text)                         cache_creation: 18395\nLine 5: assistant (tool_use)                     cache_creation: 171\nLine 7: assistant (tool_use)                     cache_creation: 184\nLine 9: assistant (text)                         cache_creation: 207\nLine 10: result                                   cache_creation: 0\n--------------------------------------------------\n\nTotal tool calls: 3\nTotal cache creation tokens: 18957\n```",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/linear-cli/README.md",
+      "title": "aitw-023 linear-cli/README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- List your active assigned issues (`list-issues`)\n- View issue details (`get-issue`) with optional comments (`--comments` flag)\n- Add comments to issues (`add-comment`)\n- Automatically detect issue IDs from git branch names\n- Shell completions for fish, zsh, and bash\n- Cross-platform with support for multiple JavaScript runtimes\n- Smart handling of environment variables (only requires API key for operations)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/linear-cli/linear-cli.ts",
+      "title": "aitw-023 linear-cli/linear-cli.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// Only fetch and format comments if --comments flag is provided\n    if (options?.comments) {\n      const comments = await issue.comments();",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/src/index.ts",
+      "title": "aitw-023 src/index.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const logEntry = {\n    timestamp: new Date().toISOString(),\n    request: {\n      method,\n      url,\n      headers,\n      body: requestBody\n    },\n    response: {\n      status: responseStatus,\n      headers: responseHeaders,\n      body: responseBody\n    }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/src/inspect-logs.ts",
+      "title": "aitw-023 src/inspect-logs.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// Check if this is a continuation message (same id)\n      const messageId = (entry.message as any).id;\n      if (messageId && seenMessageIds.has(messageId)) {\n        // Skip printing continuation messages\n        return { toolUses, cacheTokens: 0 };  // Don't double-count cache tokens\n      } else if (messageId) {\n        seenMessageIds.add(messageId);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/CLAUDE_linear_cli.md",
+      "title": "aitw-023 CLAUDE_linear_cli.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# using linear\n\nfetch an issue\n\nbun run linear-cli/linear-cli.ts get-issue ENG-1709\n\nfetch with comments\n\nbun run linear-cli/linear-cli.ts get-issue ENG-1709 --comments",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/CLAUDE_linear_mcp.md",
+      "title": "aitw-023 CLAUDE_linear_mcp.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# using linear\n\nuse the mcp tools",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/meta.md",
+      "title": "aitw-023 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-023\ntitle: \"Bash vs. MCP - token efficient coding agent tooling\"\ndescription: |\n  In this conversation, Dex and Vaibhav delve into the intricacies of coding agents, focusing on the debate between using MCP (Model Control Protocol) and Bash for tool integration. They explore the importance of understanding context windows, token management, and the efficiency of using different tools. The discussion emphasizes the significance of naming conventions, dynamic context engineering, and the engineering efforts required to optimize performance. They also share real-world applications, best practices for using MCPs, and engage with the community through a Q&A session.\nevent_link: https://luma.com/kbjf88pm\neventDate: 2025-09-16T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/README.md",
+      "title": "aitw-035 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## The 6 Runtime Evaluation Checks\n\nThese evaluations run **after** LLM extraction and use pure math/logic—no LLM involved:\n\n### 1. Sum Validation\nVerifies: `sum(transactions) + service_charge + tax + rounding - discount = grand_total`\n\n### 2. Positive Values\nEnsures all monetary values are non-negative (except `rounding` and `discount` which can be negative).\n\n### 3. Subtotal Consistency\nWhen a subtotal is present: `sum(transaction totals) = subtotal`\n\n### 4. Unit Price Accuracy\nFor each line item: `(unit_price - unit_discount) × quantity = total_price`\n\n### 5. Grand Total Calculation\nVerifies: `subtotal + service_charge + tax + rounding - discount = grand_total`\n\n### 6. Data Completeness\nChecks that required fields are present:\n- Non-empty `transactions` list\n- `grand_total` exists\n- Each transaction has: `item_name`, `quantity`, `unit_price`, `total_price`",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/README.md",
+      "title": "aitw-035 src/README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "### 🔍 Comprehensive Evaluations\n1. **Sum Validation**: Verifies that the sum of all transaction total_prices equals the grand_total\n2. **Positive Values**: Ensures all monetary values (except rounding) are positive\n3. **Subtotal Consistency**: Verifies that the sum of transactions equals the subtotal when present\n4. **Unit Price Accuracy**: Checks that unit_price × quantity = total_price for each transaction\n5. **Grand Total Calculation**: Verifies that subtotal + service_charge + tax + rounding = grand_total\n6. **Data Completeness**: Checks for missing required fields",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/transcript.md",
+      "title": "aitw-035 transcript.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Mm-hmm. Yeah. And so, I mean, what we can do real quick is we can just look to like, okay, so there are what? Two that failed the positive values. So it's extracting negative values somewhere. And that might be correct, right? The eval itself might be wrong, but we can just look at that. let's see if we go to the detailed results, we can quickly just scroll to, let's see, this one. If you failed, that's not the...\n\nSo we can quickly just look to see where it failed with the positive. Here we go. This one had positive values. Or I'm sorry, this one failed the positive values. So we just look at the receipt. And so let's see, are there negative values here? No, there aren't. I'm not seeing any. the discount. It extracted a negative value for the discount. And it extracted that as a.\n\nline item not as a discount because if we go here because we can see the extracted data right next to it yeah it thinks it we purchased a DISC and that it's not a discount on the amount but we purchased we purchased something called a discount it does right because the grid",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+      "title": "aitw-035 src/receipt_evaluator.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# If extraction failed, return early (no retry for extraction failures)\n        if not extraction_successful or extracted_data is None:\n            return result\n        \n        # Run all evaluations on first attempt\n        first_evaluations = [\n            self.evaluate_sum_validation(extracted_data),\n            self.evaluate_positive_values(extracted_data),\n            self.evaluate_subtotal_consistency(extracted_data),\n            self.evaluate_unit_price_accuracy(extracted_data),\n            self.evaluate_grand_total_calculation(extracted_data),\n            self.evaluate_data_completeness(extracted_data)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/baml_src/receipts.baml",
+      "title": "aitw-035 baml_src/receipts.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class Transaction {\n  item_name string\n  quantity int\n  unit_price float\n  // unit_discount float?\n  total_price float\n}\n\nclass ReceiptData {\n  transactions Transaction[]\n  subtotal float?\n  // service_charge float?\n  tax float?\n  // rounding float?\n  // discount_on_total float?\n  grand_total float\n}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/test_evaluator.py",
+      "title": "aitw-035 src/test_evaluator.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "try:\n        result = evaluator.evaluate_receipt(receipt_files[0][0], receipt_files[0][1])\n        \n        print(f\"📊 Extraction successful: {result.extraction_successful}\")\n        if result.extraction_successful:\n            print(f\"📈 Pass rate: {result.pass_rate:.1%}\")",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/meta.md",
+      "title": "aitw-035 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-035\ntitle: \"Multimodal Evals\"\ndescription: |\n  Building evals for multimodal AI - testing vision models, document understanding,\n  and image analysis with structured evaluation frameworks.\nevent_link: https://lu.ma/baml\neventDate: 2025-12-02T17:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-24-no-vibes-february/README.md",
+      "title": "aitw-046 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Run learning tests before you write implementation code.** Before touching Riptide's code, Dex had Claude write a 20-line test that actually exercises the Claude Agent SDK queue behavior — it runs `bash sleep 3`, immediately queues a follow-up message, and checks what comes back. If the SDK doesn't behave the way the docs claim, you find out in 30 seconds instead of three days into a feature branch.\n- **Use three kinds of research, not one.** Most people do code research (read the codebase) or web research (read the docs), but the third type — proof research, running small programs against the real system — is the one that catches the expensive assumptions. The Claude Agent SDK's core binary is minified and closed source, so the only way to know exactly how message queuing works is to run it and look at the output.\n- **Plan vertically, not horizontally.** Instead of building the full UI layer, then the API, then the backend, pick one testable slice and take it all the way through. For this feature that meant getting one message successfully queued and delivered end-to-end before worrying about edge cases like multiple queued messages or cancellations.\n- **The faster you want to move, the more you have to invest upfront in being right.** Discovering a wrong assumption before you write code costs 20 minutes; discovering it after you've merged means untangling all the downstream decisions built on top of it. Learning tests are the fastest way to convert assumptions into facts.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-24-no-vibes-february/email.md",
+      "title": "aitw-046 email.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "This week's 🦄 ai that works session was a live coding one. Dex built message queuing into Riptide, the HumanLayer IDE, while Vaibhav watched and kept things honest.\n\nThe full recording is on [YouTube](https://www.youtube.com/watch?v=YcT7gjzj2TU), and all the code is on [GitHub](https://github.com/ai-that-works/ai-that-works/tree/main/2026-02-24-no-vibes-february).\n\nThe feature itself is simple to describe: right now, if Claude is mid-task and you want to send a follow-up, your only option is to interrupt. The goal was to let you queue a message instead—so if Claude is running `bash sleep 10` and you type \"when you're done, sleep again,\" it holds that until Claude finishes rather than cutting it off.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-24-no-vibes-february/meta.md",
+      "title": "aitw-046 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-046\ntitle: \"No Vibes Allowed February\"\ndescription: |\n  In our February edition of our No Vibes Allowed series, we will be coding and shipping real features in our products using all of the concepts we cover on this podcast, including using advanced context engineering and backpressure. Join us to see how these concepts apply to real code and real products.\nevent_link: https://luma.com/no-vibes-allowed-feb\neventDate: 2026-02-24T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-24-no-vibes-february/transcript.txt",
+      "title": "aitw-046 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Dex (51:52.28)\nYep. I think that's probably a wrap. Look out for this feature soon. I'm sorry we didn't get to it. Next time we do one of these, we'll have to actually block the full two hours, but I think neither of us are able to go over today. This was super fun, man. Thanks for joining. I think we shared some interesting lessons. Hopefully this didn't just feel like a Riptide demo and you learned a little bit more about how we think and how we build stuff internally. So thank you all. Vaibhav, any last thoughts, any big takeaways here?",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-12-code-mode-deep-dive/README.md",
+      "title": "aitw-057 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Tool calls are the primitive, everything else is an implementation.** MCP, Bash, CLIs, and code mode are all just different ways of expressing \"name + input + output.\" When you realize that, you stop arguing about which one is right and start thinking about which one fits the context. Bash is great today. Code mode is better for agents at scale. Something else might be better in six months.\n- **Code mode's biggest win is output shaping.** In bash, getting only the PR URL from `gh pr create` means piping through `jq` and hoping the model remembers to do it — and if it forgets, you just burned 5,000 tokens of noise. In code mode, you write `const prResult = await tools.github.createPR(); console.log(prResult.url)` and only that URL goes into context. The intermediate state is invisible to the model.\n- **Bash has a global state problem that sandboxes can't fully fix.** The Google CLI can only be signed into one account per machine — not per session, per machine. If you're building multi-tenant agents, you have no choice but to run full sandboxes, which adds overhead and complexity that rules out non-technical users entirely.\n- **A good OpenAPI spec is the most durable investment.** If your API has a clean, well-typed OpenAPI spec, you can convert it to any execution environment: bash skills, code mode tool declarations, MCP servers. The spec is stable; the harness format isn't.\n- **Manage a tool catalog, not a tool format.** Instead of thinking \"we use bash\" or \"we use code mode,\" think \"we have a catalog of tools with names, inputs, and outputs.\" The catalog is yours. How you expose it to the model is an implementation detail you can swap out.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-12-code-mode-deep-dive/email.md",
+      "title": "aitw-057 email.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "**Code mode is what happens when your bash script hits 500 lines.** Vaibhav made this point cleanly. When a bash script gets too long, every senior engineer says the same thing: \"rewrite it as a program.\" Code mode is that rewrite applied to agent tool-calling. Instead of chaining `gh pr create | jq '.html_url'` and hoping the model remembers the pipe, the agent writes `const result = await tools.github.createPR(); console.log(result.url)`. One result, typed, readable.\n\n**Output shaping is where code mode wins most obviously today.** When you call `gh pr create` in bash, the full JSON blob goes into the context window. That can be 5,000 tokens you didn't need. With code mode, the agent just logs the field it cares about. Dex walked through this with test suite output: models keep running `bun run test | head -n 40` over and over because they truncated the output and missed which test failed, then have to re-run to grep for errors. Code mode means you can accumulate results properly with `const result1 = await tool1(); const result2 = await tool2(result1.filter(...))`, and the intermediate noise never touches the context.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-12-code-mode-deep-dive/meta.md",
+      "title": "aitw-057 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-057\ntitle: '\"Code Mode\" Deep Dive'\ndescription: |\n  On Monday, Pash from OpenAI shared that Codex has a secret \"code mode\" feature - an alternative to traditional tool calling. There's a lot of debate going on around the best way to give tools to models - skills vs. mcps, CLIs and bash vs custom tools, or letting the model write code for everything. In this episode we're going to cut through the hype and dive deep on the differences and tradeoffs between these methods.\n\n     • What is \"code mode\" and how does it work\n     • Tradeoffs between MCP vs. Bash+CLI vs. Code mode\n     • Why it matters to agent or harness builders\nevent_link: https://luma.com/code-mode-deep-dive\neventDate: 2026-05-12T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-12-code-mode-deep-dive/transcript.txt",
+      "title": "aitw-057 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "And this is a really... Yeah, go ahead.\n\nRhys Sullivan (34:33.753)\nactually don't, I don't run type checking is like too slow. That might change your TS, not at the moment, because like they're actually pretty good at not writing TypeScript.\n\nDex (34:39.391)\nOkay, you don't run type checking on the code block.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-11-unconference-recap/README.md",
+      "title": "aitw-069 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Nobody at the unconference disagreed on one thing: unattended models write slop code.** Every attendee is running a different process, and everyone changes that process every few months. The consensus wasn't a fix, it was \"we're all still figuring stuff out.\"\n- **Some teams built seventy deterministic linters instead of updating a prompt.** Every time a Rust team catches an anti-pattern, they write a linter for it instead of adding a note to the agent's memory, so the next time the pattern shows up the agent gets a hard signal instead of a vibe. For cheaper models like DeepSeek V4 Flash, a plain list of a hundred \"this should never happen\" rules gets almost as far, just slower and pricier per check.\n- **Evals for skills, not just for output, was the idea that stuck with Vaibhav.** Split a software factory into planning and implementing. Given a plan, a skill set, an environment, and tests, the implement loop is fairly evaluable: if the output is bad, it's the skill, the plan, or the environment, and you can isolate which. You can take a plan you already know worked, swap out one skill, and rerun it to check if the implementation still holds up.\n- **Almost everyone had independently converged on some form of adversarial review before a human ever sees the diff.** Different names, same shape: run a loop that pokes holes in the output before it reaches a person, stacking the odds in the human's favor by the time they look. The word \"adversarial\" doesn't do the work by itself, it just catches the dumb stuff faster.\n- **Changing a model's reasoning effort mid-conversation invalidates your entire prompt cache, not just the reasoning block.** Reasoning tokens sit near the front of the prompt, so flipping \"low\" to \"high\" partway through blows away everything cached after it, all the way back to the start.\n- **Where do you put your plan docs? Not in Git.** The progression almost every team hits: check `plan.md` into the repo, split it by feature, lose track of which branch a plan lives on, then discover GitHub can't comment on a document unless it's a diff. HumanLayer's fix was to git-ignore the plans and sync them to an external system instead, so multiple agents editing the same doc stay in sync without Git in the loop.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-11-unconference-recap/email.md",
+      "title": "aitw-069 email.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "**Nobody at the unconference disagreed on one thing: unattended models write slop code.** Every single person there is running a different process, and everyone changes that process every few months. The framing that stuck: \"we're all still figuring stuff out.\" Nobody claimed to have found the setup that lets you skip review forever.\n\n**Some teams built seventy deterministic linters instead of updating a prompt.** One attendee described a Rust codebase where, every time the team catches an anti-pattern, they don't add a note to the agent's memory or skills file. They write a linter for it, so the next time that pattern shows up, the agent gets a hard signal instead of a vibe. Dex's counterpoint: for cheaper, faster models like DeepSeek V4 Flash, a plain list of a hundred \"this should never happen\" rules gets you almost as far, just slower and pricier per check. If a feature costs a thousand dollars to ship, five dollars for a lint pass on top of it isn't a hard call.\n\n**Evals for skills, not just for output, was the idea that stuck with Vaibhav.** Split a software factory into planning and implementing. The implement loop, given a plan, a skill set, an environment, and tests, turns out to be fairly solvable and evaluable: if the output is bad, it's the skill, the plan, or the environment, and you can isolate which. That means you can take a plan you already know worked, swap out one skill, and rerun it to check whether the implementation still holds up. Planning is still the hard, hard-to-eval part.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-11-unconference-recap/meta.md",
+      "title": "aitw-069 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-069\ntitle: \"Unconference RECAP\"\ndescription: |\n  On Saturday, August 8th, we are hosting another unconference bringing together some of the brighest minds in AI. This week on the podcast we will be recapping it! What were some of the best takeaways? What did we learn? If you aren't attending the unconference, definitely tune into this episode to see what you missed.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-11-unconference-recap/transcript.txt",
+      "title": "aitw-069 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "@dexhorthy (45:35.577)\nYeah, exactly. So it's just constantly watching this stuff and then this flows into the file system.\n\nSo the outer thing is actually writing to the file system. And then when the harn when the model wants to read a file, the harness goes and touches the file system, and this thing has been synced down. so this is how you can kind of like it's a it's built on an electric SQL sync. there is one c weird race condition that we don't handle.\n\nBut what we found is like you probably don't need CRDTs for this for most cases. Like CRDTs would be the way to do this like perfect, like like all race conditions handled, like no merging. but the scrappy way of doing this is just dropping things on the file system and then the agent can read them. And what's nice here is you don't need any extra MCP tools. so I didn't I didn't mean to tell turn this into a like here's how human layer does this, but basically like the the idea is like you should like make your",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "url": "https://youtu.be/6B7MzraQMZk",
+      "title": "aitw-001 recovered YouTube captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:54:08 So the first thing here is like we can\n00:54:10 see that now this popped up in my\n00:54:11 embeddings list so it's actually able to\n00:54:13 go select it. But if it didn't pop up\n00:54:15 into my embedding list then I know what\n00:54:17 I have to go modify. All I have to do is\n00:54:18 modify the embedding text of the buy\n00:54:20 product category.\n00:54:22 Like um\n00:54:24 do something with money. Like I'll I'll\n00:54:26 change my category right now\n00:54:28 to do something with money for my\n00:54:30 embedding text.\n00:54:34 And what we should be able to see is\n00:54:36 it didn't pop up. So like of course the\n00:54:38 model won't be able to select it because\n00:54:40 it's not even one of the categories\n00:54:41 that's available to the model to buy.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "url": "https://www.youtube.com/watch?v=Xece-W7Xf48",
+      "title": "aitw-011 recovered YouTube captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:47:03 So that was really fast. Uh so what you\n00:47:05 did was you took a recording of an input\n00:47:08 output pair for one of these\n00:47:11 calls and generated a test case so that\n00:47:14 you can go change the prompt and see how\n00:47:16 it affects the output basically.\n00:47:18 Exactly.\n00:47:19 Cuz what I'm finding now is I have the\n00:47:20 transcript, I can go play around with\n00:47:22 this. Like fundamentally what I really\n00:47:24 need is I need a way to actually go see\n00:47:25 if this is actually going to work or\n00:47:26 not.\n00:47:28 Um\n00:47:29 How do I hide Without having to go run\n00:47:30 the entire pipeline end to end.\n00:47:34 Exactly.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "url": "https://www.youtube.com/watch?v=RtXpXIY4sLk",
+      "title": "aitw-023 recovered YouTube captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:25:44 and so let's see. This was 24,000 tokens\n00:25:47 to fetch it. I think it actually\n00:25:49 probably used the bash tool. Um, it\n00:25:52 didn't even use the linear MCPS. Um,\n00:25:56 damn. All right, we'll have to post uh\n00:25:57 we'll get the prompt right and we'll\n00:25:59 we'll post it up afterwards. Um, but if",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

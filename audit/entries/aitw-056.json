@@ -1,0 +1,77 @@
+{
+  "id": "aitw-056",
+  "page": "wiki/episodes/2026-05-05-openai-tells-you-not-to-build-your-own-harness.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "wiki/episodes/2026-05-05-openai-tells-you-not-to-build-your-own-harness.md",
+    "raw/upstream/2026-05-05-openai-tells-you-not-to-build-your-own-harness/README.md",
+    "raw/upstream/2026-05-05-openai-tells-you-not-to-build-your-own-harness/email.md",
+    "raw/upstream/2026-05-05-openai-tells-you-not-to-build-your-own-harness/meta.md",
+    "raw/upstream/2026-05-05-openai-tells-you-not-to-build-your-own-harness/transcript.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity/date and conversation responds to Ryan Lopopolo quotation rather than completing advertised article walkthrough.",
+      "evidence": "meta.md lines 2-7; transcript lines 89-94 and 538-544.",
+      "result": "supported"
+    },
+    {
+      "claim": "Post-training may favor tool-call shape; disagreement about terrible versus slight performance is preserved.",
+      "evidence": "transcript lines 163-199 and 221-241.",
+      "result": "supported as speaker assessments, not measurements"
+    },
+    {
+      "claim": "Per-call accuracy and compounding numbers are illustrative, not benchmarks.",
+      "evidence": "transcript lines 168-189; README lines 16,26; email line 7.",
+      "result": "supported with numerical limits"
+    },
+    {
+      "claim": "Non-JSON old/new-code delimiters are explicitly hypothetical; recursive-type and provider-support claims are historical speaker claims.",
+      "evidence": "transcript lines 239-326.",
+      "result": "supported as theory and attributed discussion, not verified provider internals"
+    },
+    {
+      "claim": "Inner tool runtime differs from outer workflow; personal RPI benefit and task-specific model evaluation are attributed.",
+      "evidence": "transcript lines 357-364, 574-577, 662-716.",
+      "result": "supported without universal superiority claim"
+    },
+    {
+      "claim": "Benchmark/training disagreement, observability and enforcement claims have no independent verification; product-focused ending is advice.",
+      "evidence": "transcript lines 366-411, 451-550, 585-642, 747-766; full transcript lines 1-828.",
+      "result": "supported limits and editorial separation retained"
+    }
+  ],
+  "limitations": [
+    "Full committed transcript read. It contains transcription errors and discussion rather than a new code implementation or comparative experiment.",
+    "No provider tool-call trace, training procedure, benchmark dataset, runtime replication or model/API operation executed or independently inspected.",
+    "Accuracy examples, model preferences, RPI benefit, prompt leaks and enforcement assertions remain historical speaker reports or hypotheses.",
+    "No universal custom-runtime ranking, guaranteed advantage from nested loops, or current API support claim established.",
+    "No video frames or external article/tweet authenticity independently checked."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2026-05-05-openai-tells-you-not-to-build-your-own-harness/transcript.txt",
+    "lines": 828,
+    "ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        640
+      ],
+      [
+        641,
+        828
+      ]
+    ]
+  }
+}

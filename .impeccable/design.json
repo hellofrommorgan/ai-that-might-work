@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-12T05:23:47.420699+00:00",
+  "title": "Design system: AI that might work",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool atlas ground",
+        "canonical": "#edf3f5",
+        "tonalRamp": [
+          "oklch(15% 0.0069 219.6)",
+          "oklch(27% 0.0069 219.6)",
+          "oklch(38% 0.0069 219.6)",
+          "oklch(50% 0.0069 219.6)",
+          "oklch(61% 0.0069 219.6)",
+          "oklch(73% 0.0069 219.6)",
+          "oklch(84% 0.0069 219.6)",
+          "oklch(95% 0.0069 219.6)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White reading surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(27% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(50% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(73% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Midnight ink",
+        "canonical": "#142d47",
+        "tonalRamp": [
+          "oklch(15% 0.0571 251.2)",
+          "oklch(27% 0.0571 251.2)",
+          "oklch(38% 0.0571 251.2)",
+          "oklch(50% 0.0571 251.2)",
+          "oklch(61% 0.0571 251.2)",
+          "oklch(73% 0.0571 251.2)",
+          "oklch(84% 0.0571 251.2)",
+          "oklch(95% 0.0571 251.2)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Supporting slate",
+        "canonical": "#4d6376",
+        "tonalRamp": [
+          "oklch(15% 0.0405 244.8)",
+          "oklch(27% 0.0405 244.8)",
+          "oklch(38% 0.0405 244.8)",
+          "oklch(50% 0.0405 244.8)",
+          "oklch(61% 0.0405 244.8)",
+          "oklch(73% 0.0405 244.8)",
+          "oklch(84% 0.0405 244.8)",
+          "oklch(95% 0.0405 244.8)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Panel divider",
+        "canonical": "#c7d5dd",
+        "tonalRamp": [
+          "oklch(15% 0.0188 232.5)",
+          "oklch(27% 0.0188 232.5)",
+          "oklch(38% 0.0188 232.5)",
+          "oklch(50% 0.0188 232.5)",
+          "oklch(61% 0.0188 232.5)",
+          "oklch(73% 0.0188 232.5)",
+          "oklch(84% 0.0188 232.5)",
+          "oklch(95% 0.0188 232.5)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Recessed control ground",
+        "canonical": "#e2ebef",
+        "tonalRamp": [
+          "oklch(15% 0.0111 226.0)",
+          "oklch(27% 0.0111 226.0)",
+          "oklch(38% 0.0111 226.0)",
+          "oklch(50% 0.0111 226.0)",
+          "oklch(61% 0.0111 226.0)",
+          "oklch(73% 0.0111 226.0)",
+          "oklch(84% 0.0111 226.0)",
+          "oklch(95% 0.0111 226.0)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Midnight navigation rail",
+        "canonical": "#102b43",
+        "tonalRamp": [
+          "oklch(15% 0.0553 248.0)",
+          "oklch(27% 0.0553 248.0)",
+          "oklch(38% 0.0553 248.0)",
+          "oklch(50% 0.0553 248.0)",
+          "oklch(61% 0.0553 248.0)",
+          "oklch(73% 0.0553 248.0)",
+          "oklch(84% 0.0553 248.0)",
+          "oklch(95% 0.0553 248.0)"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail foreground",
+        "canonical": "#eaf2f6",
+        "tonalRamp": [
+          "oklch(15% 0.0101 228.9)",
+          "oklch(27% 0.0101 228.9)",
+          "oklch(38% 0.0101 228.9)",
+          "oklch(50% 0.0101 228.9)",
+          "oklch(61% 0.0101 228.9)",
+          "oklch(73% 0.0101 228.9)",
+          "oklch(84% 0.0101 228.9)",
+          "oklch(95% 0.0101 228.9)"
+        ]
+      },
+      "rail-muted": {
+        "role": "neutral",
+        "displayName": "Rail supporting text",
+        "canonical": "#b7c9d6",
+        "tonalRamp": [
+          "oklch(15% 0.0268 239.1)",
+          "oklch(27% 0.0268 239.1)",
+          "oklch(38% 0.0268 239.1)",
+          "oklch(50% 0.0268 239.1)",
+          "oklch(61% 0.0268 239.1)",
+          "oklch(73% 0.0268 239.1)",
+          "oklch(84% 0.0268 239.1)",
+          "oklch(95% 0.0268 239.1)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus blue",
+        "canonical": "#0068a0",
+        "tonalRamp": [
+          "oklch(15% 0.1195 242.7)",
+          "oklch(27% 0.1195 242.7)",
+          "oklch(38% 0.1195 242.7)",
+          "oklch(50% 0.1195 242.7)",
+          "oklch(61% 0.1195 242.7)",
+          "oklch(73% 0.1195 242.7)",
+          "oklch(84% 0.1195 242.7)",
+          "oklch(95% 0.1195 242.7)"
+        ]
+      },
+      "agent": {
+        "role": "secondary",
+        "displayName": "Agent teal",
+        "canonical": "#006a83",
+        "tonalRamp": [
+          "oklch(15% 0.0894 221.5)",
+          "oklch(27% 0.0894 221.5)",
+          "oklch(38% 0.0894 221.5)",
+          "oklch(50% 0.0894 221.5)",
+          "oklch(61% 0.0894 221.5)",
+          "oklch(73% 0.0894 221.5)",
+          "oklch(84% 0.0894 221.5)",
+          "oklch(95% 0.0894 221.5)"
+        ]
+      },
+      "factory": {
+        "role": "secondary",
+        "displayName": "Factory copper",
+        "canonical": "#96502b",
+        "tonalRamp": [
+          "oklch(15% 0.1064 46.9)",
+          "oklch(27% 0.1064 46.9)",
+          "oklch(38% 0.1064 46.9)",
+          "oklch(50% 0.1064 46.9)",
+          "oklch(61% 0.1064 46.9)",
+          "oklch(73% 0.1064 46.9)",
+          "oklch(84% 0.1064 46.9)",
+          "oklch(95% 0.1064 46.9)"
+        ]
+      },
+      "mcp": {
+        "role": "secondary",
+        "displayName": "MCP violet",
+        "canonical": "#6c50a0",
+        "tonalRamp": [
+          "oklch(15% 0.1255 297.8)",
+          "oklch(27% 0.1255 297.8)",
+          "oklch(38% 0.1255 297.8)",
+          "oklch(50% 0.1255 297.8)",
+          "oklch(61% 0.1255 297.8)",
+          "oklch(73% 0.1255 297.8)",
+          "oklch(84% 0.1255 297.8)",
+          "oklch(95% 0.1255 297.8)"
+        ]
+      },
+      "durable": {
+        "role": "secondary",
+        "displayName": "Durable green",
+        "canonical": "#296e50",
+        "tonalRamp": [
+          "oklch(15% 0.0852 161.8)",
+          "oklch(27% 0.0852 161.8)",
+          "oklch(38% 0.0852 161.8)",
+          "oklch(50% 0.0852 161.8)",
+          "oklch(61% 0.0852 161.8)",
+          "oklch(73% 0.0852 161.8)",
+          "oklch(84% 0.0852 161.8)",
+          "oklch(95% 0.0852 161.8)"
+        ]
+      },
+      "observe": {
+        "role": "secondary",
+        "displayName": "Observability berry",
+        "canonical": "#9a3f61",
+        "tonalRamp": [
+          "oklch(15% 0.1265 359.4)",
+          "oklch(27% 0.1265 359.4)",
+          "oklch(38% 0.1265 359.4)",
+          "oklch(50% 0.1265 359.4)",
+          "oklch(61% 0.1265 359.4)",
+          "oklch(73% 0.1265 359.4)",
+          "oklch(84% 0.1265 359.4)",
+          "oklch(95% 0.1265 359.4)"
+        ]
+      },
+      "eval": {
+        "role": "secondary",
+        "displayName": "Eval blue",
+        "canonical": "#48638e",
+        "tonalRamp": [
+          "oklch(15% 0.0764 259.4)",
+          "oklch(27% 0.0764 259.4)",
+          "oklch(38% 0.0764 259.4)",
+          "oklch(50% 0.0764 259.4)",
+          "oklch(61% 0.0764 259.4)",
+          "oklch(73% 0.0764 259.4)",
+          "oklch(84% 0.0764 259.4)",
+          "oklch(95% 0.0764 259.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Panel heading",
+        "purpose": "The working view title, not a marketing display."
+      },
+      "title": {
+        "displayName": "Inspector title",
+        "purpose": "Complete titles for selected graph stations."
+      },
+      "body": {
+        "displayName": "Research prose",
+        "purpose": "Reading text at a maximum measure of 70ch."
+      },
+      "label": {
+        "displayName": "Evidence metadata",
+        "purpose": "Filter labels, provenance, and supporting controls."
+      },
+      "code": {
+        "displayName": "Technical text",
+        "purpose": "Code blocks, keyboard hints, and errors only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "segmented-active",
+        "value": "0 2px 5px #142d4712",
+        "purpose": "A restrained lift for the active map presentation control."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-route",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Selected evidence routes change emphasis without spatial movement."
+      },
+      {
+        "name": "duration-route",
+        "value": "320ms",
+        "purpose": "Route opacity and stroke-width transitions."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Reduced-motion requests remove animations and smooth scrolling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "stack-inspector",
+        "value": "1180px"
+      },
+      {
+        "name": "wide-desktop",
+        "value": "1600px"
+      }
+    ],
+    "focus": {
+      "default": "3px solid #0068a0",
+      "offset": "3px",
+      "search-on-rail": "3px solid #8ac3df"
+    }
+  },
+  "components": [
+    {
+      "name": "Reading action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Open the selected page from its evidence inspector.",
+      "html": "<a class=\"ds-primary\" href=\"#reader\">Read this page<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;gap:18px;min-height:42px;background:var(--color-ink,#142d47);color:var(--color-surface,#fff);border:1px solid var(--color-ink,#142d47);border-radius:4px;padding:10px 14px;font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-decoration:none}.ds-primary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}.ds-primary:hover{background:#254661}.ds-primary:focus-visible{outline:3px solid #0068a0;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary control",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Map tools and retry actions keep a compact, bordered form.",
+      "html": "<button class=\"ds-secondary\">Retry loading</button>",
+      "css": ".ds-secondary{min-height:40px;border:1px solid var(--color-line,#c7d5dd);border-radius:4px;background:var(--color-surface,#fff);color:var(--color-ink,#142d47);padding:8px 12px;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}.ds-secondary:hover{background:var(--color-soft,#e2ebef);border-color:var(--color-muted,#4d6376)}.ds-secondary:focus-visible{outline:3px solid #0068a0;outline-offset:3px}.ds-secondary:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Research search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Search is a pale field within the midnight navigation rail.",
+      "html": "<label class=\"ds-search-label\">Search the research<div class=\"ds-search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" placeholder=\"Topics, claims, episodes\"/></div></label>",
+      "css": ".ds-search-label{display:block;padding:20px;background:var(--color-rail,#102b43);color:var(--color-rail-muted,#b7c9d6);font:12px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.ds-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:4px;padding:0 10px;margin-top:8px}.ds-search svg{width:17px;height:17px;fill:none;stroke:#4d6376;stroke-width:1.8;flex-shrink:0}.ds-search input{border:0;background:transparent;color:#142d47;min-width:0;width:100%;padding:11px 0;font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;caret-color:#006a83}.ds-search input::placeholder{color:#4d6376}.ds-search:focus-within{outline:3px solid #8ac3df;outline-offset:3px}.ds-search input:focus{outline:0}"
+    },
+    {
+      "name": "Evidence badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Status and confidence use literal text, with a dashed border for evidence gaps.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge\">Historical</span><span class=\"ds-badge ds-gap\">Evidence gap</span><span class=\"ds-badge\">Medium confidence</span></div>",
+      "css": ".ds-badges{display:flex;gap:6px;flex-wrap:wrap}.ds-badge{font:11px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--color-muted,#4d6376);border:1px solid var(--color-line,#c7d5dd);padding:3px 7px;border-radius:3px}.ds-gap{border-style:dashed;color:#78451f;background:#fff6ed}"
+    },
+    {
+      "name": "Route navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "A named topic route, with station marker and persistent selected state.",
+      "html": "<nav class=\"ds-route-nav\"><a href=\"#agents\" aria-current=\"page\"><span class=\"ds-station\"></span>Autonomous agents</a><a href=\"#durable\"><span class=\"ds-station ds-durable\"></span>Durable agents</a></nav>",
+      "css": ".ds-route-nav{padding:12px;background:var(--color-rail,#102b43);font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.ds-route-nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 8px;border-radius:4px;color:var(--color-rail-text,#eaf2f6);text-decoration:none}.ds-route-nav a:hover,.ds-route-nav a[aria-current]{background:#29465e}.ds-route-nav a:focus-visible{outline:3px solid #8ac3df;outline-offset:3px}.ds-station{width:13px;height:13px;border:3px solid #006a83;border-radius:50%;background:#edf3f5;box-shadow:0 0 0 1px #b7c9d6}.ds-durable{border-color:#296e50}"
+    },
+    {
+      "name": "Relationship inspector",
+      "kind": "custom",
+      "description": "Typed relationships open evidence instead of implying connections through color alone.",
+      "html": "<button class=\"ds-relationship\"><span>Outgoing \u00b7 depends-on</span><strong>Verification gates</strong></button>",
+      "css": ".ds-relationship{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid #e2ebef;border-radius:0;background:transparent;color:#142d47;padding:11px 0;font:12px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}.ds-relationship span{display:block;font-size:10px;color:#4d6376;margin-bottom:4px}.ds-relationship strong{font-weight:550}.ds-relationship:hover{background:#edf3f5}.ds-relationship:focus-visible{outline:3px solid #0068a0;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Transit service atlas",
+    "overview": "The transit service atlas is the visual system. A cool pale working ground sits between a midnight navigation rail and a white evidence inspector. Route colors identify topics. Station shapes distinguish design and concept pages from historical archive records.\n\nThis is a reading tool used by engineers comparing research at a desk under ordinary room light. Dense navigation stays compact; prose gets more space. The system uses installed UI fonts and no external font requests. The relationship map comes from the actual graph, not an illustrative network.",
+    "keyCharacteristics": [
+      "Topic routes with station symbols and persistent selection.",
+      "Flat panels, clear borders, and explicit evidence states.",
+      "Sources and typed relationships beside the reading text."
+    ],
+    "rules": [
+      {
+        "name": "The evidence rule",
+        "body": "A route color never creates a relationship. Map lines must come from a recorded edge; relation types remain readable in the inspector.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use the existing route names, colors, and station shapes consistently.",
+      "Do expose original URLs and captured source files as separate links.",
+      "Do write evidence status and confidence in text.",
+      "Do keep keyboard focus visible and provide a non-graph station list."
+    ],
+    "donts": [
+      "Don't add decorative graph links, fabricated coverage, or invented episode claims.",
+      "Don't turn archive chronology or design navigation into a uniform card grid.",
+      "Don't use the route palette to imply evidence quality.",
+      "Don't add external fonts or runtime dependencies to the shipped static site."
+    ]
+  }
+}

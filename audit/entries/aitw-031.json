@@ -1,0 +1,96 @@
+{
+  "id": "aitw-031",
+  "page": "wiki/episodes/2025-11-11-dates-and-times.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "data/transcript-recovery.json",
+    "raw/captions/2025-11-11-dates-and-times.txt",
+    "raw/upstream/2025-11-11-dates-and-times/README.md",
+    "raw/upstream/2025-11-11-dates-and-times/meta.md",
+    "raw/upstream/2025-11-11-dates-and-times/main.py",
+    "raw/upstream/2025-11-11-dates-and-times/baml_src/date-time.baml",
+    "raw/upstream/2025-11-11-dates-and-times/pyproject.toml"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity is aitw-031 and its date is November 11, 2025.",
+      "evidence": "Selected manifest entry; meta.md lines 2-17.",
+      "result": "Supported; page creation and update dates use actual October 12, 2026 date."
+    },
+    {
+      "claim": "Initial string, absolute-date, and duration attempts do not solve next-Friday ambiguity without reference context.",
+      "evidence": "Captions lines 91-206 and 240-273.",
+      "result": "Supported; failed iterations retained, no blanket successful-extraction claim."
+    },
+    {
+      "claim": "Recurring dates need a distinct model and explicit timezone or user-selected fallback.",
+      "evidence": "Captions lines 329-358, 447-572; date-time.baml lines 15-26.",
+      "result": "Supported; does not treat all cron expressions as inherently UTC."
+    },
+    {
+      "claim": "Missing meeting time can trigger a chat or UI follow-up.",
+      "evidence": "Captions lines 777-810; date-time.baml line 5.",
+      "result": "Supported proposal, not claimed implemented calendar UI."
+    },
+    {
+      "claim": "Brian describes normalization and a model correcting mixed UTC/Pacific timestamps.",
+      "evidence": "Captions lines 1055-1066, 1232-1281, and 1311-1333.",
+      "result": "Supported as attributed speaker anecdote; no external production test or performance measurement asserted."
+    },
+    {
+      "claim": "Brian distinguishes bucket timestamp conversion from historical re-bucketing and declines full recomputation.",
+      "evidence": "Captions lines 1110-1128 and 1337-1351; README.md line 14.",
+      "result": "README's recent-memory re-bucketing wording is qualified rather than adopted as demonstrated fact."
+    },
+    {
+      "claim": "The schema separates absolute calendar fields, relative duration strings, and recurring cron strings; source is optional.",
+      "evidence": "date-time.baml lines 1-39.",
+      "result": "Supported; notes that absolute and relative types lack timezone fields."
+    },
+    {
+      "claim": "next_day uses explicit zone or fallback, live now, croniter, error conversion, and localization.",
+      "evidence": "main.py lines 15-51.",
+      "result": "Supported by authored code inspection; function not executed locally."
+    },
+    {
+      "claim": "Running main.py does not exercise next_day.",
+      "evidence": "main.py lines 6-15.",
+      "result": "Supported; main only prints a greeting before the helper definition."
+    },
+    {
+      "claim": "Six BAML tests are input scenario fixtures with no expected-result assertions.",
+      "evidence": "date-time.baml lines 41-99.",
+      "result": "Supported structural observation; no regression pass rate inferred from fixture presence."
+    },
+    {
+      "claim": "The wrong initial cron formatting approach was delegated to a coding agent.",
+      "evidence": "Captions lines 573-626 at 00:24:18-00:26:41.",
+      "result": "Supported; the later authored helper does not establish end-to-end scheduler execution."
+    },
+    {
+      "claim": "No relative-duration evaluator exists in the captured helper; broader edge cases remain unproved.",
+      "evidence": "main.py lines 1-51; date-time.baml lines 8-13; captions lines 640-666, 1145-1187, and 1471-1519.",
+      "result": "Supported within inspected files; recurrence editing limits preserved."
+    },
+    {
+      "claim": "Editorial recommendations and tool-boundaries relation are marked as editorial, not tested episode behavior.",
+      "evidence": "SCHEMA.md taxonomy; captions lines 387-392, 811-844, 1311-1351, and 1504-1519.",
+      "result": "Known concept IDs checked; recommendations separated from findings."
+    }
+  ],
+  "limitations": [
+    "Complete recovered transcript read in contiguous chunks 1-300, 301-600, 601-900, 901-1200, 1201-1450, and 1451-1552, ending 00:58:00.",
+    "Caption errors remain, including ambiguous UTC/ETC/PST transcription and speaker-name spellings; no exact quotations or disputed storage-encoding assertion used.",
+    "README, meta, full main.py, full date-time.baml, and pyproject.toml inspected; unused resume/client/generator examples not relied on.",
+    "Video, screenshared chat log, and whiteboard were not visually inspected; production behavior remains attributed to Brian's account.",
+    "No LLM fixture or recurrence helper executed, no libraries installed, and no calendar integration or model reliability benchmark tested.",
+    "README re-bucketing wording is stronger than the captured discussion; the page preserves that source distinction.",
+    "Daylight-saving, leap-year, ambiguous semantic-date, and recurring-series editing behavior is not proven by the example.",
+    "Shared manifest/index/build/log regeneration is outside this worker's file ownership; only assigned page and audit are repository writes."
+  ],
+  "review_status": "reviewed"
+}

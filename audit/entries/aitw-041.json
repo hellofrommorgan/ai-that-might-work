@@ -1,0 +1,87 @@
+{
+  "id": "aitw-041",
+  "page": "wiki/episodes/2026-01-20-email-is-all-you-need.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "data/entry-index.json",
+    "data/manifest.json",
+    "raw/upstream/2026-01-20-email-is-all-you-need/README.md",
+    "raw/upstream/2026-01-20-email-is-all-you-need/meta.md",
+    "raw/upstream/2026-01-20-email-is-all-you-need/email.md",
+    "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity is aitw-041, Email is All You Need, January 20, 2026, with Ethan Byrd, Dex, and Vaibhav.",
+      "evidence": "Selected manifest and entry-index records; meta.md lines 2-15; transcript.txt lines 1-58.",
+      "result": "Supported. Wiki creation and update dates are the actual review date, October 12, 2026."
+    },
+    {
+      "claim": "The recording emphasizes email ingress, delegation, and cancellation rather than proving the README's broad extraction-accuracy promises.",
+      "evidence": "README.md lines 3-13; transcript.txt lines 66-79, 131-176, 738-1010; email.md lines 7-21.",
+      "result": "Supported distinction. No accuracy across thousands of formats or production-infrastructure reliability result is asserted."
+    },
+    {
+      "claim": "The live extraction request lacks an image and receives no response during the walkthrough; error response and rerouting are suggestions.",
+      "evidence": "transcript.txt lines 289-339, 407-417, 505-513, 550-557, 717-720.",
+      "result": "Supported failure preserved. No completed fix or successful image extraction is claimed."
+    },
+    {
+      "claim": "The verification reply lacks full authentication headers because of ordinary forwarding; Ethan recommends forwarding as an attachment.",
+      "evidence": "transcript.txt lines 265-269 and 301-316.",
+      "result": "Supported as speaker explanation. The reply is not treated as calibrated confidence, verified legitimacy, or proof of phishing protection."
+    },
+    {
+      "claim": "MyMX provides mail ingress via MX and TXT records plus a webhook; shown application code validates signatures and runtime types and routes by recipient.",
+      "evidence": "transcript.txt lines 379-399, 577-584, 646-653, 722-725.",
+      "result": "Supported as shown/described architecture; underlying service implementation was not executed or inspected."
+    },
+    {
+      "claim": "Signed attachment URLs and BAML transformations feed a Resend reply; the general parser's JSON is an example rather than a domain-specific schema.",
+      "evidence": "transcript.txt lines 413-469 and 1041-1057.",
+      "result": "Supported description; uncertain provider payload thresholds and external service limits are not asserted."
+    },
+    {
+      "claim": "Dex tested a local ngrok CRM workflow that launches GitHub Actions for Claude-written Markdown changes and Slack reporting; Lambda deployment was forthcoming.",
+      "evidence": "transcript.txt lines 54-55, 492-496, 685-701.",
+      "result": "Supported as Dex's report, not an independently reproduced pipeline or verified production deployment."
+    },
+    {
+      "claim": "Cancellation design proposes queues, event/action separation, locks, per-thread serialization, and checks at write/send time.",
+      "evidence": "transcript.txt lines 750-841, 860-880, 894-955, 971-974; email.md line 7.",
+      "result": "Supported as whiteboard proposals, not implemented behavior. No race-free guarantee is attributed to the demonstration."
+    },
+    {
+      "claim": "Dex distinguishes database rollback from email sending and calendar creation, favoring planned external writes.",
+      "evidence": "transcript.txt lines 925-949 and 976-980.",
+      "result": "Supported attributed argument; universal transactional safety is not claimed."
+    },
+    {
+      "claim": "Editable reply history, branching, and raced outbound actions require preserved messages and context reconstruction in the proposed design.",
+      "evidence": "transcript.txt lines 951-1010.",
+      "result": "Supported design discussion. Linear-history assumptions and missing branching solution are preserved as limits."
+    },
+    {
+      "claim": "MyMX is not open source and lacks a threading API at recording time; EmailWorks is promised open source while the recap says code is available.",
+      "evidence": "transcript.txt lines 613-617, 1020-1039, 1108-1112; email.md line 5; captured manifest lists README.md, email.md, meta.md, and transcript.txt only.",
+      "result": "Supported distinction. No absent code implementation or promised threading capability is claimed to work."
+    },
+    {
+      "claim": "Security, duplicate-delivery testing, held state, and external-write acceptance boundaries are editorial applications rather than demonstrated policy.",
+      "evidence": "transcript.txt lines 265-316, 379-399, 822-827, 951-1010; schema relationship taxonomy.",
+      "result": "Explicitly labeled editorial recommendation; no security certification or delivery semantics are inferred."
+    }
+  ],
+  "limitations": [
+    "Read the complete 1148-line transcript in contiguous medium chunks 1-170, 171-340, 341-510, 511-680, 681-850, 851-1020, and 1021-1148. Captured speech-to-text spelling errors remain.",
+    "Read all four captured episode files, including the authored email recap. Programmatic manifest lookup supplied pinned URLs, and source-file enumeration confirmed that the episode capture includes no implementation code.",
+    "The live extraction attempt does not return a response, and the proposed error handling or parse rerouting is not shown completed. Authentication-header limitations qualify the verification reply.",
+    "Queue architecture, thread reconstruction, cancellation, atomic write/send checks, and external-side-effect handling are whiteboard proposals. No implementation or concurrency/race test was performed.",
+    "No service, SDK, video, external repository, DNS setup, mail delivery, Lambda deployment, or CRM pipeline was independently executed in this review. Large-scale experience and uncertain payload limits remain speaker claims and are not used as benchmark evidence.",
+    "The authored recap's code-availability statement does not supply code in the pinned capture. MyMX threading and payload configurability remain roadmap statements, while its closed-source status is distinct from the promised EmailWorks release.",
+    "Only the assigned page and per-entry audit were written in the repository. Shared build outputs, index, graph, logs, commits, pushes, and deployment were left untouched."
+  ],
+  "review_status": "reviewed"
+}

@@ -1,0 +1,1923 @@
+00:00:00 What's up?
+00:00:01 >> Hello. Hello. Hello.
+00:00:03 Um give me a second. I'm going to do one
+00:00:05 last thing and just post it over on
+00:00:07 general and then we'll be good good to
+00:00:08 go.
+00:00:09 >> Will you post it in my Discord, too? I'm
+00:00:11 lazy.
+00:00:13 >> AI that works today. Dynamic schemas.
+00:00:16 Send now and then I'll post a great
+00:00:19 thread. Boom. I hope that is the guest
+00:00:21 invite link and not the other link. Let
+00:00:24 me delete this real fast. Delete.
+00:00:27 I think I sent the wrong link.
+00:00:29 Uh people and then let me send
+00:00:31 invite.
+00:00:33 Yep. I definitely sent the wrong link.
+00:00:34 Audience copy.
+00:00:38 Um
+00:00:39 >> Did you invite them all to be co-hosts?
+00:00:41 >> Uh I did. I did. I went to
+00:00:45 Um do you want to do you want to go post
+00:00:46 in your the Human Layer Discord as well?
+00:00:48 >> Um yeah. Did you update the link?
+00:00:50 >> I did. Um
+00:00:53 you should all see it.
+00:00:54 All right. Um with that, uh welcome
+00:00:57 everyone. Today we are going to do an
+00:00:59 episode that I am very very excited to
+00:01:02 go do, which is all about how to do
+00:01:05 dynamic UIs.
+00:01:07 And how do we build dynamic um
+00:01:09 systems where we sometimes don't know
+00:01:12 what the model is going to go do. So,
+00:01:14 we'll give it a couple minutes and then
+00:01:16 we'll start in um
+00:01:18 we'll start pretty soon.
+00:01:19 >> Amazing. We need to get some like filler
+00:01:21 like uh background music for the for the
+00:01:24 lobby vibes.
+00:01:25 >> do. Um yeah. Let me put something up on
+00:01:26 up.
+00:01:28 Boom.
+00:01:28 >> Get Suno to do like a techno Mortal
+00:01:31 Kombat theme.
+00:01:33 >> Uh dude, I
+00:01:35 this is uh music is sadly not my domain.
+00:01:38 So, we'll have to figure out how to get
+00:01:39 that going for you actually because I I
+00:01:41 have no idea how to pick the right songs
+00:01:43 or anything.
+00:01:44 >> Well, no. You just have AI generate it,
+00:01:46 dude.
+00:01:47 >> Oh, maybe. When we were making the
+00:01:48 YouTube videos at first, um
+00:01:51 uh for our team, my team I started
+00:01:53 adding music everywhere and my team was
+00:01:54 just like, "No. Stop."
+00:01:55 >> No. No music.
+00:01:58 >> Okay. we got some we got some MK fans.
+00:02:01 Oh yeah, we could put on the Skyrim
+00:02:02 loading scene. That would actually be uh
+00:02:05 Someone was talking, I saw on Twitter
+00:02:06 someone was posting like
+00:02:08 uh
+00:02:09 the uh Claude uh like while it's
+00:02:12 thinking or waiting or whatever it is,
+00:02:13 just showing the Skyrim loading loading
+00:02:16 art while you're waiting for Opus to
+00:02:17 load go take a long time to do whatever
+00:02:19 it's doing.
+00:02:21 I don't want to show this for like a
+00:02:22 minute.
+00:02:23 Uh 20 seconds.
+00:02:24 I mean
+00:02:25 >> Yeah, I think one of Also, what's
+00:02:27 interesting this week is we didn't send
+00:02:28 the Luma out this week uh because I was
+00:02:30 slammed for reasons I will say later.
+00:02:33 >> But I Bob has some fun news coming.
+00:02:35 >> Yeah, but it it'll be interesting to see
+00:02:38 how many people actually go with Luma.
+00:02:40 It sounds like it's a
+00:02:42 uh it sounds like it's definitely a
+00:02:44 thing they'll have to do more regularly.
+00:02:46 >> Amazing. All right, um we're it's 10:05.
+00:02:49 Let's get started. This is AI that
+00:02:51 works, the show where we teach you how
+00:02:53 to take AI from demo and uh you know,
+00:02:57 toy examples and build things that are
+00:02:59 actually production grade that work in
+00:03:01 the wild. I'm Dex, I'm the founder of a
+00:03:03 company called Human Layer and we got
+00:03:05 Vibhav here. I'll let him introduce
+00:03:06 himself.
+00:03:07 >> I'm the founder of a company that builds
+00:03:09 Bambo.
+00:03:10 >> And today, you want to tell people what
+00:03:11 we're talking about today?
+00:03:13 >> Yeah, um
+00:03:14 I'm going to start off with just showing
+00:03:15 a demo that I've shown many, many times
+00:03:17 that many of you may have seen before.
+00:03:19 But I I think one of the most important
+00:03:22 things that becomes possible with LLMs
+00:03:26 is something that I find uh personally
+00:03:28 very interesting, which is
+00:03:30 dynamic UIs. How do we deal with schemas
+00:03:33 that are totally dynamic, runtime
+00:03:35 defined, and we don't even know the data
+00:03:37 that's coming in?
+00:03:38 So, many of you have probably seen for
+00:03:41 example, this uh invoice processor where
+00:03:44 we ask a model to look at this PDF.
+00:03:47 And when it looks at the PDF, it just
+00:03:49 looks at it, comes up with a schema that
+00:03:51 models this PDF. Um if we run that
+00:03:53 schema through an LLM, we can even get a
+00:03:56 really good response coming out of it in
+00:03:58 a way that I think is way more helpful.
+00:04:01 Then
+00:04:01 >> this is actually generating dynamically,
+00:04:04 like creating the React components based
+00:04:06 on the structure of the data.
+00:04:07 >> Well, the React component is actually
+00:04:09 predefined. It's like a JSON. It's a way
+00:04:11 to render an arbitrary JSON object. And
+00:04:13 we just do a tabular view.
+00:04:15 But the steps that it's doing just to
+00:04:17 just to prove that it's not recorded. Um
+00:04:19 let's cuz I think people don't always
+00:04:22 uh they're like, "Oh, maybe it's a
+00:04:24 recording." It's like here's like a
+00:04:25 quick screenshot of my phone.
+00:04:29 And
+00:04:31 boom, there we have it. It should pull
+00:04:33 out the information right there. Um and
+00:04:36 it is And if I zoom in a little bit, it
+00:04:38 should be a little bit easier to see.
+00:04:41 You can easily see exactly what the
+00:04:43 information has. It's 10:07. It's
+00:04:45 Tuesday, September 30th. There's a
+00:04:47 picture of a person standing on a beach.
+00:04:50 And there's some stuff over here about
+00:04:52 like notifications that seems to be kind
+00:04:54 of made up.
+00:04:56 >> Yeah, Joy Chef, I don't have that app.
+00:04:58 Is that like a
+00:04:59 >> Um so I've no idea where it's coming
+00:05:00 from, but I'll have to check it out. But
+00:05:01 the point is like the model is able to
+00:05:03 go look at this and make some inferences
+00:05:05 around what's happening. And this all of
+00:05:08 this is happening through a two-step
+00:05:09 process.
+00:05:11 Um and we'll describe what that two-step
+00:05:13 is really fast uh by swapping over to
+00:05:15 the whiteboard. This step is really,
+00:05:17 really simple.
+00:05:20 One second. I'm going to
+00:05:21 I'm going to go to Okay. Yeah, the step
+00:05:23 is actually quite simple. All we do is
+00:05:26 we take in some image that's defined by
+00:05:28 uh the model.
+00:05:31 And we ask the model, "Given this image,
+00:05:33 I want you to uh
+00:05:36 model
+00:05:37 is
+00:05:38 take image
+00:05:40 and give me a schema." And we ask it to
+00:05:43 model a schema back to us.
+00:05:45 And this is literally a prompt that we
+00:05:47 will write I'll say, "Hey, given this
+00:05:48 image, give me a schema."
+00:05:50 Then what we do
+00:05:52 is we take that schema and we say,
+00:05:54 "Given the image,
+00:05:57 please take
+00:05:59 image
+00:06:01 and output
+00:06:03 schema." And I'll put this as variables
+00:06:05 so it's a little bit easier to see. And
+00:06:07 that's literally all the system is.
+00:06:09 You take the same image, you take the
+00:06:11 same schema, and then in theory,
+00:06:14 you should get out a filled out schema.
+00:06:18 >> So that's like a big JSON object,
+00:06:19 basically.
+00:06:20 >> Of some type, exactly. And ideally the
+00:06:22 type is defined over here. And I think
+00:06:25 this
+00:06:26 while this concept is really simple,
+00:06:28 I think it's one of the most powerful
+00:06:30 concepts that becomes possible in the
+00:06:31 world of GenAI in a way that very, very,
+00:06:34 very few things can do. Specifically, um
+00:06:39 specifically when I go look at it,
+00:06:42 this sort of concept, what it can do for
+00:06:45 us,
+00:06:45 is it can really and give me a second,
+00:06:48 let me just like
+00:06:49 put this out here so that we have
+00:06:50 another screenshot to have. What it can
+00:06:52 do for us is it can and I'll give you
+00:06:54 the screenshot of well, the schema as
+00:06:56 well that comes out of it.
+00:06:58 >> Yeah, if you can if you can pull the
+00:07:00 schema and also like can we get the JSON
+00:07:02 object that is being used to render that
+00:07:04 thing?
+00:07:05 >> Um I don't know. Let me see if that
+00:07:07 button works. No, it does not work so I
+00:07:09 cannot give you that, sorry.
+00:07:10 >> Can you get it from the Chrome console
+00:07:12 or something or not?
+00:07:13 >> Uh it's fine. Keep going.
+00:07:14 >> Okay.
+00:07:15 >> But I think the whole point is if you
+00:07:16 can define the schema really well,
+00:07:18 then you can actually have the model go
+00:07:20 output this stuff for you. I think the
+00:07:22 reason that this is such a foreign
+00:07:23 concept is most people have never done
+00:07:25 this in regular software, but if you've
+00:07:27 ever built some sort of like if you've
+00:07:29 ever built like, let's say, a form
+00:07:31 builder or if you've ever built a um
+00:07:36 or if you've ever built like a uh
+00:07:37 templating engine of some kind, you've
+00:07:40 done this. This is basically just meta
+00:07:41 programming.
+00:07:43 You're having the LM do some of the
+00:07:44 program you're trying to have the LM do
+00:07:46 the programming so you can program you
+00:07:48 can run that program later.
+00:07:51 >> It's like
+00:07:53 list list for reader macros all over
+00:07:55 again.
+00:07:56 >> I am actually have no have no idea about
+00:07:58 list so I can't actually
+00:08:01 comment on that. But I think the premise
+00:08:03 here is if you can go do something like
+00:08:05 this
+00:08:06 you can then take this to the next level
+00:08:08 and say that
+00:08:10 what you could do is give me the schema
+00:08:12 I want to build
+00:08:14 a third component here.
+00:08:16 Which is
+00:08:19 I can ask a different question which is
+00:08:20 which is given the schema
+00:08:23 give me a react component
+00:08:27 to render it.
+00:08:29 >> Wow.
+00:08:31 >> take the thing as an input over here and
+00:08:33 that actually can make this component
+00:08:35 and now you can take this plus this and
+00:08:38 now you have a pretty render you could
+00:08:40 theoretically have a pretty rendered
+00:08:41 view
+00:08:42 of the schema as well that isn't like a
+00:08:44 hard coded view like the one I'm showing
+00:08:45 you right over here. So I think the
+00:08:47 whole premise of meta programming here
+00:08:49 just opens a world in general to a whole
+00:08:52 new set of possibilities that were never
+00:08:54 going to be possible for most
+00:08:55 applications. We just saw Anthropic
+00:08:58 release something like this
+00:08:59 in their most recent application where
+00:09:01 they said hey you can just press the
+00:09:03 button
+00:09:04 and if you press the button then um it
+00:09:07 will work.
+00:09:08 And you can actually go see
+00:09:11 you can actually go see a custom UI for
+00:09:13 their new application.
+00:09:14 This is basically what they're roughly
+00:09:16 what they're doing.
+00:09:18 You take a schema you ask the model to
+00:09:20 render the schema and now you have a
+00:09:22 really pretty view of the schema.
+00:09:24 And if you do this way you can build
+00:09:26 dynamic interactions on top of it you
+00:09:29 can build more data like data legibility
+00:09:33 in general because rendering is just
+00:09:35 going to be prettier than
+00:09:37 this arbitrary JSON blob.
+00:09:40 But, you can also do other things. Like,
+00:09:42 you could give
+00:09:43 a person a human loop step that says,
+00:09:48 "When I'm doing the schema right over
+00:09:49 here, before I do anything else,
+00:09:52 I can just do a really quick human
+00:09:54 review.
+00:09:55 Where before I actually do anything with
+00:09:57 the schema, I can do a quick little loop
+00:10:00 to make sure that this thing is actually
+00:10:01 good.
+00:10:01 >> Okay, so that would be basically taking
+00:10:03 the human feedback and like if we were
+00:10:05 going to extend this out, you can just
+00:10:07 get the schema
+00:10:08 or you can take the schema, send it to a
+00:10:10 human,
+00:10:11 and then basically pipe that back into
+00:10:14 the same prompt again with the human
+00:10:15 feedback until it's basically approved.
+00:10:18 >> Or just let the human edit it
+00:10:19 themselves.
+00:10:21 >> Okay.
+00:10:22 >> Right? So, there's so much you can do
+00:10:24 here that I think makes it really just
+00:10:26 makes this whole domain of like dynamic
+00:10:29 schema generation so fascinating.
+00:10:32 I mean, Typeform, if you've ever seen
+00:10:33 Typeform,
+00:10:34 uh which is like basically a form
+00:10:36 builder app,
+00:10:37 makes so much money because of how
+00:10:39 pretty they made making schemas.
+00:10:41 That's all they did under the hood. They
+00:10:43 I mean, they do obviously do a lot of
+00:10:44 stuff and I'm oversimplifying.
+00:10:46 But, one of the things that they
+00:10:47 definitely did in the very, very
+00:10:48 beginning is they made it stupid easy
+00:10:52 to build a lot of um
+00:10:56 to build a lot of schemas on the fly.
+00:10:58 So, that what you can end up doing is
+00:11:01 you can just have really pretty forms
+00:11:02 without having to do any of the mockery
+00:11:04 around it.
+00:11:05 And I think with the world of LLMs, you
+00:11:07 can now do this for any problem
+00:11:09 all the time. Let's talk about a
+00:11:11 First of all, I I'll talk about a little
+00:11:13 bit more complexity we can add in a
+00:11:14 second. But, what's your first thoughts,
+00:11:15 Stacks?
+00:11:16 >> Type- Typeform's a really interesting
+00:11:17 example. I'm I'm curious what you're
+00:11:19 going to use to demo this. But, I mean,
+00:11:21 I I like the way this builds
+00:11:24 incrementally of like, "Look, you can
+00:11:26 just do the schema and then you can look
+00:11:28 at that and you can do something with
+00:11:29 it." And then you can say, "Cool, here's
+00:11:30 the schema and the image. Give me the
+00:11:31 JSON." And then you can write your own
+00:11:33 react component to render it. Or you can
+00:11:35 say like, "Okay, cool. Look at the
+00:11:36 thing, get the schema, build a react
+00:11:38 component for the schema, do the
+00:11:40 extraction, and then do a custom
+00:11:41 rendering." And what's nice about this
+00:11:43 is these are all kind of well modeled as
+00:11:45 individual parts of the workflow that
+00:11:48 could be tested independently. You can
+00:11:50 get the first part working and and
+00:11:52 verify that on 5s or like actually like
+00:11:55 spot checking or writing real tests. And
+00:11:57 then you can slowly build up to
+00:11:58 something really, really cool. think is
+00:12:00 especially if you're newer to and doing
+00:12:02 AI engineering and doing context
+00:12:04 engineering, I think um is a really,
+00:12:06 really valuable pattern to think about
+00:12:09 when you're building, right? Like if you
+00:12:10 showed me that webcam demo of like,
+00:12:12 "Hey, here's here's my phone, build me a
+00:12:14 dynamic table." I'm like, "I have no
+00:12:16 idea how the heck to build that." So, I
+00:12:18 like I like the way this is laid out. Um
+00:12:21 what were you thinking about kind of
+00:12:22 like as a demo use case today? Cuz
+00:12:24 obviously we already have the
+00:12:26 the extractor thing working. But like
+00:12:28 what Have you Have you thought about
+00:12:29 like what would be the best way to like
+00:12:31 demonstrate this live?
+00:12:32 >> Yeah, I have been. Um let me just put
+00:12:34 this over here by the way, just so
+00:12:35 people know what phone what photo we
+00:12:37 used
+00:12:38 >> Yeah, you can put that over my shitty
+00:12:39 hand-drawn image of a sun and a cloud.
+00:12:42 >> Um let's put it over here.
+00:12:44 Uh maybe. I think I want to I want to
+00:12:45 talk about a couple of things. I think
+00:12:47 what I'm going to do is probably walk
+00:12:49 through this actual code.
+00:12:51 Um and just show people what this code
+00:12:53 ends up looking like.
+00:12:55 Uh firstly, like even the most basic
+00:12:57 part of like how do you even go from
+00:12:58 like ask the model to generate a schema?
+00:13:00 What kinds of schemas work well? What
+00:13:02 kinds of schemas work poorly?
+00:13:04 Talk about how to do actual streaming
+00:13:07 over here.
+00:13:08 And like how how do I get it to stream?
+00:13:10 Cuz that's a whole different problem.
+00:13:12 Talk about what it takes to render the
+00:13:13 schemas in different ways of doing that.
+00:13:15 And then I think if we get to it, I'd
+00:13:16 love to do the react component stuff as
+00:13:18 well and show how to go do that.
+00:13:20 >> Okay, awesome.
+00:13:21 Even in the rendered UI, there's so much
+00:13:23 capability that can go into this
+00:13:26 of how to make this possible.
+00:13:28 So, I'm going to try and take it step by
+00:13:30 step and make sure that we're really
+00:13:31 detailed in this walk-through cuz like
+00:13:34 the fundamental building block of hey
+00:13:37 model design me a schema and then what
+00:13:38 can I do with the schema is super
+00:13:41 powerful.
+00:13:41 >> Uh there's a question real quick. What
+00:13:42 do you mean What do you guys mean by
+00:13:44 getting a schema from the image? It's
+00:13:45 It's a good question um that we should
+00:13:47 probably make sure is super clear before
+00:13:49 we
+00:13:49 >> this really fast. I'll use a different
+00:13:51 example that we've been using uh that
+00:13:53 I've been working on.
+00:13:56 I'll I'll use um like over here I'll
+00:13:58 just start an app. So, over here let's
+00:13:59 say I have an app. I'm going to upload a
+00:14:01 file.
+00:14:03 I will upload a
+00:14:05 file that's like um
+00:14:07 mean.txt like this one.
+00:14:11 Uh why not? Let's do some meta um meta
+00:14:13 theming here.
+00:14:15 And what I'm going to have the LLM to
+00:14:17 do. Go ahead, Dex.
+00:14:18 >> No, I was just going to say so when we
+00:14:19 say generate a schema from the image,
+00:14:21 it's not hey AI turn this image into
+00:14:23 data or turn this into text. It's a
+00:14:25 little more meta. It's saying, hey AI,
+00:14:27 can you tell me if you were going to
+00:14:30 extract data from this, what would the
+00:14:33 schema for that be? And this is like a
+00:14:35 really interesting flavor of of context
+00:14:38 engineering where you're using AI to
+00:14:40 generate something that goes into that a
+00:14:42 downstream prompt. People have been
+00:14:43 doing this for years. The original agent
+00:14:45 was like use one LLM call to make a plan
+00:14:47 and then use another LLM call to execute
+00:14:50 it, right? This has been around since
+00:14:51 2023 in the early days of ChatGPT. Um
+00:14:54 this is a lot more kind of like
+00:14:56 structured and and
+00:14:59 you know, you're but
+00:15:01 how do I say it? I don't know. Help me
+00:15:02 out here.
+00:15:03 >> Um Eugene has actually got a couple
+00:15:05 questions. I'm going to let Eugene in uh
+00:15:06 really fast.
+00:15:08 Um hey Eugene. Come on in. What uh and
+00:15:11 while while Eugene loads in I'll just
+00:15:14 I'll just articulate what I think Dex
+00:15:15 was saying.
+00:15:16 >> Thanks, Dex.
+00:15:17 >> It's exactly
+00:15:18 It's
+00:15:20 >> Oh, sorry, Eugene. Uh can you not screen
+00:15:22 share really fast? I'm going to have to
+00:15:23 turn this off.
+00:15:24 >> Of course.
+00:15:24 >> All right.
+00:15:26 Uh, do you have a
+00:15:28 I'm going to go back to screen sharing
+00:15:29 the screen.
+00:15:30 >> Yeah, let's let's let's let's double
+00:15:31 down on kind of like how Yeah, what how
+00:15:32 do you get a schema from an image? Um,
+00:15:35 and yeah, what's what what makes this
+00:15:36 more advanced than the, you know, make a
+00:15:38 plan and then execute it is that we're
+00:15:40 not passing something into the prompt
+00:15:42 and
+00:15:42 >> Of course. Of course. Um, I'll let you
+00:15:44 guys finish. Sorry.
+00:15:45 >> Okay, seems like there's a little lag.
+00:15:47 >> I'll call him in a second. Let me I
+00:15:48 think there's a I'm we're probably not
+00:15:50 very good at this.
+00:15:51 Um, I'll kick you out for a second. I'll
+00:15:52 invite you maybe in a bit when we're uh
+00:15:54 when we're back. Sorry, Dex. I don't
+00:15:56 know how to get someone out of here. Um,
+00:15:58 if you can do that.
+00:15:59 >> All right, I'll leave.
+00:16:00 We auto-generate
+00:16:01 >> Sorry about that. Um,
+00:16:03 but let me describe the schema thing
+00:16:04 really fast.
+00:16:05 So, in the schema thing what we did is
+00:16:07 we asked the LM to say, "Hey, given this
+00:16:09 image that I have over here,
+00:16:11 define a schema." And the model said,
+00:16:13 "Okay, well, here's the schema that I
+00:16:14 have associated with this. Class dog,
+00:16:16 there's a banana in there." So, I
+00:16:17 modeled a banana. I'll model some socks.
+00:16:20 I'll say that there's a background over
+00:16:22 here. There's an image description of
+00:16:24 some kind. And then the thing that I
+00:16:26 want to give back. Because defining
+00:16:28 schemas is not sufficient. Not only do I
+00:16:30 have to define a schema, I also have to
+00:16:31 tell you what about the schema do I want
+00:16:33 back. I want an image description back.
+00:16:36 So, there's basically a two-party
+00:16:38 problem here when I generate schemas of
+00:16:40 any kind. One, I have to model every
+00:16:41 single schema. And then I also have to
+00:16:43 give me the type of the thing I want
+00:16:45 back.
+00:16:46 So, in this case, I just asked the LM to
+00:16:48 go and do that for me. And once it does
+00:16:50 that, what I can do is I can just say,
+00:16:51 "Okay, now given this image, run this
+00:16:54 code and and uh return this type back to
+00:16:57 me, image description," which is
+00:16:58 described down here.
+00:17:00 >> So, instead of the model having to think
+00:17:02 about one, what data is interesting and
+00:17:05 what shape should it have, and also what
+00:17:06 are the values for that data, you're
+00:17:08 kind of separating the work into two
+00:17:10 separate tasks, basically.
+00:17:12 >> Exactly. And now, when I go run this,
+00:17:16 what I can do is can run this code that
+00:17:18 I generated, and the model should in
+00:17:20 theory uh it's always in theory because
+00:17:22 it's AI.
+00:17:23 Um but it should in theory print out
+00:17:27 all the information I want right over
+00:17:29 here. So, it actually printed out all
+00:17:30 the stuff where it actually says
+00:17:32 colors are pink, blue, and red.
+00:17:35 Um for type
+00:17:37 uh for the dog as well. I can print out
+00:17:39 render the JSON view, I can render the
+00:17:41 YAML view, I can render
+00:17:44 a view that I defined as pretty.
+00:17:46 That's just like nested objects.
+00:17:48 >> I feel like I feel like there's a lot of
+00:17:49 purple going on in your your your your
+00:17:51 definition of pretty.
+00:17:53 >> Honestly, I think you you tell any model
+00:17:55 to generate code, it just says purple.
+00:17:57 Uh
+00:17:58 This actually isn't my choice.
+00:18:00 Um I promise.
+00:18:02 >> Um Javier would like to see the two I
+00:18:04 mean this code is open source, right?
+00:18:06 But can we quickly look at the prompts?
+00:18:08 >> We'll walk through the code in a couple
+00:18:10 seconds.
+00:18:11 Cuz this code is fully open source. It's
+00:18:13 going to be in the AI that works repo,
+00:18:14 so you'll all have access to it as well.
+00:18:16 Um but all this stuff is to say that
+00:18:19 like once you have this, there's just a
+00:18:20 couple kinks you have to do to iron out.
+00:18:23 Like you have to figure out how to do
+00:18:24 streaming. Turns out streaming is
+00:18:25 actually kind of annoying with these
+00:18:27 dynamic UIs.
+00:18:29 But the next step you can do here, if
+00:18:31 you go back to our whiteboard,
+00:18:33 is you can really just go and I'll take
+00:18:36 a screenshot. That's if you can take a
+00:18:37 screenshot and post them back over here.
+00:18:39 Uh I'll take the screenshots in a few
+00:18:41 seconds.
+00:18:42 >> You're just going to put it over there.
+00:18:43 >> of what we're doing, is all we did is we
+00:18:45 said, "Hey model, tell me the schema."
+00:18:48 Um
+00:18:49 and I guess there's technically one more
+00:18:50 thing that we added with the schema,
+00:18:52 which is not just a schema,
+00:18:54 but schema plus return type.
+00:18:58 And the reason the return type is
+00:18:59 important because as you saw in the
+00:19:01 previous example,
+00:19:02 one of the things that we did here is we
+00:19:05 did generate quite a few schemas.
+00:19:07 Technically, there's many schemas here.
+00:19:10 And we just have to know which of these
+00:19:11 schemas we actually want to return as
+00:19:12 the top level
+00:19:13 >> Uh okay, so this is like when you're
+00:19:16 doing a swagger and open API spec, you
+00:19:18 have all your object definitions, but
+00:19:20 then each endpoint has to specify, okay,
+00:19:22 which one of those does this thing
+00:19:24 return? So you need to tell, okay, which
+00:19:25 of those things is actually the top
+00:19:27 level?
+00:19:28 >> Or you might just return an array as a
+00:19:30 top level object, too, right? You might
+00:19:32 say, I want to return an array.
+00:19:34 And now the model's going to return an
+00:19:35 array as your top level object.
+00:19:38 >> With one with one item in it, but yeah,
+00:19:39 okay, cool.
+00:19:40 >> Yeah, exactly. But I think all of this
+00:19:42 is really really highly dependent based
+00:19:44 on the actual problem that you're
+00:19:46 solving. So like that's why the return
+00:19:47 type matters, because you can't just say
+00:19:49 that, hey, I want to go generate a
+00:19:52 schema, you also have to say what is a
+00:19:53 return type. So but once you have solved
+00:19:55 that problem, then you have a second
+00:19:57 problem, which is now you just take that
+00:19:58 schema and return type and you uh you
+00:20:01 ask the model
+00:20:03 uh return type to say, hey, give me that
+00:20:06 same image that I took the image of that
+00:20:08 I used to determine the schema, go
+00:20:09 return the return type.
+00:20:11 Now, there's a lot of layers of
+00:20:13 complexity that you can do over here to
+00:20:15 make this a lot better. Like for
+00:20:16 example, you could say that you save
+00:20:18 your schemas in a database. So instead
+00:20:20 of actually asking a model to generate,
+00:20:22 you're like, hey, if an image looks like
+00:20:24 another image from before, return the
+00:20:26 same schema that I have saved in my
+00:20:27 database. Don't ask a model for a new
+00:20:29 schema.
+00:20:30 So that adds a little bit Go ahead.
+00:20:32 >> I was going to say, um just quickly, do
+00:20:34 you want to try to get Eugene on? I know
+00:20:35 there's a little bit of a delay.
+00:20:38 So we might want to do
+00:20:40 >> I'll do that in a second.
+00:20:41 >> Yeah, that's okay.
+00:20:42 >> Uh Eugene, do you want to type out your
+00:20:43 question and then we'll get you in
+00:20:44 there? Cool. Uh thank you.
+00:20:46 Um
+00:20:47 So what you can do over here is you can
+00:20:50 actually go and build a lot of like
+00:20:51 stability in here, because one of the
+00:20:53 risks with dynamic schemas is your stuff
+00:20:56 is constantly changing. And if it's
+00:20:58 constantly changing, that
+00:21:00 is a superpower, but depending on the
+00:21:02 use case, it can also be a super
+00:21:03 weakness.
+00:21:04 >> But you may want to bake these, right?
+00:21:06 If you If you go process 100, you know,
+00:21:09 car loan applications or whatever it is,
+00:21:11 at a certain point, you want to be
+00:21:13 extracting the same thing from every
+00:21:14 every one of those, otherwise, you just
+00:21:16 have a bunch of JSON in your database
+00:21:17 rather than like structured columns.
+00:21:20 >> Exactly. And like I think the beautiful
+00:21:21 part about doing this stuff in such a
+00:21:23 nice way is technically we're using a
+00:21:25 model to solve this problem, but there's
+00:21:27 nothing that says that this model,
+00:21:28 "Please take this image and give me a
+00:21:30 schema."
+00:21:31 is actually a model problem.
+00:21:33 That could be a thing that says, "Hey,
+00:21:34 load these schemas from my database."
+00:21:37 Uh and then give me the schema and then
+00:21:39 ask the model to extract the schema from
+00:21:41 that image.
+00:21:42 And maybe we initially seed it with a
+00:21:45 database with a schema generated by a
+00:21:47 model, but really it's a human process
+00:21:48 that goes and edits it along the way.
+00:21:51 And all of these are really use case
+00:21:52 specific, but the premise that we have a
+00:21:54 schema that we save in our database that
+00:21:56 we then load and like re-render stuff
+00:21:58 with or extract data with
+00:22:01 is like one of the most common use case
+00:22:03 for LLMs, and I think most more people
+00:22:05 should definitely be looking at it along
+00:22:08 the way.
+00:22:09 But with this, I want to get to some
+00:22:10 code. Uh
+00:22:12 Eugene, if you have your question, feel
+00:22:13 free to type it out and then we can talk
+00:22:14 about it in a second uh along the way.
+00:22:16 But hopefully that gets everyone a
+00:22:18 really good concept around what we're
+00:22:19 going to be doing today. Cool. Let's do
+00:22:21 it.
+00:22:23 I'm going to pull up Cursor.
+00:22:26 >> Let's write some dang code. I'm really
+00:22:28 excited to see the uh the dynamic React
+00:22:30 component thing.
+00:22:32 >> I agree. I have been actually playing
+00:22:35 around with that, so I hope I can make
+00:22:36 it worthwhile of everyone's time.
+00:22:38 >> Looks like Eugene just had something he
+00:22:40 wanted to show off in a time-boxed
+00:22:42 window.
+00:22:43 >> Oh, let's do that at the end then,
+00:22:45 Eugene. Um
+00:22:46 well well well we'll get you on towards
+00:22:49 the end during the extra time once we've
+00:22:50 actually shown off all the code.
+00:22:52 >> I think that's good.
+00:22:54 Sorry for the false start, dude.
+00:22:55 >> Yes, I have lots of those as well.
+00:22:58 Um
+00:22:58 Cool.
+00:23:00 I'm just going to
+00:23:02 screen share my code.
+00:23:04 Share.
+00:23:05 I'll assume. Can you folks see VS code?
+00:23:08 Perfect. I'll try and make it pretty
+00:23:09 big.
+00:23:10 Um
+00:23:12 and
+00:23:13 I'm going to start off with just the
+00:23:14 prompts to show what it is.
+00:23:16 There's two prompts here. One is called
+00:23:19 generate panel, one is called execute
+00:23:21 panel. I'm going to start off with
+00:23:22 generate panel. This is all about schema
+00:23:24 generation. So, what I do over here is I
+00:23:27 say that
+00:23:29 I'm first going to define the function
+00:23:31 signature of the thing that I'm looking
+00:23:32 for.
+00:23:33 Along the way, let me just make the chat
+00:23:35 window correct size. Second.
+00:23:38 Okay.
+00:23:39 Um
+00:23:40 Cool. And this function is just a thing
+00:23:42 that says, I mean I'm this function will
+00:23:44 either take in a string, it'll take in
+00:23:46 an image, it'll take in an audio, or a
+00:23:48 list of images.
+00:23:50 And then it'll return a schema object
+00:23:53 out of it.
+00:23:54 A schema object is defined as an object
+00:23:57 that has a couple of fields. It has the
+00:23:59 interface code.
+00:24:01 It has the return type and then like
+00:24:03 some other code associated with this.
+00:24:05 I'll talk about why I did other code in
+00:24:06 a second. It was just a prompt
+00:24:07 engineering hack.
+00:24:09 Um and then I just do some prompt
+00:24:11 engineering here telling it to just not
+00:24:13 worry about escape characters because I
+00:24:15 found out schema is better. So, I just
+00:24:16 told it answer with backticks to prevent
+00:24:19 escape characters and that worked
+00:24:21 really well when I was generating code
+00:24:23 for me.
+00:24:24 >> Okay, so quickly question. Um
+00:24:26 this is you're having it output YAML
+00:24:30 code specifically. I've also seen
+00:24:32 examples of this where you just output
+00:24:34 like a JSON schema style thing as well,
+00:24:36 right?
+00:24:37 >> I have seen that, but I actually
+00:24:38 specifically found that the reason that
+00:24:40 outputting YAML code works a lot better
+00:24:42 is
+00:24:42 >> Well, there's less syntax, right? Or the
+00:24:44 syntax is easier for models to write.
+00:24:47 >> Yeah. So, uh
+00:24:49 I'll just give a quick primer over here.
+00:24:52 Um
+00:24:53 Screen share on my screen. I can't
+00:24:54 switch screen share very easily.
+00:24:56 Hide.
+00:24:58 Stop. Screen share again.
+00:25:00 Hide. Uh I'm just going to share my
+00:25:01 whole screen, so please don't um
+00:25:04 steal any API keys.
+00:25:05 Um
+00:25:07 >> Yeah, we're no longer on Zoom. We're no
+00:25:08 longer on uh AI that works circle of
+00:25:11 trust. We're on open internet.
+00:25:14 Hide your keys. Hide your wife.
+00:25:16 >> Well, let me just look at JSON schema
+00:25:18 for example. If I want the If I want
+00:25:19 something to be represented as string
+00:25:21 array, this thing is 23 tokens in JSON
+00:25:23 schema. I can just output string array.
+00:25:25 It's just way less tokens for the model
+00:25:27 to say that it wants a string array for
+00:25:29 some field. If it wants like If it wants
+00:25:31 to say something is like um
+00:25:33 like uh what's it called? If it wants to
+00:25:34 modify it from like a string string
+00:25:37 string and string to a like string array
+00:25:38 and int array,
+00:25:40 zero token change.
+00:25:41 If you want to say something is
+00:25:42 required,
+00:25:44 this is just 73 tokens to say stuff is
+00:25:46 required. Like same field, 23 tokens for
+00:25:48 the same data model.
+00:25:50 And it even snuck in some extra metadata
+00:25:52 about like what this is in ISO format.
+00:25:54 So, it's just that JSON schema is just
+00:25:56 extremely verbose.
+00:25:57 So, I have found historically that I get
+00:26:00 way worse results when I use JSON schema
+00:26:02 than when I just like have it output
+00:26:04 code something that looks way more like
+00:26:05 code along the way.
+00:26:07 >> Okay.
+00:26:08 Cool. What else what do let's what else
+00:26:10 what other what other code prompts you
+00:26:11 want to show?
+00:26:13 >> Um so, cool. Uh and then I want to talk
+00:26:16 about Well, I want to talk about the
+00:26:17 actual prompt. So, what is the prompt?
+00:26:18 Well, I learned it self-to-generate BAML
+00:26:20 schema. I give it this context. I gave
+00:26:21 it some background about BAML. I'll show
+00:26:23 what that is in a second. And then I
+00:26:24 just CTX that output format and then
+00:26:27 say, "Here's the content." That's It's a
+00:26:29 really really simple prompt.
+00:26:31 Yeah, I should have some test cases
+00:26:32 here, too.
+00:26:33 Um
+00:26:34 but I'll show what the BAML description
+00:26:35 is. It's literally about like
+00:26:38 How many lines of code is this? It's
+00:26:39 like roughly around Oh, it doesn't tell
+00:26:41 me.
+00:26:43 It's like roughly around like 30 lines
+00:26:45 of code or 40 lines of code that
+00:26:46 describe 50?
+00:26:48 60?
+00:26:49 >> 60.
+00:26:50 >> 60 lines of code that describe all of
+00:26:52 BAML syntax. and like I just described
+00:26:53 the very basics of like
+00:26:55 here's a class, here's how you do
+00:26:57 nesting, here's how you do enums, here's
+00:26:58 how you do literals, etc. etc.
+00:27:01 >> This is your cursor rules for BAML. If
+00:27:03 you If you wanted If you wanted cursor
+00:27:04 rules for writing BAML, this is probably
+00:27:07 what should get injected into every AI
+00:27:08 prompt and when you're coding, right?
+00:27:10 >> Exactly. And then I said I said the most
+00:27:12 important thing. It's pretty much like
+00:27:13 TypeScript but with one difference,
+00:27:15 there's no colon.
+00:27:16 Uh that was a mistake on our end. We'll
+00:27:18 fix that later, but um that's about all
+00:27:20 we do.
+00:27:21 And once we tell the model that, then we
+00:27:22 just like try it out on a bunch of
+00:27:24 prompts.
+00:27:25 And the prompt that I tried out was just
+00:27:27 like simple resume example.
+00:27:29 I just go run this and
+00:27:33 it pretty much dumps out the code really
+00:27:35 really well.
+00:27:35 >> So the input is just this text string of
+00:27:38 your resume. Will you scroll up scroll
+00:27:39 up and just show that one more time? Or
+00:27:41 like yeah, make that visible. So it's
+00:27:43 literally just a markdown of your
+00:27:45 resume. And so it's looking at this and
+00:27:47 it's saying, "Cool, if I was going to
+00:27:49 turn this into a structured object, what
+00:27:51 would the fields in that object be?" And
+00:27:53 then that's the schema we have at the
+00:27:54 bottom.
+00:27:55 >> It's right here. So it's like person,
+00:27:57 full name, email, experience, skills.
+00:28:00 And that looks pretty reasonable given
+00:28:01 this resume.
+00:28:03 Um but what I've and position as a
+00:28:06 company title and then is current, which
+00:28:07 is kind of fascinating.
+00:28:09 I like that it decides that it is
+00:28:11 current in there.
+00:28:12 But what I think what I found is like
+00:28:15 the reason that I added other code or
+00:28:17 and you'll notice that the LM actually
+00:28:18 did a pretty good job of that takes in
+00:28:20 like outputting the schemas correctly.
+00:28:22 And then even over here is like, "Oh,
+00:28:24 maybe I'll add some other code."
+00:28:25 Is when I didn't have the other code
+00:28:27 example,
+00:28:28 it actually started putting like logic
+00:28:30 in the code and started being like,
+00:28:31 "This how I want to call it. This is
+00:28:32 what I want to do with this schema." And
+00:28:34 start doing a lot more than it needed to
+00:28:35 along the way.
+00:28:37 But once I started restricting it to
+00:28:40 interface code, return type, and other
+00:28:42 code, then if anytime it did dump out
+00:28:44 stuff like other code, it just put in
+00:28:46 other code. I didn't care.
+00:28:47 >> I see. So, you're using the field names
+00:28:50 to basically steer the model as to,
+00:28:54 okay, put the interface and the types in
+00:28:55 one place. And if you find the need to
+00:28:58 say anything else, put it over here. I'm
+00:29:00 just going to ignore it. But you give a
+00:29:01 model a dumping ground for, like, hey, I
+00:29:03 want to write an if if statement or a
+00:29:04 while loop or something.
+00:29:06 >> Exactly. Exactly. Cuz I found it was
+00:29:08 pretty often.
+00:29:09 >> Fascinating. That's a really cool topic
+00:29:11 that I or like concept technique that I
+00:29:13 don't think I've really heard about
+00:29:14 before, which is like giving the model
+00:29:16 other fields to dump the things that you
+00:29:18 don't want to so that your key fields
+00:29:20 that you're working with stay really
+00:29:22 clean and concise.
+00:29:23 >> Exactly. Like it worked really well for
+00:29:25 this problem.
+00:29:26 >> That's dope.
+00:29:27 >> It was like a It was one of the key
+00:29:29 things I had to do to make this UI to
+00:29:30 make this actually work in a very
+00:29:32 reliable way.
+00:29:33 >> How How did you come to that guess?
+00:29:37 Like, how many things did you try? Did
+00:29:38 you I imagine you tried a lot of
+00:29:39 prompting first. You're like, don't
+00:29:41 output code. Don't output code. Just
+00:29:42 output types. And it turned out this
+00:29:44 worked better.
+00:29:45 >> It turns out the model was dumb.
+00:29:47 At that So, then I did a couple of
+00:29:48 things. One, I renamed this to interface
+00:29:50 code. But even when I did that, it did
+00:29:52 the dumb thing and added more code
+00:29:54 sometimes.
+00:29:54 >> Yeah.
+00:29:55 >> And then I was like, okay, well, I need
+00:29:57 this to be really, really robust. Well,
+00:29:59 let me just give it a dumping ground.
+00:30:01 >> Okay.
+00:30:01 >> And giving it a dumping ground made a
+00:30:03 huge difference and
+00:30:06 in like update.
+00:30:08 >> And then
+00:30:09 >> I did this uh
+00:30:10 >> Yeah.
+00:30:11 >> Then like the back end code is really
+00:30:12 simple. It's just a fast API server.
+00:30:14 Um and all the back end code does is
+00:30:17 there's basically two API calls.
+00:30:19 One is called uh generate YAML stream.
+00:30:22 And I have different hooks for stream
+00:30:23 versus non-stream, by the way, just FYI.
+00:30:26 Um and then what I do is I just generate
+00:30:29 the stream with the simple function.
+00:30:31 This stream I just have a handle stream
+00:30:32 function.
+00:30:34 >> And that just streams it down to the UI.
+00:30:36 >> It literally just streams it down to the
+00:30:37 UI. It literally just And it there's
+00:30:39 like some some stuff that I have to do
+00:30:41 in the UI to tell if I'm like in the
+00:30:42 middle of streaming or if I'm done
+00:30:43 streaming or if an error happened along
+00:30:45 the way.
+00:30:46 So, I have to go build this out myself,
+00:30:48 and that part is kind of annoying. I
+00:30:49 thought about how to make this better
+00:30:51 from a BAML's perspective, but that's a
+00:30:53 different topic.
+00:30:54 >> Okay, so you're using the structured
+00:30:56 streaming from BAML, but in order to get
+00:30:58 FastAPI to talk to your front end, you
+00:31:00 still have to kind of take the like
+00:31:02 output chunks from that so the UI knows
+00:31:04 whether it's finished or not.
+00:31:06 >> Exactly, and there's just no way around
+00:31:08 that, sadly.
+00:31:09 >> Okay, at least
+00:31:10 >> for now. And then, what I do is I just I
+00:31:12 have a two-data function that says,
+00:31:13 "Hey, given this data I get, convert
+00:31:15 it." And if you go look at how generate
+00:31:18 stream works,
+00:31:21 generate
+00:31:21 >> It's funny, I think I cloned this
+00:31:22 example like 4 or 5 months ago, and I
+00:31:24 was like playing with it, and I remember
+00:31:26 being confused by like, "Okay, why do we
+00:31:28 need a bunch of custom streaming code?"
+00:31:29 But that makes sense.
+00:31:30 >> Yeah, exactly. It ends up being very
+00:31:32 tricky. Well, then you just do
+00:31:33 x.model.dump. So, I literally just send
+00:31:35 the raw JSON up as a part of the
+00:31:37 >> giving you back a Pydantic model, but
+00:31:39 you really want to just like emit JSON
+00:31:41 over the wire.
+00:31:42 >> Exactly, cuz what does generate This
+00:31:44 thing returns a We saw earlier what the
+00:31:46 generate stream return. Uh generate
+00:31:49 returns
+00:31:50 >> You should put mode equals JSON there in
+00:31:52 case you get datetimes in your in your
+00:31:54 output dictionary.
+00:31:56 >> Um you won't
+00:31:58 because it's generating BAML code, which
+00:32:00 has types.
+00:32:01 Uh so, it's returning a class that's a
+00:32:03 schema
+00:32:03 >> Okay.
+00:32:03 >> along the way. So, you have a schema
+00:32:05 type, and then you just do
+00:32:05 schema.to_json.
+00:32:08 Um I should be dropping the other code
+00:32:09 variable cuz I don't care about it, so
+00:32:11 that's a separate thing, but uh this
+00:32:13 seems to work pretty well for our use
+00:32:14 case. Um cool. So, that's that's one
+00:32:16 part of the system. So, that's how we
+00:32:18 stream, that's how we get it up and
+00:32:19 running, and then the front end side,
+00:32:21 I'll show you how that page works end to
+00:32:23 end as well. As I basically have like
+00:32:25 three states over here. It's like I
+00:32:26 would want to know if I'm executing
+00:32:27 anything.
+00:32:29 I want to know if I'm generating, and
+00:32:30 then here's the generated code, and I
+00:32:31 want to know if what the execution
+00:32:32 result is.
+00:32:35 And you go to is executing, let's just
+00:32:37 look at how generate works when someone
+00:32:38 clicks the generate thing.
+00:32:40 You literally set is generating to true.
+00:32:42 You say here's the current input and
+00:32:44 then you just call you build a form
+00:32:46 model that you have to. There's a lot of
+00:32:48 boilerplate code I have to do to send
+00:32:49 like files from the front end to back
+00:32:51 end and stuff.
+00:32:52 So like that's just like standard chat
+00:32:53 GPT code to go render.
+00:32:55 And then the other thing you have to do
+00:32:57 is because if you want to stream you
+00:32:59 have to build SSE events on your own is
+00:33:01 I have to build a utility layer to
+00:33:02 actually handle SSE events.
+00:33:04 And like pass that back and forth
+00:33:06 between my front end and back end.
+00:33:08 >> This is all
+00:33:09 >> go ahead.
+00:33:10 >> Those types are type arguments but this
+00:33:13 the the values into the fetch SSE like
+00:33:15 type constructor for the generics end up
+00:33:18 being types that were generated by the
+00:33:20 BAML TypeScript compiler, right?
+00:33:21 >> you Yeah, I'll show you where these come
+00:33:23 from. So this code is being generated on
+00:33:25 the fly from BAML
+00:33:27 automatically for you thanks to
+00:33:31 our generate file. So generate file says
+00:33:34 all my BAML code should have generate
+00:33:36 generate Python bindings and react
+00:33:39 bindings automatically for me.
+00:33:41 >> And you can guarantee type safety across
+00:33:43 the client and the server cuz it's all
+00:33:44 one source of truth that's generating
+00:33:46 both sides. Okay. Yeah, we've seen this
+00:33:48 a lot with like using open API specs to
+00:33:50 generate types but this is this is cool.
+00:33:57 >> streaming the type is this type. So it
+00:33:59 just makes like auto complete better.
+00:34:01 That's like the only thing it really
+00:34:02 does for our lives.
+00:34:05 Um
+00:34:06 and then you can actually set the gen
+00:34:07 and then you get the response which is
+00:34:08 the final type. So during streaming it
+00:34:10 says
+00:34:11 what this hook says is whenever you're
+00:34:13 streaming you get SSE events on every
+00:34:15 partial event run this run this
+00:34:18 function. As soon as the thing is done
+00:34:21 run this function and just set the final
+00:34:23 response which is of schema type.
+00:34:26 But this thing on partial is a partial's
+00:34:29 partial type version of it. So like the
+00:34:30 value during streaming along the way.
+00:34:34 Um yeah, with this you basically have no
+00:34:37 drift in your type system
+00:34:39 along the way. And then once you have
+00:34:41 this like rendering a string rendering
+00:34:44 this string and this string in this
+00:34:47 um UI component that I have. Rendering
+00:34:50 all of Let me
+00:34:52 pull out this onto a different window
+00:34:54 really fast. I think.
+00:34:55 Rendering rendering onto this window and
+00:34:57 showing the actual BAML code versus the
+00:34:59 return type. Well, now you guys know
+00:35:01 where that's coming from. That is
+00:35:02 literally just this variable generating
+00:35:04 BAML, which is of schema type, which has
+00:35:06 interface code and return type. And then
+00:35:08 I just render those two fields.
+00:35:10 >> I have a question. If you If you want to
+00:35:12 do more, you can. I can I can I can hold
+00:35:13 it for a second.
+00:35:14 >> I'll talk about the execution logic in a
+00:35:16 second cuz I think that code is also
+00:35:17 very fascinating.
+00:35:19 >> Cool. And there's Yeah, I think the
+00:35:21 question about SQL for UI schema is um
+00:35:23 we should tackle at the end. Um but
+00:35:25 there's this question of like type and
+00:35:26 workflow drift. Obviously, BAML lets you
+00:35:29 use static types and kind of manage your
+00:35:31 types really well for the pieces that
+00:35:33 you're working with. But one of the
+00:35:35 things that I know you say all the time
+00:35:36 is types are amazing and like
+00:35:39 there was a long time I think you
+00:35:40 support like dynamic types in BAML a lot
+00:35:43 better now. But there was a long time
+00:35:44 where it was like an opinion of the
+00:35:46 team. It was like you shouldn't have any
+00:35:47 types. You shouldn't have any types in
+00:35:49 your outputs because like any types suck
+00:35:51 and the whole point of using this is
+00:35:52 having like dynamic types. Or sorry,
+00:35:54 having static types that you can catch
+00:35:56 at compile time and make the dev flow
+00:35:58 easier. This doing dynamic schemas, you
+00:36:02 don't actually get any types. Or like
+00:36:05 you kind of have to start working with
+00:36:06 any types because the output of the
+00:36:09 object is some just like nested JSON
+00:36:13 thing that you get out. The schema
+00:36:14 itself is just code. But maybe we can
+00:36:15 talk about that when we get to the
+00:36:16 execute side cuz the thing you're
+00:36:18 rendering in the UI ends up being and
+00:36:20 yeah, any object. There you go.
+00:36:22 >> So, exactly. So, I actually have an any
+00:36:24 object that I defined
+00:36:26 uh that talks about this problem because
+00:36:28 you're right, we can do anything.
+00:36:31 Uh, and it is kind of bad that you can
+00:36:33 do anything. So, like how do you deal
+00:36:34 with this world where any type is now
+00:36:36 suddenly valid?
+00:36:38 Um, and this I think becomes really
+00:36:39 relevant during execution, but I just
+00:36:41 think you have to know that it is that
+00:36:43 type. And once you know that it is that
+00:36:44 type, then you can start writing code
+00:36:46 around
+00:36:47 around that world.
+00:36:49 Um, so I'll talk about that in a second.
+00:36:51 Let's talk about how execution works.
+00:36:53 So, we talked about how streaming works.
+00:36:55 Uh,
+00:36:55 key part about generating code is about
+00:36:57 having to build some sort of SSC bridge
+00:36:58 between your front and your back end and
+00:37:00 having some type safety guarantees so
+00:37:02 that even when you're streaming partial
+00:37:03 types,
+00:37:04 that you know exactly what it is.
+00:37:06 So, again, if you look at the fetch SSC
+00:37:08 world, I actually handle
+00:37:10 like my event data.partial versus event
+00:37:13 data.final versus event data.error.
+00:37:17 So, when I actually go send it from my
+00:37:18 back end, I do I do exactly that. Um,
+00:37:21 and I apologize if this is a little
+00:37:22 repetitive, but I think it
+00:37:24 this stuff is really easy to make small
+00:37:26 mistakes on that makes it really hard to
+00:37:28 go debug.
+00:37:29 Same thing here. I'm just sending
+00:37:30 partial, final, and error. And I just
+00:37:32 catch that response up there. But, the
+00:37:34 next step is actually about executing
+00:37:36 demo code. So, now I have a type system
+00:37:38 that I've defined, how do I actually
+00:37:39 execute that?
+00:37:41 >> So, you're taking the schema that was
+00:37:42 created by the first call and then using
+00:37:46 it to do the extraction during a
+00:37:47 follow-up call.
+00:37:48 >> Exactly. So, handle execute. Let's start
+00:37:51 from the front end and work backwards
+00:37:52 cuz we just sent our schema and our
+00:37:54 return type to our front end.
+00:37:56 Uh, and we can see that right here. See,
+00:37:58 we have our interface code and our
+00:37:59 return type. So, let's figure out how we
+00:38:01 do this. Well, the first thing we do
+00:38:03 is we ask we see if we have any code cuz
+00:38:05 maybe the person didn't generate a
+00:38:06 schema for whatever reason. And if they
+00:38:08 do, we return error. But, then we start
+00:38:10 executing.
+00:38:12 When we execute, we build the form
+00:38:13 builder however we want. We We take the
+00:38:15 code and the return type, send it along
+00:38:17 with the data.
+00:38:18 And now when we're expecting data, we're
+00:38:20 expecting an any type. It's any during
+00:38:22 streaming, it's any when it's done.
+00:38:23 There's no rendering there. And then we
+00:38:25 build some sort of rendering engine to
+00:38:27 render an any type object.
+00:38:30 So, before I again show all the prompts,
+00:38:32 I just want to we can just show really
+00:38:33 quickly what the
+00:38:36 what the rendering engine looks like, so
+00:38:37 then you can have an idea of what this
+00:38:38 is.
+00:38:41 I have a section for rendering this, and
+00:38:43 I just have a different ways of doing
+00:38:45 this
+00:38:46 along the way.
+00:38:47 Um
+00:38:48 execution result. If we don't have any
+00:38:50 result or return null, we don't render
+00:38:51 anything.
+00:38:53 But then I just have a switch that just
+00:38:54 says based on the tab, whether it's
+00:38:55 table, JSON pretty, or YAML, I just
+00:38:58 render the specific execution result.
+00:39:00 And in this case I have like
+00:39:02 in this case uh sorry.
+00:39:05 Let me show you. It's very, very simple
+00:39:07 code. JSON syntax highlighting is just a
+00:39:08 JSON highlighter.
+00:39:10 It's nothing fancy.
+00:39:12 Format is YAML.
+00:39:14 Take the JSON object, render it as YAML.
+00:39:16 Nothing fancy.
+00:39:18 Pretty print, make some random uh
+00:39:20 Tailwind CSS divs.
+00:39:22 Like I have
+00:39:23 >> Okay, so this is your this is your like
+00:39:26 dynamic renderer that just is the pretty
+00:39:28 pretty printer. And you're you're
+00:39:29 literally just recursively making little
+00:39:31 spans with different
+00:39:32 >> Exactly. That's all I'm doing. With some
+00:39:34 indentation along the way.
+00:39:36 Um
+00:39:37 so this is kind of what we've seen most
+00:39:39 people do. And like if you're doing
+00:39:40 dynamic schemas, no matter what you do,
+00:39:42 you will have to build some sort of
+00:39:43 dynamic rendering at some point if
+00:39:45 you're going to handle arbitrary
+00:39:46 schemas.
+00:39:47 So, you can download something off the
+00:39:49 fly, you can do whatever you want, you
+00:39:51 can make rules, but you're going to use
+00:39:52 this type of keyword and do different
+00:39:54 things based on what you got.
+00:39:56 It just is the way it is. I don't really
+00:39:58 see a shortcut around this. If other
+00:40:00 people have different ideas, would love
+00:40:01 to see them.
+00:40:03 But if you have more constraint schemas,
+00:40:05 um then you can do other things as well.
+00:40:08 >> You can do kind of a deterministic typed
+00:40:10 component tree where you know exactly
+00:40:11 what happens at every layer.
+00:40:13 >> Exactly. Um but for
+00:40:15 >> For let's go back to actually executing
+00:40:17 this code. So, we have this We What we
+00:40:19 have is we have the content, so the
+00:40:21 image that we're sending back from the
+00:40:23 front end. We have the BAML code that
+00:40:25 the front end told us that another LLM
+00:40:27 told us what the schema should look
+00:40:29 like, and the return type.
+00:40:31 So, let's go look at what the back end
+00:40:32 code actually does. Well, the back end
+00:40:34 code actually does something really
+00:40:35 simple.
+00:40:36 We use a concept called type builder,
+00:40:39 which is our way to do dynamic type
+00:40:41 registration in BAML world.
+00:40:44 >> And this is This is how you get the, you
+00:40:47 know, BAML execution function to
+00:40:50 actually, hey, take this dynamic schema
+00:40:54 that was generated ahead of time, but is
+00:40:55 not in code, and is not compiled into
+00:40:58 the types, but take this schema and
+00:41:01 generate something for me using that
+00:41:03 schema.
+00:41:04 >> Exactly.
+00:41:05 So, then what you can do here is you can
+00:41:07 actually just add the BAML code that was
+00:41:08 generated from the last return type, our
+00:41:11 last source code, you just inject it
+00:41:13 into here, and you just say, "Hey, this
+00:41:15 response class that I have is a dynamic
+00:41:17 response class with a field called data,
+00:41:20 which is going to be of the return type
+00:41:21 the previous thing generated."
+00:41:23 So,
+00:41:24 in this world, let me find where this
+00:41:27 is.
+00:41:28 Uh
+00:41:28 So, in this world, what this ends up
+00:41:30 looking like is this schema gets
+00:41:32 injected
+00:41:34 right where it says
+00:41:36 BAML code,
+00:41:37 and the return type gets injected
+00:41:40 right where it says return type. So,
+00:41:43 image description array would go right
+00:41:44 over here.
+00:41:46 And then, once we do this, we get a
+00:41:48 couple things. The first thing we get is
+00:41:49 an exception. If for whatever reason the
+00:41:51 source code is bad, we can just tell the
+00:41:52 front end the source code is bad without
+00:41:54 calling an LLM.
+00:41:55 So, that's a nice benefit that you get
+00:41:57 right out of free. And then, the error
+00:41:58 message is nice, so you can feed that
+00:42:00 error back through the generator code
+00:42:01 and say, "This schema is bad. Don't
+00:42:02 generate anything along the way."
+00:42:04 And then, the next thing you can do is
+00:42:06 if the person is streaming, you can just
+00:42:08 execute this code, and and just pass in
+00:42:10 the type builder along the way. So, let
+00:42:11 me show you what the execution code
+00:42:13 looks like cuz I think it's fascinating.
+00:42:14 Now, the execution code is also really
+00:42:16 simple. The execution code is a thing
+00:42:18 that says
+00:42:20 execute baml. So, I'm that's just my
+00:42:21 function name. I'm going to pass in any
+00:42:23 content I want, so it's the exact same
+00:42:25 type signature along the way.
+00:42:27 And then you're going to return response
+00:42:28 type. This response type actually has no
+00:42:30 fields defined in it at at compile time.
+00:42:34 The only field that exists in it is the
+00:42:35 data field, which is defined at runtime
+00:42:38 with the return type that was provided
+00:42:39 to us. So, now we can
+00:42:41 >> Okay.
+00:42:42 >> So, what ends up happening in practice
+00:42:44 is the model doesn't actually have to
+00:42:45 know anything. It's a very, very simple
+00:42:47 prompt that says extract data with the
+00:42:49 given content
+00:42:50 you with this format, and then you just
+00:42:52 dump the content. And because the return
+00:42:53 type is dynamically extended
+00:42:55 automatically,
+00:42:56 you kind of get this for free. So, let
+00:42:58 me show you what that ends up looking
+00:42:59 like. And then the last thing I do,
+00:43:01 which I think is relevant, is
+00:43:03 when I actually handle the stream, if
+00:43:05 you remember in in generate baml, what I
+00:43:07 do is x.model.dump. In execute baml, all
+00:43:10 I say is
+00:43:12 the thing I should return to the front
+00:43:13 end is actually my return type.data,
+00:43:16 which is this dynamic field that I have
+00:43:17 defined.
+00:43:19 >> Do you have to model dump that, or is it
+00:43:21 like there's a chance it might be a
+00:43:22 primitive?
+00:43:23 >> Um
+00:43:25 I think actually the handle stream thing
+00:43:27 does it for me, so I it works, but you
+00:43:29 can also do it this way.
+00:43:31 >> Okay. And so, the the reason why you
+00:43:33 have response within dynamic inside of
+00:43:35 it is because you have to have something
+00:43:37 typed in the com- compiled schema to be
+00:43:39 the return type of this function, but
+00:43:41 then you're basically saying, "Okay, but
+00:43:43 the body of this object can be updated."
+00:43:45 And then when you add the baml code,
+00:43:47 you're basically overriding that that
+00:43:50 dynamic thing with just a single field
+00:43:52 called data.
+00:43:53 >> Exactly. Okay. So, what ends up
+00:43:56 happening is let's just show what this
+00:43:58 does. So, let's just write a test case.
+00:44:01 So, this test case is doing exactly this
+00:44:02 code
+00:44:04 over here, tb.add_baml just doing the
+00:44:05 testing world. So, these are the schemas
+00:44:07 that I added in. So, this is part of
+00:44:09 YAML code. And then dynamic class
+00:44:11 response result person. So, we can name
+00:44:13 this data just to be more consistent
+00:44:15 with what this is.
+00:44:16 And this is exactly the code that's
+00:44:18 being added. And then given this test
+00:44:20 case, what would end up happening
+00:44:22 >> Okay, so in the test you can't
+00:44:24 dynamically write code to call the add
+00:44:27 types function, but you can define what
+00:44:29 goes into the type builder as part of
+00:44:31 your test case.
+00:44:32 >> Exactly. So, it's basically you can just
+00:44:33 test what would have happened if the
+00:44:35 model did generate this thing.
+00:44:37 So, in this case the model generated
+00:44:38 this and this is basically what the LLM
+00:44:40 sees. The LLM doesn't even know it's a
+00:44:41 dynamic schema. It just thinks it is the
+00:44:43 schema.
+00:44:45 So, when the LLM goes and runs this, it
+00:44:47 dumps it out and then you get this type
+00:44:48 and you just do dot data.
+00:44:50 >> And then when you use when you use type
+00:44:52 builder in a test like that, um does
+00:44:54 that override all existing types or is
+00:44:57 that additive? Does that merge in?
+00:44:59 >> It's additive. It It doesn't merge.
+00:45:00 It doesn't merge for all things named
+00:45:02 dynamic. If you add a new type like
+00:45:04 this, it tells you like this cannot be
+00:45:06 redefined.
+00:45:07 >> Okay, cool. So, it is merging those in.
+00:45:10 Cool.
+00:45:11 >> So, it actually gives you a really nice
+00:45:13 way to go and test stuff out.
+00:45:16 Um so, now what you have is
+00:45:18 boom, you get this out and then what you
+00:45:20 return to the front end is dot data,
+00:45:23 which is the inner part of this, which
+00:45:24 is exactly the return type that we told
+00:45:26 the front end we wanted. And what's nice
+00:45:28 here is even if the LLM messes this up,
+00:45:29 so like
+00:45:32 um I'll do something for the sake of
+00:45:34 doing it, but it won't really matter. Um
+00:45:37 so, I'm going to lie to the LLM in this
+00:45:38 prompt really fast.
+00:45:41 Um technically I still want a data field
+00:45:44 out, but I will not tell the LLM I want
+00:45:45 a data field out.
+00:45:47 So, I'll do something that's kind of
+00:45:49 uh I'll trick it.
+00:45:51 Cuz this is this is actually part of the
+00:45:53 reason why it ends up working so well.
+00:45:54 So, as you can see here, the prompt has
+00:45:55 nothing about the data field. It's just
+00:45:57 answering the internal schema. But even
+00:45:59 though the model did that, you still got
+00:46:00 the data field out.
+00:46:02 >> Okay, so this is the baml parser doing
+00:46:04 some magic to figure out how do we take
+00:46:06 this data how do we take this object and
+00:46:08 map it into the schema that we were
+00:46:10 supposed to be
+00:46:11 >> Which is this one. Which is the response
+00:46:13 schema.
+00:46:14 >> Cool.
+00:46:15 >> A lot of times the model actually we've
+00:46:16 seen it mess up in a lot of dynamic
+00:46:18 schema generation especially like deeply
+00:46:19 nested schemas and stuff.
+00:46:22 But the fact that you can just not think
+00:46:24 about that and just know that you're
+00:46:26 going to get something that models the
+00:46:28 schema that you defined even purely
+00:46:29 dynamically.
+00:46:31 Has we've seen increased accuracy a lot
+00:46:33 for these dynamic situations. And what
+00:46:35 for context like the rules of like how
+00:46:38 complicated can dynamic schemas be?
+00:46:40 Like honestly you can do whatever you
+00:46:42 want. Like
+00:46:44 if you want to do
+00:46:47 this and like write a dumb schema that
+00:46:48 looks like this.
+00:46:50 You are welcome to do that.
+00:46:53 It will do the thing for you and it'll
+00:46:55 behave as if you randomly wrote a schema
+00:46:57 at runtime. Uh people are like what the
+00:46:59 heck is a schema? The schema is a
+00:47:01 values that fit into the schema are
+00:47:04 arrays of empty arrays. Um so
+00:47:08 it the type type systems are beautiful
+00:47:09 in my opinion. These are all valid uh
+00:47:12 values of food.
+00:47:13 Uh
+00:47:15 >> I'm terrified to see what happens when
+00:47:16 you run this.
+00:47:19 >> I don't know either.
+00:47:20 You get an empty array.
+00:47:21 >> Okay. Okay.
+00:47:24 Um
+00:47:26 >> I'm going to
+00:47:26 >> okay, we got about 5 minutes left on the
+00:47:27 proper live stream. Do we want to bring
+00:47:30 up Eugene to demo what he's working on
+00:47:32 and then we can like go over a little
+00:47:33 bit for questions?
+00:47:35 >> I'm almost done describing this
+00:47:37 workflow.
+00:47:38 So once this thing is done, now that we
+00:47:40 can get all the code out. So there's a
+00:47:42 couple key takeaways.
+00:47:44 Why do we not like JSON schema? Well,
+00:47:45 because JSON schema is going to be way
+00:47:47 more dense to go generate. I'll take the
+00:47:48 same thing and like let's just generate
+00:47:50 a JSON schema for this really fast.
+00:47:52 Just to give you an idea of what I mean.
+00:47:54 Give me a JSON schema for this. I'll
+00:47:57 generate a JSON schema really fast.
+00:47:59 And see what it does.
+00:48:01 Like this is the thing the model would
+00:48:03 have to generate.
+00:48:05 And like we can just
+00:48:06 look at this.
+00:48:08 >> Uh
+00:48:09 organizer. Like did it do it? Yes, at
+00:48:12 333 tokens.
+00:48:13 But it's also way less legible about
+00:48:15 what's actually going on. This is a
+00:48:17 fairly simplistic schema.
+00:48:20 If I take the same thing and just like
+00:48:21 take this,
+00:48:23 I think we can all guess that this is
+00:48:24 less than 333 tokens, but we can just
+00:48:26 look at how many less.
+00:48:28 69 tokens.
+00:48:29 >> And it's more information-rich, right?
+00:48:31 Like like the all of the like quotes and
+00:48:34 parentheses just kind of add noise.
+00:48:36 >> Exactly. And I did I did some cheating
+00:48:38 here. And like even now, uh even when I
+00:48:40 have extra white space here and way more
+00:48:42 white space than I actually would have
+00:48:43 if I were actually doing this, like I
+00:48:44 have used two white spaces,
+00:48:47 it doesn't even matter.
+00:48:48 >> Third the size or a fourth the size.
+00:48:50 >> We can just do the math, 333 / 86 /
+00:48:53 this.
+00:48:54 It's just like literally a fourth of the
+00:48:56 size.
+00:48:57 So, in general, if you're going to do
+00:48:58 dynamic schemas, you get way more
+00:49:00 accuracy not having to generate
+00:49:01 something that is four times as dense
+00:49:03 with way less information.
+00:49:06 >> This is also kind of like I think when
+00:49:07 they leaked the GP or not leaked, when
+00:49:09 the GPTO SS models came out, we saw that
+00:49:11 that their tool calling format wasn't
+00:49:13 actually They take a JSON schema from
+00:49:15 you over the API, but what they give to
+00:49:17 the model is actually more like
+00:49:18 something that's like a TypeScript-ish
+00:49:20 syntax, which has less requirements for
+00:49:23 like quotes and things like that cuz
+00:49:25 it's more concise, right? And that's
+00:49:26 what they are all on, I think probably
+00:49:27 for the same reason.
+00:49:29 >> Exactly. It's just you don't want
+00:49:31 something that's dense.
+00:49:33 Um
+00:49:34 So, like in general, the idea is like
+00:49:35 you want to have the model go generate
+00:49:37 your schemas. You want to then use your
+00:49:39 schemas for dynamic extraction of data.
+00:49:42 You might put a human review process at
+00:49:44 the point of generating the schemas, and
+00:49:45 you might build a custom type form-like
+00:49:47 thing to render your schemas in an
+00:49:48 interesting way.
+00:49:50 Um and you might also do a couple more
+00:49:52 things along the way to make your life
+00:49:54 easier as a developer.
+00:49:56 Um, for example, you might put a cash
+00:49:59 layer semantic cash layer that says,
+00:50:01 "For this type of image, this is a great
+00:50:02 schema." So, instead of generating a
+00:50:04 schema, you might recommend an existing
+00:50:06 schema to help the users minimize schema
+00:50:08 clash. You might build more workflows
+00:50:10 around merging schemas after a bunch
+00:50:12 have been generated. And these are all
+00:50:15 tools that you can build as an engineer
+00:50:17 based on the use case of your actual end
+00:50:20 users.
+00:50:20 >> And And we actually talked about this a
+00:50:22 lot in the episode where we talked about
+00:50:23 like taking a resume and mapping it like
+00:50:25 doing entity resolution and entity
+00:50:27 mapping, which is like over time you
+00:50:29 start to build up a set of entities or a
+00:50:31 set of schemas, a set of types that
+00:50:32 matter. And then when you do or doing
+00:50:35 something expected and there's a large
+00:50:36 drift or there's a new type of thing,
+00:50:38 that's when you can say, "Okay, this
+00:50:39 schema that we generated for an object
+00:50:41 that we've seen a lot of before is very
+00:50:43 different from all the other schemas
+00:50:45 we've seen. Let's like put that in a
+00:50:47 queue for human review." And you start
+00:50:49 making more concrete. Like over time
+00:50:52 it's just like, "Okay, yes, like we have
+00:50:54 seen every single version of the word
+00:50:56 Microsoft Corporation including Xbox,
+00:50:59 including Azure, including all the All
+00:51:01 these map to the same entity." And I
+00:51:03 think it's the same thing of like when
+00:51:04 we're generating schemas after off of
+00:51:05 arbitrary images or document scans or
+00:51:08 bank statements or whatever it is, over
+00:51:10 time you want to start consolidating and
+00:51:12 have be more opinionated on what it is.
+00:51:14 And then you want to have ways to
+00:51:15 incorporate if the standard changes, the
+00:51:17 AI can highlight, "Okay, here's what's
+00:51:18 different in this one." Human should
+00:51:20 review that. Should we add that to our
+00:51:21 whole schema or is that a sign that
+00:51:23 there's a bug in this document or a bug
+00:51:25 in the prompt or that the model
+00:51:26 regressed?
+00:51:28 >> Exactly that. Uh
+00:51:30 Exactly that. Um, and these are
+00:51:32 workflows. And you can build a I I It
+00:51:33 sounds like we can't get to the React
+00:51:35 workflow today, which is very
+00:51:36 unfortunate. Uh, we will do that in a
+00:51:38 second episode.
+00:51:40 I think it was Hopefully people didn't
+00:51:41 mind that we didn't
+00:51:42 >> didn't get the React component working.
+00:51:43 I knew it.
+00:51:44 >> worried about
+00:51:45 I'll show you the thing.
+00:51:47 >> All right, we'll do it. We'll do it.
+00:51:48 We'll do it on another episode.
+00:51:49 >> Actually getting it really close to
+00:51:50 working.
+00:51:51 >> Okay. Cool.
+00:51:53 >> Ed has a question real fast about any
+00:51:55 plans that help us to convert in JSON
+00:51:57 schema to BAML type builder?
+00:51:59 Um we have considered this very
+00:52:01 strongly. You should be I would be
+00:52:04 surprised if we ship it this week. I'd
+00:52:06 be surprised if we don't ship it by end
+00:52:07 of year.
+00:52:08 Uh is kind of the time frame that I
+00:52:10 would give. We think that there probably
+00:52:12 is a way to do JSON schema to BAML type
+00:52:15 builder more natively through like a
+00:52:16 native function that we support.
+00:52:18 Um the tricky part is there's just many
+00:52:20 many different ways that a schema can be
+00:52:22 converted
+00:52:23 because JSON schema is not very um
+00:52:27 descriptive on schemas in terms of how
+00:52:30 it does things. Um so we're thinking
+00:52:32 about the best ways to do conversions.
+00:52:34 And we're also thinking about adding a
+00:52:35 top-level dynamic type. So even the
+00:52:37 return type directly can be dynamic and
+00:52:39 you don't need anything statically
+00:52:40 defined.
+00:52:43 Um any more questions from the audience
+00:52:45 before we do any more demos? Eugene,
+00:52:47 what do you want to show us? Do you want
+00:52:48 to give us a quick TLDR before you show
+00:52:49 it off?
+00:52:50 >> Um first off, uh thanks to both you
+00:52:52 guys. Um
+00:52:54 but I have a BAML.
+00:52:57 Um I think
+00:52:59 the thing that sucks the most about BAML
+00:53:02 is you guys hide the magic
+00:53:05 someone putting in a prompt and then um
+00:53:07 it just does everything correctly.
+00:53:10 Um
+00:53:12 where like mistakes are impossible. I
+00:53:15 think removing process in general
+00:53:18 um where like, you know,
+00:53:21 often there's like a process that's good
+00:53:25 quite good for like 90% of people.
+00:53:29 And when you remove it, people kind of
+00:53:31 have to go for outcomes and it's that
+00:53:33 whole like
+00:53:34 Jevons paradox people like talk about,
+00:53:36 right? Where
+00:53:38 you get to try more things and people
+00:53:40 just work completely differently. They
+00:53:41 try ideas they would have never tried.
+00:53:44 Second, um
+00:53:46 Dex, uh I really appreciate um
+00:53:49 some of the stuff you've described for
+00:53:52 agents, like in terms of orchestration.
+00:53:55 I think you probably killed several like
+00:53:58 graph theory um like mathematicians
+00:54:03 with that stuff. Um
+00:54:05 cuz it was intense, but it was
+00:54:07 necessary. Um because um a lot of people
+00:54:12 um
+00:54:14 um there are like things that work and
+00:54:16 don't work.
+00:54:17 So, uh just wanted to thank you guys. Um
+00:54:21 for the stuff I wanted to show is um how
+00:54:24 we've been approaching some of this.
+00:54:27 Which is inspired
+00:54:28 >> got This is FYI, we've got 5 minutes and
+00:54:30 I have to go to a meeting.
+00:54:32 So, just want to give a heads-up
+00:54:34 on timing.
+00:54:34 >> I can hang out if you got to drop.
+00:54:36 So, first off, um
+00:54:38 for example, we follow we're big on
+00:54:41 workflows. Like Bezos and his whole
+00:54:44 like, you know, intentions don't good
+00:54:46 intentions don't works, mechanisms do.
+00:54:49 Uh we go harder. We'll just say like
+00:54:51 mechanize because if you do that, you
+00:54:55 know, worst case you'll fail, but
+00:54:57 most things can be and you start getting
+00:55:00 better at it and you kind of figure out
+00:55:03 the building blocks. So, for example,
+00:55:05 this is our spec for exposing like
+00:55:09 an MCP
+00:55:10 >> What what's up? Here, let me help you
+00:55:12 out. What's the problem you're trying to
+00:55:14 solve?
+00:55:15 >> What we're trying to solve here is we
+00:55:16 have our own custom product. It's kind
+00:55:17 of cloud codish.
+00:55:18 >> Oh.
+00:55:18 >> And we want to let other people use it
+00:55:21 via MCP.
+00:55:28 So,
+00:55:29 >> What what problem are you solving?
+00:55:31 >> Huh? Uh people suck at using cloud code.
+00:55:36 Uh they run out of array elements. They
+00:55:38 also scream that cloud code is lying to
+00:55:42 them.
+00:55:42 >> Let's Maybe we should talk about this on
+00:55:44 a different concept that's not about
+00:55:45 dynamic UI, then we can bring this back
+00:55:47 in that scenario in that case cuz it
+00:55:49 sounds not super related to the current
+00:55:51 topic.
+00:55:52 >> Um
+00:55:53 Sure. I just
+00:55:55 um
+00:55:57 That's fine.
+00:55:58 Um
+00:56:00 I just
+00:56:02 That That's fine.
+00:56:04 Um I just want to say that I think um
+00:56:07 generally people can think and discuss
+00:56:10 more than one thing and like this isn't
+00:56:14 um
+00:56:15 you know, a one-track course, but it's
+00:56:18 not my thing, so that's fine.
+00:56:20 >> Let's do it Let's do this on an episode
+00:56:22 when we're talking about cloud code and
+00:56:23 like general like how to write workflows
+00:56:25 better in that world.
+00:56:27 >> Um
+00:56:28 Okay. It was going to be a short thing,
+00:56:30 but that's fine. No worries.
+00:56:32 >> Let's keep it on topic. But let's get
+00:56:34 you on on a different episode when we
+00:56:35 talk about cloud code.
+00:56:37 >> Uh you said that last time, so um
+00:56:40 anyway, it's fine.
+00:56:43 I'm more interested in like customers
+00:56:46 than
+00:56:48 um that this helps customers
+00:56:51 um
+00:56:52 So, can I If you don't mind, I just want
+00:56:55 to finish because this was written by my
+00:56:57 co-founder. He doesn't write
+00:57:00 He's not a web developer.
+00:57:02 Um he doesn't know anything about this.
+00:57:05 He wrote this
+00:57:06 keywords.
+00:57:06 >> Let's just keep going with it. Bye, Bob.
+00:57:08 You got to drop. I'll hang out with this
+00:57:09 on the stream.
+00:57:10 >> Yeah. So,
+00:57:12 this is an RFC, right?
+00:57:15 And it's better than anything most I've
+00:57:18 written.
+00:57:20 But it's all spec'd.
+00:57:22 from a YAML.
+00:57:24 We used to do YAML, then we switched to
+00:57:26 Zod.
+00:57:28 Um
+00:57:29 and um it's nicely rendered both for
+00:57:32 humans
+00:57:33 and machines.
+00:57:35 Um, source tracing and the beauty of
+00:57:38 this is that um
+00:57:41 it lets people who you know
+00:57:43 know how to solve problems skip the skip
+00:57:46 the process and just get outcomes. So,
+00:57:48 that's all I wanted to say. Sorry.
+00:57:50 >> Okay, so this is basically for people
+00:57:52 who are a little less technical. You've
+00:57:54 written a system where people someone
+00:57:56 who's less technical can build out an
+00:57:57 ADR.
+00:57:58 >> This guy made the Kindle. So, I think
+00:58:01 you have to have like problem-solving
+00:58:03 kind of mindset. But, it's more like you
+00:58:06 don't have to become a language lawyer
+00:58:09 in some you know react or view or
+00:58:12 MongoDB or whatever.
+00:58:14 >> Okay, cool. Where can people learn more
+00:58:16 about this? Is this open source
+00:58:18 anywhere?
+00:58:19 >> We're trying to open source it as
+00:58:21 quickly as possible because
+00:58:24 um, this stuff should be open source
+00:58:26 because if it's not inference gets
+00:58:29 wasted.
+00:58:31 Where Well, essentially you're having
+00:58:33 like you're asking Einstein
+00:58:37 hey, count my loose change.
+00:58:39 >> Every single day over and over and over
+00:58:42 again.
+00:58:42 >> it hurts me. So, that's why we want to
+00:58:46 like
+00:58:47 um, make that stop
+00:58:49 uh cuz there's so much better to go for.
+00:58:51 So, so I guess sorry.
+00:58:53 >> let's let's say you know when when this
+00:58:55 actually um, is open source and you can
+00:58:57 go a little bit deeper and show some of
+00:58:58 the code. I think it would be really
+00:58:59 cool to do a little bit of a deeper
+00:59:01 dive. How's that sound?
+00:59:02 >> Yeah, I'm happy to go on the code. We
+00:59:04 have uh customers and um, whatever
+00:59:07 if you guys anyone has feedback of what
+00:59:10 people feel is most valuable to open
+00:59:13 source like in what order.
+00:59:16 Um, we're more than open to feedback and
+00:59:18 we're like self-funded here. So, we can
+00:59:20 do whatever we want like
+00:59:23 >> Cool. I mean, this sounds
+00:59:25 >> 2011.
+00:59:26 >> This sounds like a great thing to drop
+00:59:28 like maybe have a discussion in the
+00:59:30 boundary ML discord about and like work
+00:59:32 a little bit a sync and people can can
+00:59:34 kind of like chat about and you can
+00:59:37 maybe just describe it and we can we can
+00:59:38 start to build momentum for for a future
+00:59:40 conversation. That sounds really fun.
+00:59:42 >> Yeah, thank you. And of course
+00:59:44 couldn't have been possible without
+00:59:47 like Baml. I think we all build kind of
+00:59:50 on the shoulders of giants like people
+00:59:52 who came before us. So
+00:59:55 >> Yeah. Sorry I pointed to myself cuz I
+00:59:56 also build on the shoulders of giants. I
+00:59:58 was I wasn't trying to say I was the
+01:00:00 giant and here's who the giant is.
+01:00:02 >> I'm taller and taller.
+01:00:03 >> I feel
+01:00:04 like a So uh
+01:00:07 >> Yeah, we should find a I don't think
+01:00:08 there's any photos of you and me hanging
+01:00:10 out um and maybe we should keep it that
+01:00:12 way.
+01:00:14 >> I'm Roger Federer.
+01:00:16 >> I'm going to stay for one more question.
+01:00:18 >> Cool.
+01:00:20 I was like, wait a minute. That's not
+01:00:21 you I we don't that's not our DM. Our DM
+01:00:23 has way more memes in it. Okay. Bye Bob,
+01:00:25 you're late for a call. This was
+01:00:26 awesome.
+01:00:27 >> you at all.
+01:00:28 >> Wait, really? Peace y'all. See you next
+01:00:30 week.

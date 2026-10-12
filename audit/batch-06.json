@@ -1,0 +1,230 @@
+[
+  {
+    "id": "aitw-workshop-sf",
+    "page": "wiki/episodes/2025-05-17-workshop-sf-twelve-factor-agents.md",
+    "evidence_level": "notes-and-code",
+    "read_files": [
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/README.md",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/meta.md",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/walkthrough/02-tool_calculator.baml",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/walkthrough/03b-agent.ts",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04c-agent.baml",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/README.md",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/walkthrough/09-state.ts",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/walkthrough/10-agent.ts",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/walkthrough/10-server.ts",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11c-cli.ts",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07c-agent.baml",
+      "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/README.md",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Checked event identity and advertised agenda against README and metadata. Kept the workshop distinct from numbered podcast episodes.",
+      "Checked the calculator action union and TypeScript tool dispatch, event accumulation, and stop condition.",
+      "Checked BAML test fixtures for intent and answer assertions. Did not claim the tests passed.",
+      "Checked JSON-to-XML-like thread serialization and corresponding fixture updates.",
+      "Checked UUID thread keys and in-memory Map storage. Did not describe this as restart-safe persistence.",
+      "Checked the pause before division, approval-triggered execution, and denial feedback before loop resumption.",
+      "Checked HumanLayer email approval and clarification branches as authored code, not successful delivery.",
+      "Checked the no-recording recovery result. Made no claims about actual speech or participant outcomes."
+    ],
+    "limitations": [
+      "No individual recording URL or transcript exists in the catalog, notes, or recovery inventory. Page status is evidence-gap.",
+      "Authored exercises were read but not executed. Tests, email delivery, workshop completion, and production deployments are not verified.",
+      "The selected ThreadStore is process-local. Restart loading, runtime request validation, authorization, and duplicate approval protection are not demonstrated.",
+      "The selected tool loop has no iteration ceiling. The materials supply no measured reliability comparison."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-017",
+    "page": "wiki/episodes/2025-08-05-advanced-context-engineering-for-coding-agents.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/captions/2025-08-05-advanced-context-engineering-for-coding-agents.txt",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/research/2025-08-05_05-15-59_baml_test_assertions.md",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/fix-assert-syntax-validation-no-research.md",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/meta.md",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/hack/spec_metadata.sh",
+      "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/CLAUDE.md",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 2,197 recovered caption lines in four bounded chunks. Checked metadata date and identity.",
+      "Checked intentional compaction into progress documents followed by a fresh context, and the distinction between writing a summary and clearing existing history.",
+      "Checked subagent search isolation and short parent-facing findings at 16:19 to 17:43.",
+      "Checked the single-@assert versus block-level @@assert bug as discussed and described by captured research.",
+      "Checked failed early research and the journal disclosure of a checkout more than six months old before restarting against canary.",
+      "Compared both complete captured plans. Checked different validation locations and different proposed testing approaches.",
+      "Checked Vaibhav's preference for the researched test style and the speaker-reported merge. Did not independently claim PR or CI verification.",
+      "Checked review checkpoints, complex-code exceptions, explicit test commands, skipped manual VS Code verification, and the reported workflow board.",
+      "Checked noisy Linear MCP responses and context-focused markdown ticket capture at 01:04:42 to 01:07:22.",
+      "Checked metadata helper branch and commit capture and the neighboring BAML checkout path in CLAUDE.md."
+    ],
+    "limitations": [
+      "The README lists 1h27m, while available recovered captions end at 01:11:54. All available caption text was read, but possible uncaptured material remains.",
+      "Recovered captions contain transcription errors. No exact spoken quotations were invented.",
+      "The captured folder supplies research and plans but not the final Rust implementation, PR artifacts, or CI run logs.",
+      "Productivity figures, context-use targets, and merged-fix reports are speaker reports, not independently reproduced benchmarks.",
+      "The example skipped manual VS Code verification. One bug-fix comparison cannot establish that a separate research phase is always better."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-028",
+    "page": "wiki/episodes/2025-10-21-agentic-rag-context-engineering.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/ARCHITECTURE.md",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/README.md",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/agent_runtime.py",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/agent-tools.baml",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/agent.baml",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/clients.baml",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/main.py",
+      "raw/upstream/2025-10-21-agentic-rag-context-engineering/meta.md",
+      "raw/captions/2025-10-21-agentic-rag-context-engineering.txt",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 2,516 recovered caption lines in bounded chunks. Checked episode identity and date against metadata.",
+      "Checked developer-controlled versus model-selected retrieval and the explicit statement that RAG need not use vectors.",
+      "Checked single-tool iterations, isolated subagent histories, restricted subagent delegation, and iteration ceilings against authored runtime and BAML.",
+      "Checked relative search paths, directory labels, numbered reads, and continuation instructions against authored handlers.",
+      "Checked that read truncation applies 20,000 characters per line rather than a total character budget.",
+      "Checked temporary validation-correction message copies and plain-text fallback replies.",
+      "Checked filesystem writes and Bash in the actual tool union rather than accepting a read-only description.",
+      "Checked the exposed WebFetch save_to_file field against its unimplemented handler behavior.",
+      "Checked README vector-only RAG and default-model descriptions against contradictory transcript and code."
+    ],
+    "limitations": [
+      "The agent was not executed. Answers, timing, costs, and reliability were not independently reproduced.",
+      "Recovered captions contain transcription errors.",
+      "The closing research attempt includes unresolved UI synchronization problems and repeated todo calls.",
+      "Authored documentation contains inconsistent descriptions of the captured implementation."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-040",
+    "page": "wiki/episodes/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/README.md",
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts",
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/utils.ts",
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/ralph.ts",
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/planning.baml",
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/meta.md"
+    ],
+    "claims_checked": [
+      "Read the complete committed transcript in bounded chunks. Checked episode metadata and README.",
+      "Checked the recommendation for ordinary control flow around bounded agent loops when workflow order is known.",
+      "Checked separate SDK design, outline, and plan queries and compact outputs passed between phases.",
+      "Checked Zod-derived JSON schemas and the asynchronous input queue.",
+      "Checked that empty input and EXIT close queues without requiring resolved design questions or an approved outline before the caller advances.",
+      "Checked JSON workflow snapshots and JSONL event logs. The reviewed planning file has no restart loader.",
+      "Checked Ralph permission bypass and default infinite outer loop.",
+      "Checked the BAML design-summary extraction example and Hostetler's statement that his formalized workflow was only 24 hours old."
+    ],
+    "limitations": [
+      "The captured examples were not executed during this compilation.",
+      "The episode supplies no controlled reliability benchmark or comparative restart experiment.",
+      "Background research and judges are proposed extensions, not verified improvements.",
+      "The intended human-review checkpoint is not an unconditional gate in the captured JSON planning implementation."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-052",
+    "page": "wiki/episodes/2026-04-07-sse-streaming.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-04-07-sse-streaming/transcript.txt",
+      "raw/upstream/2026-04-07-sse-streaming/README.md",
+      "raw/upstream/2026-04-07-sse-streaming/main.py",
+      "raw/upstream/2026-04-07-sse-streaming/baml_src/functions.baml",
+      "raw/upstream/2026-04-07-sse-streaming/meta.md"
+    ],
+    "claims_checked": [
+      "Read the complete committed transcript in bounded chunks. Checked episode metadata and README.",
+      "Checked the distinction between workflow progress events and streaming within one model call.",
+      "Checked stable identifiers and pending, empty, and error states in the discussion.",
+      "Checked FastAPI JSON payloads in SSE data records through a shared asynchronous queue.",
+      "Checked fixed batches of ten pages in code rather than the README's semaphore recommendation.",
+      "Checked title completion annotations and accumulated summary replacement values rather than string deltas.",
+      "Checked the code-review inference that worker failure before its final event can leave the consumer waiting.",
+      "Checked database-backed cancellation as discussion rather than captured implementation.",
+      "Checked one-page anchor extraction, 3,000-character text truncation, missing index.html, and the BAML union omission of batch_start."
+    ],
+    "limitations": [
+      "Recorded demonstration observations were not independently reproduced.",
+      "The batch does not capture index.html, which the root route expects.",
+      "The reviewed backend has no durable job store, replay identifier, or cancellation endpoint.",
+      "The episode does not establish exhaustive crawling or measured performance gains.",
+      "The BAML event union omits the batch_start payload emitted by Python."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-063",
+    "page": "wiki/episodes/2026-06-23-software-factory-for-agent-tools.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-06-23-software-factory-for-agent-tools/README.md",
+      "raw/upstream/2026-06-23-software-factory-for-agent-tools/meta.md",
+      "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt"
+    ],
+    "claims_checked": [
+      "Read all 664 committed transcript lines in bounded chunks. Checked episode date and identity against metadata.",
+      "Checked challenge creation, implementation attempts, separate chat-log analysis, trophy reports, warm and cold starts, and deduplication at 17:44 to 23:43.",
+      "Checked human issue review, redrafting, and BAML describe correction at 07:45 to 10:47 and 24:13 to 25:54.",
+      "Checked Cursor implementation, GitHub CI feedback, CodeRabbit review, human merge approval, retry limits, and distinct intervention states at 28:46 to 32:32.",
+      "Checked the negative-number CLI issue as speaker-reported reproduction, not independent execution.",
+      "Checked linked evidence, timestamps, and issue history against the discussion.",
+      "Checked arena comparisons and the locally reported short-skill result. Did not generalize it to all documentation."
+    ],
+    "limitations": [
+      "The captured directory contains README, metadata, email, and transcript files but no authored implementation.",
+      "No inspectable PR artifacts or run logs independently verify reported merged fixes.",
+      "Reported CI timing changes have no controlled comparison. The page does not claim an audited speedup.",
+      "The application link was not ready for public distribution during the closing discussion.",
+      "The workflow retains human problem framing and merge approval. It does not establish unattended release ownership."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-075",
+    "page": "wiki/episodes/2026-09-22-all-about-jev.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-09-22-all-about-jev/README.md",
+      "raw/upstream/2026-09-22-all-about-jev/meta.md",
+      "raw/upstream/2026-09-22-all-about-jev/transcript.txt"
+    ],
+    "claims_checked": [
+      "Read all 676 committed transcript lines in bounded chunks. Checked episode date and identity against metadata.",
+      "Checked predefined choice probabilities, rubric scores, binary nools, and absence of generated prose at 06:56 to 18:05.",
+      "Preserved speaker uncertainty about internal probability and confidence mechanisms.",
+      "Checked BAML interface-based helpers, separate generative drafting, independent parallel fields, and grep_with_vibes at 21:37 to 29:32.",
+      "Distinguished a proposed dependent-field sequence from the described parallel implementation.",
+      "Checked Dex's report that the code-search experiment did not get good results.",
+      "Checked accumulated file state, enumerated concrete actions, inability to generate arbitrary arguments, candidate ranking, and tentative capacity limits at 30:46 to 35:00.",
+      "Checked the watchdog as a proposed safeguard and Rippling figures as an unaudited third-party report.",
+      "Checked the Snake example's identification as an open-source alternative and evaluation-based implementation comparison in closing discussion."
+    ],
+    "limitations": [
+      "No authored implementation files are captured. The helper library was not compiled or executed.",
+      "Dex describes the code-search experiment as unsuccessful. The page does not present a successful demonstration.",
+      "Rippling accuracy and speed figures lack a captured dataset, baseline configuration, or benchmark artifact.",
+      "The Snake example is an open-source alternative, not evidence of Jev performance.",
+      "Pricing, capacity, and compatibility remarks are historical speaker reports rather than current guarantees.",
+      "Typed output constrains representation but does not establish semantic correctness."
+    ],
+    "review_status": "reviewed"
+  }
+]

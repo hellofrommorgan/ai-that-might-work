@@ -1,0 +1,1552 @@
+00:00:00 We're just waiting on Dexter to show up.
+00:00:02 So, we should be starting fairly soon.
+00:00:05 Uh, but while we wait,
+00:00:08 as you all know, this is going to be AI
+00:00:10 that works. We've got a couple questions
+00:00:13 that we can take while we're just
+00:00:14 hanging out, uh, waiting for Dexter to
+00:00:16 show up.
+00:00:17 But, I think today's episode is going to
+00:00:19 be really fun. We're going to start
+00:00:21 doing some live coding. Uh, which
+00:00:24 usually we go to whiteboards, we go all
+00:00:25 these other things, but we're just going
+00:00:26 to go straight into it.
+00:00:30 So, I'll be back in a couple minutes,
+00:00:32 but I'll see you in a second.
+00:01:57 All right. Um, Dexter is actually having
+00:01:59 some phone difficulties. His phone is
+00:02:01 bricked um, as we have learned and he is
+00:02:04 all the way over in Egypt right now. So,
+00:02:06 international travel is um, exciting to
+00:02:09 say the least.
+00:02:11 But I think today's episode, we'll get
+00:02:13 it kicked off. Hopefully Dexter can join
+00:02:15 in a few. Uh and then as we go start,
+00:02:17 we're just going to go right into the
+00:02:18 coding side of it.
+00:02:22 As we're doing this, let's start talking
+00:02:24 about the most important thing, which is
+00:02:26 if we're going to go and talk about
+00:02:27 dates and LMS and time zones, how do we
+00:02:30 actually make them work? There's a lot
+00:02:32 of ambiguous questions that come out of
+00:02:33 it. For example, I could say, let's go
+00:02:35 meet up next Tuesday. And I think today
+00:02:38 being Tuesday right now, at least on the
+00:02:40 West Coast, it's unambiguously clear by
+00:02:43 that I mean November the 18th instead of
+00:02:46 November 11th, which is today or even
+00:02:48 the Tuesday after that. On the other
+00:02:50 hand, if we were yesterday on Monday and
+00:02:53 we are saying let's meet up next
+00:02:54 Tuesday, that almost probably means to
+00:02:56 meet up on November 18th as well. But
+00:02:59 yesterday if we had said let's meet up
+00:03:00 next Saturday I could see how someone
+00:03:02 could misinterpret that and say that
+00:03:04 actually the sat upcoming Saturday
+00:03:07 as opposed to the following. And as date
+00:03:10 times happen it's really hard to get a
+00:03:12 model to go and obey them. If your users
+00:03:15 are in a different time zone than your
+00:03:17 servers and you go and the user says
+00:03:19 let's meet up at midnight tonight. the
+00:03:22 LM can't possibly understand that if
+00:03:24 you're normalizing all your time zones
+00:03:25 to us like the UCT or your server's time
+00:03:29 zone, the Pacific Coast or US East SWAT.
+00:03:31 So, it's important to be really really
+00:03:32 careful about how time zones make sense
+00:03:34 because if you don't deal with dates and
+00:03:36 times correctly, a chat thread that is
+00:03:38 otherwise going perfectly can easily
+00:03:39 mess up and give you the wrong
+00:03:42 information. So to get started with
+00:03:44 today's conversation, I'm just going to
+00:03:46 go straight into screen sharing and
+00:03:48 start going through code because I think
+00:03:50 there's not much whiteboard to do here.
+00:03:52 We just have to write some code and
+00:03:53 prompt it a prompt our way to success.
+00:03:55 And what's awesome about this problem,
+00:03:57 it's actually not that hard to get
+00:03:58 right.
+00:04:00 So let me know if you have a hard time
+00:04:02 seeing my screen. I'll try and zoom in.
+00:04:04 Um, and as we go about it, we should
+00:04:06 hopefully be good to go. So I've already
+00:04:09 started a Python project here. Uh, but
+00:04:12 I'm just going to
+00:04:14 add BL pi
+00:04:18 run CLI in it.
+00:04:25 Cool.
+00:04:27 And now we've got our project. As you go
+00:04:30 about this, let's make a datetime
+00:04:32 evaluator.
+00:04:36 So the first thing to go here is to talk
+00:04:38 about and
+00:04:40 think about exactly how are we going to
+00:04:42 actually build some of these functions.
+00:04:46 So the first thing that we're going to
+00:04:47 do is just say something like let's say
+00:04:50 we have a function that's going to say
+00:04:51 we're going to get a uh we're going to
+00:04:54 extract relevant dates out of a
+00:04:55 conversation
+00:05:00 string and we'll do like for now we'll
+00:05:03 just return a string array. We'll go
+00:05:05 here and we'll say uh client open AI
+00:05:09 GPT4 mini. I don't know why I like that
+00:05:11 model. So I just do prompt that I like
+00:05:14 because it's fast and cheap. Um, extract
+00:05:16 all the dates from the following text.
+00:05:18 Ctx
+00:05:20 output format
+00:05:24 roll user
+00:05:30 text. So we got a really really basic
+00:05:32 prompt and we'll go about this. And why
+00:05:33 am I extracting dates first? Well, I
+00:05:35 think the most important part is can I
+00:05:36 have the model understand the dates?
+00:05:38 Understanding dates within semantics is
+00:05:40 even harder. But perhaps what I want the
+00:05:42 model to do is just like normalize every
+00:05:44 date that comes across some sentence in
+00:05:47 a much easier to understand way. So
+00:05:48 let's try and do that.
+00:05:50 So what am I going to do here now? I'm
+00:05:52 going to write a test case
+00:05:54 dates
+00:05:57 uh functions
+00:05:59 extract date and then args
+00:06:02 oops
+00:06:06 uh text
+00:06:09 and the text will be uh let's hang out
+00:06:13 next Friday. So we'll do
+00:06:17 relative dates.
+00:06:20 We'll make a couple test cases off the
+00:06:22 bat. Um,
+00:06:26 we'll do this November 15th, 10:00 a.m.
+00:06:28 Um,
+00:06:30 time zone.
+00:06:34 Uh, one second. Get rid of these time
+00:06:37 zones here
+00:06:41 at 6:00 p.m.
+00:06:44 Cool.
+00:06:46 And now as we go about this, let's think
+00:06:48 about how we can go answer this question
+00:06:49 really quickly.
+00:06:55 Now when we go run this, let's just run
+00:06:57 this prompt really quickly and see what
+00:06:59 happens. So the model seems to
+00:07:01 understand November 15th as a date. But
+00:07:03 the first first question I'm getting is
+00:07:05 okay, what about November 15th versus
+00:07:06 11? How do we standardize date formats?
+00:07:09 Well, this is where it starts to get a
+00:07:11 little tricky. So let's just do this
+00:07:12 really fast. We'll do year, month, date
+00:07:18 over here. And then we'll return the
+00:07:19 date.
+00:07:22 And now when I do this, I get something
+00:07:24 a lot more standardized than what I
+00:07:26 could have done before because no matter
+00:07:28 what happens, it will just convert stuff
+00:07:29 to next Friday and everything else. So
+00:07:31 let's run actually all the tests because
+00:07:33 I don't want to just run this one test.
+00:07:41 So absolute date it got right 115. Uh
+00:07:44 date with time zone it got right. And
+00:07:47 then relative date it did not understand
+00:07:49 because next Friday doesn't mean
+00:07:50 anything. Well there's a couple other
+00:07:52 ways that we can do this. So we can say
+00:07:54 like absolute date
+00:07:59 relative date. And what you can do here
+00:08:01 is like you can make this a string
+00:08:03 uh
+00:08:07 string at description. I think there's a
+00:08:09 standardized timing format called uh
+00:08:12 it's not like uh let me look this up
+00:08:14 really fast and tell you what it is
+00:08:18 timing
+00:08:22 I think it's like there's a very
+00:08:24 standard way to go do this
+00:08:31 I think you're going to Okay.
+00:08:40 So, we'll just try this. And now inside
+00:08:43 of date, we're going to get a
+00:08:48 boom. So, now the prompt is still very
+00:08:51 simple. It's either going to be year,
+00:08:53 month, date, which is absolute, or a
+00:08:54 relative time.
+00:08:58 One more thing about what this did. Let
+00:08:59 me rerun all the tests.
+00:09:04 again.
+00:09:06 And this still works. It got us an
+00:09:08 absolute date. This got next Friday.
+00:09:09 Again, not very useful because next
+00:09:11 Friday still can't be read in a good
+00:09:13 way. So, I think there's a
+00:09:15 uh use date use duration
+00:09:21 strings like
+00:09:28 uh so there's different ways to do this.
+00:09:30 So for example, you could use a duration
+00:09:31 string like this format. Let me ask you
+00:09:34 what this format is. And now we get P7
+00:09:36 days. Why does it do P7 days? Because
+00:09:37 the model for some reason thinks that
+00:09:39 this is a week from now. It's still not
+00:09:41 understanding the problem. So let's
+00:09:43 think about what we're really doing
+00:09:44 here. The reason that this is struggling
+00:09:46 is because no matter what we do, the
+00:09:48 model isn't able to have context on what
+00:09:50 the day it is today and how you respond
+00:09:52 to a date in many different formats. So
+00:09:55 for
+00:09:55 >> like when you're like 10 minutes late.
+00:09:58 >> It's very different than saying
+00:10:00 something like let's hang out two days
+00:10:03 from now
+00:10:06 where this test should work with 100%
+00:10:08 accuracy because this is a good way to
+00:10:10 represent the data. P1D P2D it's very
+00:10:13 easy to understand what you're doing
+00:10:15 here. On the other hand a question like
+00:10:18 next Friday is much more ambiguous and
+00:10:21 this data model doesn't actually
+00:10:23 represent this. Let's try this again.
+00:10:26 >> Yo, Vipob, can you hear me?
+00:10:27 >> Relative date
+00:10:31 uh relative uh
+00:10:34 days
+00:10:36 and we can say
+00:10:39 from
+00:10:42 nearest
+00:10:46 and then we can put like a we can put
+00:10:48 some sort of like date type on here. So,
+00:10:50 let's just say like string for now. And
+00:10:53 then we can say relative
+00:10:57 relative date
+00:10:59 string
+00:11:01 description.
+00:11:03 So we can say is like we can say there's
+00:11:05 a source
+00:11:07 that comes from here. There's some
+00:11:08 relative source and then given the
+00:11:10 source here's the relative date string
+00:11:11 that we have.
+00:11:13 So if we start with this string and we
+00:11:15 do this this one will still work. Oops.
+00:11:22 with source
+00:11:25 and now we'll go into a different
+00:11:26 question that is if we're actually going
+00:11:29 to go about and answer this question
+00:11:30 what does this do relative days well
+00:11:33 let's try and run this it still didn't
+00:11:36 understand so let's try and add a source
+00:11:38 date to this
+00:11:40 source
+00:11:42 let's say Monday uh November 10th uh
+00:11:46 2025
+00:11:48 is the date that I'm going to give
+00:11:50 And we'll add another optional parameter
+00:11:51 into here called source
+00:11:54 string right here
+00:11:58 without
+00:12:02 computation
+00:12:09 reference
+00:12:11 a refer and state.
+00:12:14 Boom. Let's try running this query
+00:12:17 really fast.
+00:12:19 If we do this, it's still not working.
+00:12:21 Let's try again.
+00:12:25 I suspect it's because these types are
+00:12:27 kind of confusing. So, let's just add a
+00:12:29 more metadata here
+00:12:34 and try running this now.
+00:12:38 So, now it kind of understood. It was
+00:12:40 able to go and say I want a relative
+00:12:41 date and the date is going to be 4 days
+00:12:43 from now. But it wasn't able to
+00:12:45 understand that's using some source.
+00:12:46 >> Hi Bob, turn your sound on. So, let me
+00:12:48 pause one more time and try and think
+00:12:49 again through this problem as we're
+00:12:51 going to go think about this in real
+00:12:52 time.
+00:12:54 >> Oh, Dex, you're there. I can't hear you.
+00:12:56 >> Dude, I've been here. Turn your sound
+00:12:58 on.
+00:13:02 >> Can you hear me? Can you hear me?
+00:13:03 >> Yes, I can hear you now.
+00:13:05 >> Fantastic.
+00:13:06 >> Okay, you're back alive. Sorry, I wasn't
+00:13:08 sure when you shut up.
+00:13:09 >> Dude, you missed it. I said joke about
+00:13:13 not understanding.
+00:13:15 >> Oh. Hey,
+00:13:20 >> guys.
+00:13:21 >> Also, your your echo is now.
+00:13:24 >> Oh,
+00:13:29 >> are we good?
+00:13:31 >> Can you hear me?
+00:13:32 >> Yes, I can. I think we're good.
+00:13:34 >> Amazing. Sorry for the interruption. I
+00:13:36 completely derailed everything. Uh, my
+00:13:39 god, do I have a story for you. But, uh,
+00:13:42 I just, uh, the amount I went through to
+00:13:45 get here. Oh, man. Anyways, back to
+00:13:48 dates and times. I'm so excited. Keep
+00:13:51 going what you were doing. I'll ask
+00:13:52 questions. We'll do the thing.
+00:13:54 >> Let's do the thing. Um, I'm so glad I'm
+00:13:56 I switch screens. I was like, I suspect
+00:13:58 Dexter is going to show up anytime now.
+00:14:02 >> U, let me switch over really fast. Let
+00:14:04 me find the window.
+00:14:06 Cool. So, as you go about this problem,
+00:14:08 let's first like reason about So, Dex,
+00:14:10 I'll catch you up. I don't know where
+00:14:11 where you're caught up to.
+00:14:15 >> Uh, catch me up.
+00:14:16 >> Okay. So, the problem is we want to go
+00:14:19 ahead and answer questions like, "Let's
+00:14:20 hang out next Friday. Let's hang out two
+00:14:22 days from now. The meeting is on
+00:14:23 November 15th. The meeting is at
+00:14:25 November 15th on 6 p.m." And there's all
+00:14:27 sorts of different semantics that get
+00:14:28 tricky here.
+00:14:29 >> Or like,
+00:14:31 >> can you add another one that is like the
+00:14:33 podcast is a 10 a.m. PT just like it is
+00:14:35 every week? Oh, yeah.
+00:14:39 >> 10 a.m. PT on Tuesday.
+00:14:42 >> We'll see if Claude is uh smarter than
+00:14:44 me.
+00:14:54 Cool. So what's really interesting about
+00:14:57 this is given all these date times,
+00:15:01 what I find personally really
+00:15:03 fascinating is there's so many different
+00:15:04 data models that you can use to
+00:15:05 represent all of these. Because for
+00:15:07 example, saying something like the
+00:15:09 podcast at 10:00 a.m. PT every Tuesday
+00:15:11 is a funly fundamentally different
+00:15:13 question than saying the meeting is on
+00:15:14 November 15th because this usually
+00:15:16 implies that there's a single
+00:15:17 occurrence. This is a regular
+00:15:19 reoccurring meeting. That means the year
+00:15:21 is not very as relevant. Even the date
+00:15:23 and everything is not relevant. In fact,
+00:15:25 in order to know where the next when the
+00:15:27 next podcast is, you have to know what
+00:15:29 today is. Otherwise, you can't possibly
+00:15:31 answer the question relative to the
+00:15:34 user.
+00:15:35 Um, and whereas everything else is kind
+00:15:37 of anchored to a very very specific
+00:15:39 date. So, I think the problem that most
+00:15:41 people run into when they try using
+00:15:42 dates with LLMs is as we're just seeing
+00:15:44 here on all these test cases, there's no
+00:15:47 single way to really represent them.
+00:15:50 There they all are genuinely very very
+00:15:52 different scenarios. What's your first
+00:15:54 instinct decks before I go into like at
+00:15:56 least what I have found works for this
+00:15:58 kind of scenario?
+00:16:04 Oh, did Dex die again? Dex is
+00:16:07 disappeared. Uh, we'll bring him back in
+00:16:10 a second. I suspect he's having internet
+00:16:12 issues.
+00:16:18 But at least for me, when I first think
+00:16:19 about this, my instinct,
+00:16:27 Welcome back, Dex, you are having
+00:16:28 massive echo.
+00:16:35 Hello. Can you hear me? There you go.
+00:16:40 >> Okay, I'm muted. Did we good? Sorry.
+00:16:43 >> You're going to have to
+00:16:43 >> I had to leave and come back to switch
+00:16:45 to my AirPods.
+00:16:46 >> That's okay. I think you're gonna have
+00:16:48 some echo based on the headphones you're
+00:16:49 using, but that's totally fine.
+00:16:52 But while we're here, as I go about this
+00:16:54 and I explain the few edge cases that we
+00:16:56 have, what's your first instinct to your
+00:16:57 decks when you look at this and you're
+00:16:59 like, I want to go ahead and go make
+00:17:00 this slightly better. How would you
+00:17:03 address the wide variety of date
+00:17:05 questions that people might be asking
+00:17:06 here?
+00:17:08 >> Number one is inject today's date into
+00:17:10 the prompt. Okay. So, you want to have
+00:17:13 like a today in there.
+00:17:16 Uh, so I'll call that source.
+00:17:19 And for now, we'll just use Monday,
+00:17:21 November 10th as our source everywhere.
+00:17:27 What else? What else would you do?
+00:17:31 >> Um, can you show me the extract dates,
+00:17:33 the prompt?
+00:17:34 >> Well, we'll update the prompt together
+00:17:36 because I actually want your thoughts on
+00:17:37 it. But I mean, like in terms like a I
+00:17:39 guess here, I'll show it to you. This is
+00:17:40 what we have. I have something very very
+00:17:42 simple at least for now.
+00:17:52 >> Ah okay.
+00:17:57 >> Yes. So what is your what's your first
+00:18:00 gut instinct on how you would solve like
+00:18:02 the wide variety of dates that we have
+00:18:04 here?
+00:18:11 Uh, I don't I don't know. I mean, I
+00:18:13 would want to just run one of these and
+00:18:14 see what we get and then I would tell
+00:18:16 you what needs to change.
+00:18:17 >> How about we run all of them?
+00:18:21 >> Okay, let it rip.
+00:18:23 >> Run all of them and let's just look at
+00:18:26 it. So, after running all of them,
+00:18:28 here's what we've got. Absolute dates,
+00:18:31 uh, which was absolute time. Absolute
+00:18:34 dates was this one, I believe. Where'd
+00:18:35 it go?
+00:18:36 The meeting is on November 15th. I think
+00:18:38 that detected it correctly. It detected
+00:18:40 2025, 11:15. That worked.
+00:18:43 Absolute time did not seem to work.
+00:18:46 But that makes sense because like 10:00
+00:18:49 a.m. PT every Tuesday. You can't really
+00:18:51 extract a date from that. It's very hard
+00:18:53 to at least.
+00:18:56 Dates with time zones
+00:18:59 is this one. Monday, November 15th at 6
+00:19:03 p.m. That seems to work, but it didn't
+00:19:05 get the time because we don't model the
+00:19:06 time yet. Relative dates is this one.
+00:19:10 Let's hang out Friday, which is 4 days
+00:19:12 from Monday. P P P P P P P P P P P P P P
+00:19:13 P P P P P P P D4.
+00:19:16 And then relative date two days from now
+00:19:17 is PD2.
+00:19:21 >> Okay,
+00:19:22 >> so some of it
+00:19:24 >> some of it seems to be working, but I
+00:19:25 find that like what is not recurrence
+00:19:27 times. So, when you see that the
+00:19:28 recurrence time isn't working, what's
+00:19:30 your gut instinct?
+00:19:35 >> Uh,
+00:19:41 >> how do you prompt your way out of this
+00:19:43 hell?
+00:19:45 >> I would
+00:19:48 my really naive without thinking too
+00:19:50 much about it is I create a I create a
+00:19:52 new class that is a recurring date.
+00:20:00 Uh,
+00:20:02 >> sure. Like why not?
+00:20:05 >> Bronze string is fine. Okay. And maybe I
+00:20:07 I also want to know like when is the
+00:20:09 next one like next occurrence.
+00:20:13 >> So what's interesting about the next
+00:20:15 occurrence is technically if we have a
+00:20:16 chron string we can compute it using
+00:20:18 software.
+00:20:19 >> Okay, fair.
+00:20:21 >> Right. Like we don't actually need to go
+00:20:22 do this. We need to take the chron
+00:20:23 string and go proc it. I've actually
+00:20:24 never used a chron string. I have no
+00:20:26 idea what this means. So, we can just
+00:20:28 try this and then let's try.
+00:20:29 >> That's insane, by the way, that you've
+00:20:31 never used a cron string. I do not
+00:20:33 believe that.
+00:20:34 >> I really have not. Is this correct? I
+00:20:37 have no idea.
+00:20:39 Um, I want to ask cursive to explain
+00:20:42 this cron string to me.
+00:20:44 >> And the time zone is wrong or it's it's
+00:20:46 not time zone a crons are almost always
+00:20:49 UTC, I think.
+00:20:51 >> Um,
+00:20:53 okay. That's interesting. Well, because
+00:20:55 you run them on servers.
+00:20:57 >> Yeah. Yes, I recognize that. But I did
+00:21:00 not im immediately recognize that
+00:21:02 because um for obvious reasons. What
+00:21:04 does that cron string
+00:21:09 mean? Let's just double check this
+00:21:12 really fast. And if it's good, I'm just
+00:21:13 going to put an assert on this. Oh, 10
+00:21:16 a.m. every Tuesday. So every uh server
+00:21:18 time.
+00:21:19 >> Yeah. So the two is the day of week, the
+00:21:22 last one. So it's zero is Sunday, one is
+00:21:26 Monday.
+00:21:26 >> So let's do it this way then. Uh let's
+00:21:28 add a time zone
+00:21:31 defaulted.
+00:21:36 So let's add this in and see if this
+00:21:37 works.
+00:21:39 There we go. That looks a lot better. So
+00:21:42 I think your instinct here is perfectly
+00:21:43 spot on, which is you can always ask
+00:21:45 yourself like what is a relative time
+00:21:46 zone to every single date time that you
+00:21:48 have? And every daytime can come in and
+00:21:51 every there's like kind of like a uh
+00:21:54 there's kind of like a variety of
+00:21:55 questions you can do. But really the way
+00:21:57 to handle dates very well is what you do
+00:21:59 is for your use case you go ahead and
+00:22:01 come out with a bunch of edge cases that
+00:22:03 you really care about and that describes
+00:22:04 a behavior that your users have. And for
+00:22:07 each one of them you just go and make a
+00:22:09 data model. And you notice the first
+00:22:11 thing Dexter said is like oh this chron
+00:22:12 string is going to be wrong because it's
+00:22:13 not time zonaware. He's definitely right
+00:22:14 on that. Well, we can solve that problem
+00:22:16 by simply making it time zone aware by
+00:22:18 putting an optional time zone. I'm just
+00:22:20 saying default otherwise. And let's just
+00:22:22 see what happens if we don't put in PT.
+00:22:24 And I want to write another test case.
+00:22:28 Uh, no time zone.
+00:22:32 And let's get rid of PT and then see
+00:22:34 what this does.
+00:22:38 And what's interesting here is it time
+00:22:40 zone is null here, which I think is
+00:22:42 exactly what I want it to do because
+00:22:44 it's not that I want it to be null. I
+00:22:45 don't even want it to default to etc
+00:22:46 because that's probably wrong. Uh
+00:22:50 only if explicitly provided is probably
+00:22:53 what the real thing I want is. And the
+00:22:55 reason I [clears throat] want this is
+00:22:56 because you can easily imagine like if
+00:22:58 I'm a user, I'm not going to write 10
+00:23:00 a.m. PT when I go talk into a chatbot.
+00:23:02 I'm just going to write 10 a.m. every
+00:23:03 Tuesday.
+00:23:04 >> And I want the software is going to know
+00:23:06 my time zone. the software should know
+00:23:08 my time zone because client side I know
+00:23:10 exactly what time zone I'm in when I'm
+00:23:12 as accessing the software. So given that
+00:23:15 or like when I'm on Google calendar,
+00:23:17 Google calendar knows what time zone I'm
+00:23:18 rendering as right now. So given that it
+00:23:21 should be able to go ahead and say okay
+00:23:22 if the time zone is null use the user's
+00:23:25 time zone unless they have explicitly
+00:23:26 passed in a time zone. And I don't even
+00:23:28 think the user would be mad if you got
+00:23:30 the wrong time zone there. If your
+00:23:31 calendar shows ET, even if you're in PT,
+00:23:34 and you said 10 a.m. every Tuesday, I
+00:23:37 would expect it to do 10 a.m. ET every
+00:23:39 Tuesday, not 10 a.m. PT, even though
+00:23:42 that's the current time zone I'm in,
+00:23:43 because the UI of what I'm looking at is
+00:23:45 probably what I intend for it to go do.
+00:23:47 It's kind of like a best guess effort.
+00:23:49 But if I if I didn't recognize the fact
+00:23:51 that chronzone like I initially did not
+00:23:53 recognize that this was UTC or like
+00:23:55 non-standard time um time then I would
+00:23:58 just I wouldn't have even thought about
+00:23:59 adding the time zone strength. But now
+00:24:01 what I can is I can easily
+00:24:04 convert every single recurring date into
+00:24:08 an absolute date with just a simple data
+00:24:11 transformation of applying a today and
+00:24:12 look up the next time zone from a chron
+00:24:14 string in a simple Python program.
+00:24:18 Oops. So I can do something like main.py
+00:24:27 types. Oops.
+00:24:30 Import uh recurring date.
+00:24:34 I can say def
+00:24:37 uh next day
+00:24:41 date recurring
+00:24:45 date
+00:24:47 to daytime. time.
+00:24:50 Why is it so hard to type stuff out
+00:24:52 today?
+00:24:54 >> It's cuz you're not using code layer,
+00:24:56 dude.
+00:24:58 >> Probably to be honest. [laughter]
+00:25:08 H Let me go write this down. Oh, I have
+00:25:10 to go import this.
+00:25:17 Craw equals
+00:25:20 date dot
+00:25:23 recurrence
+00:25:28 convert
+00:25:30 cron
+00:25:32 to
+00:25:34 daytime.
+00:25:36 I don't know if this will actually work.
+00:25:37 Uh, but I can figure this out. I'm sure
+00:25:39 I can write a chatbt string to go
+00:25:40 convert this for me and see how well to
+00:25:43 go do this. And I can look up how to go
+00:25:44 do this in a really easy way. Uh, and
+00:25:46 I'll write I'll create I'll put a cursor
+00:25:48 agent on this.
+00:25:51 >> Yeah, this is not going to work.
+00:25:54 >> Yeah, probably not
+00:25:55 >> because time that's a format string. It
+00:25:58 wants it to do hours and minutes
+00:25:59 >> actually correct.
+00:26:02 Make this function actually correct.
+00:26:04 What I want to do is convert a cron time
+00:26:07 string that I'm getting from an LLM into
+00:26:10 a actual hard time stamp for the next
+00:26:13 time stamp that would occur that matches
+00:26:14 that cron string. And lastly, I also
+00:26:18 want to make sure that I'm accommodating
+00:26:19 for the fact that time zone is sometimes
+00:26:21 not provided in the recurring date
+00:26:23 string. So in that case, I just want to
+00:26:25 default to the time zone that is going
+00:26:26 to be passed in into the next day
+00:26:28 function explicitly as well. But if the
+00:26:31 recurring date has a explicit time zone,
+00:26:33 then use that one.
+00:26:36 I really like using voice uh to actually
+00:26:38 get this thing to work. So I'm sure this
+00:26:40 will work in the background and I will
+00:26:41 have a new function pretty soon.
+00:26:44 But I think the key part here is for
+00:26:46 every single test case that you have, if
+00:26:47 you're not writing each of these test
+00:26:49 and thinking through it, even over here,
+00:26:50 if I didn't think through PT versus
+00:26:52 nonPT, I have no idea if this model is
+00:26:54 actually going to do the right thing.
+00:26:55 And I think this problem is actually
+00:26:57 simple enough just like extracting dates
+00:26:59 that you can actually do it purely with
+00:27:01 like tiny models. You could probably use
+00:27:03 GT5 Nano Gemini Flash. Most of those
+00:27:06 models should just work. But what's
+00:27:09 really important to here is if you if
+00:27:11 dates are super sensitive to you because
+00:27:13 perhaps you're doing contract review or
+00:27:14 something else, every single date needs
+00:27:16 to be normalized through some process.
+00:27:18 Because if you just let the model try
+00:27:20 and do the math of what the date is,
+00:27:23 at least as of right now, it doesn't
+00:27:25 work really well. And even if it does
+00:27:26 look like it's going to work really
+00:27:27 well, there's a lot of boundary
+00:27:28 conditions which might fail. For
+00:27:30 example, leap years in like February
+00:27:32 28th, 29th that might make your off by
+00:27:36 like 2 days from now be wrong in that
+00:27:38 one year scenario. And you really,
+00:27:40 really, really don't want that to
+00:27:41 happen. If you're dealing with let's say
+00:27:45 um if you're dealing with like end of
+00:27:46 year conditions like January 3 uh
+00:27:48 December 31st that's another edge case
+00:27:50 that's just likely to fail. And while
+00:27:52 these don't really matter the problem is
+00:27:55 questions like doing things like two
+00:27:57 months from now or five like five weeks
+00:27:59 from now can make a huge difference on
+00:28:01 what you actually need. And I think the
+00:28:04 product that I've seen do this the best
+00:28:05 is actually superhuman if for those of
+00:28:08 you that haven't seen it. Um I'll show
+00:28:09 you what I mean.
+00:28:10 >> Oh it's great.
+00:28:11 >> Exactly. And I think
+00:28:12 >> you did this before LLMs.
+00:28:14 >> Exactly. And I think that's really the
+00:28:17 hardest part on this is this stuff which
+00:28:19 is like let me share my screen again.
+00:28:24 >> Oh, we're going to read all your emails.
+00:28:25 >> Uh I have a You can see my u like for
+00:28:29 example if I want to set up Oh,
+00:28:31 >> no, not that one. If I want to set up
+00:28:33 like a reminder for this uh
+00:28:37 Thank you. I can just say next
+00:28:41 remind me two hours
+00:28:45 say like
+00:28:46 >> H is the reminder. Yeah.
+00:28:47 >> So you can say all sorts of things. You
+00:28:49 can say like next week and it just kind
+00:28:51 of works. You can say two weeks and it
+00:28:55 just works. It just swaps it to Tuesday
+00:28:56 and it does very rational things like it
+00:28:58 says if I want to be reminded on Tuesday
+00:29:00 by default I want to be reply into on
+00:29:02 Tuesday at 8 a.m. So it's not even
+00:29:04 saying just two days from now. It's like
+00:29:06 two weeks from now is two weeks from now
+00:29:08 exactly and it's going to be 8 a.m. on
+00:29:10 that day. So, it's all actually doing a
+00:29:11 lot of normalization for me no matter
+00:29:13 what the user does. And what's
+00:29:15 interesting about this is this is not
+00:29:17 really
+00:29:18 uh two weekends. It doesn't do that one.
+00:29:23 Uh this weekend, if you do this weekend,
+00:29:26 just say Saturday at 8 a.m. And you can
+00:29:28 say all sorts of weird strings here, but
+00:29:31 what's really important is it does a lot
+00:29:33 of normalization for you. and this
+00:29:35 autocomplete behavior this weekend at
+00:29:39 8 p.m. It doesn't work. Saturday 8 there
+00:29:44 you go. You can do like more specific
+00:29:45 things and like as you can make strings
+00:29:47 more constraint and what they're really
+00:29:48 just doing here is they just have a
+00:29:49 massive reax parser that just works in a
+00:29:52 really easy way and it turns out for
+00:29:54 daytimes this is probably the easiest
+00:29:55 way to do this assuming you have some UI
+00:29:57 interface as you're typing out the date.
+00:30:00 But if you don't have that and you're
+00:30:02 going to go leverage an LLM for this,
+00:30:03 what you need to do is actually think
+00:30:05 about the final end experience for the
+00:30:06 user and what dates are really really uh
+00:30:10 what I would say uh meaningful in the
+00:30:12 end behavior. Have you seen a product in
+00:30:15 the AI world do this really well,
+00:30:16 Dexter? I personally have not.
+00:30:19 >> Like I haven't seen
+00:30:20 >> I like the superhuman one.
+00:30:22 >> Yeah, right. The superhuman one works
+00:30:24 beautifully for me. I've never had a
+00:30:25 problem with it.
+00:30:28 I'm trying to think. Um
+00:30:30 >> I know I know contract review software
+00:30:33 like a lot of B2B SAS that I've seen
+00:30:34 work on this. They've actually done this
+00:30:36 really well because they're reviewing
+00:30:37 contracts and like RFPs and other things
+00:30:38 all the time. And for them dates are
+00:30:41 super critical. So what they're doing is
+00:30:43 they're actually and it's very clear
+00:30:44 what their use case is. They need
+00:30:46 absolute dates. And the problem is the
+00:30:48 users mention dates in all sorts of
+00:30:50 formats but they are guaranteed that
+00:30:52 they need absolute dates from every
+00:30:54 single uh system. So like for example in
+00:30:57 the case of like the recurrent state
+00:30:59 that we're talking about what they would
+00:31:01 want is let me share my screen again.
+00:31:07 What they would really want in this
+00:31:08 recurrence date time frame is actually
+00:31:11 they'd want us to know hey tell me the
+00:31:12 podcast every Tuesday for every for this
+00:31:14 time frame and they always have a date
+00:31:16 time of like here's a range of time
+00:31:18 here's the end and start date of the
+00:31:19 engagement give me every occurrence of
+00:31:21 that and again we can imagine exactly
+00:31:24 how there we go I guess it did something
+00:31:27 here I don't actually know
+00:31:29 >> you probably need to UV add some stuff
+00:31:32 >> yeah I probably do uh and I can write
+00:31:34 some
+00:31:36 test cases for this as well. Maybe add
+00:31:43 these two
+00:31:47 uh and then what I found really
+00:31:49 interesting for them at least is what
+00:31:51 they would say is given a a start date
+00:31:53 and end date of the full engagement give
+00:31:55 every every occurrence of this and you
+00:31:56 can easily see how if you have a
+00:31:57 recurring date you can get every
+00:31:58 engagement in this given a time frame
+00:32:00 that matches that date time and that's
+00:32:03 actually fairly easy to go do. The other
+00:32:06 thing you can always do is you can
+00:32:07 always ask more follow-up questions. So,
+00:32:08 for example, in the case of the meeting
+00:32:09 is on November 15th. If you know that
+00:32:12 time is not provided,
+00:32:15 then you can just make this optional.
+00:32:18 And then if it doesn't exist, you can
+00:32:20 just ask a follow-up question in your
+00:32:21 chat window that says, "Here's a chat UI
+00:32:23 that shows you a UI component. Here's
+00:32:25 your date time, and we just don't have
+00:32:27 the time, and we need you to supply
+00:32:28 that." And you can either type that in
+00:32:29 by chat or you can go enter it in
+00:32:31 yourself using the UI component. Both of
+00:32:34 those are fine ways of modifying day
+00:32:36 times, but I actually think the most
+00:32:38 interesting way of modifying data time
+00:32:39 in a chat app is actually to integrate
+00:32:41 something like superhuman where as
+00:32:43 you're typing stuff out and it you're
+00:32:45 doing some reddex string like two weeks
+00:32:47 from now, it just it just swaps this out
+00:32:50 just like if you're in cursor and you
+00:32:52 start typing like at file and you start
+00:32:54 mentioning something like uh sorry
+00:32:58 uh main.py, it just autocompletes all
+00:33:01 the files that exist and you can just
+00:33:02 link to it. And this actually tells the
+00:33:04 UI element to go inject that in. I think
+00:33:07 day times are the the only real way to
+00:33:11 use daytimes in a really random scenario
+00:33:15 I think is that sort of approach kind of
+00:33:17 like adding file context.
+00:33:19 >> It's like parsing the user's intent into
+00:33:22 something structured, some intermediate
+00:33:24 representation that then can be
+00:33:26 deterministically evaluated. And we we
+00:33:28 talk about this for generating SQL
+00:33:32 queries, for generating SVGs, for doing
+00:33:35 all these things where the model's
+00:33:36 actually probably not going to token for
+00:33:39 token give you a really good
+00:33:41 representation. Like if you say, "Hey,
+00:33:43 give me every incurrence of this cron
+00:33:45 for the next year." It's more likely to
+00:33:47 get the cron tab, right? And so it's
+00:33:50 like there's this thing in designing
+00:33:52 like LLM between the LLM and the user in
+00:33:55 either direction is like creating some
+00:33:58 sort of intermediate thing that is easy
+00:33:59 for the LM to write and is easy for
+00:34:02 software to deterministically compile
+00:34:04 into whatever the actual result is. Like
+00:34:07 for SQL we have we talk about this all
+00:34:08 the time is like you have don't have it
+00:34:10 write the SQL statements because the
+00:34:12 logic in SQL is nonlinear. But if the LM
+00:34:15 writes actually the compiled SQL like
+00:34:18 the a parse tree of like actually how
+00:34:20 every like like token in the in the tree
+00:34:24 interacts with every other token. The LM
+00:34:26 can write it a lot better and then your
+00:34:29 program can turn that back in decompile
+00:34:31 the a into a SQL query to send to the
+00:34:34 database engine to then recompile it
+00:34:36 into an A and build a query plan on the
+00:34:38 other side. Right.
+00:34:39 >> Exactly. And like the second element of
+00:34:41 this is actually like if the user is
+00:34:42 saying that hey I want to have a podcast
+00:34:44 every Tuesday at 10 a.m.
+00:34:47 likely this cron string I save in my
+00:34:49 database is going to be in UTC time. So
+00:34:51 what's important is I have to remember
+00:34:52 that this is UTC time and the user's
+00:34:54 time zone is PT and every time I send
+00:34:57 that string to the LM I need to convert
+00:34:59 that UTC chron string to a PT time
+00:35:02 string. I in fact want any timestamp
+00:35:05 that I send to the LLM for that user to
+00:35:08 always be automatically converted to PT
+00:35:11 because then when the user says what's
+00:35:12 going
+00:35:14 >> but not by the LM so hardcoded. So like
+00:35:15 if if I enter another time it's like
+00:35:17 when was this file let's say part of
+00:35:19 this time stamp thing is I want to
+00:35:21 integrate Google Docs and part of that
+00:35:23 is I'm going to integrate the last time
+00:35:25 a file was modified by Google Docs so I
+00:35:27 can go do this well I need to do another
+00:35:29 time zone conversion because the user is
+00:35:31 always going to say what's the file I
+00:35:32 edited last night well how can the model
+00:35:35 do that correctly if the model is
+00:35:37 getting the time zone in UTC
+00:35:39 it's just it has almost incomplete
+00:35:42 information is sometimes under UTC
+00:35:44 sometimes under PT
+00:35:46 because the user is re referencing the
+00:35:48 time zone relative to PT. It's virtually
+00:35:51 impossible for the model to know what
+00:35:54 last night means because it doesn't know
+00:35:57 any better. It has complete incorrect
+00:35:59 information.
+00:36:00 >> Oh, last night is a tricky one. Yeah,
+00:36:03 because if it's less than 24 hours, then
+00:36:05 the time zones get really finicky.
+00:36:07 >> Exactly. Exactly. And it gets even worse
+00:36:10 than normal.
+00:36:12 >> Yeah. I I sent you a whiteboard. Um, I
+00:36:16 don't know if we want to use it, but
+00:36:17 this this reminds me a lot of um
+00:36:21 something that happens also in
+00:36:23 internationalization.
+00:36:25 >> Um, where like you want this really
+00:36:27 strong uh like separation between
+00:36:31 backend logic and client logic.
+00:36:34 >> And so you have like your like DB and
+00:36:37 then you have your like all your backend
+00:36:39 logic.
+00:36:41 I don't know why I made this so narrow.
+00:36:44 Uh
+00:36:46 and then it gets fetched by the front
+00:36:48 end, right? And you have your front end
+00:36:49 data layer
+00:36:52 >> and then you have your like display
+00:36:53 logic.
+00:36:56 And when you do strings in a data in a
+00:36:58 in an app that is internationalized,
+00:37:00 this JSON object that comes down to the
+00:37:02 front end is like instead of like
+00:37:07 >> as close to the client as
+00:37:09 >> close to the client as possible, you
+00:37:11 have like you know you know button and
+00:37:14 the text is like
+00:37:16 >> uh you know I don't know I don't know
+00:37:17 exactly like there's lots of different
+00:37:19 ways to do it react.
+00:37:19 >> It's like a lookup table basically. It
+00:37:21 turns into like and
+00:37:23 >> you know uh what is it like uh checkout
+00:37:28 button or
+00:37:32 dossubmit.
+00:37:34 There's all kinds of weird like
+00:37:35 syntactic stuff can do. But like under
+00:37:37 the hood you're doing something like you
+00:37:39 know lookup translation
+00:37:43 for this like key basically.
+00:37:46 And then in your source code, you have
+00:37:48 this big like giant lookup table of like
+00:37:52 what every string is in every language.
+00:37:54 You have like enus
+00:37:56 and then you have you know checkout
+00:37:59 button
+00:38:01 and then you have you know submit
+00:38:06 and in English it's uh you know finalize
+00:38:10 purchase or whatever it is right and
+00:38:12 then in somewhere else down here you
+00:38:14 have like you know uh ESP or whatever
+00:38:18 like in like Spain Spanish right and
+00:38:20 your checkout button submit is I don't
+00:38:22 know how I don't know do you know any
+00:38:23 Spanish. Should have picked a different
+00:38:25 language.
+00:38:26 >> I don't know how to say check out, but I
+00:38:27 do know poito espanol.
+00:38:34 >> Yeah. Okay, you get the idea, right? And
+00:38:36 so like the front end logic should be
+00:38:39 and so I think you can have the same
+00:38:40 thing for times, right? Which is like,
+00:38:41 you know,
+00:38:43 label,
+00:38:46 you know, user time and then it's like,
+00:38:49 you know, 2025,
+00:38:51 whatever your time stamp is. And maybe
+00:38:53 it's 2025, you know, some ISO thing, but
+00:38:57 maybe it's a Unix time stamp or
+00:38:58 something else, right?
+00:38:59 >> Exactly. I think it's also what's really
+00:39:01 interesting about this is typically if
+00:39:03 you think about how UIs are built, often
+00:39:05 dates do live in UTC and then at the
+00:39:07 very end, you just convert your datetime
+00:39:09 to like you just do a datetime
+00:39:11 conversion only on the display side.
+00:39:13 Literally, not even the data front end
+00:39:14 side. You just do like date to user
+00:39:16 lookup time in the browser
+00:39:17 >> and that's what you display.
+00:39:19 >> And if you're someone like Google
+00:39:20 calendar, go ahead. If you're someone
+00:39:22 like Google calendar then like you
+00:39:24 sometime have a setting of like here's
+00:39:25 the times that I want to show as a part
+00:39:26 of your data front end and then you
+00:39:29 convert all the dates on the client side
+00:39:30 to that but what ends up happening
+00:39:33 >> go ahead
+00:39:34 >> yeah go ahead no you go
+00:39:35 >> no okay I was going to say the only
+00:39:37 thing that's really happening here is
+00:39:38 you have a new thing now which is your
+00:39:40 LLM is part of your backend logic
+00:39:44 and in this part of your backend logic
+00:39:46 what's really interesting is you kind of
+00:39:48 need the whatever the logic you do in
+00:39:50 here needs to be the same logic as
+00:39:53 you're doing in this one
+00:39:56 because
+00:39:57 these two are basically talking in the
+00:40:00 same world. But the difference is the LM
+00:40:04 and the display logic which is what the
+00:40:05 user is interacting with and what the
+00:40:07 logic and the computation and the
+00:40:08 thoughts are happening off of are
+00:40:09 linked. And I think that's what makes
+00:40:11 this so tricky of a problem. Your code
+00:40:13 is now split in two different worlds
+00:40:16 where typically
+00:40:17 >> and they're very far away from each
+00:40:19 other. They're very far away from
+00:40:20 Exactly. And there's a lot of plumbing
+00:40:23 work you have to do to make this work
+00:40:24 and feel right. And I think that's
+00:40:26 really the bottleneck over here.
+00:40:30 >> Yeah. There's also some like interesting
+00:40:32 like math stuff happening here. I don't
+00:40:34 know if you're on the the bucketing
+00:40:36 challenges. If you go to the right a
+00:40:38 little bit, if your question is
+00:40:40 something like you know how many how
+00:40:43 many events happened in the last day and
+00:40:46 your day boundary is like over the data
+00:40:48 set.
+00:40:49 >> Exactly.
+00:40:51 >> Like it becomes very tricky or like if
+00:40:54 you want to bucket these events by day,
+00:40:55 it's like depending on who the user is,
+00:40:57 they have 20 in a day or they have 25 in
+00:41:01 a day or they have 40 in a day.
+00:41:04 So like it's not just literally showing
+00:41:07 the timestamp in the UI. There's all
+00:41:09 this like logic stuff that is dependent
+00:41:11 on time and time zones and daylight
+00:41:14 savings and all kinds of fun things.
+00:41:16 >> And I think it's really interesting
+00:41:18 because like for example like superhuman
+00:41:19 makes an obvious choice which is if I
+00:41:20 want to be reminded about an email, I
+00:41:22 probably want it to happen at 8 a.m.
+00:41:24 >> Like most people log into work, there's
+00:41:26 like a 95 percentile chance that 8 a.m.
+00:41:29 is a good enough reminder time for
+00:41:30 emails to come in. So you just have a
+00:41:32 really good default time. So what you
+00:41:34 need to do as a user is you need to
+00:41:36 think really hard about what is your
+00:41:38 actual like boundary time for like where
+00:41:41 the time stamps start making relative
+00:41:43 sense for your problem space for your
+00:41:45 domain and then you need to go
+00:41:46 discretise it. Oh, dude. I was gonna say
+00:41:50 before I got here, I was like, "We
+00:41:51 should ask Brian about this." And
+00:41:55 >> he was in the chat talking about it, and
+00:41:56 I know had him on before, so I was like,
+00:41:58 it's almost like a no-brainer to have
+00:42:00 him come and answer his last few
+00:42:01 thoughts.
+00:42:03 >> Yeah. Nice to see you guys. Happy to
+00:42:05 happy to answer whenever I can.
+00:42:06 >> Yeah.
+00:42:07 >> Well, now that Brian works at a applied
+00:42:09 AI lab, he's definitely qualified expert
+00:42:12 to share some uh share some thoughts
+00:42:14 here.
+00:42:17 I mean, I handle I handle a lot of this
+00:42:19 stuff. Um, I think you guys are on the
+00:42:21 right track, though. It's just like
+00:42:23 almost interesting to treat the AI
+00:42:25 almost as a user to the sense of like if
+00:42:27 our users operating in like central time
+00:42:29 zone will normalize everything that has
+00:42:31 to deal with dates and times to central
+00:42:33 time zone. Um, they're capable of of
+00:42:37 reasoning around time zones, but usually
+00:42:39 you just like don't want them to have
+00:42:40 to,
+00:42:42 >> you know.
+00:42:42 >> Yeah.
+00:42:44 work.
+00:42:45 >> I think I view the LM as kind of like a
+00:42:47 computation like engine of some kind and
+00:42:49 you can choose where the gas goes to and
+00:42:52 the gas going to time zone computation
+00:42:54 is a waste of gas.
+00:42:56 >> Yeah, it it's it's not a good use of uh
+00:42:58 good use of your reasoning capabilities.
+00:43:01 Um, but yeah, I think Dex is saying
+00:43:03 saying something correct where like once
+00:43:05 you have other things like memory or
+00:43:06 bucketing that's based on time, that
+00:43:09 also starts to get really challenging
+00:43:10 because then you're starting to make cut
+00:43:12 offs based on the user's time zone
+00:43:14 within a system that might not operate
+00:43:16 in the user's time zone.
+00:43:18 >> So it just gets it gets hairy pretty
+00:43:20 quickly.
+00:43:20 >> I have a question, Brian. Does that mean
+00:43:22 that to make this to make a system like
+00:43:24 memory and everything else really work?
+00:43:26 How do you deal with like in the case of
+00:43:29 like calendars, every time I switch into
+00:43:31 a different time zone, Google's like,
+00:43:32 "Hey, do you want to change time zones
+00:43:34 right now?" And I do because I obviously
+00:43:36 want to while I'm in the new city, I
+00:43:38 want to see my meetings in the time zone
+00:43:39 relative to where I'm at. Do you do the
+00:43:42 same thing in memories where you like
+00:43:43 you take memory and then you realign
+00:43:45 memories to the current time zone of the
+00:43:47 user all of a sudden and renap
+00:43:49 everything or does it kind of or for
+00:43:51 latent memories that are really long
+00:43:53 away you obviously don't have to do this
+00:43:54 but for things that happened recently
+00:43:56 let's say within the last week
+00:43:58 >> feels like you probably should do
+00:44:00 something
+00:44:03 >> there's two dimensions here so you can
+00:44:06 you you assign each memory bucket to a
+00:44:08 time stamp right Um, and you do want to
+00:44:12 shift the timestamp into the user's time
+00:44:14 zone of when that bucket was like like
+00:44:17 marked as. But, uh, and and you can also
+00:44:19 recomputee the buckets based on the time
+00:44:21 zones. For example, if you have a daily
+00:44:23 memory bucket that what counts as the
+00:44:25 day is going to change based on what
+00:44:26 time zone you're in,
+00:44:28 >> right?
+00:44:28 >> Uh, I don't do that. I I mean, you
+00:44:31 could. It just it's going to take a lot
+00:44:32 more tokens to recomputee your entire
+00:44:34 memory context, right? Uh, and I think
+00:44:37 you hit it on the head. like it's not
+00:44:38 really that important past the day like
+00:44:40 you know 24 hours ago.
+00:44:42 >> So we just
+00:44:43 >> for you I think it's
+00:44:45 >> for you I think it's like your memories
+00:44:47 are never stored at greater than day
+00:44:50 granularity. You're never storing things
+00:44:51 at the hour granularity. So you're never
+00:44:53 saying like you're doing one engagement
+00:44:55 a day or one engagement. I mean I guess
+00:44:57 if you have an email come in at 1:00
+00:44:59 a.m. like did that
+00:45:01 >> we definitely do more granular.
+00:45:04 >> Okay.
+00:45:05 >> Yeah. So we uh we go down to five
+00:45:07 minutes now. So we have five minute
+00:45:08 buckets and then hour buckets and then
+00:45:11 uh day buckets. So it it gets crazy.
+00:45:15 >> Yeah. Because I always I think the
+00:45:16 reason that time I've seen be tricky at
+00:45:17 least for like so for example the people
+00:45:19 I know that work in the legal domain
+00:45:21 >> um they have a problem like sometimes
+00:45:22 lawyers will use the word tomorrow
+00:45:25 >> and sometimes they'll be awake at like
+00:45:26 1:00 a.m. talking about tomorrow.
+00:45:28 >> Yeah.
+00:45:28 >> And when I'm at 1:00 am talking about
+00:45:30 tomorrow I usually mean after I wake up.
+00:45:32 I do not mean actually tomorrow
+00:45:36 >> or I rarely mean the day after, right?
+00:45:38 It it's semantically relevant to what it
+00:45:39 is right now because it was just today.
+00:45:41 It's still today kind of in my brain.
+00:45:43 >> Yeah. And and you'll have that same
+00:45:44 issue with with agents because like it's
+00:45:47 a semantics issue, not an infrastructure
+00:45:48 one.
+00:45:49 >> Yes.
+00:45:49 >> Um but but yeah, we hit all of those
+00:45:52 things. Um, there is an unhandled edge
+00:45:55 case that I think Dex was pointing out.
+00:45:57 It's like if you get sent an email at
+00:45:58 like 1:00 a.m. I mean, recently we had
+00:46:01 uh daily sales time, right? Like
+00:46:05 [laughter]
+00:46:06 >> another
+00:46:08 >> Yeah, another like blow up your entire
+00:46:11 infrastructure.
+00:46:13 The worst project I am, the most
+00:46:15 humbling project of my entire career was
+00:46:17 doing this like hourly bucketing into
+00:46:20 daily buckets for like fast reporting in
+00:46:22 the future and handling it for multiple
+00:46:25 users in a single account across time
+00:46:27 zones and then figuring out what to do
+00:46:30 the day before and after daylight
+00:46:31 savings.
+00:46:33 [laughter]
+00:46:35 >> That's that's pretty much our memory
+00:46:37 problem. Yeah,
+00:46:38 >> I suspect the hardest problem here and
+00:46:40 with time zones is one, time zones are
+00:46:42 just hard even without AI. But what ends
+00:46:44 up happening is when you toss an AI
+00:46:47 element into this and your team hasn't
+00:46:49 spent any time thinking about the nuance
+00:46:51 of time zone relative to your domain
+00:46:53 specifically or like date times or
+00:46:55 relative dates at all, then users use
+00:46:58 your product and say it doesn't work.
+00:47:00 But in reality, you just haven't
+00:47:02 configured it to work in it anyway. Like
+00:47:03 it sounds like all this is solvable.
+00:47:05 None of this stuff sounds untenable.
+00:47:07 People just need to sit down, define
+00:47:08 edge case, and just like understand
+00:47:10 where the user going to expect it to
+00:47:11 work and where does it break. And for
+00:47:13 example, if it does break on daylight
+00:47:15 savings times, I suspect your users will
+00:47:16 forgive you.
+00:47:18 >> But if it breaks on saying tomorrow,
+00:47:22 >> like at 400 p.m. on a random day, the
+00:47:25 user will probably be unforgiving on
+00:47:26 that nature. And
+00:47:28 >> and this is the nice part about
+00:47:29 normalizing the time zone of the agent
+00:47:31 to be the same as the user is that the
+00:47:33 agent will also experience delight
+00:47:35 savings time,
+00:47:36 >> right? And so like it'll wake up an hour
+00:47:38 later based on when the time is shifted.
+00:47:41 >> And so like it might get the planning a
+00:47:43 little bit wrong if there's like a weird
+00:47:45 issue, but like overall it's going to
+00:47:46 basically fix it the day of and it's
+00:47:48 going to be fine.
+00:47:49 >> Yeah, I guess that's true because if you
+00:47:51 tell me remind me every Tuesday and then
+00:47:52 daylight at 8 a.m. daylight savings
+00:47:54 happen, it happens an hour earlier than
+00:47:56 you expected or an hour later than you
+00:47:58 expected. It's still almost correct is
+00:48:01 the way I describe it.
+00:48:02 >> Right. Uh who's sharing screen? Viv, you
+00:48:06 want to go down to the right a little
+00:48:07 bit? I just pasted an actual example of
+00:48:09 of uh something that was happening in
+00:48:11 one of our
+00:48:12 >> uh one of our sessions.
+00:48:15 >> Um I actually I sent this to a friend
+00:48:17 because I was like, "This is super
+00:48:18 sick." Right? So this is a friend of
+00:48:19 mine who was just on a test account,
+00:48:21 right? Um, and this is an example of
+00:48:23 where actually part of our uh system
+00:48:26 didn't have the right time zones. So
+00:48:28 down here it has UTC time zones, right?
+00:48:30 Because that was like a time for
+00:48:31 database.
+00:48:32 >> I'm going to highlight
+00:48:33 >> this is just like a reasoning chain of
+00:48:35 the of the model, right?
+00:48:37 >> Okay.
+00:48:37 >> Um, so he says, oh, this the agent's
+00:48:40 like, okay, this is a UTC time stamp,
+00:48:42 but I noticed that the agent or sorry
+00:48:43 that the the user metadata is given in
+00:48:46 PST, right? So, I should now be
+00:48:49 operating in PST and converting things
+00:48:52 into PST, which means that like he
+00:48:54 thought the session was going to be was
+00:48:56 an hour ago, but it's actually in an
+00:48:58 hour,
+00:48:59 >> you know,
+00:49:00 >> and so you can see this down here where
+00:49:02 he's actually able to reason through
+00:49:03 this in real time. So, you do have some
+00:49:05 leeway when you actually use these
+00:49:07 models because like this is 4.5 sonnet
+00:49:10 or a haiku by the way.
+00:49:11 >> Yeah.
+00:49:12 >> Okay. This is like a model seizure.
+00:49:18 >> [laughter]
+00:49:18 >> and like having like a thinking too hard
+00:49:20 like freaking out.
+00:49:23 >> Well, but but in this case it actually
+00:49:25 like it actually caught an error in our
+00:49:27 systems where like I should have
+00:49:29 returned a certain time stamp as a PST
+00:49:31 time stamp and not a UTC time stamp and
+00:49:33 it was able to actually get through that
+00:49:35 and just like continue as normal and and
+00:49:37 actually fix it for us basically.
+00:49:39 >> Yeah. When I think about like an LM like
+00:49:42 I think about this like the LM prompting
+00:49:44 infrastructure and everything else like
+00:49:45 how do you build this context correctly?
+00:49:47 Like the right way to do this is
+00:49:48 actually you as a developer just pass in
+00:49:50 a datetime object in Python and somehow
+00:49:54 like at some point the mo the prompt
+00:49:56 just renders you just say I want to
+00:49:57 render every datetime in this context as
+00:49:59 PST no matter what everything is always
+00:50:02 PST and you just don't think about it
+00:50:04 and when the model spits out a daytime
+00:50:06 object back it just spits out a daytime
+00:50:08 object and you say no matter what
+00:50:10 convert this to PST
+00:50:12 >> and just always give me back PS or give
+00:50:14 me back USC UCT time assuming that it's
+00:50:17 PSC from the model at all points.
+00:50:20 >> That's kind of what you want in like a
+00:50:22 time zone. You want like an automatic
+00:50:24 converter, I think, as a developer. And
+00:50:26 if I were writing like a framework of
+00:50:28 any kind, that's kind of what I would
+00:50:29 build if I'm if I deal with dates a lot.
+00:50:31 And dates are critical to my
+00:50:32 infrastructure.
+00:50:34 I just say this class always converts in
+00:50:37 the right way, no matter what.
+00:50:40 Yeah, you pretty much want to handle it
+00:50:41 on your ser serialization layer to just
+00:50:43 always be anything keyed to this user's
+00:50:46 account gets normalized to their
+00:50:47 accounts zone and that's stored
+00:50:49 somewhere in the database.
+00:50:50 >> And
+00:50:51 >> um we also let the agent change the
+00:50:53 account's time zone itself.
+00:50:55 >> So for example like we had a student who
+00:50:58 >> usually is in Pacific time but then they
+00:51:00 went to India for a month,
+00:51:03 >> right? And so you can like they'll tell
+00:51:06 the agent this like hey you know I'm
+00:51:08 going to India this month like we got to
+00:51:09 change our schedule. Uh and the agent
+00:51:11 can then change the time zone that's on
+00:51:13 the account. Uh which means that all of
+00:51:15 the stuff now is normalized to Indian
+00:51:17 standard time right. Um it's an edge
+00:51:20 case but it's in case you have users
+00:51:21 that like move around time zones it's uh
+00:51:24 it works.
+00:51:25 >> That's actually really interesting where
+00:51:26 the model can just like recognize it on
+00:51:28 their own.
+00:51:29 >> Yeah. Do you store the like event
+00:51:32 recorded like what was the user's time
+00:51:35 zone when the event was recorded
+00:51:38 with each event?
+00:51:41 No, we basically just like shift the the
+00:51:45 memory buckets as well as like the event
+00:51:46 ledger to be logged in the current time
+00:51:50 zone. So like there there are some like
+00:51:52 weird memory bucketing edge cases where
+00:51:54 if you bucket a memory in this daily set
+00:51:57 like this daily bucket and then you
+00:51:59 shift the European time
+00:52:01 >> maybe it shouldn't be in that bucket for
+00:52:03 European time but we just don't go back
+00:52:04 and recmp compute the entire thing.
+00:52:06 >> Yeah because you're like again you're at
+00:52:08 most error condition is like off by one
+00:52:10 day
+00:52:11 >> and in
+00:52:12 >> not even but yeah
+00:52:13 >> not yeah sorry like upper bound could be
+00:52:16 at most off by one day if someone flew
+00:52:18 to exactly the opposite side of the
+00:52:19 international date line. fair
+00:52:20 >> and did that like that's like the worst
+00:52:22 case scenario but
+00:52:24 >> and and they were on the flight working
+00:52:26 on this thing like it it involves them
+00:52:28 working on the flight while [laughter]
+00:52:30 while magically then also flying and
+00:52:33 then be like hey why didn't it work but
+00:52:34 even in that scenario I can't imagine
+00:52:36 the user being upset I think that's the
+00:52:38 most important part it's like
+00:52:39 understanding when will the user
+00:52:40 actually be upset versus when can the
+00:52:42 user understand
+00:52:44 and like when can the user understand
+00:52:46 that hey this is like a forgivable sin
+00:52:50 kind of approach.
+00:52:51 >> That's really cool. Thank you for
+00:52:53 sharing the chat log. I thought this is
+00:52:54 the fact that I think Haiku does this is
+00:52:57 very indicative of kind of what we were
+00:52:58 talking about earlier. It's like this is
+00:53:00 not a hard problem.
+00:53:01 >> No.
+00:53:02 >> And if you do it right 90% of the time
+00:53:04 in your software, if you make a mistake
+00:53:05 once, the model can fix itself.
+00:53:07 >> But if the model is doing this at every
+00:53:09 single step,
+00:53:10 >> it's just going to have a harder time
+00:53:12 because you can just see the chat log
+00:53:13 where it's doing this reasoning.
+00:53:15 >> It's going to have to do that. It's it's
+00:53:17 overhead on every interaction. And if
+00:53:20 every interaction is like 5% more
+00:53:22 overhead, that's just every interaction
+00:53:24 has a likelihood of failure of 5% more.
+00:53:27 And you don't want that cuz
+00:53:28 >> And it's more expensive and it's slower.
+00:53:31 >> Sure. Yes. That too. Yes. I forgot about
+00:53:33 that part.
+00:53:34 >> Right. [laughter]
+00:53:36 >> Thankfully, Haiku is crazy fast. I mean,
+00:53:38 this reasoning chain took, I think,
+00:53:39 under a second to get back to us
+00:53:41 streaming.
+00:53:42 >> Yeah. Then I guess that that explains
+00:53:45 it.
+00:53:46 I think it just goes back to the fact of
+00:53:47 like if you do a modic amount of work to
+00:53:49 go correct this for from your at the
+00:53:51 serialization and just do it the right
+00:53:52 way
+00:53:53 >> so models don't have to think then it
+00:53:55 will these systems will just work.
+00:53:58 >> Yeah.
+00:53:58 >> But if you don't do it the right way
+00:54:00 then like your app probably won't work
+00:54:02 especially datetimes are a common part
+00:54:03 of interactions. For example, like if
+00:54:05 you're doing a data analysis job of any
+00:54:07 kind,
+00:54:09 if you're doing a data analysis job,
+00:54:10 you're basically screwed if you don't
+00:54:11 handle time zones correctly and like
+00:54:13 you're doing time series data. Like of
+00:54:14 course that thing's not working because
+00:54:16 your users are talking relative time
+00:54:18 zones and you're not processing them
+00:54:20 correctly. You got to stand. And then
+00:54:22 Elizabeth brought up a good point of
+00:54:24 like use ISO standardization. It's a
+00:54:27 really good technique, but it fails for
+00:54:31 relative time. So you have to use like
+00:54:32 some sort of relative time zone
+00:54:34 technique and for that you usually need
+00:54:35 I is that what you guys do Brian? Do you
+00:54:37 guys have custom data models that
+00:54:38 represent like relative time zones like
+00:54:40 >> like recurrence or something else? How
+00:54:42 do you deal with those kinds of systems
+00:54:43 in your in your world?
+00:54:45 >> We just store everything in ETC and then
+00:54:47 normalize it on the way out of the API.
+00:54:50 >> Got it. And then uh but how do you model
+00:54:52 recurrence or do you have recurrence?
+00:54:55 I'm not sure I followed the question
+00:54:57 >> like like uh like hey this event happens
+00:55:01 every Tuesday at XYZ time like recurring
+00:55:03 events.
+00:55:04 >> Oh
+00:55:05 >> uh yeah we don't really have like a a so
+00:55:07 we have a calendar application.
+00:55:09 >> Um but there's not like a every two
+00:55:11 weeks kind of thing. We just kind of let
+00:55:12 the model decide like okay let's make
+00:55:14 the next event the next event the next
+00:55:16 event and the recurrence also gets
+00:55:18 somewhat structured in memory as well as
+00:55:19 like a user preference.
+00:55:20 >> Um
+00:55:21 >> got it. the combination of the two tends
+00:55:23 to work. But I would love I would love
+00:55:24 to like if someone's building a very
+00:55:27 like SDK,
+00:55:29 you know, SDKable calendar app that just
+00:55:31 handles these things, we'd love to use
+00:55:32 it.
+00:55:33 >> That's funny. Yeah.
+00:55:34 >> Like built for an agent because then we
+00:55:36 have to build it ourselves.
+00:55:38 >> We have uh we tried building recurrence
+00:55:40 into our previous data model. Uh we
+00:55:42 built a Slack competitor before we were
+00:55:44 building BAML
+00:55:45 >> and we did build recurrence into the
+00:55:47 calendar app that we had integrated and
+00:55:48 I can just tell you that it is not fun
+00:55:50 to data model.
+00:55:52 >> The Google calendar API or the data it
+00:55:54 gives you for recurrence is not fun. You
+00:55:57 do not want it uh at all because
+00:56:00 recurrence is
+00:56:02 people do recurrence and then they
+00:56:03 realize that hey what people want to do
+00:56:05 is they want to both edit every element
+00:56:06 in the recurrence chain and they also
+00:56:08 sometime want to edit individual
+00:56:09 elements say this one recurrence is
+00:56:11 going to change
+00:56:12 >> and we're and there's all sorts of
+00:56:15 modification you have to it's just not
+00:56:16 fun way.
+00:56:18 >> Yeah.
+00:56:19 >> Yeah. And if you edit and move it one
+00:56:21 day forward and you say edit all future
+00:56:23 events, that actually means move all the
+00:56:25 future events one day forward so they're
+00:56:27 all still a week apart. Or it's like no,
+00:56:29 I just wanted to update the description
+00:56:30 on all the future ones but leave them on
+00:56:32 the same date.
+00:56:33 >> Yeah, exactly. So it's really tricky how
+00:56:35 you have to go do that.
+00:56:37 >> I have not uh been confident enough to
+00:56:39 give an AI the uh the full capabilities
+00:56:42 of doing that and trusting it to do it
+00:56:44 accurately. And honestly, that's
+00:56:46 probably the best thing to do where it's
+00:56:47 like, hey, instead of letting your user
+00:56:48 shoot themselves in the foot with a
+00:56:50 broken feature, just don't like if you
+00:56:52 don't have confidence that you can go
+00:56:53 ship it, just don't do it.
+00:56:54 >> And like
+00:56:55 >> you build some UI to make your users
+00:56:57 interact with us. Like, hey, build a
+00:56:59 calendar app UI only interaction for
+00:57:01 recurrence.
+00:57:02 >> Agent just can't do this. Sorry.
+00:57:04 >> Yeah.
+00:57:06 >> So, we'll see.
+00:57:07 >> But yeah, sorry to crash the session.
+00:57:09 Figured it'd be interesting to share,
+00:57:10 but um I saw you on Twitter. I was like,
+00:57:12 I should talk about this. Uh this is
+00:57:14 hilarious. I think the chat thread is a
+00:57:17 perfect articulation of what we were
+00:57:19 talking about today happening in real
+00:57:21 time in a real production app. Uh so I
+00:57:23 think it's good that it uh echoes the
+00:57:26 same sentiment.
+00:57:27 >> Cool. Best luck in the rest of the rest
+00:57:30 of the workshop.
+00:57:31 >> Oh, I think we're gonna pretty soon we
+00:57:33 got a hard stop today. [laughter]
+00:57:35 >> Okay.
+00:57:35 >> Um Dexter, anything else you want to
+00:57:37 share for anyone else that's interested?
+00:57:39 We'll go post some of the learnings
+00:57:40 here. We'll include Brian's chat log.
+00:57:42 So, I think it'd be fun for people to go
+00:57:43 read. Uh, but this is AI that works.
+00:57:47 Today we talked about dates, times,
+00:57:48 LLMs. I think next week we're going to
+00:57:50 do another fun episode that Dexter might
+00:57:52 have in mind. So, we'll see how that
+00:57:54 goes.
+00:57:54 >> It's a It's a surprise. It's gonna be
+00:57:56 fun.
+00:57:57 >> Cool. All right. Good seeing everyone.
+00:57:59 >> Thanks, everybody.
+00:58:00 >> Bye, everyone.

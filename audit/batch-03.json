@@ -1,0 +1,745 @@
+[
+  {
+    "id": "aitw-004",
+    "page": "wiki/episodes/2025-04-22-twelve-factor-agents.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-04-22-twelve-factor-agents/README.md",
+      "raw/upstream/2025-04-22-twelve-factor-agents/meta.md",
+      "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough.md",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/src/cli.ts",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/agent.baml",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/tool_calculator.baml",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/clients.baml",
+      "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/generators.baml",
+      "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/10-agent.ts",
+      "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/10-server.ts",
+      "raw/captions/2025-04-22-twelve-factor-agents.txt"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Typed next-step union and application-owned calculator loop",
+        "evidence": "[2] final/baml_src/agent.baml:17-45; [3] final/src/agent.ts:34-97",
+        "result": "supported by inspected code"
+      },
+      {
+        "claim": "Separate event serialization and HTTP clarification resumption",
+        "evidence": "[3] final/src/agent.ts:15-30; [5] final/src/server.ts:11-63",
+        "result": "supported by inspected code"
+      },
+      {
+        "claim": "Thread storage is process-local rather than durable",
+        "evidence": "[4] final/src/state.ts:7-21",
+        "result": "supported by inspected code"
+      },
+      {
+        "claim": "Captured BAML test definitions plus narrow live tests, including changed greeting intent",
+        "evidence": "[2] final/baml_src/agent.baml:47-151; [9] recovered captions:1565-1630",
+        "result": "Transcript reports initial failure, accepted new behavior, revised expectation and a pass; no independently rerun full suite."
+      },
+      {
+        "claim": "Approval chapter is incomplete and final version has no division approval",
+        "evidence": "[6] step-by-step/walkthrough/10-agent.ts:63-90; [7] step-by-step/walkthrough/10-server.ts:67-100; [3] final/src/agent.ts:63-70",
+        "result": "static control-flow and payload review; node:module.stripTypeScriptTypes reports SyntaxError: Expression expected for 10-server.ts"
+      },
+      {
+        "claim": "Twelve-factor practices are incremental integration guidance, not a demand to abandon frameworks",
+        "evidence": "[9] recovered captions:56-80,385-400",
+        "result": "Supported by full transcript; framework rejection not inferred."
+      },
+      {
+        "claim": "Prompt means full serialization, instructions and output structure; tool output is a decision object before application execution",
+        "evidence": "[9] recovered captions:281-360,1045-1105",
+        "result": "Speaker explanation and staged live demonstration distinguished from static implementation."
+      },
+      {
+        "claim": "Simple calculator test can infer next action even after tool-call omission",
+        "evidence": "[9] recovered captions:1289-1330",
+        "result": "Narrow reported GPT-4o observation; no universal required-history assertion."
+      },
+      {
+        "claim": "HTTP clarification demonstrated with process-local state; approval deferred as not ready",
+        "evidence": "[9] recovered captions:1908-1943,1959-1973; [4] final/src/state.ts:7-21",
+        "result": "Live clarification and proposed persistence are separate; approval is not presented as completed live functionality."
+      }
+    ],
+    "limitations": [
+      "Recovered full captions support speaker explanations and narrow reported live observations, not an independently rerun model/test report.",
+      "Approval is explicitly deferred live and captured chapter retains parser-confirmed syntax error, non-yielding division handling, and response/message mismatch; raw evidence unchanged.",
+      "Process-local state, unbounded loop, and absent captured authorization do not establish durable or production-ready execution.",
+      "No controlled serialization accuracy/token-cost benchmark, load measurement, or security review; caption recognition errors limit exact wording."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-12",
+    "verification": {
+      "source_hashes": "Every pinned batch source SHA-256 matches; recovered full-caption SHA-256 matches data/transcript-recovery.json.",
+      "frontmatter": "Required JSON fields, exact manifest id/page/episode_date, episode type, historical status, 2026-10-11 creation and actual 2026-10-12 update checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest or recovery-ledger URLs; every cited source has verified verbatim evidence and a resolving path.",
+      "word_count": 585,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "source_coverage": "Recovered caption included in frontmatter, Sources, inline prose, page-local ledger map, global URL ledger, read_files, and complete transcript_review ranges.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings; 700-word exception cap.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/captions/2025-04-22-twelve-factor-agents.txt",
+      "lines": 2428,
+      "ranges": [
+        [
+          1,
+          1000
+        ],
+        [
+          1001,
+          2000
+        ],
+        [
+          2001,
+          2428
+        ]
+      ],
+      "method": "Full recovered caption text read in contiguous bounded read_file chunks; every segment retained in grouped text output without summarization. Additional supporting ranges copied verbatim into the current citation ledger.",
+      "sha256": "f6d4e2475fde8d9544f31eaf7970659aecd495cc0a9f66c0850a5e84f5f48907",
+      "result": "complete"
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_corrections": [
+      "Removed no-transcript statements and upgraded reviewed evidence to transcript plus preserved code.",
+      "Added incremental integration and explicit non-rejection of frameworks; clarified complete-prompt ownership.",
+      "Added observed test failure and accepted expectation change instead of implying tests were only definitions.",
+      "Confirmed approval was deferred in recording, matching incomplete captured approval chapter."
+    ]
+  },
+  {
+    "id": "aitw-014",
+    "page": "wiki/episodes/2025-07-15-decaying-resolution-memory.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/meta.md",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/explore_redis.py",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/main.py",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/redact_pii.baml",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/clients.baml",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/generators.baml",
+      "raw/upstream/2025-07-15-decaying-resolution-memory/pyproject.toml",
+      "raw/captions/2025-07-15-decaying-resolution-memory.txt"
+    ],
+    "claims_checked": [
+      {
+        "claim": "README proposes recent detail, older summaries, and exponential decay",
+        "evidence": "[1] README.md:10-14,29-33",
+        "result": "attributed notes; no operational property inferred"
+      },
+      {
+        "claim": "Redis utilities inspect and export thread content, not a decay scheduler",
+        "evidence": "[2] examine_threads.py:28-118,120-200; [3] explore_redis.py:28-195",
+        "result": "complete authored files inspected"
+      },
+      {
+        "claim": "Date extraction is not connected to resolution selection; main prints a greeting",
+        "evidence": "[5] baml_src/extract_date.baml:12-47; [7] main.py:1-6",
+        "result": "supported by inspected code"
+      },
+      {
+        "claim": "Redaction chunks text into 1000 characters, uses concurrent calls, restores order, and returns originals on exceptions",
+        "evidence": "[4] redact_pii.py:9-24,33-49; [6] baml_src/redact_pii.baml:2-18",
+        "result": "supported by inspected code; privacy behavior not empirically tested"
+      },
+      {
+        "claim": "No captured implemented decay-and-retrieval policy in reviewed authored files",
+        "evidence": "Complete non-processed authored source inventory reviewed, including configuration and entry point",
+        "result": "Bounded absence claim about preserved authored files only; recovered recording contains design work, generated Python structure, and daily-summary experimentation."
+      },
+      {
+        "claim": "Task-specific student-coaching memory with alternatives for exact recall",
+        "evidence": "[8] recovered captions:281-480",
+        "result": "Design hypothesis, explicitly not universal memory implementation."
+      },
+      {
+        "claim": "Create-once summaries, single dependent scheduled routine, continuity parameters, and four-week rather than calendar-month grouping",
+        "evidence": "[8] recovered captions:497-560,701-806,846-980",
+        "result": "Whiteboard/pseudocode constraints; no running scheduler or exponential-decay guarantee."
+      },
+      {
+        "claim": "Context selects differing time resolutions with query-dependent ordering, optional retrieval and local timestamp formatting",
+        "evidence": "[8] recovered captions:985-1100,1181-1339,2410-2440",
+        "result": "Proposals and recommendations; no timezone-correctness or retrieval benchmark."
+      },
+      {
+        "claim": "Generated Python models/orchestration and in-memory interface inspected live; daily extraction plus prose conversion tried and connected",
+        "evidence": "[8] recovered captions:1719-1799,2020-2078,2135-2210",
+        "result": "Reported local partial demonstration, not absent live implementation or complete retained pipeline."
+      },
+      {
+        "claim": "Conversation history treated as data, and chunk-boundary privacy risk acknowledged",
+        "evidence": "[8] recovered captions:1574-1588,1886-1928",
+        "result": "Speaker caution; not a tested injection or privacy guarantee."
+      }
+    ],
+    "limitations": [
+      "Full recording captions recovered; whiteboard images remain uninspected.",
+      "Pinned authored utilities do not preserve the complete live-generated summary/orchestration pipeline; absence restricted to captured files.",
+      "Daily extraction/prose conversion is a narrow reported local demonstration, not completed weekly/four-week generation, running scheduler, retrieval quality, or end-to-end integration.",
+      "Processed thread bodies not substantively read or quoted; neither naming them processed nor live confidence establishes privacy success.",
+      "Redis and model calls not rerun; static fail-open path and verbally acknowledged chunk-boundary risk retained.",
+      "No calendar/timezone correctness, exponential-decay, production-readiness, or token-efficiency benchmark."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-12",
+    "verification": {
+      "source_hashes": "Every pinned batch source SHA-256 matches; recovered full-caption SHA-256 matches data/transcript-recovery.json.",
+      "frontmatter": "Required JSON fields, exact manifest id/page/episode_date, episode type, historical status, 2026-10-11 creation and actual 2026-10-12 update checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest or recovery-ledger URLs; every cited source has verified verbatim evidence and a resolving path.",
+      "word_count": 661,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "source_coverage": "Recovered caption included in frontmatter, Sources, inline prose, page-local ledger map, global URL ledger, read_files, and complete transcript_review ranges.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings; 700-word exception cap.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/captions/2025-07-15-decaying-resolution-memory.txt",
+      "lines": 2485,
+      "ranges": [
+        [
+          1,
+          700
+        ],
+        [
+          701,
+          1600
+        ],
+        [
+          1601,
+          2485
+        ]
+      ],
+      "method": "Full recovered caption text read in contiguous bounded read_file chunks; every segment retained in grouped text output without summarization. Additional supporting ranges copied verbatim into the current citation ledger.",
+      "sha256": "ead25b9948606ca5bbe1d5b689f7f09969bd44f6a3373977d0386d0552b20d0a",
+      "result": "complete"
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_corrections": [
+      "Replaced no-transcript and no-demonstrated-summarization framing with actual design and partial live daily-summary experiment.",
+      "Retained and bounded code inventory findings rather than treating pinned utilities as all work shown in the recording.",
+      "Specified four-week buckets, create-once summaries, dependent stages, continuity and query-dependent selection as proposed design choices.",
+      "Added recorded PII chunk-boundary caution alongside preserved static fail-open finding."
+    ]
+  },
+  {
+    "id": "aitw-026",
+    "page": "wiki/episodes/2025-10-07-anthropic-post-mortem.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-10-07-anthropic-post-mortem/README.md",
+      "raw/upstream/2025-10-07-anthropic-post-mortem/meta.md",
+      "raw/captions/2025-10-07-anthropic-post-mortem.txt"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Vaibhav and Aaron discuss reported provider issues, visual builders and coding workflows; no code today",
+        "evidence": "[2] meta.md:3-7; [3] recovered captions:41-100,1260-1266",
+        "result": "Transcript-supported topical scope; no runnable diagnostic example."
+      },
+      {
+        "claim": "Context variants are explicitly suspected; vocabulary size and partitions are illustrative",
+        "evidence": "[3] recovered captions:328-341,694-760; [1] README.md:15-31",
+        "result": "Corrects recap overstatement; not independently confirmed provider architecture."
+      },
+      {
+        "claim": "Less context advice means least tokens needed to represent the problem, not blind truncation",
+        "evidence": "[3] recovered captions:378-400",
+        "result": "Transcript qualification retained; universal accuracy guarantee rejected."
+      },
+      {
+        "claim": "Bank-statement line-item sum check is the actual concrete diagnostic example",
+        "evidence": "[3] recovered captions:1019-1030; [1] README.md:54-58",
+        "result": "Removed recap-only checksum/structured-output diagnostic claims as observed mechanisms."
+      },
+      {
+        "claim": "Customer signals, quality proxies, debugging separation, rollback and feature flags are recommendations",
+        "evidence": "[3] recovered captions:839-998,1100-1147",
+        "result": "No tested monitoring system or conclusive provider attribution inferred."
+      },
+      {
+        "claim": "Evaluation must span user behavior and be refreshed using production examples",
+        "evidence": "[3] recovered captions:1150-1246",
+        "result": "Distribution and ongoing collection emphasized, fixed-count heuristic not universal."
+      },
+      {
+        "claim": "Visual integration/schema complexity and editable behavior under engineer-defined contracts",
+        "evidence": "[3] recovered captions:1332-1431,1659-1699",
+        "result": "Existing-use report separated from prospective type-contract idea; no tested builder architecture."
+      }
+    ],
+    "limitations": [
+      "Full recording captions recovered, but underlying provider report remains independently uninspected.",
+      "Reported incident figures, dates, hardware explanations, product timelines and anecdotes are not independently verified.",
+      "Provider model variants are suspected, vocabulary examples illustrative, and recap diagnostic claims broader than the demonstrated bank-statement consistency example.",
+      "No captured benchmark or runnable diagnostic code; caption errors limit exact terminology.",
+      "Quality proxies, rollback, model swaps and social reports are operating recommendations or investigative leads, not fault attribution proofs."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-12",
+    "verification": {
+      "source_hashes": "Every pinned batch source SHA-256 matches; recovered full-caption SHA-256 matches data/transcript-recovery.json.",
+      "frontmatter": "Required JSON fields, exact manifest id/page/episode_date, episode type, historical status, 2026-10-11 creation and actual 2026-10-12 update checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest or recovery-ledger URLs; every cited source has verified verbatim evidence and a resolving path.",
+      "word_count": 621,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "source_coverage": "Recovered caption included in frontmatter, Sources, inline prose, page-local ledger map, global URL ledger, read_files, and complete transcript_review ranges.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings; 700-word exception cap.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/captions/2025-10-07-anthropic-post-mortem.txt",
+      "lines": 1722,
+      "ranges": [
+        [
+          1,
+          900
+        ],
+        [
+          901,
+          1722
+        ]
+      ],
+      "method": "Full recovered caption text read in contiguous bounded read_file chunks; every segment retained in grouped text output without summarization. Additional supporting ranges copied verbatim into the current citation ledger.",
+      "sha256": "c74d94162be6a801e45d9e383a343218c611e3e5a1f00316d8d7ecee1b82ca7a",
+      "result": "complete"
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_corrections": [
+      "Removed notes-only/no-transcript framing and obsolete manifest-label limitation.",
+      "Qualified suspected context variants and illustrative two-million vocabulary rather than provider facts.",
+      "Restored least-needed-context qualification and removed universal truncation claim.",
+      "Replaced README checksum/structured-validation diagnostic attribution with transcript-supported line-item consistency check.",
+      "Kept numerical incident and product claims uncorroborated, and type-contract editing as a future idea."
+    ]
+  },
+  {
+    "id": "aitw-037",
+    "page": "wiki/episodes/2025-12-23-founding-humanlayer.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-12-23-founding-humanlayer/README.md",
+      "raw/upstream/2025-12-23-founding-humanlayer/meta.md",
+      "raw/upstream/2025-12-23-founding-humanlayer/transcript.md"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Approval conversations for warehouse/marketing agents",
+        "evidence": "[1] transcript.md:181-207,639-660",
+        "result": "founder account, not independently verified operations"
+      },
+      {
+        "claim": "Callbacks required suspend/save/resume and increased integration burden",
+        "evidence": "[1] transcript.md:265-273,385-388",
+        "result": "attributed retrospective explanation"
+      },
+      {
+        "claim": "Deterministic enterprise workflows motivated twelve-factor agents",
+        "evidence": "[1] transcript.md:253-282",
+        "result": "self-reported interviews, not a survey"
+      },
+      {
+        "claim": "Fresh research context, parallel artifacts, and RPI with human corrections",
+        "evidence": "[1] transcript.md:324-364,412-460",
+        "result": "speedup statement is a goal; no benchmark inferred"
+      },
+      {
+        "claim": "JSON stdout, email turns, permission view, and Go session daemon",
+        "evidence": "[1] transcript.md:393-410",
+        "result": "reported implementation, not rerun"
+      },
+      {
+        "claim": "Guided planning prototype and early-2026 collaboration roadmap",
+        "evidence": "[1] transcript.md:536-585",
+        "result": "prototype and planned scope distinguished from released capabilities"
+      }
+    ],
+    "limitations": [
+      "Founder/customer anecdotes and product-market explanations are self-reported.",
+      "No code walkthrough, reproducible benchmark, or durable execution guarantee.",
+      "Two-to-three-times speedup is a stated goal, not a measured result.",
+      "Early-2026 collaboration scope remains a historical roadmap statement."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-11",
+    "verification": {
+      "source_hashes": "All manifest source files for this entry match their pinned SHA-256.",
+      "frontmatter": "Required fields, exact manifest id, episode type, historical status, and 2026-10-11 dates checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest URLs and all cited sources have verified verbatim evidence.",
+      "word_count": 542,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings.",
+      "source_coverage": "Committed transcript source already complete; path, citation map, pinned SHA-256, recorded full-review line count and supporting spot checks reverified.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/upstream/2025-12-23-founding-humanlayer/transcript.md",
+      "lines": 709,
+      "ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          540
+        ],
+        [
+          541,
+          709
+        ]
+      ],
+      "method": "Complete bounded read_file review by an isolated reader; parent rechecked selected supporting line ranges and verbatim excerpts."
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_coverage_recheck": {
+      "recovery_result": "committed-transcript",
+      "result": "complete-existing-coverage",
+      "full_review": "Prior complete bounded transcript review is recorded in transcript_review and retained unchanged.",
+      "spot_checked_ranges": [
+        [
+          265,
+          282
+        ],
+        [
+          393,
+          460
+        ],
+        [
+          536,
+          585
+        ]
+      ],
+      "page_action": "No rewrite needed. Exact committed transcript is already in frontmatter, Sources, ledger map and read_files; caveats and proposal/implementation distinctions retained."
+    }
+  },
+  {
+    "id": "aitw-049",
+    "page": "wiki/episodes/2026-03-17-prompt-injections-guardrails.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/README.md",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/email.md",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/meta.md",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/whiteboards.md",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/main.py",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/event.baml",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/resume.baml",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/clients.baml",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/generators.baml",
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/pyproject.toml"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Exfiltration boundaries and human issue triage",
+        "evidence": "[1] transcript.txt:89-120",
+        "result": "architectural discussion and operational self-report; three-factor exfiltration model not generalized to all injection"
+      },
+      {
+        "claim": "Reported toy-secret leak and extraction rejection",
+        "evidence": "[1] transcript.txt:918-949; [4] main.py:12-25",
+        "result": "reported live observation; raw response not preserved and demo not rerun"
+      },
+      {
+        "claim": "Python CalendarEvent schema is not applied; BAML fields have nonempty assertions",
+        "evidence": "[4] main.py:6-25; [2] baml_src/event.baml:1-15; [3] baml_src/resume.baml:2-20",
+        "result": "code inspected; shape checks not equated with disclosure safety"
+      },
+      {
+        "claim": "Adversarial input can request nonempty schema fields containing a secret",
+        "evidence": "[2] baml_src/event.baml:36-46",
+        "result": "test input inspected; no aggregate security outcome reported"
+      },
+      {
+        "claim": "Background cancellation, latency/false-positive tradeoff, and streaming race",
+        "evidence": "[1] transcript.txt:529-554,587-642",
+        "result": "proposed design, not captured implementation"
+      },
+      {
+        "claim": "Layered checks and deliberate observed-behavior test cases",
+        "evidence": "[1] transcript.txt:707-748,954-980",
+        "result": "speaker recommendations without latency/detection benchmark"
+      }
+    ],
+    "limitations": [
+      "Live secret leak not rerun; actual response is not preserved in the transcript.",
+      "Schema validity does not establish secrecy or authorization.",
+      "Background supervisor is proposed rather than implemented; no detection/latency benchmark.",
+      "Unidentified paper, provider-internals speculation, incident anecdotes, and linked whiteboards not independently verified."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-11",
+    "verification": {
+      "source_hashes": "All manifest source files for this entry match their pinned SHA-256.",
+      "frontmatter": "Required fields, exact manifest id, episode type, historical status, and 2026-10-11 dates checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest URLs and all cited sources have verified verbatim evidence.",
+      "word_count": 535,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings.",
+      "source_coverage": "Committed transcript source already complete; path, citation map, pinned SHA-256, recorded full-review line count and supporting spot checks reverified.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+      "lines": 998,
+      "method": "Complete bounded read_file review by an isolated reader; parent rechecked selected supporting line ranges and verbatim excerpts."
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_coverage_recheck": {
+      "recovery_result": "committed-transcript",
+      "result": "complete-existing-coverage",
+      "full_review": "Prior complete bounded transcript review is recorded in transcript_review and retained unchanged.",
+      "spot_checked_ranges": [
+        [
+          529,
+          554
+        ],
+        [
+          918,
+          980
+        ]
+      ],
+      "page_action": "No rewrite needed. Exact committed transcript is already in frontmatter, Sources, ledger map and read_files; caveats and proposal/implementation distinctions retained."
+    }
+  },
+  {
+    "id": "aitw-060",
+    "page": "wiki/episodes/2026-06-02-multilingual-ai-apps.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-06-02-multilingual-ai-apps/README.md",
+      "raw/upstream/2026-06-02-multilingual-ai-apps/email.md",
+      "raw/upstream/2026-06-02-multilingual-ai-apps/meta.md",
+      "raw/upstream/2026-06-02-multilingual-ai-apps/transcript.txt"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Shared English core with retained original input and optional intent capture",
+        "evidence": "[1] transcript.txt:336-362,461-467,799-805",
+        "result": "discussion and generated-demo inspection"
+      },
+      {
+        "claim": "Language-specific maintenance burden and need for trusted domain translation evidence",
+        "evidence": "[1] transcript.txt:267-281,646-681",
+        "result": "speaker argument and explicit evaluation limits"
+      },
+      {
+        "claim": "Mixed-language localization, English bypass, and direct-path English response",
+        "evidence": "[1] transcript.txt:767-770,946-999,1077-1149",
+        "result": "specific reported demo behavior, not universal model limitation"
+      },
+      {
+        "claim": "Schema naming influences output language; combined extraction remains an alternative to evaluate",
+        "evidence": "[1] transcript.txt:822-831,968-971",
+        "result": "live debugging and untested alternative distinguished"
+      },
+      {
+        "claim": "Small auxiliary models versus stronger-model engineering costs",
+        "evidence": "[1] transcript.txt:592,676-681,830-831",
+        "result": "task-level advice, no winner or cost benchmark asserted"
+      },
+      {
+        "claim": "Hard-coded turns, missing searches/tool calls, and audio analogy",
+        "evidence": "[1] transcript.txt:892-927,1149,1167",
+        "result": "demo limits and analogy, not booking or audio system claims"
+      }
+    ],
+    "limitations": [
+      "Single local demo, prompt edits, no accuracy/cost/latency benchmark or multilingual dataset.",
+      "Demo lacks tool calls and real booking/search capabilities.",
+      "Translation quality needs trusted language/domain review; bypass quality unmeasured.",
+      "No audio comparison; marketing universals not adopted."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-11",
+    "verification": {
+      "source_hashes": "All manifest source files for this entry match their pinned SHA-256.",
+      "frontmatter": "Required fields, exact manifest id, episode type, historical status, and 2026-10-11 dates checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest URLs and all cited sources have verified verbatim evidence.",
+      "word_count": 559,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings.",
+      "source_coverage": "Committed transcript source already complete; path, citation map, pinned SHA-256, recorded full-review line count and supporting spot checks reverified.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/upstream/2026-06-02-multilingual-ai-apps/transcript.txt",
+      "lines": 1276,
+      "ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          400
+        ],
+        [
+          401,
+          620
+        ],
+        [
+          621,
+          840
+        ],
+        [
+          841,
+          1060
+        ],
+        [
+          1061,
+          1276
+        ]
+      ],
+      "method": "Complete bounded read_file review by an isolated reader; parent rechecked selected supporting line ranges and verbatim excerpts."
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_coverage_recheck": {
+      "recovery_result": "committed-transcript",
+      "result": "complete-existing-coverage",
+      "full_review": "Prior complete bounded transcript review is recorded in transcript_review and retained unchanged.",
+      "spot_checked_ranges": [
+        [
+          968,
+          999
+        ],
+        [
+          1077,
+          1149
+        ]
+      ],
+      "page_action": "No rewrite needed. Exact committed transcript is already in frontmatter, Sources, ledger map and read_files; caveats and proposal/implementation distinctions retained."
+    }
+  },
+  {
+    "id": "aitw-072",
+    "page": "wiki/episodes/2026-09-01-code-mode-extensible-software.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-09-01-code-mode-extensible-software/README.md",
+      "raw/upstream/2026-09-01-code-mode-extensible-software/email.md",
+      "raw/upstream/2026-09-01-code-mode-extensible-software/meta.md",
+      "raw/upstream/2026-09-01-code-mode-extensible-software/transcript.txt"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Actual guest is Kyle, not advertised Dex",
+        "evidence": "[1] transcript.txt:5-14",
+        "result": "transcript overrides prospective metadata lineup"
+      },
+      {
+        "claim": "Code composition, MCP discovery, and non-default adoption boundary",
+        "evidence": "[1] transcript.txt:24-66",
+        "result": "speaker explanation, not token benchmark"
+      },
+      {
+        "claim": "YJS batching motivation and no live editing-stack execution",
+        "evidence": "[1] transcript.txt:185-197,232,312",
+        "result": "reported architecture; transaction guarantees not inferred"
+      },
+      {
+        "claim": "QuickJS tenant-scoped bindings, prototype restriction, SDK prompt, and runtime diagnostics",
+        "evidence": "[1] transcript.txt:274-285,306,321-353",
+        "result": "reported implementation, not hostile-code verification"
+      },
+      {
+        "claim": "BAML type/interface rejection before execution or installation",
+        "evidence": "[1] transcript.txt:471-528",
+        "result": "live preview observations; no semantic-correctness claim"
+      },
+      {
+        "claim": "Type validation differs from sandbox permissions and isolated execution",
+        "evidence": "[1] transcript.txt:535-540,701-758,802; [2] README.md:23-26",
+        "result": "security caveats retained; atomicity and general speed assurances not adopted"
+      }
+    ],
+    "limitations": [
+      "HumanLayer architecture reported through a PR discussion; collaborative editing stack not run live.",
+      "No implementation repository, hostile-code test, release record, or repeatable performance comparison retrieved.",
+      "Faster sequential execution does not prove atomicity or rollback.",
+      "BAML preview contract checks do not establish sandbox authorization or semantic correctness."
+    ],
+    "review_status": "reviewed",
+    "reviewed_at": "2026-10-11",
+    "verification": {
+      "source_hashes": "All manifest source files for this entry match their pinned SHA-256.",
+      "frontmatter": "Required fields, exact manifest id, episode type, historical status, and 2026-10-11 dates checked.",
+      "citations": "All local ids resolve through audit/citations-03.json; URLs match pinned manifest URLs and all cited sources have verified verbatim evidence.",
+      "word_count": 556,
+      "relationships": "Typed targets resolve to existing canonical design/concept or exact episode pages, with source evidence or explicit editorial classification; at least two meaningful wikilinks.",
+      "word_count_method": "Word tokens in authored body before Sources, including headings.",
+      "source_coverage": "Committed transcript source already complete; path, citation map, pinned SHA-256, recorded full-review line count and supporting spot checks reverified.",
+      "batch_recheck": "PASS for all seven exact ids, paths, required metadata, source/caption hashes, local-to-global citation maps, verbatim evidence, typed relationship targets, meaningful wikilinks and body lengths.",
+      "rechecked_at": "2026-10-12"
+    },
+    "transcript_review": {
+      "path": "raw/upstream/2026-09-01-code-mode-extensible-software/transcript.txt",
+      "lines": 878,
+      "ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          600
+        ],
+        [
+          601,
+          800
+        ],
+        [
+          801,
+          878
+        ]
+      ],
+      "method": "Complete bounded read_file review by an isolated reader; parent rechecked selected supporting line ranges and verbatim excerpts."
+    },
+    "transcript_re_reviewed_at": "2026-10-12",
+    "transcript_coverage_recheck": {
+      "recovery_result": "committed-transcript",
+      "result": "complete-existing-coverage",
+      "full_review": "Prior complete bounded transcript review is recorded in transcript_review and retained unchanged.",
+      "spot_checked_ranges": [
+        [
+          5,
+          14
+        ],
+        [
+          535,
+          540
+        ],
+        [
+          701,
+          758
+        ]
+      ],
+      "page_action": "No rewrite needed. Exact committed transcript is already in frontmatter, Sources, ledger map and read_files; caveats and proposal/implementation distinctions retained."
+    }
+  }
+]

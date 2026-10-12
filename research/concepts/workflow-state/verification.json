@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python3",
+    "/Users/morgan/Developer/ai-that-might-work/research/concepts/workflow-state/validate.py"
+  ],
+  "exit_code": 0,
+  "result": {
+    "id": "workflow-state",
+    "passed": true,
+    "body_word_counts": {
+      "whitespace": 532,
+      "regex": 597
+    },
+    "source_count": 12,
+    "published_episodes": [
+      "aitw-004",
+      "aitw-019",
+      "aitw-030"
+    ],
+    "claim_checks": 29,
+    "wikilinks": [
+      "aitw-004",
+      "aitw-019",
+      "aitw-030",
+      "durable-agents",
+      "human-approval",
+      "memory-systems",
+      "verification-gates"
+    ],
+    "citations": "info: stats: 36 prose sentence(s), 35 with declared provenance (97%) \u2014 35 cited, 0 marked [unverified] (a sentence may be both); 12 distinct source(s) cited, 12 in ledger (12 with evidence quotes)\ncitations OK"
+  }
+}

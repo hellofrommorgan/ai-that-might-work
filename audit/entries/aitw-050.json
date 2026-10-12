@@ -1,0 +1,84 @@
+{
+  "id": "aitw-050",
+  "page": "wiki/episodes/2026-03-24-mcp-is-dead.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "raw/upstream/2026-03-24-mcp-is-dead/README.md",
+    "raw/upstream/2026-03-24-mcp-is-dead/meta.md",
+    "raw/upstream/2026-03-24-mcp-is-dead/transcript.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The title is a debate prompt, not verified evidence of protocol death.",
+      "evidence": "README.md lines 2-4; meta.md lines 3-7; transcript.txt lines 49-77 and 788-801.",
+      "result": "Supported framing; protocol retirement claim excluded."
+    },
+    {
+      "claim": "Episode identity is aitw-050, MCP is Dead?, on March 24, 2026.",
+      "evidence": "Selected data/manifest.json entry; meta.md lines 2-7 and 14-16.",
+      "result": "Supported."
+    },
+    {
+      "claim": "Dex distinguishes context waste caused by tool design from MCP as a transport.",
+      "evidence": "transcript.txt lines 72-77.",
+      "result": "Supported as attributed argument, not a reproduced experiment."
+    },
+    {
+      "claim": "Speakers use listing and calling functions as their working model of MCP.",
+      "evidence": "transcript.txt lines 85-133.",
+      "result": "Supported; not presented as the full protocol specification."
+    },
+    {
+      "claim": "Direct SDKs fit developer-controlled capabilities; MCP supports user-provided extensions.",
+      "evidence": "transcript.txt lines 283-315; README.md lines 16 and 20.",
+      "result": "Supported as speaker recommendation."
+    },
+    {
+      "claim": "Popular extensions can become first-class integrations; unused MCPs should be visible to users.",
+      "evidence": "transcript.txt lines 359-389; README.md lines 18-19.",
+      "result": "Supported as proposed implementation approach."
+    },
+    {
+      "claim": "Tool schemas can omit known parameters and vary with connected services.",
+      "evidence": "transcript.txt lines 391-434 and 451-482.",
+      "result": "Supported design example; implementation not executed in this compilation."
+    },
+    {
+      "claim": "Dex favors common tools directly available and discovery for less common tools.",
+      "evidence": "transcript.txt lines 518-573, especially 541 and 553-562.",
+      "result": "Supported recommendation; current Claude Code behavior not claimed."
+    },
+    {
+      "claim": "Authentication criticism is contested, and action-specific authorization is a proposal.",
+      "evidence": "transcript.txt lines 251-263 describe Linear OAuth; lines 629-675 record the dispute; lines 678-722 describe signed, scoped, expiring approval.",
+      "result": "Supported attribution; blanket claim that MCP has no authentication excluded."
+    },
+    {
+      "claim": "CLI-based skills need bash access and can trade tighter execution control for flexibility.",
+      "evidence": "transcript.txt lines 777-786.",
+      "result": "Supported as Dex's argument."
+    },
+    {
+      "claim": "Vaibhav says to ship MCP integrations when customers need them despite architectural objections.",
+      "evidence": "transcript.txt lines 788-801.",
+      "result": "Supported; preserves the closing qualification."
+    },
+    {
+      "claim": "Relationships to tool-boundaries and human-approval are editorial applications.",
+      "evidence": "transcript.txt lines 283-315, 391-434, and 678-722; schema relationship taxonomy.",
+      "result": "Explicitly labeled editorial classification rather than speaker-established policy."
+    }
+  ],
+  "limitations": [
+    "Transcript read completely once in contiguous chunks 1-225, 226-450, 451-675, and 676-844; speech-to-text errors remain in the captured source.",
+    "README whiteboard images and linked video were not inspected; no MCP server or authorization prototype was executed.",
+    "No independent protocol specification, provider documentation, adoption evidence, or performance benchmark was consulted.",
+    "Token counts, improvement percentages, authentication assertions, and product-abandonment statements remain speaker claims, not verified universal facts.",
+    "Integration and schema advice is labeled as recommendation; security and approval recommendations are not claimed to be demonstrated implementations.",
+    "Only the assigned page and audit record were written in the repository; scratch notes were maintained as required. No build-generated shared files, commits, pushes, or deployments."
+  ],
+  "review_status": "reviewed"
+}

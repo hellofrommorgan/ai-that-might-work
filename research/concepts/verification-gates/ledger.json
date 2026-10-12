@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/README.md",
+      "title": "aitw-005 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "capture intermediate steps of your pipeline as probes and individual testable components",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "don't use numbers for confidence, use a rubric",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "use prod data to build up your golden dataset over time",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py",
+      "title": "aitw-005 hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "lesson_plan = b.CreateLessonPlan(topic)\n    evaluation = b.EvaluateLessonPlan(topic, lesson_plan)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "assert evaluation.pacing != \"fast\"\n    assert len(evaluation.biases) == 0\n    assert evaluation.estimatedCosts < 0",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "os.makedirs(f\"evals/run_{date}\", exist_ok=True)\n    \n\ndef lesson_plan_test_harness(test_idx: int, topic: str):",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "with open(f\"evals/run_{date}/data_{test_idx}.json\", \"w\") as f:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+      "title": "aitw-005 baml_src/lessonplan.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "pacing \"slow\" | \"medium\" | \"fast\" @description(\"How fast the lesson is paced\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "estimatedCosts int @description(\"Estimated cost of materials for the lesson\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "function EvaluateLessonPlan(topic: string, lessonPlan: LessonPlan) -> LessonPlanEvaluation {\n  client \"anthropic/claude-3-5-sonnet-latest\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/00c-collect-and-check.ts",
+      "title": "aitw-044 00c-collect-and-check.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "events.push({ type: message.type, subtype });",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "console.log(`last event is result:success? ${events.at(-1)?.type === \"result\" && events.at(-1)?.subtype === \"success\"}`);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+      "title": "aitw-044 02-wrong-assumptions.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "allowedTools: [\"Read\", \"Glob\", \"Grep\"],",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "expect(availableTools.includes(\"Write\")).toBe(false);  // should be gone... right?",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/02b-the-fix.test.ts",
+      "title": "aitw-044 02b-the-fix.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "After 02 failed our assumption, we dig into the SDK types and find",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "disallowedTools: [\"Write\", \"Edit\", \"NotebookEdit\", \"Bash\"],",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "expect(availableTools.includes(\"Read\")).toBe(true);\n\t\texpect(availableTools.includes(\"Glob\")).toBe(true);\n\t\texpect(availableTools.includes(\"Grep\")).toBe(true);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/02-hmac-verification.test.ts",
+      "title": "aitw-044 02-hmac-verification.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "expect(threw).toBe(true);\n\t\texpect(errorMessage).toContain(\"same byte length\");",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if (received.length !== expectedBuf.length) {\n\t\t\t\treturn false;\n\t\t\t}",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "expect(safeVerify(PAYLOAD, truncatedSig, SECRET)).toBe(false);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+      "title": "aitw-053 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Pure components just take props and render; wired components handle fetching, state, and hooks.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "For backend code, reading the plan is enough to know if it's right; for frontend code, you have to see it.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "only the pure ones go in Storybook.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "your Storybook only has to model props — not mock API calls, manage auth, or fake a database.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTableInteractive.stories.tsx",
+      "title": "aitw-053 03-wired-vs-pure/stories/DataTableInteractive.stories.tsx",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Simulates a 2-second API fetch, then shows data. No real network call.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "export const FilterAndSort: StoryObj = {",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

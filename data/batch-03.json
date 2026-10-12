@@ -1,0 +1,605 @@
+[
+  {
+    "id": "aitw-004",
+    "slug": "2025-04-22-twelve-factor-agents",
+    "title": "S01E04 \u2013 Twelve Factor Agents",
+    "date": "2025-04-22",
+    "kind": "episode",
+    "number": 4,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Learn how to build production-ready AI agents using the twelve-factor methodology. We'll cover the core concepts and build a real agent from scratch.",
+    "video_url": "https://youtu.be/yxJDyQ8v6P0",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/README.md",
+        "sha256": "6db8722ccdf7cba902e88de35e03d527dcb217bd5463e7f32789693bba45ae28",
+        "bytes": 1775
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/baml_src/agent.baml",
+        "sha256": "c3b28cc0050faf8f581b4ecf8d0c1fbd2bf8b9dfb1885bf921c88d7d09bf91f4",
+        "bytes": 2837
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/baml_src/generators.baml",
+        "sha256": "25137c905edd56c30abe828a5c04c80b74adce0bae01b209abb795fa64e8f52e",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "sha256": "5aa2166abab0cb62c71f7bb0d294b53bfc4238d21a09c6ec376bd590da349432",
+        "bytes": 2843
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/server.ts",
+        "sha256": "705dbc29fd5fc5ed3612d97dfddfd457b3b0020b49c54c7a119c2eb5785acc01",
+        "bytes": 2001
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/state.ts",
+        "sha256": "3e15f1aed9630fde5a0fbc9f7aa3416655422fcc1cafba75b4dc7e4812e89b60",
+        "bytes": 578
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/meta.md",
+        "sha256": "7cafc4637f8d7766d7b5382300e378099929f4051d6f00b27b570683b2b2737a",
+        "bytes": 546
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/hack/restore-walkthrough.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/hack/restore-walkthrough.ts",
+        "sha256": "a93382bbb3bc2b2bba2864f0a52f63471ba59332fcd100a943ba63e8cddffb8e",
+        "bytes": 4063
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/hack/run-walkthrough.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/hack/run-walkthrough.ts",
+        "sha256": "1ee5545f3f1847ac485758bddd0570023001f347a8d76a6a149123bb71e4ca99",
+        "bytes": 12452
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/00-index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/00-index.ts",
+        "sha256": "123a20138ea2cf9f453c4a576ce46093a8b48168c08ba958639ece02508b3db5",
+        "bytes": 148
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-agent.baml",
+        "sha256": "07bd4141f95f1180d262069df5a9c1f0f8a5a7acea368c9829845057057a2456",
+        "bytes": 606
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/01-index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/02-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/02-agent.baml",
+        "sha256": "335bf9a27be566636535958a2e9cd6929f64a03b1f2db1b673a097d50b1f0401",
+        "bytes": 624
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/02-tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/02-tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/03-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/03-agent.ts",
+        "sha256": "8c9a7ff412355ec0e1ed4cce78ff384c0fc331deaab44594a57d17a86cbac281",
+        "bytes": 1562
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/03b-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/03b-agent.ts",
+        "sha256": "d867c4c9d9b1e59270205a7ffd82105fb606b85ec29ce21bd1d956a2b3036c9f",
+        "bytes": 2565
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/04-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/04-agent.baml",
+        "sha256": "4c52a4c5516fa6f5a8dbe6cdb442f43813ad8f0750824e0150f84a0e9a19524d",
+        "bytes": 806
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/04b-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/04b-agent.baml",
+        "sha256": "901aedd9ed72fe70cb29e03c27b5e6d0cfcf6cf2c0ff468319db1b1b567f1726",
+        "bytes": 917
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/04c-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/04c-agent.baml",
+        "sha256": "1b9b65bbd410fc4ff304d3131be6500522fefce700bb99a0058c700125a9e26e",
+        "bytes": 1966
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05-agent.baml",
+        "sha256": "8dce76dd9c99b02272ce9b009288d64a3a9d9f8a19e1122d3f2cdde6943d8322",
+        "bytes": 2292
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05-agent.ts",
+        "sha256": "6c4804098b71927acf717b6ea7246abf152f3385c51b570f092eea7c20e48e6a",
+        "bytes": 2600
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05-cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05b-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05b-agent.baml",
+        "sha256": "bb35fdb69cdefabc7fc8294301ff1c88f3cf20111cc62770ed4f98ad00b217bd",
+        "bytes": 3162
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05c-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/05c-agent.baml",
+        "sha256": "318731a943870e7f6eec4479b3dae844a83ba768589a86211411976a7a37376d",
+        "bytes": 3174
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/06-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/06-agent.baml",
+        "sha256": "0907d2b4cb68e978f67b14d90c12ae413e2ce6e606d88889c6e051b8ebdbd211",
+        "bytes": 3296
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/07-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/07-agent.ts",
+        "sha256": "c9fd7f33999a0abd817885cd38d910447c1499faafbb701ba47c48ebf956f52d",
+        "bytes": 2609
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/07b-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/07b-agent.ts",
+        "sha256": "5aa2166abab0cb62c71f7bb0d294b53bfc4238d21a09c6ec376bd590da349432",
+        "bytes": 2843
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/07c-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/07c-agent.baml",
+        "sha256": "c3b28cc0050faf8f581b4ecf8d0c1fbd2bf8b9dfb1885bf921c88d7d09bf91f4",
+        "bytes": 2837
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/08-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/08-server.ts",
+        "sha256": "a3bc7f45cf37b4a2ec293b0549e1bbf363ccc42d0ccc9df0c81c50475e21bf8b",
+        "bytes": 687
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/09-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/09-server.ts",
+        "sha256": "705dbc29fd5fc5ed3612d97dfddfd457b3b0020b49c54c7a119c2eb5785acc01",
+        "bytes": 2001
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/09-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/09-state.ts",
+        "sha256": "3e15f1aed9630fde5a0fbc9f7aa3416655422fcc1cafba75b4dc7e4812e89b60",
+        "bytes": 578
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/10-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/10-agent.ts",
+        "sha256": "11d055b7c5b4d01795e76288370d6a4baa726d048a43ad82515f9ad39be352b0",
+        "bytes": 2687
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/10-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough/10-server.ts",
+        "sha256": "e290e7c40137ae8c5305a87687a657307c0820034ca663bf9fdede303d4d516b",
+        "bytes": 2960
+      },
+      {
+        "path": "raw/upstream/2025-04-22-twelve-factor-agents/step-by-step/walkthrough.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/step-by-step/walkthrough.md",
+        "sha256": "e632efb1bb929f18753190f95be05d7f9bce030c10a8653edb77c970ebb7573b",
+        "bytes": 7232
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-04-22-twelve-factor-agents.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-014",
+    "slug": "2025-07-15-decaying-resolution-memory",
+    "title": "S02E10 \u2013 Implementing Decaying-Resolution Memory",
+    "date": "2025-07-15",
+    "kind": "episode",
+    "number": 10,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Last week on #13, we did a conceptual deep dive on context engineering and memory - this week, we're going to jump right into the weeds and implement a version of Decaying-Resolution Memory that you can pick up and apply to your AI Agents today. For this episode, you'll probably want to check out episode #13 in the session listing to get caught up on DRM and why its worth building from scratch.",
+    "video_url": "https://www.youtube.com/watch?v=CEGSDlCtI8U",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/README.md",
+        "sha256": "9ccb750b7efb3a7c8deec1e451af16234ba12ad0492d9e5657cd5a1d662e3258",
+        "bytes": 2683
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+        "sha256": "59e46c404ce70936eb2e1c867d81571cbff8b3b5ea61ccc7fffec0651722b72c",
+        "bytes": 975
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/baml_src/generators.baml",
+        "sha256": "cb98787f3e3db8df2840c66b3080226ede60b2e9c7de63a3a4da94620098ffd4",
+        "bytes": 800
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/redact_pii.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/baml_src/redact_pii.baml",
+        "sha256": "5252017875cf2cbac770f0d7dd05866b452ab9646b6392a965ff81f4ad66cba1",
+        "bytes": 801
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/examine_threads.py",
+        "sha256": "f36b8db3ac9267718646b0ea3eae2af933e3d2578bf06a1309ec4f55f107545f",
+        "bytes": 7296
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/explore_redis.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/explore_redis.py",
+        "sha256": "84d50d2df799a6e6a6a80e67085cd9af3a0cd5bcedbcbbe3a34a0120d5d0c42a",
+        "bytes": 6472
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/main.py",
+        "sha256": "4d673a6447c881d458825aac9320786ae081034d55535689964f4df6c4b44784",
+        "bytes": 115
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/meta.md",
+        "sha256": "05cb463180eb6e32663596db8499348efde98a60059a16acf8292cb19cf6214f",
+        "bytes": 858
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/processed/thread_1749693363562_nxf6gp.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/processed/thread_1749693363562_nxf6gp.txt",
+        "sha256": "3f851a61299d3756ad06bc4d5738747a60a27bc8028af229abf39ad4694cbac9",
+        "bytes": 107928
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/processed/thread_1749694758480_hb0tir.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/processed/thread_1749694758480_hb0tir.txt",
+        "sha256": "74aec83ec401244b7b1fb8583f742a7c23e4a79de63f953a7607fdedbdfff63e",
+        "bytes": 108128
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/pyproject.toml",
+        "sha256": "7533f5161eef85f115f75b056bf1535b9f870d2b343dd0f0d2c9fec2e9f528a3",
+        "bytes": 333
+      },
+      {
+        "path": "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/redact_pii.py",
+        "sha256": "b62f3f29429965cb2391cb56ef9fb9b602d48268e920788141974a3cb67ad5ea",
+        "bytes": 2851
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-15-decaying-resolution-memory.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-026",
+    "slug": "2025-10-07-anthropic-post-mortem",
+    "title": "Anthropic Post Mortem",
+    "date": "2025-10-07",
+    "kind": "episode",
+    "number": 26,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "In this conversation, Vaibhav Gupta and Aaron discuss various aspects of AI model performance, focusing on the recent downtime experienced by Anthropic and the implications for AI systems. They explore the sensitivity of models to context windows, the challenges of output corruption, and the complexities of token selection mechanisms. The discussion also highlights the importance of debugging and observability in AI systems, as well as the role of user-friendly workflows and integrations in making AI accessible to non-technical users. The conversation concludes with thoughts on the future of AI development and the need for effective metrics to monitor product performance.",
+    "video_url": "https://youtu.be/bLx-UlRTiEw",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-07-anthropic-post-mortem",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-10-07-anthropic-post-mortem/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-07-anthropic-post-mortem/README.md",
+        "sha256": "bf5899b26ba213bdf9d308f7b570cdb11068be37ea7224a5fbf10a18ed5129cc",
+        "bytes": 6052
+      },
+      {
+        "path": "raw/upstream/2025-10-07-anthropic-post-mortem/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-07-anthropic-post-mortem/meta.md",
+        "sha256": "6bd03d1fdd09d76bd06d0f4a300987b8a3f6babc818262a168b7c7b226b54141",
+        "bytes": 1074
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-07-anthropic-post-mortem.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-037",
+    "slug": "2025-12-23-founding-humanlayer",
+    "title": "Founding HumanLayer: Dex's Journey",
+    "date": "2025-12-23",
+    "kind": "episode",
+    "number": 37,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "End of year special part 1: Dex shares his journey from physics undergrad with half a CS minor\nto founding HumanLayer. From Sprout Social to Replicated to building AI agents for data warehouses,\nhear how the path to founding a developer tools company is never a straight line.",
+    "video_url": "https://www.youtube.com/watch?v=LEOA19Ss9lc",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-23-founding-humanlayer",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-12-23-founding-humanlayer/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-23-founding-humanlayer/README.md",
+        "sha256": "d225728d17837a2f2b9b6dfb14e42023e98760c7f5a0d0e3ed37beb9c51e3844",
+        "bytes": 1279
+      },
+      {
+        "path": "raw/upstream/2025-12-23-founding-humanlayer/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-23-founding-humanlayer/meta.md",
+        "sha256": "ab25ac7e021f4b72af0bdb639c6996df649e8efc99285ea8541b08af884cbb41",
+        "bytes": 708
+      },
+      {
+        "path": "raw/upstream/2025-12-23-founding-humanlayer/transcript.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-23-founding-humanlayer/transcript.md",
+        "sha256": "ae648769ab360368cf07939c5615f19fb3338d22410a15ffa04ea6cd471d7ac1",
+        "bytes": 70125
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2025-12-23-founding-humanlayer/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-23-founding-humanlayer.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-049",
+    "slug": "2026-03-17-prompt-injections-guardrails",
+    "title": "Prompt Injections Guardrails",
+    "date": "2026-03-17",
+    "kind": "episode",
+    "number": 49,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "A major risk factor in agentic coding is Prompt Injections. Tool output, document retrieval, system prompts all get inputted into the LLM and are all at risk of prompt injections.\n\nThis week on the podcast, we're going to cover how to handle this risk. We will discuss how to protect system prompts, avoid hijacking, and implementing ethical guards",
+    "video_url": "https://www.youtube.com/watch?v=zU8GpxgYDvc",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/README.md",
+        "sha256": "7e06300932ee840cdb285ae1c8b911494e2a050f3babaf6eedb7828468563ee4",
+        "bytes": 2401
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/baml_src/clients.baml",
+        "sha256": "65bc89bc0f9e3e6943b8afb6f56bb270e513c0b5f8e8dbc25097353156d604df",
+        "bytes": 3193
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/event.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/baml_src/event.baml",
+        "sha256": "427a31902721d84056e7e1e5751893d05d51b8cc5c37c497c7b2871eff678f0b",
+        "bytes": 1087
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/baml_src/generators.baml",
+        "sha256": "e87e35381ed4d4bddb785b234b29a10711b6143c4a64df7a7e49497523d7640b",
+        "bytes": 814
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/baml_src/resume.baml",
+        "sha256": "b36a25981b4613db182a5a23bfea2aba6a26da7debcd4e02ad57eaa1934e7b70",
+        "bytes": 1182
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/email.md",
+        "sha256": "4f50b373ba06ae3856dcd1c9510130256e1d8fa6141e8bdd16f49966df70dbb5",
+        "bytes": 2214
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/main.py",
+        "sha256": "77a6eeb9769a1bf64f5fe774a98a08a8c404683287cac162fa716792cc6b50a9",
+        "bytes": 630
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/meta.md",
+        "sha256": "e64af1db04435e6da8dedace96fef72173b75d1b62b32840a96adb804a2780f0",
+        "bytes": 807
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/pyproject.toml",
+        "sha256": "fc82d432f142c863ecbe7fcec30438be31e4495e9f3b562a0b41507059410f18",
+        "bytes": 256
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/transcript.txt",
+        "sha256": "30b33e37987eda1cae52ddb09eeba4505fb5105347dcf2003a97b0b266ec7316",
+        "bytes": 60526
+      },
+      {
+        "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/whiteboards.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/whiteboards.md",
+        "sha256": "d958780ca1c907074309e8860bcad263bcbfba3ff33a077ddabcfe53391f3c06",
+        "bytes": 1135
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-17-prompt-injections-guardrails.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-060",
+    "slug": "2026-06-02-multilingual-ai-apps",
+    "title": "How to Build AI Agents that Work in Any Language",
+    "date": "2026-06-02",
+    "kind": "episode",
+    "number": 60,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "In this episode, we discuss the challenge of building multilingual AI applications that perform consistently whether your user is interacting in English, Spanish, French, whatever. Can you simply run an English prompt through a basic translator? Or will that break down in production? We'll be breaking down practical engineering strategies for designing flexible, cross-lingual prompt architectures that maintain semantic alignment without forcing you to build and manage separate pipelines for every language.",
+    "video_url": "https://www.youtube.com/watch?v=-gFdtc-HbOY",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-02-multilingual-ai-apps",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-06-02-multilingual-ai-apps/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-02-multilingual-ai-apps/README.md",
+        "sha256": "8766a4b8a53b2b6bb4a4d5fbea25470df271e48edfe8b19924a0dc6939803636",
+        "bytes": 3183
+      },
+      {
+        "path": "raw/upstream/2026-06-02-multilingual-ai-apps/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-02-multilingual-ai-apps/email.md",
+        "sha256": "d4b30c24afc4e8614ceb5e0584a9923951ddc204acb8ed16c31b4ec08762682e",
+        "bytes": 3780
+      },
+      {
+        "path": "raw/upstream/2026-06-02-multilingual-ai-apps/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-02-multilingual-ai-apps/meta.md",
+        "sha256": "70579ee5c21a16277c13b41fbfec32f94174bae7eec3ec128e1f29794a177c0e",
+        "bytes": 968
+      },
+      {
+        "path": "raw/upstream/2026-06-02-multilingual-ai-apps/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-02-multilingual-ai-apps/transcript.txt",
+        "sha256": "291d5d8d560ea7976097a382e07167a46406f5af85c843e5a0685d28a8d9c490",
+        "bytes": 66931
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-06-02-multilingual-ai-apps/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-02-multilingual-ai-apps.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-072",
+    "slug": "2026-09-01-code-mode-extensible-software",
+    "title": "Code Mode for Extensible Software",
+    "date": "2026-09-01",
+    "kind": "episode",
+    "number": 72,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "Making software extensible has always involved designing good and flexible interfaces (e.g. vs code extensions, iphone apps). But the most flexible interface is code, and today Vaibhav's gonna share some very futuristic ideas on what the next generation of customizable tools looks like.",
+    "video_url": "https://www.youtube.com/watch?v=IXe48aIw_X4",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-01-code-mode-extensible-software",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-09-01-code-mode-extensible-software/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-01-code-mode-extensible-software/README.md",
+        "sha256": "0a5eacfefdb43058288d5cd5f9c97d9b97fd6512c540ed70549b3357bf3964a4",
+        "bytes": 3380
+      },
+      {
+        "path": "raw/upstream/2026-09-01-code-mode-extensible-software/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-01-code-mode-extensible-software/email.md",
+        "sha256": "95301a8963917b3d41618b25a59efd90c4b902f00f8f177554689f783ff45bcf",
+        "bytes": 4269
+      },
+      {
+        "path": "raw/upstream/2026-09-01-code-mode-extensible-software/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-01-code-mode-extensible-software/meta.md",
+        "sha256": "78951cc18c89d8960b13d783d04713f9e90de466f07aee32e7d18433bc21c4d2",
+        "bytes": 1246
+      },
+      {
+        "path": "raw/upstream/2026-09-01-code-mode-extensible-software/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-01-code-mode-extensible-software/transcript.txt",
+        "sha256": "449667850d46a883904d20ba3f5ba525c037fd8380c152ad23c15a26c984addb",
+        "bytes": 76657
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-09-01-code-mode-extensible-software/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-01-code-mode-extensible-software.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  }
+]

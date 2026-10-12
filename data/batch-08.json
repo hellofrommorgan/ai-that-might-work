@@ -1,0 +1,855 @@
+[
+  {
+    "id": "aitw-007",
+    "slug": "2025-05-27-mcp-with-10000-tools",
+    "title": "S02E03 \u2013 12-factor agents: selecting from thousands of MCP tools",
+    "date": "2025-05-27",
+    "kind": "episode",
+    "number": 3,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "MCP is only as great as your ability to pick the right tools. We'll dive into showing how to leverage MCP servers and accurately use the right ones when only a few have actually relevant tools.",
+    "video_url": "https://www.youtube.com/watch?v=P5wRLKF4bt8",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/README.md",
+        "sha256": "462b6af4fd6fa5c5a183cbcc70249c1df2b6ce6661d89678b3cc82066bd8fd8c",
+        "bytes": 1746
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/baml_src/clients.baml",
+        "sha256": "9282a3a2a88fa60004b8184767ea270ff8eace7e7afaac83ba711139b2a2cb0c",
+        "bytes": 1623
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/baml_src/generators.baml",
+        "sha256": "f346c468a3ef9cb8e3f6d3c7725a0bbf0b8efeb85174c2f0f0a5da6994ac651f",
+        "bytes": 800
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml",
+        "sha256": "5244565180612943d7f3918a2f937c47c28967d713c3c6e89ea5af3dbf430c91",
+        "bytes": 2261
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/meta.md",
+        "sha256": "364dc2d46f5ba7ef5138c702bd37a3ddd442e87ad217a6d843394cf4a0937a77",
+        "bytes": 657
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/parse_json_schema.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/parse_json_schema.py",
+        "sha256": "73a695072ae2690509eaf2b85a3ca55190894c33284dfe9fff3878bcb4e597fc",
+        "bytes": 6752
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/pyproject.toml",
+        "sha256": "6a7fe89518cedf05c50fcaf8a10114af097b87ebd610fa9e8a804c9741751d0e",
+        "bytes": 250
+      },
+      {
+        "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/tools.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/tools.py",
+        "sha256": "a093ea3e7c36fc8141bb6fad90e11bbd414aa1750f517e050830055bc3bd1c11",
+        "bytes": 2833
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-27-mcp-with-10000-tools.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-019",
+    "slug": "2025-08-19-interruptible-agents",
+    "title": "S02E15 \u2013 Interruptible Agents",
+    "date": "2025-08-19",
+    "kind": "episode",
+    "number": 15,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Anyone can build a chatbot, but the user experience is what truly sets it apart. Can you cancel a message? Can you queue commands while it's busy? How finely can you steer the agent? We'll explore these questions and code a solution together.",
+    "video_url": "https://youtu.be/2ivXNdHJpxk",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+        "sha256": "a3b425100f07f64d9918070222a38edd15eee58056fdae0ca0ad8e13c451e610",
+        "bytes": 2809
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/agents/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/agents/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/agents/planner_agent.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/agents/planner_agent.py",
+        "sha256": "75f74014a8378c8afd9fcec7e6e7566935b120ee13e16b3c5c8cf85023752875",
+        "bytes": 432
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/agents/search_agent.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/agents/search_agent.py",
+        "sha256": "33b10cfe06352c14e794fd32d4177f3415f9bf56781be9cdceacc9f0c1ffff9a",
+        "bytes": 530
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/agents/writer_agent.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/agents/writer_agent.py",
+        "sha256": "9a751d545e07f8948a476ba3202963a94a9c45b06fea6236a85511b509856dfe",
+        "bytes": 439
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/clients.baml",
+        "sha256": "b9e238573b0ffcc760ca6df7f1d7a4636cc88a7f86abf87acdf8a96ed533d3c1",
+        "bytes": 1660
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/baml_src/generate_diff.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/generate_diff.baml",
+        "sha256": "f34e24e98ffa00172f2c0266af8cb569b4855bf520aea8ff728fcdcc1c468148",
+        "bytes": 3767
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/generators.baml",
+        "sha256": "07e9998aaffaa622f19d1adf98de6b0db524e9f1910b20b132b696ee64056530",
+        "bytes": 801
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/baml_src/research.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/research.baml",
+        "sha256": "a4253a48ad9dfa043ba1b86590ff32e482c375479792978aab5dccb582e7ae8b",
+        "bytes": 3715
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/resume.baml",
+        "sha256": "55cf4cb304ad3658ec5e0c9f03ee1bfbe621cbcd7b59fc272c03a857f09bb558",
+        "bytes": 904
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/email.md",
+        "sha256": "708a5c34c08908a357250712256efbd847fe5c46bdacfa7e5370a9e51d0f5adf",
+        "bytes": 1878
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/hello.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/hello.py",
+        "sha256": "eb099e4a911a458fc85829082614b9906ed541e23661961b8f696e2a7713d79f",
+        "bytes": 2261
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/manager.py",
+        "sha256": "68f003a40fe6a4b42a34871a98378b42645e46d50144e0b6939aa2107ec66eeb",
+        "bytes": 3261
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/meta.md",
+        "sha256": "92df959ad80ee34cfa836bf57cd5722f1e5c6c486208006ebb7b1218d6c6526b",
+        "bytes": 642
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/pyproject.toml",
+        "sha256": "78d937bd926d3f9c46d6a25be58e11621021c7575a4a96985a1c70647f7aa9a6",
+        "bytes": 283
+      },
+      {
+        "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+        "sha256": "2253b5013c1bcc2cc94dff9bf3f76bfe68c066d33224e84672eb8ff1f622b1b4",
+        "bytes": 8444
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-19-interruptible-agents.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-030",
+    "slug": "2025-11-05-event-driven-agents",
+    "title": "Event-driven agentic loops",
+    "date": "2025-11-04",
+    "kind": "episode",
+    "number": 30,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Key takeaway: treat agent interactions as an event log, not mutable state. Modeling user inputs, LLM chunks,\ntool calls, interrupts, and UI actions as a single event stream lets you project state for the UI, agent loop,\nand persistence without drift. We walk through effect-ts patterns for subscribing to the bus, deriving \u201ccurrent\u201d\nstate via pure projections, and deciding when to persist or replay events\u2014plus trade-offs for queuing, cancelation,\nand tool orchestration in complex agent UX.",
+    "video_url": "https://www.youtube.com/watch?v=_VB9TT1Vus4",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/README.md",
+        "sha256": "d15b4d4ad9acbcb1a1c542edba52cdcddf7839c8aa7eeec92d29d862cb7d128c",
+        "bytes": 7355
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/baml_src/main.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/baml_src/main.baml",
+        "sha256": "ee3740097f22f63aba12901363a196fd9da11b6637b1417411846693bfc7e502",
+        "bytes": 2021
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/command-flow.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/command-flow.test.ts",
+        "sha256": "a810e7d9dda744f85f1b865bf3a72010c93b39c3e0c56120c22b5c15bc6fff97",
+        "bytes": 11242
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/event-bus.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/event-bus.test.ts",
+        "sha256": "f6cef092c890a5f34f85809ea7e24e14180604e8f51f848b6e7bd1375d1f1196",
+        "bytes": 4203
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/interrupt-and-queue.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/interrupt-and-queue.test.ts",
+        "sha256": "f1be25c3a78d15d189e40f7ea75f99ffbfaf249006819934e0f46f141888294c",
+        "bytes": 15239
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/layer-test.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/layer-test.test.ts",
+        "sha256": "d0ea042d1335aa983c3cc30b18376745730350ce9a0777a6daff41b490409c97",
+        "bytes": 1442
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/minimal-flow.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/minimal-flow.test.ts",
+        "sha256": "c0ef4d22a6b35d4e2c3e5bfd47db7b88df43176ebf6a5d81dea656845f58f2f7",
+        "bytes": 2064
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/mocks/llm.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/mocks/llm.ts",
+        "sha256": "80d78a7c30d5942eacec172cacb7c99e0006c1433ad34817c99a0778c40f2dc8",
+        "bytes": 2840
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/mocks/responses.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/mocks/responses.ts",
+        "sha256": "bca8702cb32bced422404f24742979a0829a6e4e83f71f03e01a433f3bf007a2",
+        "bytes": 909
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/simple.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/simple.test.ts",
+        "sha256": "4b5ca69af87ed7649846e71a068f6c92cf5472a27405f83ed6ce13bbcf2adcce",
+        "bytes": 4389
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/test-helpers.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/test-helpers.ts",
+        "sha256": "b45de7abe2cbd6f08970609f9648c9afd091ab10ffc6dfeb6e4b1bb07c385c92",
+        "bytes": 3434
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/__tests__/test-utils.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/__tests__/test-utils.ts",
+        "sha256": "71d47ad9d4f859aee0a7b78860ccae2c15595b9c06624f3d658f23e05165d659",
+        "bytes": 2893
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/antml/AntmlParser.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/antml/AntmlParser.ts",
+        "sha256": "4d089b59b8883a88bfbffe25a73e2370aed101d2ed3f6251346a0a86774aab0e",
+        "bytes": 10461
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/antml/errors.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/antml/errors.ts",
+        "sha256": "5fc21d237975ae5ebad8ef13fe0eca80cd7d6cef5cc28eacc19dc0167e46854b",
+        "bytes": 798
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/antml/format.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/antml/format.ts",
+        "sha256": "ea3c1280e2242b5bbd6d0fb251093a9d0cf0a232ed2bc3b43c536c78d5fe4cdc",
+        "bytes": 1926
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/antml/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/antml/index.ts",
+        "sha256": "8f0ecccade09e66dde7c23e8665e52fe325d6c8efd3862874b1d2fd5866ae2a0",
+        "bytes": 816
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/antml/registry.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/antml/registry.ts",
+        "sha256": "cd735624fb011b496ad628a414681cab8f6f8356983cd90931f51f86e5d45ee8",
+        "bytes": 3792
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/antml/types.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/antml/types.ts",
+        "sha256": "3fd899ead81b0cda9f3085381866248a367b6e9b3e406b45845173de9c8c86a6",
+        "bytes": 977
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/events.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/events.ts",
+        "sha256": "c556fc26dab52d2c85d811d9e89128b87e0be6a93a09b884fa8d0d572b321b98",
+        "bytes": 2247
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+        "sha256": "9c84fdc1993b7b5256a8d30a4e86650cb5498995f7d47eedb716fc4331567744",
+        "bytes": 2266
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+        "sha256": "9018cb481d89440ebf2ff90b47f43f6453a437d5b27687f8cdd8765564b26b44",
+        "bytes": 1449
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+        "sha256": "304099d44da1d7ab12afa44a2ab0e925a0f6638c239147c6254959786cc89eaa",
+        "bytes": 6629
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/types.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/types.ts",
+        "sha256": "2ae3523b8827d5b5caa0c7164df4eb88806c8fb1bf3a1d241185b9d71210a1be",
+        "bytes": 2068
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/server.ts",
+        "sha256": "ff071f88c477f02442cae25b6461e9d39856a288298bffaccd33dbf510df5feb",
+        "bytes": 4783
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-executor.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/command-executor.ts",
+        "sha256": "a30ae2c9e720c985a4cd695a84b6afb4f365aea7c1aa5a90268379add1b2922b",
+        "bytes": 3587
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-parser.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/command-parser.ts",
+        "sha256": "b97cb9dd556fdfd70a15fcf3586837a73b1a1dc43e417865f0ff5d310b806abe",
+        "bytes": 3336
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+        "sha256": "feb035df1c56db970021ef007ac4cf4d3f29d2d1c7b5200bf4ecb2062e781e43",
+        "bytes": 1359
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+        "sha256": "8e1805db54a4aa08e4becb50568f01c81a6a3e3e28a146d0e197685c7a0762ed",
+        "bytes": 1479
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/interrupt-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/interrupt-state.ts",
+        "sha256": "cefb50ec5b15b36fd5691e30ab40d21a6261fc9cd18a2fa18b22b2ea812f5f93",
+        "bytes": 1133
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+        "sha256": "9e24d1c66983482596faecf4bef8e026600e29b318aa49d31cb6ceb10354564c",
+        "bytes": 1727
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-service.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/llm-service.ts",
+        "sha256": "e52daf1d46a711f02762a3b3368a87b4114b2deea3c919a9c2cb484d789839af",
+        "bytes": 6005
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/messages-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/messages-state.ts",
+        "sha256": "b0bc8b25f2795024b87535d519874eb5907f316582f18cfd78dd44f4bb34780f",
+        "bytes": 2943
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/ui-display-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/ui-display-state.ts",
+        "sha256": "aa822538647fffa55fc1acb4fc0e70fa1f2c5a8a6dc654ada0254ff260cef410",
+        "bytes": 6816
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/visualizer-sink.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/visualizer-sink.ts",
+        "sha256": "2d9a8e3cd02b24c4a813b1f68a639aca41f655d548e4b105e0cc9d113b51d437",
+        "bytes": 3260
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/websocket-sink.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/websocket-sink.ts",
+        "sha256": "7dae2b0b8ea52e62647dc6a6c3138e8158f0b0d394ee11823dd8861663835f28",
+        "bytes": 1969
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/shared-types.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/shared-types.ts",
+        "sha256": "a311f5b9da4a5bb8f15b89de264e738f91710e3a1c9e0c6c087a8d4dca4db1cd",
+        "bytes": 1959
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/tools.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/tools.ts",
+        "sha256": "46e1cd6a2ebfc8a87167ce10c4a967327c33d306419a599f80b51f6a78b313ae",
+        "bytes": 764
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/utils/interruptible.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/utils/interruptible.ts",
+        "sha256": "1af600b8ade8a1538aabffd428df59140fb56415388d79505cf025bdbf47925f",
+        "bytes": 3600
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/visualizer/effect-wrapper.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/visualizer/effect-wrapper.ts",
+        "sha256": "c495b3e75f145174442328770413728472bd5844b0e9f0bbfc6857418c1347c1",
+        "bytes": 2362
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/visualizer/instrumentation.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/visualizer/instrumentation.ts",
+        "sha256": "4abfe9e6231ac423b1e201b843307e83f3da3662404a7918d5dd4e424c91f921",
+        "bytes": 742
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/visualizer/registry.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/visualizer/registry.ts",
+        "sha256": "3278b1e0970a6c61d1debd8e4db3b81deb8049347ccbe3bf98bbb31f3a07562f",
+        "bytes": 1926
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/visualizer/service-config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/visualizer/service-config.ts",
+        "sha256": "dffeb13ffa401a91cbcb337cf12a272a6554c30563d41e8411645d46875e3d89",
+        "bytes": 1871
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/web/src/main.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/web/src/main.ts",
+        "sha256": "56f8c9db13e814852ff68c54aea4f122fae4a383bf6b4b9fdccc5279cc27c35f",
+        "bytes": 159
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/demo/web/vite.config.js",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/web/vite.config.js",
+        "sha256": "99f6e07d2cf6e194e2e3d3c46d9779f1358c9f60622f111a2e3bb9d88a9db12f",
+        "bytes": 380
+      },
+      {
+        "path": "raw/upstream/2025-11-05-event-driven-agents/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/meta.md",
+        "sha256": "df5975a9d4c27dd50c21f2dd06f98dcdbd2158a401823faeb51ba9b3facc8c90",
+        "bytes": 952
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-11-05-event-driven-agents.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-042",
+    "slug": "2026-01-27-no-vibes-allowed",
+    "title": "No Vibes Allowed",
+    "date": "2026-01-27",
+    "kind": "episode",
+    "number": 42,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "We received great feedback from our previous live coding sessions, so this week we are bringing it back this week by live streaming while we add more features to BAML. We have discussed a lot of topics over the past several months, and we will be digging into the how to put many of these concepts into practice as we build out actual features in the product.",
+    "video_url": "https://www.youtube.com/watch?v=Xq8VxnGVStg",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-01-27-no-vibes-allowed/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/README.md",
+        "sha256": "910fbbe745d1c7d94411bf7fe9b64f3eb690d67d04adc2951964d96af07992c6",
+        "bytes": 955
+      },
+      {
+        "path": "raw/upstream/2026-01-27-no-vibes-allowed/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/email.md",
+        "sha256": "6f17dd5905f79c18f8096f7a3b0e25d9a953501fc8e2dfa7eb5feb71422167cd",
+        "bytes": 2636
+      },
+      {
+        "path": "raw/upstream/2026-01-27-no-vibes-allowed/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/meta.md",
+        "sha256": "985f6cc76d348ce416b39809aee1d41ae392a69ec14ecaed99c46b9fe89dd2d6",
+        "bytes": 788
+      },
+      {
+        "path": "raw/upstream/2026-01-27-no-vibes-allowed/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/transcript.txt",
+        "sha256": "8ab5ee5e1015cec9ae0b06eb19a1fc357317824240b813dd2aff8fb7bb212a5d",
+        "bytes": 112648
+      },
+      {
+        "path": "raw/upstream/2026-01-27-no-vibes-allowed/whiteboards.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/whiteboards.md",
+        "sha256": "7abe2f0ab63caa94895c73b183df0c680f53e12f8937f926e77b4ff74caf4221",
+        "bytes": 166
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-01-27-no-vibes-allowed/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-01-27-no-vibes-allowed.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-053",
+    "slug": "2026-04-14-agentic-coding-for-frontend-apps",
+    "title": "Agentic Coding for Frontend Apps",
+    "date": "2026-04-14",
+    "kind": "episode",
+    "number": 53,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "We do a lot of deep research and planning advice for building complex backend systems but in this week's episode, we're gonna talk about ways you can move faster and maintain quality for frontend code.\n\nWhile backend systems rely on good overall design and tend to be programatically verifiable, frontends require much tighter iteration loops and taste, and these explorations just don't suit themselves to complex up front planning. On the other hand, that shouldn't be an excuse to just regress to yoloing prompts. Good frontend code requires taste, judgement, and is just as vulnerable to a descent into chaotic spaghetti slop.\n\nSimilar to our learning tests episode, this chat will cover small tactical side quests you can incorporate into your planning and development workflow to improve your frontend throughput. We'll primarily explore storybook as a vessel for interacting with and previewing UI, and approaches to separate presentation logic from business logic. By the end, you may find yourself wanting to ditch figma altogether and just write the components live.",
+    "video_url": "https://www.youtube.com/watch?v=adpUOpW85ns",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/01-storybook/.storybook/main.js",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/01-storybook/.storybook/main.js",
+        "sha256": "cb7beb1df88486a852253acc6ac7161186a997196c7883288c0450bcab439f5f",
+        "bytes": 420
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/01-storybook/.storybook/preview.js",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/01-storybook/.storybook/preview.js",
+        "sha256": "4641fff48e0af5a48c825f9f7a946cb88151a2525fe3d706c4ecc6ccfb05f29c",
+        "bytes": 234
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/.storybook/main.js",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/.storybook/main.js",
+        "sha256": "207e01008fc10d723036157e5e1e52b4b9f3196dfe7f38210d9606f77a9cb792",
+        "bytes": 443
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/badge.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/badge.tsx",
+        "sha256": "d993dd04d706289bd34497b5a97044d84454e98edfb5c71c6ab3c1f1a2a75db6",
+        "bytes": 1579
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/button.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/button.tsx",
+        "sha256": "60d2a0826b9f639876defe0f73ecc3fa8b5f65ce2cd5d606fdbc9e684c5bbf67",
+        "bytes": 2635
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/card.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/card.tsx",
+        "sha256": "b1ab5132bd95253350f328154e62c7cb28281a7796efb4e865130efd183b455f",
+        "bytes": 2106
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/input.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/input.tsx",
+        "sha256": "5fa19c9399e7e0d3ed27a3d691f38be455b26ade5b8c4adb6bc2b11fc6dee974",
+        "bytes": 1041
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/keyboard-shortcut.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/components/keyboard-shortcut.tsx",
+        "sha256": "1dcdf4c9996247df9de99f7d237b1e6da8202d1c7ad9af855f804d0d12d7ce76",
+        "bytes": 808
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/lib/utils.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/src/lib/utils.ts",
+        "sha256": "d5c1c928f54c2395b9b34e91f164f90187616d3e35a7fd8f5bd201ee538de2ac",
+        "bytes": 165
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Badge.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Badge.stories.tsx",
+        "sha256": "b972f7ea9c04fc47b63f6039886fcf0ad37f69dae8fcdd4efca17912ab72aa60",
+        "bytes": 1202
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Button.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Button.stories.tsx",
+        "sha256": "b722abe323cf688dedfb9b1395054acbd1d4bb96114db8c98845127237b4a880",
+        "bytes": 3347
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Card.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Card.stories.tsx",
+        "sha256": "b178da932c0447f5cc369c99ae9d38cf11c659e1a26e6be7ca89f1e49fe2b658",
+        "bytes": 2883
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Input.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/Input.stories.tsx",
+        "sha256": "afcfab1c6694ef87d4b59951797977c62df5eb153ae3b33b73e7feca6a731499",
+        "bytes": 1329
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/KeyboardShortcut.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/02-storybook-riptide/stories/KeyboardShortcut.stories.tsx",
+        "sha256": "d219aba737b96f2bca38b3a903009ae997e62d8fc269b2318ddf88439e87382d",
+        "bytes": 2247
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/.storybook/main.js",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/.storybook/main.js",
+        "sha256": "207e01008fc10d723036157e5e1e52b4b9f3196dfe7f38210d9606f77a9cb792",
+        "bytes": 443
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/server.ts",
+        "sha256": "c3361d01c2bb7ec6572d6ae126f5b264d2e8013a144a35b51b06692e2bc4865e",
+        "bytes": 6245
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/App.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/App.tsx",
+        "sha256": "497a5c199340e3726ee7d44510a929c4e488238e7325a50c9da65c79b59e65e5",
+        "bytes": 6470
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/badge.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/badge.tsx",
+        "sha256": "d993dd04d706289bd34497b5a97044d84454e98edfb5c71c6ab3c1f1a2a75db6",
+        "bytes": 1579
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/button.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/button.tsx",
+        "sha256": "60d2a0826b9f639876defe0f73ecc3fa8b5f65ce2cd5d606fdbc9e684c5bbf67",
+        "bytes": 2635
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/card.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/card.tsx",
+        "sha256": "4eda5b9e9c285a3d875be3e65580365b2480f55ee2185fe80b6e5405c8546431",
+        "bytes": 2133
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/input.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/input.tsx",
+        "sha256": "5fa19c9399e7e0d3ed27a3d691f38be455b26ade5b8c4adb6bc2b11fc6dee974",
+        "bytes": 1041
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/keyboard-shortcut.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/keyboard-shortcut.tsx",
+        "sha256": "1dcdf4c9996247df9de99f7d237b1e6da8202d1c7ad9af855f804d0d12d7ce76",
+        "bytes": 808
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/DataTable.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/DataTable.tsx",
+        "sha256": "ff2845b36f6f72e0e415c4c25c24ab030af696fcc1057746e31d9bbf23be7af6",
+        "bytes": 3405
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/TodoCard.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/TodoCard.tsx",
+        "sha256": "a83da76a365bb898df73df3b6ed1e4db30e103cc29dd71f13b4532824d46e0db",
+        "bytes": 5174
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/UserSearchForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/UserSearchForm.tsx",
+        "sha256": "f249e140d931f5dd40968de0a5d73de8e18cfb8538a883eff6d1304831bbe4da",
+        "bytes": 8902
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/DataTableWired.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/DataTableWired.tsx",
+        "sha256": "b0e55c88999eeb96487e507d1d5804ec9f86494337c0f7b35695fa6497eb796d",
+        "bytes": 3885
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/TodoCardWired.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/TodoCardWired.tsx",
+        "sha256": "bb503d17e248f7898e8b45000f4b958edd8d1570ad9482532668b963cf0316e7",
+        "bytes": 4849
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/UserSearchFormWired.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/UserSearchFormWired.tsx",
+        "sha256": "f1e81a2f747bdf9d2a80fa07bc121ee076cf4290c55e90ddbfd78225a8812335",
+        "bytes": 1521
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/lib/utils.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/lib/utils.ts",
+        "sha256": "d5c1c928f54c2395b9b34e91f164f90187616d3e35a7fd8f5bd201ee538de2ac",
+        "bytes": 165
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/main.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/main.tsx",
+        "sha256": "c9cc01aa8668265124d91c3d165aceeb5e1f3a048670f3abacf7590aa513443a",
+        "bytes": 232
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/types.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/types.ts",
+        "sha256": "58fe9035764badccc06801a0c57b204e122fa66fd672ec71f22280ff7405a798",
+        "bytes": 570
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTable.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTable.stories.tsx",
+        "sha256": "22ca28498203273c2d7809a9c896bda45854bb534dee015be07dabffc17928e5",
+        "bytes": 3508
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTableInteractive.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTableInteractive.stories.tsx",
+        "sha256": "841e075b962f483b35c7211e298258f866946072b9b584dba100c9999ebc3a87",
+        "bytes": 6390
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/TodoCard.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/TodoCard.stories.tsx",
+        "sha256": "9d91e0dd443fe241968d2c2255df0a2e89bf69a49a897f2995a6bfd18c8a84aa",
+        "bytes": 4084
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/UserSearchForm.stories.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/UserSearchForm.stories.tsx",
+        "sha256": "67293882d281af44b060c4c42ccc6576271fae037f6fb1f15dc0e42cce22918d",
+        "bytes": 3461
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/vite.config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/vite.config.ts",
+        "sha256": "4baafb4ff0be14ae19f137679372f9bb345600c39a296b3b41e95750b1f0807c",
+        "bytes": 205
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+        "sha256": "0cc19f80f26f25d8246f3e6d2fc0d60fe6ae0b1db618759ae5b4adcacb6977da",
+        "bytes": 2921
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/email.md",
+        "sha256": "7787caa8d3728edec3a66f62c02f6239491491317344f9d382e8f6ffab6f2e2d",
+        "bytes": 3091
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/meta.md",
+        "sha256": "5ba14254d2fe7d5878228e05cfb545623eeba3bd29593f6ec9254d42e4549225",
+        "bytes": 1542
+      },
+      {
+        "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/transcript.txt",
+        "sha256": "be623235e41d98ff4b279a45e599d37895cefd1a807af9c92354ac463b5b63e8",
+        "bytes": 64835
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-04-14-agentic-coding-for-frontend-apps.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-065",
+    "slug": "2026-07-14-sota-coding-agent-benchmarks",
+    "title": "SOTA Coding Agent Benchmarks",
+    "date": "2026-07-14",
+    "kind": "episode",
+    "number": 65,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "We've had a lot of benchmarks for coding agents for a long time. We'll talk about the past generation and the new generation, what they're doing differently, as well as... I don't know. come hang it will be good.",
+    "video_url": "https://www.youtube.com/watch?v=X5mI1ZVxaIc",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/README.md",
+        "sha256": "3a014215bee0ae87efe79de97367bf8f5c3f20cafd6fd9f0523719a55480b55a",
+        "bytes": 3426
+      },
+      {
+        "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/email.md",
+        "sha256": "585bae382e13e06b2f2a7f37858a2d88f42947f9a4416e813aeb5c4baa1e8995",
+        "bytes": 3848
+      },
+      {
+        "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/meta.md",
+        "sha256": "4fccf7a983b99152f207a5153252f5e98163f76c971937527d855eb458f266e9",
+        "bytes": 1151
+      },
+      {
+        "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+        "sha256": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a",
+        "bytes": 58037
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-07-14-sota-coding-agent-benchmarks.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-077",
+    "slug": "2026-10-06-building-a-memory-pipeline",
+    "title": "Building a Memory Pipeline",
+    "date": "2026-10-06",
+    "kind": "episode",
+    "number": 77,
+    "status": "published",
+    "evidence_level": "metadata-only",
+    "description": "We've discussed how to build memory supervisors and memory pipelines before, but in this episode we're going to dive into real code and make it happen with real problems and real constraints.",
+    "video_url": null,
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-10-06-building-a-memory-pipeline",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-10-06-building-a-memory-pipeline/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-10-06-building-a-memory-pipeline/meta.md",
+        "sha256": "91e31c346270c83af98815e15a6228a83c7ddd7ea009b6bd6aff9c36cc8362aa",
+        "bytes": 1100
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2026-10-06-building-a-memory-pipeline.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  }
+]

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d47">
+  <meta name="description" content="An evidence-backed research atlas of AI That Works episodes, workshops, and agent system designs.">
+  <title>AI that might work</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the atlas</a>
+  <header class="masthead">
+    <a class="brand" href="#/map/autonomous-agents" aria-label="AI that might work, evidence map">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24V9h18v15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="7" cy="24" r="4" fill="currentColor"/><circle cx="25" cy="24" r="4" fill="currentColor"/><circle cx="16" cy="9" r="4" fill="#edf3f5" stroke="currentColor" stroke-width="3"/></svg>
+      <h1>AI that might work</h1>
+    </a>
+    <p class="masthead-description">Agent systems, traced to evidence.</p>
+    <div class="snapshot" id="snapshot">Loading source snapshot</div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Atlas navigation">
+      <form class="search-form" id="search-form" role="search">
+        <label for="search">Search the research</label>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="search" type="search" placeholder="Topics, claims, episodes" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+      </form>
+      <nav class="view-nav" aria-label="Views">
+        <a href="#/map/autonomous-agents" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM5 12h14M12 5v14"/><circle cx="12" cy="12" r="3"/></svg>Evidence map</a>
+        <a href="#/archive" data-view="archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5"/></svg>Episode archive<span id="archive-count" class="nav-count"></span></a>
+        <a href="#/archive?status=evidence-gap&type=all" data-view="gaps"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 8v5m0 3v1"/></svg>Evidence gaps<span id="gap-count" class="nav-count"></span></a>
+      </nav>
+      <section class="route-navigation" aria-labelledby="routes-heading">
+        <h2 id="routes-heading">Design routes</h2>
+        <div id="route-nav" class="route-nav"></div>
+      </section>
+      <details class="coverage" open>
+        <summary>Archive coverage</summary>
+        <dl id="coverage-stats"><div><dt>Source records</dt><dd>Loading</dd></div></dl>
+        <p>Upcoming sessions are not evidence. Missing transcripts stay visible.</p>
+      </details>
+      <p class="sidebar-note">Historical episodes preserve what was said. Design guides separate source claims from recommendations.</p>
+    </aside>
+    <main id="main-content" class="main-panel" tabindex="-1" aria-busy="true">
+      <div class="load-state" role="status"><div class="loading-station" aria-hidden="true"></div><h2>Loading the research atlas</h2><p>Reading the captured source index.</p></div>
+    </main>
+    <aside id="inspector" class="inspector" aria-label="Selected page and evidence"><div class="inspector-placeholder"><h2>Follow the evidence</h2><p>Select a station to inspect its sources and relationships.</p></div></aside>
+  </div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">This atlas needs JavaScript for search and graph navigation. Captured source files remain available in the source directory.</p></noscript>
+</body>
+</html>

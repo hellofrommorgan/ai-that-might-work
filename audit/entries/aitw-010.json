@@ -1,0 +1,150 @@
+{
+  "id": "aitw-010",
+  "page": "wiki/episodes/2025-06-17-entity-extraction.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-06-17-entity-extraction.md",
+    "raw/upstream/2025-06-17-entity-extraction/README.md",
+    "raw/upstream/2025-06-17-entity-extraction/baml_src/resume.baml",
+    "raw/upstream/2025-06-17-entity-extraction/hello.py",
+    "raw/upstream/2025-06-17-entity-extraction/meta.md",
+    "raw/captions/2025-06-17-entity-extraction.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity and date match the historical June 17 episode using BoundaryML, GCP, and XBOX.",
+      "evidence": "meta.md lines 2-19; resume.baml lines 121-138; captions lines 301-410.",
+      "result": "Supported; identity, taxonomy, and existing citations retained."
+    },
+    {
+      "claim": "Subsidiaries collapse into parents by explicit product assumption, not universal corporate identity.",
+      "evidence": "Captions lines 60-79.",
+      "result": "Supported attributed identity policy."
+    },
+    {
+      "claim": "Verbatim company names, company types, and optional legal-name guesses separate extraction from resolution.",
+      "evidence": "resume.baml lines 16-38; captions lines 351-450.",
+      "result": "Supported; enum token well_known_subsidary preserved literally in authored source."
+    },
+    {
+      "claim": "Live model changes produce unsuitable canonical names, including Google Cloud Platform and a made-up BoundaryML legal name.",
+      "evidence": "Captions lines 321-450.",
+      "result": "Supported observed prompt outputs; no independent repeat claimed."
+    },
+    {
+      "claim": "Application-owned records validate candidate names; unresolved matching is the earlier classification problem.",
+      "evidence": "Captions lines 501-705; README.md line 13; hello.py lines 23-42.",
+      "result": "Supported; depends-on relationship to aitw-001 retained."
+    },
+    {
+      "claim": "README approx 500-company limit and 80-percent coverage are not measured results of this demo.",
+      "evidence": "README.md lines 18-19; full captions, especially lines 601-651, 1351-1410, and 1601-1650.",
+      "result": "Retained source qualification; no benchmark or universal scale threshold asserted."
+    },
+    {
+      "claim": "ExtractResume uses ollama/phi4:latest and the Python path clears startup legal names and checks six canonical companies.",
+      "evidence": "resume.baml line 32; hello.py lines 6-14 and 45-68.",
+      "result": "Supported authored code, not local execution."
+    },
+    {
+      "claim": "Alias matching is case-sensitive substring matching and can be unsafe as identity proof.",
+      "evidence": "hello.py lines 16-21 and 32-42.",
+      "result": "Supported code observation; accidental-match risk is editorial analysis."
+    },
+    {
+      "claim": "Missing-legal-name branch computes a successful candidate but does not assign it back.",
+      "evidence": "hello.py lines 57-60.",
+      "result": "Supported implementation defect retained as limitation."
+    },
+    {
+      "claim": "Queue carries unresolved name, context and affected row ID; proposed/committed review precedes back-fill.",
+      "evidence": "Captions lines 951-1074 and 1221-1298; README.md lines 52-67.",
+      "result": "Supported proposed workflow, not captured persistent infrastructure."
+    },
+    {
+      "claim": "Pre-commit review and post-commit correction are risk-dependent alternatives.",
+      "evidence": "Captions lines 1023-1056 and 1221-1298.",
+      "result": "Supported speaker advice; human-approval relationship retained."
+    },
+    {
+      "claim": "Company clue/search schemas do not execute searches, and final Python job launch is only a print.",
+      "evidence": "resume.baml lines 41-75; hello.py lines 74-76; captions lines 1420-1557.",
+      "result": "Supported; no web search, SQS, human review or back-fill execution evidence."
+    },
+    {
+      "claim": "Transcript ends during a new audience follow-up after the closing summary.",
+      "evidence": "Captions lines 1687-1725 ending at 01:07:47.",
+      "result": "Supported completeness limit retained; no final answer invented."
+    },
+    {
+      "claim": "Editorial advice about canonical identifiers and approval is distinguished from episode results.",
+      "evidence": "Page Editorial applicability; SCHEMA.md lines 11-13; captions lines 1023-1067.",
+      "result": "Editorial labeling clarified; structured output is not factual identity verification."
+    }
+  ],
+  "limitations": [
+    "Recovered automatic captions contain spelling/recognition errors and end at 01:07:47 during a new unanswered audience question. All available lines were read.",
+    "Video frames and linked whiteboard images were not visually inspected; whiteboard workflow claims rely on spoken caption discussion.",
+    "No authored code, model extraction, aliases, queue delivery, persistence, human review or back-fill was executed by this review.",
+    "Six-company toy dictionary is not a benchmark; README 500-company and 80-percent claims are not demonstrated measurements, and speaker production anecdotes remain unverified.",
+    "Case-sensitive substring matching and the missing-name assignment defect remain implementation limitations; typed output alone cannot establish entity identity.",
+    "Shared index/graph/coverage/log regeneration belongs to the parent."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-06-17-entity-extraction.txt",
+    "lines": 1725,
+    "ranges": [
+      [
+        1,
+        450
+      ],
+      [
+        451,
+        900
+      ],
+      [
+        901,
+        1350
+      ],
+      [
+        1351,
+        1725
+      ]
+    ],
+    "findings": [
+      {
+        "range": [
+          1,
+          450
+        ],
+        "finding": "Identity rule and company examples; participant contract anecdote; toy resume/model failures; typed verbatim/type/optional legal-name extraction."
+      },
+      {
+        "range": [
+          451,
+          900
+        ],
+        "finding": "Startup nulling, database validation, earlier classification link; alias heuristic; local extraction and break-loop bug debugging."
+      },
+      {
+        "range": [
+          901,
+          1350
+        ],
+        "finding": "Original-name alias fallback demo; unknown-startup queue proposal; proposed/committed review and back-fill; status/history model and scale question."
+      },
+      {
+        "range": [
+          1351,
+          1725
+        ],
+        "finding": "Performance/F1 advice, clue and prioritized-query demo without actual web search, indexed URL advice, big-model-first discussion, closing and unanswered final question."
+      }
+    ]
+  }
+}

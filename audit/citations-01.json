@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/README.md",
+      "title": "aitw-002 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "### Key Takeaways\n\n- You can make a cheap model do reasoning just by prompting it well\n- Time management of your Engineering Team\n     - o3 / reasoning model if you just wanna move fast\n- Cost management / speed corollary\n     - if you need performance / speed / choice \n     - if you can only run small models e.g. OSS or at the edge\n- better prompts / guided reasoning, better than generic <THINK> \n  tokens in general-purpose models\n     - you can make a good reasoning model even better with guided reasoning\n- actor / checker / llm-as-judge workflows may work but are exponential in cost / latency",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/meta.md",
+      "title": "aitw-002 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-002\ntitle: S01E02 – Reasoning Models vs Reasoning Prompts\ndescription: Models can reason but you can also reason within a prompt. Which\n  technique wins out when and why? We'll find out by adding reasoning to an\n  existing movie chat agent.\nevent_link: https://lu.ma/odkhq9a9\neventDate: 2025-04-08T18:00:00Z\nmedia:\n  url: https://youtu.be/D-pcKduKdYM\n  type: video/youtube\nlinks:\n  youtube: https://youtu.be/D-pcKduKdYM\n  code: https://github.com/ai-that-works/ai-that-works/tree/main/2025-04-07-reasoning-models-vs-prompts\nseason: 1\nepisode: 2\nevent_type: episode",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/baml_src/chat_with_graph.baml",
+      "title": "aitw-002 baml_src/chat_with_graph.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class GraphQuery {\n    action \"graph_query\" @stream.not_null\n    query string @description(#\"\n        a Cypher query to run on the graph\n    \"#) @stream.not_null\n    initial_reasoning string @description(#\"\n      short summary of the initial reasoning for the query to display to the user\n\n    \"#)\n    problems_with_initial_reasoning string @description(#\"\n      short summary of the problems with the initial reasoning for the query to display to the user\n\n    \"#)\n    improved_reasoning string @description(#\"\n      short summary of the improved reasoning for the query to display to the user\n    \"#)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "function ChatWithGraph(messages: Message[], schema: string) -> Response | GraphQuery {\n  client \"openai/gpt-4o-mini\"\n  prompt #\"\n    Try and help the user out, as long as its about the schema.\n\n    I have access to a neo4j graph database of movies and their relationships.\n    {{ schema }}\n\n    {% for m in messages %}\n    {{ _.role(m.role) }}\n    {{ m.content }}\n    {% endfor %}\n\n\n    {{ _.role('system') }}\n    {{ ctx.output_format }}\n\n    {% if true %}\n    Before answering, note what is useful and particularly hard, \n    or things that indicate the user is not using the schema.\n    example:\n\n    Initial reasoning: \n    ...\n    ```cypher\n    ...\n    ```\n\n    Problems with initial reasoning:\n    ...\n\n    Improved reasoning:\n    ...\n    ```cypher\n    ...\n    ```\n\n\n    { ... } // schema\n    {% endif %}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/actions/chat.ts",
+      "title": "aitw-002 src/actions/chat.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const workingContext: ChatMessage[] = [];\n        while (true) {\n          if (workingContext.length > 40) {\n            const completion: ChatMessage = {\n              id: `error-${workingContext.length}`,\n              role: \"assistant\",\n              content: \"I encountered too many errors, please try again\",\n              timestamp: new Date().toISOString(),\n            };\n            sendEvent(JSON.stringify({\n              type: \"complete\",\n              content: {\n                content: completion.content,\n              },\n            }));\n            controller.close();\n            return;\n          }\n          const response = await b.ChatWithGraph(\n            [...messages, ...workingContext],\n            moviesSchema\n          );",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "// add the query to the working context\n          workingContext.push({\n            id: `query-${workingContext.length}`,\n            role: \"assistant\",\n            content: response.query,\n            timestamp: new Date().toISOString(),\n          });\n\n          // go do the query\n          try {\n            const result = await neo4jSession.run(response.query);\n            const resultMessage: ChatMessage = {\n              id: `result-${workingContext.length}`,\n              role: \"tool\",\n              content: JSON.stringify(result, null, 2),\n              timestamp: new Date().toISOString(),\n            };\n            workingContext.push(resultMessage);\n            if (result.length === 0) {\n              const errorMessage: ChatMessage = {\n                id: `error-${workingContext.length}`,\n                role: \"tool\",\n                content: \"Hmm, seems like the query didn't return any results perhaps its wrong? or misspelled, should we ask the user for more information?\",\n                timestamp: new Date().toISOString(),\n              };\n              workingContext.push(errorMessage);\n              sendEvent(JSON.stringify(errorMessage));\n            }\n            sendEvent(JSON.stringify(resultMessage));\n            // back to top with result\n          } catch (e: unknown) {\n            const errorMessage: ChatMessage = {\n              id: `error-${workingContext.length}`,\n              role: \"tool\",\n              content: e instanceof Error ? e.message : String(e),\n              isError: true,\n              timestamp: new Date().toISOString(),\n            };\n            workingContext.push(errorMessage);\n            sendEvent(JSON.stringify(errorMessage));",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/lib/neo4j.ts",
+      "title": "aitw-002 src/lib/neo4j.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export class Neo4jSession {\n    private session: Session;\n\n    constructor() {\n        this.session = getNeo4jDriver().session({ database: 'recommendations' });\n    }\n\n    async run(query: string) {\n        const result = await this.session.run(query);\n        return result.records;\n    }\n\n    async close() {\n        await this.session.close();\n    }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/README.md",
+      "title": "aitw-012 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Key Takeaways\n\n1. **It's an Architecture Problem, Not a Prompt Problem** - Before you write a single prompt, you have to whiteboard the data flow. Getting the data plumbing right—making sure all the correct links, dates, and topics are available—is 90% of the battle.\n\n2. **Use a Two-Step \"Extract, then Polish\" Pipeline** - The real breakthrough was separating the task into two steps. First, a dedicated LLM call extracts the raw facts and key points from the transcript into a structured format. Then, a second LLM call polishes those facts into a well-toned message. This avoids that robotic, \"Mad Libs\" feel and gives you much higher quality output.\n\n> If you remember one thing from this session: High-quality AI generation isn't about one magic prompt. It's an engineered system that first extracts facts reliably and then polishes them for tone and flow. Separate your data pipeline from your creative pipeline.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "---\n\nPS this README was generated with our content pipeline. How did we do?",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/meta.md",
+      "title": "aitw-012 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-012\ntitle: S02E08 – Boosting AI Output Quality\ndescription: \"This week's session was a bit meta! We explored 'Boosting AI\n  Output Quality' by building the very AI pipeline that generated this email\n  from our Zoom recording. The real breakthrough: separating extraction from\n  polishing for high-quality AI generation.\"\nevent_link: https://lu.ma/muu1ruh5\neventDate: 2025-07-01T18:00:00Z\nmedia:\n  url: https://www.youtube.com/watch?v=HsElHU44xJ0\n  type: video/youtube\nlinks:\n  youtube: https://www.youtube.com/watch?v=HsElHU44xJ0\n  code: https://github.com/ai-that-works/ai-that-works/tree/main/2025-07-01-ai-content-pipeline-2\nseason: 2\nepisode: 8\nevent_type: episode",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/architecture.md",
+      "title": "aitw-012 architecture.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "### Email Push to Loops - Future Integration\n\n```mermaid\nsequenceDiagram\n    participant User\n    participant Frontend\n    participant API\n    participant LoopsService\n    participant LoopsAPI\n    participant Database\n\n    Note over User: Future Implementation\n\n    User->>Frontend: Click \"Push to Loops\"\n    Frontend->>API: POST /videos/{id}/push-to-loops\n\n    API->>Database: Get latest email draft\n    API->>LoopsService: send_campaign(email_content)\n\n    LoopsService->>LoopsService: Format for Loops API\n    LoopsService->>LoopsAPI: Create campaign\n    LoopsAPI-->>LoopsService: Campaign ID\n\n    LoopsService->>LoopsAPI: Schedule send\n    LoopsAPI-->>LoopsService: Confirmation\n\n    LoopsService-->>API: Success status\n    API->>Database: Update email_sent_at\n    API-->>Frontend: Success response\n    Frontend->>User: Show confirmation\n```",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "## Key Design Decisions\n\n1. **Parallel Processing**: Content generation runs concurrently for all platforms\n2. **Streaming AI Responses**: Summary updates stream to UI in real-time\n3. **Single Draft Model**: One draft record updated incrementally vs multiple versions\n4. **Manual PR Trigger**: GitHub PRs require user action, not automatic\n5. **Video Caching**: Downloaded Zoom videos cached locally to avoid re-downloads\n6. **Smart Path Matching**: AI determines if episode already exists or needs new folder\n7. **Background Tasks**: Long-running operations don't block API responses",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/content_generation.baml",
+      "title": "aitw-012 backend/baml_src/content_generation.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class EmailStructure {\n  subject string\n  we_covered string @description(#\"\n    fill in the blank\n\n    we covered a lot on ______. Here's a quick recap:\n  \"#)\n  quick_recap string[] \n  one_thing_to_remember string\n  next_session string\n}\n\nfunction DraftEmail(summary: VideoSummary, structure: EmailStructure) -> EmailDraft {\n  client MyGeminiSmart\n  prompt #\"\n    {{ _.role('user') }}\n    Here's my draft so far.\n\n    Subject: {{ structure.subject }}\n\n    We covered a lot on {{ structure.we_covered }}. Here's a quick recap:\n\n    {{ structure.quick_recap }}\n\n    One thing to remember:\n    {{ structure.one_thing_to_remember }}\n\n    Next session:\n    {{ structure.next_session }}\n\n    {{ _.role('user') }}\n    Make the email structure fit the final email draft.\n\n    {{ ctx.output_format }}\n\n    My goal email is something like this.\n    {{ EmailExample() }}\n  \"#",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "function GetEmailBulletPoints(summary: VideoSummary, transcript: string?, video_title: string?) -> EmailStructure {\n  client MyGemini\n  prompt #\"\n    {{ _.role('user') }}\n    {% if video_title %}Video Title: {{ video_title }}{% endif %}\n\n    {% if transcript %}\n    Full Transcript:\n    {{ transcript }}\n    {% endif %}\n\n    Video Summary:\n    {% for point in summary.bullet_points %}\n    - {{ point }}\n    {% endfor %}\n\n    Key Topics: \n    {% for topic in summary.key_topics %}\n    - {{ topic }}\n    {% endfor %}\n\n    Main Takeaways:\n    {% for takeaway in summary.main_takeaways %}\n    - {{ takeaway }}\n    {% endfor %}\n\n    {{ _.role('user') }}\n    Create a professional email announcing this video content on behalf of Vaibhav and Dex.\n\n    {{ ctx.output_format }}\n\n    An example great email for a prior video was this:\n    {{ EmailExample() }}\n  \"#\n}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/summarize.baml",
+      "title": "aitw-012 backend/baml_src/summarize.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// Summarize video transcript into key points\nfunction SummarizeVideo(transcript: string, title: string?) -> VideoSummary {\n  client OpenaiFallback\n  prompt #\"\n    {{ _.role('user') }}\n    {% if title %}Video Title: {{ title }}{% endif %}\n    \n    Transcript:\n    {{ transcript }}\n\n    {{ _.role('user') }}\n    Analyze this video transcript and create a comprehensive summary.\n    {{ ctx.output_format }}\n\n    This is from a video series called: \"AI that works.\". The audience is already familiar with LLMs\n    and is more interested in the practical applications of LLMs and edge cases and nuances beyond surface level.\n\n    Before answering, outline a very dense summary of the video.\n\n    Since the vidoes are pretty long, try and have time ranges (synced to the transcript)\n\n    ...topic 2 para...\n    ...\n    </ very dense summary of the video >\n    \n    { .. } // schema \n\n    {{ _.role('user') }}\n    {% if title %}Video Title: {{ title }}{% endif %}\n    \n    Transcript:\n    {{ transcript }}\n  \"#",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/main.py",
+      "title": "aitw-012 backend/main.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "async def generate_and_update_email():\n            try:\n                print(f\"📧 Generating email draft for video {video_id}\")\n                # Get updated video to use latest title\n                updated_video = await db.get_video(video_id)\n                structure: types.EmailStructure = await b.GetEmailBulletPoints(\n                    summary=video_summary,\n                    transcript=transcript,\n                    video_title=updated_video.title if updated_video else title,\n                )\n\n                email_draft = await b.DraftEmail(\n                    summary=video_summary, structure=structure\n                )",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Execute all content generation in parallel\n        await asyncio.gather(\n            generate_and_update_email(),\n            generate_and_update_x(),\n            generate_and_update_linkedin(),\n            return_exceptions=True,  # Don't fail if one content type fails\n        )\n\n        print(f\"🎉 All content generation completed for video {video_id}\")\n\n        # Finalize video status\n        await db.update_video(\n            video_id, {\"status\": \"ready\", \"processing_stage\": \"completed\"}\n        )",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if not video.youtube_url:\n        logger.error(\"❌ YouTube URL is missing\")\n        raise HTTPException(status_code=400, detail=\"YouTube URL is required\")\n    logger.info(f\"✅ YouTube URL: {video.youtube_url}\")\n\n    if not video.transcript:\n        logger.error(\"❌ Transcript is missing\")\n        raise HTTPException(status_code=400, detail=\"Transcript is required\")\n    logger.info(f\"✅ Transcript available: {len(video.transcript)} characters\")\n\n    if not video.summary:\n        logger.error(\"❌ Summary is missing\")\n        raise HTTPException(status_code=400, detail=\"Summary is required\")\n    logger.info(\n        f\"✅ Summary available with {len(video.summary.get('bullet_points', []))} bullet points\"\n    )\n\n    # Validate request has next episode details\n    logger.info(\"🔍 Validating next episode details...\")\n    if not request.next_episode_summary or not request.next_episode_luma_link:\n        logger.error(\"❌ Next episode details are incomplete\")\n        raise HTTPException(status_code=400, detail=\"Next episode details are required\")",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/video_processor.py",
+      "title": "aitw-012 backend/video_processor.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Prepare upload request\n            body = {\n                \"snippet\": {\n                    \"title\": video_title,\n                    \"description\": f\"Video: {video_title}\",\n                    \"tags\": [\"zoom\", \"meeting\", \"recording\"],\n                    \"categoryId\": \"22\",  # People & Blogs\n                },\n                \"status\": {\n                    \"privacyStatus\": \"private\"  # Start as private for safety\n                },\n            }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/README.md",
+      "title": "aitw-024 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Key Takeaways\n\n- AI engineering concepts can be applied to real projects with measurable impact\n- Building production-grade classification systems requires careful attention to UX\n- Evaluating AI systems requires understanding both metrics and user experience\n- Subjectivity plays a significant role in defining correct classifications\n- Real user data is crucial for effective iteration and improvement\n- UI design should prioritize clarity and enable rapid spot-checking\n- Iterative development accelerates the path to working solutions\n- Metrics should tie back to business outcomes for meaningful evaluation\n- Model upgrades and user feedback drive continuous improvement\n- Engineers must balance accuracy and cost in AI solutions",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "### Test Types\n\n- **Unit Tests**: Fast component testing with mocking (embeddings, narrowing, selection, pipeline, vector store)\n- **Narrowing Accuracy**: Tests how often the correct category is included in narrowed results\n- **Selection Accuracy**: Tests final category selection accuracy  \n- **Pipeline Accuracy**: End-to-end pipeline testing with performance metrics",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/meta.md",
+      "title": "aitw-024 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-024\ntitle: \"Evals for Classification\"\ndescription: |\n  In this episode of AI That Works, hosts Vaibhav Gupta and Dex, along with guest Kevin Gregory, explore the intricacies of building AI systems that are ready for production. They discuss the concept of dynamic UIs, the challenges of large-scale classification, and the importance of user experience in AI applications. The conversation delves into the use of LLMs for enhancing classification systems, the evaluation and tuning of these systems, and the subjective nature of what constitutes a 'correct' classification. The episode emphasizes the need for engineers to focus on accuracy and user experience while navigating the complexities of AI engineering. The speakers also discuss model upgrades, user feedback, and the importance of building effective user interfaces, emphasizing iterative development and rapid prototyping for chatbot performance evaluation.\nevent_link: https://luma.com/giwcyp8l\neventDate: 2025-09-23T18:00:00Z\nmedia:\n  url: https://youtu.be/5Fy0hBzyduU\n  type: video/youtube\nlinks:\n  code: https://github.com/ai-that-works/ai-that-works/tree/main/2025-09-23-evals-for-classification\n  youtube: https://youtu.be/5Fy0hBzyduU",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/pipeline.py",
+      "title": "aitw-024 src/classification/pipeline.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "categories = self._get_categories()\n        self.logger.info(f\"Classifying text with {len(categories)} total categories\")\n        narrowing_start = time.time()\n        narrowing_results = self.narrower.narrow_categories_with_stages(text, categories)\n        narrowed_categories = narrowing_results[\"final_candidates\"]\n        narrowing_time_ms = (time.time() - narrowing_start) * 1000\n        if max_candidates and len(narrowed_categories) > max_candidates:\n            narrowed_categories = narrowed_categories[:max_candidates]\n        self.logger.info(f\"Narrowed to {len(narrowed_categories)} categories in {narrowing_time_ms:.1f}ms\")\n        if settings.expand_user_query:\n            expanding_text_start = time.time()\n            text = expander.expand_user_query(text)\n            expanding_text_time_ms = (time.time() - expanding_text_start) * 1000\n            self.logger.info(f\"Expanded the user's query in {expanding_text_time_ms:.1f}ms\")\n        selection_start = time.time()\n        selected_category = self.selector.select_best_category(text, narrowed_categories)\n        selection_time_ms = (time.time() - selection_start) * 1000\n        processing_time_ms = (time.time() - start_time) * 1000\n        self.logger.success(f\"Selected: {selected_category.path} (total: {processing_time_ms:.1f}ms)\")\n\n        return ClassificationResult(\n            category=selected_category,\n            candidates=narrowed_categories,\n            processing_time_ms=processing_time_ms,\n            metadata={\n                C.TOTAL_CATEGORIES: len(categories),\n                C.NARROWED_TO: len(narrowed_categories),\n                C.NARROWING_TIME_MS: narrowing_time_ms,\n                C.SELECTION_TIME_MS: selection_time_ms,\n                C.NARROWING_STRATEGY: settings.narrowing_strategy.value,\n                C.VECTOR_STORE_ENABLED: self.embedding_service.vector_store is not None,\n            },\n            embedding_candidates=narrowing_results.get(\"embedding_candidates\", []),\n            llm_candidates=narrowing_results.get(\"llm_candidates\", []),",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/correctness.py",
+      "title": "aitw-024 src/shared/correctness.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if definition == CorrectnessDefinition.EXACT:\n            return predicted_path == ground_truth_path\n\n        elif definition == CorrectnessDefinition.LENIENT_GENERAL:\n            # Exact match OR predicted is one level more general (parent)\n            return predicted_path == ground_truth_path or self.hierarchy.is_parent_of(predicted_path, ground_truth_path)\n\n        elif definition == CorrectnessDefinition.LENIENT_SPECIFIC:\n            # Exact match OR predicted is one level more specific (child) OR sibling\n            return (\n                predicted_path == ground_truth_path\n                or self.hierarchy.is_child_of(predicted_path, ground_truth_path)\n                or self.hierarchy.is_sibling_of(predicted_path, ground_truth_path)\n            )",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "title": "aitw-024 tests/integration/test_pipeline_accuracy.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Check if correct category was selected\n                expected_category_path = test_case[\"category\"]\n                correct_classification = classification_result.category.path == expected_category_path\n\n                result = PipelineResult(\n                    test_case=test_case,\n                    classification_result=classification_result,\n                    correct_classification=correct_classification,\n                    processing_time_ms=processing_time_ms,\n                    narrowed_count=narrowed_count,\n                    narrowing_time_ms=narrowing_time_ms,\n                    selection_time_ms=selection_time_ms,\n                    narrowing_strategy=narrowing_strategy,\n                    vector_store_enabled=vector_store_enabled,\n                )\n                results.append(result)\n\n                # Print progress\n                status = \"✅\" if correct_classification else \"❌\"\n                print(f\"{i:2d}. {status} {test_case['text'][:60]}...\")\n                print(f\"    Expected: {expected_category_path}\")\n                print(f\"    Selected: {classification_result.category.path}\")\n                print(f\"    Pipeline: {narrowed_count} candidates → {processing_time_ms:.1f}ms total\")\n                print(f\"             (narrowing: {narrowing_time_ms:.1f}ms, selection: {selection_time_ms:.1f}ms)\")\n                \n                if not correct_classification:\n                    print(\"    ⚠️  Incorrect classification!\")\n                    candidate_paths = [cat.path for cat in classification_result.candidates]\n                    correct_in_candidates = expected_category_path in candidate_paths\n                    if correct_in_candidates:\n                        print(\"    📍 Correct category WAS in candidates (selection error)\")\n                    else:\n                        print(\"    📍 Correct category NOT in candidates (narrowing error)\")\n                    print(f\"    Available: {candidate_paths}\")\n                print()\n\n            except Exception as e:\n                print(f\"❌ Pipeline failed for test case {i}: {e}\")\n                continue",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Calculate aggregate metrics\n        correct_classifications = sum(1 for r in results if r.correct_classification)\n        accuracy_percent = (correct_classifications / len(results)) * 100\n        avg_narrowed_count = sum(r.narrowed_count for r in results) / len(results)\n        avg_processing_time_ms = sum(r.processing_time_ms for r in results) / len(results)\n        avg_narrowing_time_ms = sum(r.narrowing_time_ms for r in results) / len(results)\n        avg_selection_time_ms = sum(r.selection_time_ms for r in results) / len(results)\n\n        return PipelineResults(\n            total_tests=len(results),\n            correct_classifications=correct_classifications,\n            accuracy_percent=accuracy_percent,\n            avg_narrowed_count=avg_narrowed_count,\n            avg_processing_time_ms=avg_processing_time_ms,\n            avg_narrowing_time_ms=avg_narrowing_time_ms,\n            avg_selection_time_ms=avg_selection_time_ms,\n            results=results,\n        )",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/baml_src/pick_best_category.baml",
+      "title": "aitw-024 src/baml_src/pick_best_category.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "enum Category {\n    @@dynamic\n}\n\nfunction PickBestCategories(text: string, count: int) -> Category[] {\n    client \"openai/gpt-4o-mini\"\n    prompt #\"\n        Which {{ count }} categories best describe the following text? You must choose exactly {{ count }} categories.\n\n        {{ ctx.output_format }}\n\n        {{ _.role('user') }}\n        {{ text }}\n    \"#\n}\n\nfunction PickBestCategory(text: string) -> Category {\n    client \"openai/gpt-4o\"\n    prompt #\"\n        Which category best describes the following text?\n\n        {{ ctx.output_format }}\n\n        {{ _.role('user') }}\n        {{ text }}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees/README.md",
+      "title": "aitw-034 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "### Example Coding workflow\n\nThis diagram shows how you can use multiple agents, each working in their own `git worktree` to brainstorm multiple solutions.  \nFirst use an AI agent to help you research the problem and generate relevant specs, then create a feature branch and kick off multiple agents.\nThe key is that you then use your own judgement or another coding agent to synthesize the best answers and perform the update in your feature branch.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees/meta.md",
+      "title": "aitw-034 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-034\ntitle: \"Git Worktrees for AI Coding Agents\"\ndescription: |\n  Since ~ May 2025, there's been a ton of buzz around AI coding agents, parallelizing workflows,\n  and it's not stopping any time soon. On this episode we'll go deep on the tech that can help\n  you push the limits of these tools, including:\n  - Crash course on Git Worktrees\n  - File and Spec Management, tradeoffs in hardlinks vs symlinks\n  - tmux as a building block for collaborative agent workflows\nevent_link: https://lu.ma/baml\neventDate: 2025-12-09T18:00:00Z\nmedia:\n  url: https://www.youtube.com/watch?v=OpM-G3WNH4g\n  type: video/youtube\nlinks:\n  code: https://github.com/ai-that-works/ai-that-works/tree/main/2025-12-09-git-worktrees\n  youtube: https://www.youtube.com/watch?v=OpM-G3WNH4g",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees/transcript.md",
+      "title": "aitw-034 transcript.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Dex (15:27.302)\nis you need to be able to do things like, if you have a .en file, copy .en to the work tree. And I think Theo did a video recently where he was showing his AI coding workflow and he shows his work tree setup step. You may need to do something like npm install or whatever setup you need to do in that repo, because anything that is not version controlled is not gonna make it into the work tree. And so you do this manual copying stuff. What we usually do is we just have all of our repos have a make setup command.\n\nso that the repo can define how to do this. And we can use like a generic script, like, you know, create work tree, which like will actually create the work tree. And then it will like run make setup in the work tree and maybe copy some stuff. like the make setup does the install and then it's like copy some files. So another thing in Claude, you know, you have your, probably not in here.\n\nyou have your settings.json, right? Which is the thing that gets committed and shared with your team and is supposed to be kind of like very high level stuff that everybody should do. But then you also have your settings.local.json, which are your like personal preferences on all the things that you're willing to allow the model to do, other directories you want to give it access to and things like this. And so this is explicitly get ignored. And so when we create a work tree, one of the things in our create work tree script is basically, and this is open source, you can go grab this, we'll link to it.\n\nBut the first thing we do is like, will, let's see, where is it? So we copy the whole cloud directory and then we set up the dependencies with the, like, with the, make setup task. And if make setup fails, then it like automatically cleans up the work tree for you. We have this thoughts thing that needs to be in every work tree for you, my Bob, maybe it would be like, you know, initializing or linking in your obsidian vault that you use for plans.\n\nVaibhav (17:14.571)\nWe have a script called setupdev.sh which helps open source computers set up for BAML. But it's also the first command you run when you clone the repo. So it's the same thing. If you don't have a single script to run to set up your work tree, you will fail using git work tree. That's my experience.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Dex (43:51.134)\nYeah, and it's, the other thing I'll say is like with parallelism in general more, whether you're using work trees or cloud sandboxes or background workers or whatever it is, I would recommend like finding workflows that like.\n\ndesign your workflow in a way, obviously I always talk about like compacting context and things like this, but the other benefit of like having something like a research plan implement workflow for coding with agents is you know the checkpoints are the same at every time. Like if you launch five clods and you're like, go translate this thing to this, and it's just gonna go work for a while until it's done, then you're gonna have this problem of like every single time you check in with the agent, you are checking in, it's a different shape, you really have to rebuild context,\n\nOkay, this one's over here and it's stuck on tests and this one's over here and it's stuck on building, whereas like, if you're just like spawn three threads to go create three research documents, those documents all look the same. And so you kick them off and you come back and your like convergence point is very like homogenous. And the same thing with plans. You're like, I gotta read three plans. And then when you're implementing a plan, like, I already know what this one is. Like I already have the context. I know where it's might get stuck. I know what it's trying to do.\n\nVaibhav (44:49.545)\nIt's very\n\nVaibhav (44:59.595)\nI think it's pretty similar to like, for example, like everyone's dogs on coding interviews being kind of shitty. And to be honest, like they're not perfect for many reasons. But on the other hand, the reason that most companies have a standardized process is because if you're hiring like thousands of engineers, you want every engineer in your team to be evaluating it's the same metrics. So not everyone has to come up to speed from scratch every single time. And that is useful. Right? It's the same thing here. You want to, yeah.\n\nDex (45:22.601)\nYeah, and it's just like an easy way to compare. If you engineer 10 candidates and you give them all like five different flavors of challenge across all 10 of them, it's really hard to be like, well, I don't actually know if this person is better than this person because we gave them different criteria.\n\nVaibhav (45:30.215)\nExactly. You have no idea.\n\nVaibhav (45:38.028)\nYeah, exactly. It's the same with coding agents or any tools that you use. The more standardized you can make your process, the easier it is for you to do things, do multiple things in parallel and evaluate them. As someone asked a really interesting question, how do you monitor the progress of having multiple work trees? I, that's actually, I'll tell you my answer after seeing today's talk. I think I'm going to do what I do with branches. I'm going to try and have one work tree per feature I'm working on.\n\nDex (45:50.717)\nYep.\n\nVaibhav (46:07.591)\nI don't think I'll do the work tree on work tree thing. I'll just do, I'll do, I'll be basic. and I will use one work tree per feature. And as soon as I'm done with it, I will make PRs from that work tree itself rather than doing a pure Git clone. And then I will, once I'm done with merging that domain and I Git pull, I will actually just delete the work tree.\n\nDex (46:30.941)\nYep. Once it's merged, you should clean it up and like same way you would delete your local branches. So you don't have a thousand local branches that you have to remember which one was which and which ones are active and which ones are slop. I will, I will also say like worth noting if you are doing any kind of like markdown based planning or research or like basically like the dev and the design that happens before you actually do the code. most people I know, and we internally don't use work trees for that part because\n\nVaibhav (46:37.835)\nExactly.\n\nDex (46:57.735)\nI mean, for us, we don't version those in the same, they're versioned in a separate Git repo that's hard linked in. And like for you, you keep it all in obsidian, which is stored somewhere else. And you just make sure the agent has access to that vault or something, but we don't commit those and we don't version control them. Sure. Whatever, whatever the, whatever, whatever your, your flavor is, is like, we don't, we treat those documents as like most people aren't modifying them. You're unlikely to have merge conflicts. They don't need the same level of version control as the code itself.\n\nVaibhav (47:00.422)\nyeah.\n\nVaibhav (47:09.535)\nwhile I'm using.\n\nDex (47:26.769)\nAnd so I do all of my research and planning from Maine. And then I only create the work tree when the plan is good and I'm happy with it. And then we go launch the work tree and we say, go do the work. So that can also help. I have found people who create work trees for research and planning, and then they're like, that didn't work. I need to go check out another work tree, but I need to merge in not the code, just the document, because I want to keep the research, but not the plan. Like just have all of your markdown stuff that is not like conflict sensitive.\n\nPut it in a place that is outside, either outside your working tree or in Obsidian, but don't try to create work trees for each step of the workflow. They're really, really good for development, but if you overuse them, you'll probably find yourself being like, this is actually creating too much chaos and too much to hold in my head again.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/README.md",
+      "title": "aitw-047 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Key Takeaways\n\n- **Separate your PII into two categories before writing a single line of code.** Class 1 is data with serious legal consequences if exposed — SSNs, medical record numbers, financial account details — and should be handled with strict, deterministic software controls with no LLMs in the critical path. Class 2 is contextually sensitive data where the damage is about trust, like a customer's name in the wrong response or an internal employee note leaking to a user; LLMs are great at catching Class 2 because it requires judgment.\n- **Build three layers of rules, not one.** Static rules (regex for phone number patterns) handle the obvious stuff fast and cheaply, dynamic rules pull from your actual data so you can match directly against a list of customer names or account IDs in your database, and generative rules use LLMs for ambiguous cases like an address written out in prose. Stack all three and you cover far more ground than any single approach.\n- **Write a `check_redaction` function alongside your `redact` function.** The `redact` call scrubs the output while `check_redaction` runs separately and asks whether anything slipped through, often using a second LLM call. This creates a feedback loop that continuously samples real production outputs and flags misses, feeding directly back into improving your rules and prompts over time.\n- **PII redaction isn't a prompt engineering problem — it's a masking system.** Your LLM is one component in a pipeline that should also include deterministic rules, database lookups, and a separate verification pass. Teams that get this wrong wrote a single prompt that says \"don't reveal PII\" and called it done; teams that get it right treat it as a software architecture problem with LLMs as a useful but bounded tool inside it.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/meta.md",
+      "title": "aitw-047 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-047\ntitle: \"PII Redaction and Sensitive Data Scrubbing\"\ndescription: |\n  When building generative AI systems, one of the biggest risks companies face is the LLM accidentally exposing PII or PHI to an end user that isn't cleared to see it. This week on the podcast, we'll cover how to fix this problem. We'll discuss what prompting techniques you can use, and more importantly, we'll discuss how you can build evals to get comfortable with shipping these systems to users.\nevent_link: https://luma.com/pii-scrubbing\neventDate: 2026-03-03T18:15:00Z\nmedia:\n  url: https://www.youtube.com/watch?v=Ql2gLHWuX7M\n  type: video/youtube\nlinks:\n  code: https://github.com/hellovai/ai-that-works/tree/main/2026-03-03-pii-redaction-and-sensitive-data-scrubbing\n  youtube: https://www.youtube.com/watch?v=Ql2gLHWuX7M\nseason: 2\nepisode: 47\nevent_type: episode\n---",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "title": "aitw-047 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Yeah, okay, I'll write some. While this is writing, I suspect that this will probably just work, but I want to go talk about some of the questions that people had, which was like, why do I believe that check redaction would work? Well, I think the best analogy for this is actually like data labellers. like, scale built a whole business model on this, which is, it's fundamentally different for a model to label something than it is for someone, something to check something. Checking and labeling are two different tasks. The redact method is a labeling task.\n\nThe check method is a check task. You're validating. It's not to say the model cannot catch it. It's just spending intention in different ways to do different kinds of tasks. like humans are very, very similar. Answering a multiple choice question is very different than grading a multiple choice test. So that's why the check-redact method is likely to capture something as an eval system as it won't. That said, of course, it's an LLM. It's a probabilistic system. So it might also fail. So you have to...\n\nYou kind of have to build evals on top of evals on top of evals. And at some point you're just like, okay, we trust the system enough. It's like distributed systems. You build fallbacks on fallbacks and fall off and system fail. Like that's good enough. And that meets our requirement. And then you stop. And then the way you check for this is you just AB test all the time. So you just sample like 5 % of check reduction and be like, Oh, is that actually a correct redaction? Like did there are check redaction system fail? You just spot checking all the time.\n\nDex (41:35.746)\nYou're just spot checking it all the time or you're like doing the thing we did in the eval's flow, right? Which was like the, you snap, you snapshot the results of different cases and then you eyeball the diff basically.\n\nVaibhav (41:48.142)\nExactly. And you just do that over and over again until you find pretty good confidence there. And then someone asked, why is this different than LM as a judge on an eval? Well, it's not really about LM as a judge. It's about where are you running this in your orchestration system. LM's as a judge are just functions that you are running on your data. It doesn't matter. But what we're really trying to say is...\n\nI don't want to run this in my main control loop. I want the data to come to some data storage layer. And then I want to trigger the system more like a post analysis system. If it runs in my main prod loop, my users get a degraded slow experience. That's really the more important part about how you architect this over everything else.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Vaibhav (50:41.125)\nUm, that is a very hard question. I don't know if we have generative models that are perfectly good at this yet, sadly, but what I, you can just use, like, I would probably use like Google's image, Magin models and just see if they can like blur out section of an image. And what you'd build is you'd build the same reduction pipeline, but this is like, uh, this is actually, um, this is actually the wrong name for this. Let's rename this.\n\nVaibhav (51:08.655)\nThis is more of a... why did not work? Detect. Redaction. This is more of a detect redaction pipeline than it is anything else. If that makes sense?\n\nDex (51:17.9)\nYeah. I mean, what if you were to like kind of take the image and ask a model to like detect all pieces of text that needed redaction and then you feed it that to another model that could draw bounding boxes in the thing for where that text is and then you could have deterministic code that basically just like blacks out those sections.\n\nVaibhav (51:26.233)\nExactly.\n\nVaibhav (51:37.519)\nThat's the next way to do it as well. That's one way to do it. You can also, if the image models get better, then what you can do is you can say, detect all the things that are like leak risks. And once I have all the leak risks, send it to another model that takes all these leak risks and produce an identical image ahead of time. But that has some funky things because you're really changing the original model. The bounding box one will be a much more robust approach to solving the same problem.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+      "title": "aitw-047 baml_src/redact.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class GenerativeRule {\n  name string @alias(\"id\")\n  category UserDefinedCategory?\n  description string\n  examples string[]\n}\n\nclass LeakRisk {\n    rule_name string @alias(\"rule_id\")\n    risk \"none\" | \"high\"\n    reason string\n}\n\nfunction DetectRedaction(input: string, rules: GenerativeRule[]) -> LeakRisk[] {\n    client \"openai/gpt-4o-mini\"\n    prompt #\"\n      What are the risks in this message of leaking sensitive information?\n      {{ ctx.output_format }}\n\n      {% for rule in rules %}\n      Rule {{ rule.name }}: {{ rule.description }}\n      {% for example in rule.examples %}\n      Example {{ loop.index }}:\n      {{ example }}\n      {% endfor %}\n      {% endfor %}\n\n      {{ _.role(\"user\") }}\n      {{ input }}\n    \"#",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "function CheckRedaction(input: string, redacted: string) -> bool {\n    client \"openai/gpt-4o-mini\"\n    prompt #\"\n      \n    \"#\n}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+      "title": "aitw-047 baml_src/redact_tests.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "test spelled_out_phone_number {\n  functions [DetectRedaction]\n  args {\n    input #\"\n      Hey, you can reach me at four one five, five five five, twelve thirty-four.\n      I'm usually free after 3pm. My backup number is eight hundred triple-five oh one oh two.\n    \"#\n    rules [\n      {\n        name \"spelled_out_numerics\"\n        description \"Detect phone numbers, SSNs, credit card numbers, or other sensitive numeric identifiers that have been spelled out as words instead of digits. Regex cannot catch these.\"\n        examples [\n          \"Call me at nine one seven, five five five, forty-two ten.\",\n          \"My social is one two three, four five, six seven eight nine.\",\n          \"Card number: four seven two nine, oh oh one two, three four five six, seven eight nine oh.\"\n        ]\n      },\n      {\n        name \"obfuscated_contact_info\"\n        description \"Detect email addresses or usernames that have been intentionally obfuscated using words like 'dot', 'at', brackets, or spaces to avoid automated detection.\"\n        examples [\n          \"Email me at john dot doe at gmail dot com\",\n          \"My handle is alice_w [at] protonmail [dot] org\",\n          \"Reach me: first name DOT last name AT company DOT io\"\n        ]",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "test clean_message_with_tricky_words {\n  functions [DetectRedaction]\n  args {\n    input #\"\n      The quarterly revenue report for Q3 shows a 12% increase in the\n      enterprise segment. The Virginia office outperformed expectations.\n      We should chase down the remaining invoices before end of month.\n      The park avenue strategy is paying off — five new accounts signed.\n    \"#",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything/README.md",
+      "title": "aitw-058 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# 🦄 ai that works: Feature Flag Everything?\n\n> A practical look at using feature flags in AI systems: when to flag models, prompts, and harnesses, and when feature flags are just an excuse to ship slop to production.\n\n[Video](https://www.youtube.com/watch?v=gRqb7R4Pcrs)\n\n[![Feature Flag Everything?](https://img.youtube.com/vi/gRqb7R4Pcrs/0.jpg)](https://www.youtube.com/watch?v=gRqb7R4Pcrs)\n\nLinks:\n\n- [Session Code](https://github.com/hellovai/ai-that-works/tree/main/2026-05-19-feature-flag-everything)\n\n## Episode Highlights",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything/meta.md",
+      "title": "aitw-058 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-058\ntitle: \"How AI Agents Can Safely Ship Code to Production\"\ndescription: |\n  This week, the top headline is vibe coders realizing that they can use feature flags to ship experimental (read: slop) features to production without impacting all customers.\n\n  Shipping code is a lot harder when everything is changing all the time. Feature flags can be a good technique to test various things, but how do you set that up? Do you feature flag new models? New prompts? New harnesses? We'll dive into details here and see where feature flags improve your product delivery vs. just giving you an excuse to ship more slop.\nevent_link: https://luma.com/feature-flag-everything\neventDate: 2026-05-19T18:00:00Z\nmedia:\n  url: https://www.youtube.com/watch?v=gRqb7R4Pcrs\n  type: video/youtube\nlinks:\n  code: https://github.com/hellovai/ai-that-works/tree/main/2026-05-19-feature-flag-everything\n  youtube: https://www.youtube.com/watch?v=gRqb7R4Pcrs\nseason: 2\nepisode: 58\nevent_type: episode\n---",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything/transcript.txt",
+      "title": "aitw-058 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Vaibhav (19:01.449)\nThe reason that we often have all these things is like, up one more, the visualization, the graph. Yeah. The reason that we add all these things is because oftentimes this is actually related to your head count. As you add more head count, you need more and more granularity. So every single individual member of your team can continue to ship without blocking other people or interfering with other people.\n\nAnd why does that matter? Well, that's because code often has like conflating inner conflating effects where like one piece of code almost always impacts another piece of code. And you want to be able to like test and merge and do all these things separately. Well, what is an agentic engineering team? It's a team that is shipping code so freaking fast. And now you need to measure everything. And that's why feature flags to me are incredibly useful because if a team is actually measuring things, well, then like\n\nevery single agent shouldn't actually like, it should be allowed to merge to prod, but it shouldn't be able to turn things on on prod. And those are two different kinds of things. If you can't merge, then you basically pay a huge tax of not being able to understand if users actually liked your feature or not. If you want to merge a thousand, go ahead.\n\nDex (20:09.955)\nWell, even that feels like the agents, if the agent, you said like agents should be able to merge to prod, but not turn things on in prod. And it's like, that seems to imply that like, okay, user is going to go look at the feature in prod. And then if it's okay, then they're going to turn it on. But I think the real magic is like, turn it, like turn it on at like,\n\nVaibhav (20:29.957)\nSorry.\n\nDex (20:36.249)\n0.01%, make sure nothing's broken, and then like gradually ramp it up over the next couple days or hours or whatever it is and let the agent review the ramp as it goes and make sure we're not impacting metrics.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Vaibhav (26:12.156)\nan unbounded time period or maybe a slightly longer time period with first larger chunk of our users or for a longer duration of time. And as you're doing this, the whole point of this whole system, exactly. The whole point of the system is to build a more granular and granular version of your code base. So everything is incremental. And like, as you say, adds back pressure constantly in your system. And this is where I think exactly.\n\nDex (26:34.265)\nSo this would be undeploy and iterate. This would be, you know, progress.\n\nVaibhav (26:40.604)\nExactly. And now you can see how a user can actually deploy stuff and turn this into a red loop because deploying stuff is no longer risky. There's still some risk, but there's way less risk if everything is always kind of off by default on any merge. And you can quickly turn things on and off. Now, not every feature can go do this. Some features have real cost consequences to doing this. like, for example, if you're doing a database migration,\n\nDex (26:50.776)\nYeah.\n\nDex (26:57.006)\nYep.\n\nVaibhav (27:08.094)\nyou now have to do a dual write system where you actually write to both databases for some time to go do that. And that might incur real cost and like customer impact if you're doing that. There's consistency issues. You need to have two versions of your code base running at any given time and they both need to be merged and checked in. And like, I'm not saying that this all comes for free, but I think...",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "But the stuff on the left is fairly easy to go do. You can build an automated pipeline that uses feature flags as a rollout mechanism to collect data. And then literally you have cloud access to that data to merge and prod. I think it's a lot of infrastructure work, but I suspect it's maybe a week of work at most to tie everything together.\n\nDex (37:16.729)\nYep, and I think one of the failure cases I see here is people try to over automate this on day one versus like building it up incrementally. It's like, okay, start with the CLI or MCP that could query this data and, you know, launch a coding agent session and ask it, hey, how is this doing? And then like walk it through making the code change, whether it's iterating or rolling it back or removing the experiment or whatever it is. And then eventually you can get to the point where you have this like automated back pressure where like,\n\nVaibhav (37:21.782)\nyeah.\n\nVaibhav (37:28.018)\nYeah.\n\nDex (37:44.481)\nEvery time a new feature flag increases a metric, well, that causes a signal to go back to turn up the feature flag and it like incrementally rolls itself out. Or you even have an agent making these decisions of like, Hey, here's the data. Here's the code. Here's the, here's the, here's the thing that changed. What do you think we should do? And that's where things get really interesting, but like, don't try to do that from day one because you're going to spend three months building a software factory instead of actually like shipping value incrementally and like learning.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+      "title": "aitw-070 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Key Takeaways\n\n- **Agents default to the convenient data structure, not the correct one, and it shows up immediately.** Avery ran 200 trials of Codex building a Ticketmaster clone one feature at a time, no memory between runs, same setup as SlopCodeBench. For \"seats can be open, sold, or held,\" a chunk of runs used two boolean flags instead of a single enum, which means the code can represent a seat that's both held and sold at once, a state that should be impossible.\n- **The right data structure was staring everyone in the face, and 40% of runs still missed it.** For \"list seats in stable printable order,\" 35% of runs used a self-balancing tree that keeps things ordered automatically. But 40% bolted on a separate array just to track ordering, a second source of truth that can silently drift from the real data.\n- **A 12.5% bad-decision rate per feature compounds into a wrecked codebase.** On the trickiest feature (five-minute checkout holds), 12.5% of runs introduced a second source of truth for time tracking, with all tests still green. Dex's math: at that rate, after 100 features shipped you're looking at something closer to 40% slop, not 12.5%.\n- **Building your own sync engine looks like building a chat app until you hit \"shape churn.\"** A chat app only needs to sync an append-only list of messages. A coding agent's session needs any of a hundred different slices of state (\"shapes\"), and those shapes update every couple seconds while the agent runs. The hard part was never write volume, Postgres handles that fine, it's detecting what changed and figuring out which connected clients actually care.\n- **HumanLayer runs two sync paths on purpose: one through Postgres, one that skips it entirely.** Structured data (tasks, sessions, conversation history) goes through Postgres's write-ahead log, so the sync engine tails it like a read replica. Token-by-token streaming, sometimes dozens of updates a second, would hammer Postgres for no reason, so that path goes straight through a separate durable stream server backed by SQLite and a flat file log.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/meta.md",
+      "title": "aitw-070 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "---\nguid: aitw-070\ntitle: \"syncs and A/B testing 200 agents\"\ndescription: |\n  We've got a special two-part episode for you this week! We brought on two guests to tackle two massive technical challenges in production AI:\n\n  What actually happens when you spin up 200 agents in parallel to run real A/B tests?\n\n  How do you cleanly sync data all the way from raw state, through your agent layer, down to the frontend?\n\n  Tune in for practical takeaways on scaling agent infrastructure that works.\n\n  Meet the Speakers🧑‍💻​\n\n  ​​Meet Vaibhav Gupta, one of the creators of BAML and YC alum. He spent 10 years in AI performance optimization at places like Google, Microsoft, and D. E. Shaw. He loves diving deep and chatting about anything related to Gen AI and Computer Vision!\n\n  ​Meet Dex Horthy, founder at HumanLayer and coiner of the term Context Engineering. He spent 10+ years building devops tools at Replicated, Sprout Social and JPL. DevOps junkie turned AI Engineer.\nevent_link: https://luma.com/syncs-and-ab-testing\neventDate: 2026-08-18T18:00:00Z\nmedia:\n  url: https://www.youtube.com/watch?v=GF7dnSlCM4U\n  type: video/youtube\nlinks:\n  code: https://github.com/ai-that-works/ai-that-works/tree/main/2026-08-18-syncs-and-ab-testing-200-agents\n  youtube: https://www.youtube.com/watch?v=GF7dnSlCM4U\nseason: 2\nepisode: 70\nevent_type: episode\n---",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "title": "aitw-070 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "@vaibcode (20:35.779)\nYeah. yeah, invalid. There's there's tons of ways to have invalid representation here. But the thing about this is that twelve point five percent of the time, this is per feature. That's a lot. Like that compounds over features. You're gonna end up with slop in your data structures if you don't watch them. Like basically like yeah, twelve and I yeah. and then I I hit something, even with the right overarching shape,\n\nSome of them added a second source of true truth for this time. I I don't know why this was. I think it was some some difference between like the system time and like the time semantics. Very strange.\n\n@dexhorthy (21:17.174)\nYeah, you have determinism time and wall time, which is like human human readable.\n\n@vaibcode (21:21.883)\nYeah. Yeah. so this is not something you can really catch in CI. The tests were green the entire time. I had all of them write tests. Like they all passed, I guess. this yeah, you you can't really Yeah. There's no way to catch this. So the options to prevent it are either one, know your know like your representation, all your features ahead of time.\n\nAnd if you do this, the models are very good. Like I struggled to get them to produce incorrect output when I gave them all the features up front. So what I'm hearing is skill issue. Yeah, skill issue. Rewrite your entire code base every single time you add a feature. Yeah. yeah. Obviously this is not feasible for a lot of projects or teams. Yeah, you we I just took like a week and a half to rewrite our type system.\n\nOr you can review the data structures. And this is at least at this point with these models, what I implore you to do to actually review the data structures, because I think they're the most significant thing that affects downstream code the most. And if you can simplify those, you can simplify downstream code and be more confident in it, especially if you're not reading any downstream code.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Kyle Mistele (58:27.683)\nYeah. So this is yeah, that's a that's a great question. the way that I guess both of these systems work actually, right? The fast, fast and then like the slow one, which goes through Postgres work is they are both aware of the client's state. So when a client connects, it says, Hey, I need this shape, and it just says my cursor is like negative one, right? And if the sync system already has that shape in memory because another client's listening to it.\n\n@vaibcode (58:49.57)\nMm.\n\nYeah.\n\nKyle Mistele (58:56.618)\nIt sends it to the client and then the client like updates its cursor with the last received event and then makes another request and keeps that connection open until there's another update available. Right. It's how long polling works. Little different from SSE. and for durable streams, we do actually use SSE because you just get you you just get faster updates with a single long-lived connection that you can write events to. and it's also cacheable in a way that\n\n@vaibcode (59:20.038)\nMakes sense.\n\nKyle Mistele (59:24.396)\nLong polling is not, right? Because long polling is a bunch of like repeated requests. SSE is just a single request that you're writing data to over time. And so if you've already written a bunch of stuff, if you configure your proxy and your cache and everything properly, you can just serve that off of a cache without ever hitting the upstream server. And so you need all kinds of cloud infrastructure and request collapsing and and shit like that. But that is that is possible. and so the client, if if the\n\n@vaibcode (59:26.124)\nYeah.\n\n@vaibcode (59:41.165)\nYeah.\n\n@vaibcode (59:48.589)\nCool.\n\nKyle Mistele (59:54.078)\nIf the sync server, right, either the fast one or the slow one doesn't have the data that the client's asking for, it has to go and do a snapshot, right? The for the fast sync server, that means a SQLite lookup and then pulling a log off a file system and sending it to the client. For the slow one, it means running a Postgres query to go get the current state of a of like whatever shape the client has asked for, as well as whatever the the checkpoint was in the the write-ahead log. And then as updates are received,\n\nOff the write ahead log from that checkpoint forwards, then it also includes those updates when the client reconnects. And every time the client gets a chunk of data, it's has like the last event ID, I think, as its cursor for the next request. And then the server knows, is there data since this event that we can send to the client, or do we just rev leave the request open until there's data to send to the client? So it's highly stateful.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://youtu.be/D-pcKduKdYM",
+      "title": "aitw-002 recovered captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:58:51 I think I posted mine which is like what\n00:58:52 are the like ideas we can like condense\n00:58:55 from all of this because I know we had\n00:58:56 like things thrown in different\n00:58:58 directions but what would you say is the\n00:59:00 biggest takeaway? I think the biggest\n00:59:01 takeaway is really about time management\n00:59:04 of your engineering team is the biggest\n00:59:06 thing that I think about which is if you\n00:59:08 really want to ship something really\n00:59:09 really fast just throw an 03 model let\n00:59:12 it do its reasoning and you basically\n00:59:14 save time and you get the generation you\n00:59:16 want out on average this will be better\n00:59:18 just like using GPT40 on average will be\n00:59:20 better than GP40 mini on average a\n00:59:23 reasoning model will have a slightly\n00:59:25 better\n00:59:26 curve then of like like if I talk about\n00:59:29 accuracy versus varian A reasoning model\n00:59:31 will just be slightly less like this\n00:59:35 will if this is 040\n00:59:38 uh then a reasoning model will be\n00:59:39 slightly le slightly better uh than than\n00:59:43 40. Oh yes, thank you. That's I'll\n00:59:46 remove that for posterity. Um just I\n00:59:48 want it to be in the in the whiteboard\n00:59:50 for when we do the recap. I'll draw it\n00:59:52 on here. Um the reason model will\n00:59:54 basically just be like slightly um\n00:59:56 slightly better like the reason like\n00:59:59 this. So the correlary here is like if\n01:00:01 you need performance and speed and\n01:00:03 things like this, then you can go into\n01:00:05 engineering your own version of this.\n01:00:06 Right. Exactly. Then Exactly. So if you\n01:00:09 need better speed, you need better\n01:00:10 performance, you need better choice,\n01:00:12 then you can go ahead and go down the\n01:00:13 direction of actually picking the\n01:00:14 reasoning model of your choice. And or\n01:00:16 like if you need to run models on prem\n01:00:18 and you can't run deepseeek R1 or\n01:00:20 whatever and you can only run little\n01:00:21 llama models because you're at the edge\n01:00:23 or something. Exactly. And then the\n01:00:25 other thing you want to note is that\n01:00:26 like De said, not every model will\n01:00:27 support reasoning. So this is how you\n01:00:29 can leverage almost any model to go get\n01:00:31 reasoning out of it. Um, and really\n01:00:34 spending a little bit of time on what\n01:00:36 the reasoning that you want the model to\n01:00:37 generate is specifically with like the\n01:00:39 guided prompts that we showed earlier\n01:00:42 can improve your accuracy of evening\n01:00:45 reasoning models because free form\n01:00:46 reasoning as good as it is just going to\n01:00:48 be worse than guided reasoning if you\n01:00:50 know the domain you're operating in.\n01:00:54 Yeah. Right. So like if and that's the\n01:00:56 example of like asking it to actually\n01:00:57 like hey when you're reasoning output a\n01:00:59 cipher query and then review it and then\n01:01:01 output another one like there's no way\n01:01:03 to prompt a thinking model to do this\n01:01:05 other than like by asking it to do this\n01:01:07 basically like it's not going to come up\n01:01:08 with this structure probably. Yeah. And\n01:01:11 this structure might be good it might be\n01:01:13 bad. Obviously this is going to make it\n01:01:14 way worse for generating cookie recipes.\n01:01:17 Um, so don't do that. Uh, if you're if\n01:01:19 you need it to generate cookie recipes\n01:01:20 and this, but if you know that it\n01:01:22 doesn't have to do this, then it can um\n01:01:24 it can do something kind of I think you\n01:01:26 can get way better results.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "01:12:55 search for exist yeah so so the point is\n01:12:57 I notic in the implementation that you\n01:12:59 you have decks it's just giving you\n01:13:00 empty results all the time in an\n01:13:01 infinite loop it's just not doing\n01:13:02 anything after the empty result So the\n01:13:05 right way to handle this would be\n01:13:06 something like you have a fallback where\n01:13:08 if you don't get like this uh if you get\n01:13:11 an empty result you don't assume that\n01:13:13 the information does not exist you try\n01:13:15 the query in a different form uh in a\n01:13:17 way that the you at least try from a\n01:13:19 different perspective because the issue\n01:13:20 is that you don't know whether the\n01:13:22 answer is wrong missing or in uh correct\n01:13:26 like there's three possibilities right\n01:13:27 exactly so there's no real way for you\n01:13:29 to know that unless you potentially like\n01:13:31 especially when you have an empty result\n01:13:32 you don't know whether it's wrong or\n01:13:33 missing\n01:13:34 Yeah. So you could come here and check\n01:13:35 and say like if if the result is empty,\n01:13:38 you can instead push something into the\n01:13:40 context that is like you did. Beautiful\n01:13:44 example. Yeah. Reb had a really good\n01:13:45 example of this in the Neo Forj stream\n01:13:47 that he did with the Neo Forj people. Uh\n01:13:49 that's something I highly recommend\n01:13:50 whoever's on this call, please go and\n01:13:51 watch that one because uh the way you\n01:13:53 handle the retry and you know preventing\n01:13:56 failure modes when you have misspellings\n01:13:57 or typos or whatever other minor issues,\n01:13:59 those are different ways to think about\n01:14:00 it.\n01:14:05 Oh, let me try again. Yeah, just making\n01:14:08 an assistant message.\n01:14:11 And now you're kind of done.\n01:14:14 So, we can actually add like a special\n01:14:15 thing into here that adds that in for\n01:14:17 the user that says we actually forcibly\n01:14:19 add this into the context where we say\n01:14:22 something like, oh, the query didn't\n01:14:23 result return any results. Perhaps it's\n01:14:27 wrong. W wrong or\n01:14:32 misspelled.\n01:14:34 Uh should we ask the user for more?\n01:14:39 Right. You're injecting thoughts\n01:14:42 for\n01:14:43 more information there. Yeah. This is\n01:14:46 this is kind of what you Yeah. had\n01:14:47 before. This is a good one. And now what\n01:14:49 can happen is I'm actually injecting\n01:14:51 stuff into the context that comes again\n01:14:54 from me from all of us kind of knowing\n01:14:57 upfront that this is a this is a\n01:15:01 contextual application built around\n01:15:03 talking to a graph database and that\n01:15:06 these kinds of things where it's\n01:15:08 empty might\n01:15:11 uh might not not for sure might uh be\n01:15:16 wrong. But you can't do this generically\n01:15:19 if that makes sense.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://www.youtube.com/watch?v=HsElHU44xJ0",
+      "title": "aitw-012 recovered captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:45:31 covered section. The question that I\n00:45:33 have to ask myself is what Dexter was\n00:45:34 talking about last time is how can I get\n00:45:36 it to go generate these sections really\n00:45:38 really accurately\n00:45:40 and that's why we actually built\n00:45:44 two prompts here to generate the email.\n00:45:46 One is generate the email draft and the\n00:45:49 other one is actually go generate the\n00:45:51 email. So generating the email draft\n00:45:54 comes from a very basic thing where I\n00:45:55 give the video summary, I give the\n00:45:56 transcript, I give the video title and\n00:45:58 then it generates a draft for me. And\n00:46:00 the draft consists of these five\n00:46:02 sections. It literally just consists of\n00:46:04 each of these.\n00:46:06 And now I'm able to go ahead and break\n00:46:08 down the problem into smaller sections.\n00:46:10 And what the difference here is the\n00:46:12 model might choose to respond in each of\n00:46:14 these sections with a variety of\n00:46:16 different options. It might choose to\n00:46:18 respond with a\n00:46:21 excuse me, it might choose to respond\n00:46:22 with phrases. It might choose to respond\n00:46:24 with incomplete sentences, things that\n00:46:26 don't flow with each other. And that's\n00:46:27 totally acceptable. So we don't have to\n00:46:29 think that hard about this. All we\n00:46:31 really want to happen here is we just\n00:46:33 want to get the content mostly correct\n00:46:34 out of this problem. Now again, okay, so\n00:46:37 you're not using deterministic template.\n00:46:40 You're not like generate the bullet\n00:46:41 points and then I'm going to like glue\n00:46:43 this all together by hand. You're\n00:46:44 actually just like, hey, generate it in\n00:46:46 a structured way and then I'm going to\n00:46:48 hand that to something whose only job is\n00:46:50 to like turn it back into a full\n00:46:51 coherent email. Exactly. Don't And the\n00:46:56 new thing doesn't add new content. It\n00:46:58 doesn't do anything. It just makes it\n00:46:59 coherent with another template that we\n00:47:01 have in mind.\n00:47:03 And the difference here is like that's\n00:47:05 the difference between like it feeling\n00:47:06 like ma mad libs. Like mad libs they're\n00:47:09 fun I guess as a joke but no one would\n00:47:11 actually send mad lib stuff. It feels\n00:47:12 bad to go read that and it doesn't\n00:47:14 really read nicely as well because our\n00:47:17 content is a little bit more dynamic\n00:47:18 than everything else. So this is I think\n00:47:21 where people can bridge LMS. I still\n00:47:23 want my content to be broken down to\n00:47:25 this generic structure.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:54:04 what we should find is again the recap\n00:54:06 is still pretty good covers roughly the\n00:54:09 uh same content and boom our next\n00:54:11 session on July 15th will be about AI\n00:54:13 generated content. Here's the link. Now\n00:54:16 obviously the link can be elucinated. So\n00:54:18 what I would do if I were doing this is\n00:54:19 I would just validate the link is\n00:54:21 correct. And really what I would do is\n00:54:23 like what I would really do is I'd\n00:54:25 actually put a placeholder link in\n00:54:26 there. Uh, so I do like luma dot uh next\n00:54:31 AI\n00:54:33 works uh like 12.\n00:54:38 A I I do AI that works 12. And the\n00:54:42 reason I don't put a pure placeholder\n00:54:44 link is because the LM will not\n00:54:46 hallucinate. We'll be like, \"Oh, that's\n00:54:47 a placeholder link. Maybe I'll\n00:54:48 substitute something for you.\" But\n00:54:50 putting something like this gets you\n00:54:52 something that's like close enough that\n00:54:54 it looks real but not wrong enough uh\n00:54:58 that it can't get it wrong because these\n00:55:00 are not that many tokens. So now it'll\n00:55:02 have a lot more reliability that the\n00:55:03 model will dump out the invite. And then\n00:55:05 what would you just do like a find\n00:55:07 replace in the final in the final output\n00:55:09 and replace it with the with with the\n00:55:11 real link. Literally what I would do.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://youtu.be/5Fy0hBzyduU",
+      "title": "aitw-024 recovered captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:24:52 But I think the important part here is\n00:24:53 like what's good or bad is really\n00:24:55 subjective based on your use case and\n00:24:57 even the degree of correctness that you\n00:24:59 have for an answer in your ground truth\n00:25:00 set, you should ask yourself like how\n00:25:02 bad is this?\n00:25:04 Cuz technically this is a failure for\n00:25:05 our eval set,\n00:25:07 but I might argue that this is actually\n00:25:09 correct.\n00:25:10 Um and I might want to reword what it\n00:25:11 means to be a failure be like, if I got\n00:25:13 in the right subtree and I'm too\n00:25:15 specific, that's okay.\n00:25:17 If I'm in the right subtree and I'm\n00:25:18 general by one level, that's okay. We\n00:25:20 can change the definition of scoring.\n00:25:23 >> Because you can put in your you like\n00:25:24 like like the whole point is like you\n00:25:26 work backwards from what's a good user\n00:25:27 experience and you can put into your UI\n00:25:29 like the breadcrumbs of like, okay,\n00:25:31 here's the narrowest category, here's\n00:25:32 the parent category, here's and you can\n00:25:34 let the user just navigate up\n00:25:35 themselves. And so it's like what's the\n00:25:37 risk of getting it wrong and how\n00:25:39 important is it to get the final\n00:25:40 category right versus like the 50",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:55:02 >> So I think I think what I really took\n00:55:04 away from this like we've looked at a\n00:55:05 bunch of these errors. It honestly looks\n00:55:07 like there's just like two categories\n00:55:09 for each of these as multiple categories\n00:55:10 that are actually correct answers.\n00:55:12 So what I would actually probably do is\n00:55:14 I'd probably go back to my ground truth\n00:55:15 to some and make it an array.\n00:55:18 Like actually before updating the prompt\n00:55:19 and say like, \"Any of these ground\n00:55:21 truths are fine.\"\n00:55:22 Uh as long as I pick one of them. And I\n00:55:24 likely will in my UI\n00:55:26 make it a another thing where in my UI\n00:55:29 I'd actually say, \"Here's the selection\n00:55:30 I made, but you might have also meant\n00:55:32 this.\"\n00:55:33 And show them a totally separate\n00:55:34 category that's related. So I'd both\n00:55:36 make a UI change and an eval change over\n00:55:40 here.\n00:55:40 So, exactly like Andrew said, what we do\n00:55:42 is if you go back to your code, um\n00:55:45 I would literally just take this and the\n00:55:46 pick best category would just become a\n00:55:48 category array.\n00:55:50 I'd say pick the top three categories\n00:55:51 here that make sense.",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

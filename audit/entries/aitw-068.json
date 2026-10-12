@@ -1,0 +1,93 @@
+{
+  "id": "aitw-068",
+  "page": "wiki/episodes/2026-08-04-slop-code-bench.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "wiki/episodes/2026-08-04-slop-code-bench.md",
+    "raw/upstream/2026-08-04-slop-code-bench/README.md",
+    "raw/upstream/2026-08-04-slop-code-bench/email.md",
+    "raw/upstream/2026-08-04-slop-code-bench/meta.md",
+    "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+    "raw/captions/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity/date and incremental checkpoints inherit prior code, including XML-to-CSS/JSON example.",
+      "evidence": "meta.md lines 2-13; transcript lines 77-114.",
+      "result": "supported as described benchmark, not independently run"
+    },
+    {
+      "claim": "Strict passing includes historical checks; isolated passing checks current checkpoint; defects are failed black-box tests.",
+      "evidence": "transcript lines 162-176, 210-211, 403-412.",
+      "result": "supported"
+    },
+    {
+      "claim": "Six challenges, single runs, differing prior sets and differing coding runtimes prevent a clean leaderboard.",
+      "evidence": "transcript lines 189-205, 267-268, 285-303, 417-430, 497-501, 545-561.",
+      "result": "supported; no statistical significance or accurate cost claim"
+    },
+    {
+      "claim": "README/email Sonnet tie and two-point strict-pass wording differ from Soul/Fable and defect-rate discussion in transcript.",
+      "evidence": "README lines 20,43; email line 11; transcript lines 189-190, 403-430.",
+      "result": "discrepancy retained without repairing spoken model identifiers"
+    },
+    {
+      "claim": "Complexity, duplication and Python AST metrics are limited signals; triggered rules do not imply bad code.",
+      "evidence": "transcript lines 437-461, 509-549, 575-576.",
+      "result": "supported with metric limits"
+    },
+    {
+      "claim": "Testing-pattern persistence is a hypothesis; planning results were only skimmed; earlier phased-planning comparison is editorial.",
+      "evidence": "transcript lines 317-335, 464-492; cited aitw-033 captions lines 625-804, 890-1019.",
+      "result": "supported as qualified report and bounded editorial comparison"
+    },
+    {
+      "claim": "Whole-spec, smaller-model continuation and deterministic feedback are future proposals, not results.",
+      "evidence": "transcript lines 621-707.",
+      "result": "supported"
+    },
+    {
+      "claim": "Skills and instructions debate is advice, not measured harm for all skills.",
+      "evidence": "transcript lines 747-854.",
+      "result": "supported; editorial applicability distinguished"
+    }
+  ],
+  "limitations": [
+    "Full assigned committed transcript reviewed. Transcription errors affect model names and identifiers; they are not normalized into unverified product identities.",
+    "No benchmark source, raw result table, audited run configuration, repeated trials or uncertainty estimates captured in episode folder or executed in this review.",
+    "Performance, cost and code-quality comparisons are speaker reports. Costs are explicitly approximate and subscription use prevents treating them as invoices.",
+    "README/newsletter conflict with the spoken model label and metric scope; page correctly preserves those discrepancies.",
+    "Secondary aitw-033 caption source was inspected only for the cited planning comparison at lines 1-65, 625-804 and 890-1019, not re-reviewed in full.",
+    "No video charts/frames, linked article or current benchmark/provider state checked."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+    "lines": 914,
+    "ranges": [
+      [
+        1,
+        180
+      ],
+      [
+        181,
+        360
+      ],
+      [
+        361,
+        560
+      ],
+      [
+        561,
+        760
+      ],
+      [
+        761,
+        914
+      ]
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/README.md",
+      "title": "aitw-015 2025-07-22 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "To handle data split between pages, pass both the current page image and a cropped image of the bottom section of the previous page in a single prompt.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/main.py",
+      "title": "aitw-015 2025-07-22 main.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "diff = ImageChops.difference(reference, compare)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/baml_src/resume.baml",
+      "title": "aitw-015 2025-07-22 resume.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "page_type \"transactions\" | \"cover_page\" | \"terms_and_conditions\" | \"non-financial\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/baml_src/receipts.baml",
+      "title": "aitw-035 2025-12-02 receipts.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// service_charge float?",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+      "title": "aitw-035 2025-12-02 receipt_evaluator.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if not result.overall_passed:",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

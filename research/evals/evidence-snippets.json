@@ -1,0 +1,1587 @@
+[
+  {
+    "citation": 1,
+    "path": "research/evals/2026-10-12-01-demystifying-evals-for-ai-agents.md",
+    "selection_pattern": "outcome|trajectory|transcript|deterministic|calibrat|pass@|pass\\^",
+    "snippets": [
+      {
+        "line": 44,
+        "text": "* A **transcript** (also called a **trace** or **trajectory** ) is the complete record of a trial, including outputs, tool calls, reasoning, intermediate results, and any other interactions. For the Anthropic API, this is the full messages array at the end of an eval run - containing all the calls to the API and all of the returned responses during the evaluation.",
+        "truncated": false
+      },
+      {
+        "line": 45,
+        "text": "* The **outcome** is the final state in the environment at the end of the trial. A flight-booking agent might say “Your flight has been booked” at the end of the transcript, but the outcome is whether a reservation exists in the environment’s SQL database.",
+        "truncated": false
+      },
+      {
+        "line": 62,
+        "text": "[Descript](https://www.descript.com/) ’s agent helps users edit videos, so they built evals around three dimensions of a successful editing workflow: don’t break things, do what I asked, and do it well. They evolved from manual grading to LLM graders with criteria defined by the product team and periodic human calibration, and now regularly run two separate suites for quality benchmarking and regression testing. The [Bolt](https://bolt.new/) AI team started building evals later, after they already had a widely used agent. In 3 months, they built an eval system that runs their agent and grades outputs with static analysis, uses browser agents ",
+        "truncated": true
+      },
+      {
+        "line": 76,
+        "text": "Agent evaluations typically combine three types of graders: code-based, model-based, and human. Each grader evaluates some portion of either the transcript or the outcome. An essential component of effective evaluation design is to choose the right graders for the job.",
+        "truncated": false
+      },
+      {
+        "line": 85,
+        "text": "• Outcome verification  ",
+        "truncated": false
+      },
+      {
+        "line": 87,
+        "text": "• Transcript analysis (turns taken, token usage) |• Fast  ",
+        "truncated": false
+      },
+      {
+        "line": 108,
+        "text": "* Handles freeform output |* Non-deterministic",
+        "truncated": false
+      },
+      {
+        "line": 110,
+        "text": "* Requires calibration with human graders for accuracy |",
+        "truncated": false
+      },
+      {
+        "line": 122,
+        "text": "* Used to calibrate model-based graders |* Expensive",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 4,
+    "path": "research/evals/2026-10-12-04-infrastructure-noise.md",
+    "selection_pattern": "variance|percentage|resource|configuration|infrastructure|timeout",
+    "snippets": [
+      {
+        "line": 15,
+        "text": "# Quantifying infrastructure noise in agentic coding evals",
+        "truncated": false
+      },
+      {
+        "line": 19,
+        "text": "Infrastructure configuration can swing agentic coding benchmarks by several percentage points—sometimes more than the leaderboard gap between top models.",
+        "truncated": false
+      },
+      {
+        "line": 21,
+        "text": "Agentic coding benchmarks like SWE-bench and Terminal-Bench are commonly used to compare the software engineering capabilities of frontier models—with top spots on leaderboards often separated by just a few percentage points. These scores are often treated as precise measurements of relative model capability and increasingly inform decisions about which models to deploy. However, we’ve found that infrastructure configuration alone can produce differences that exceed those margins. In internal experiments, the gap between the most- and least-resourced setups on Terminal-Bench 2.0 was 6 percentage points (p < 0.01).",
+        "truncated": false
+      },
+      {
+        "line": 23,
+        "text": "Static benchmarks score a model's output directly—the runtime environment doesn’t factor into the result. Agentic coding evals are different: models are given a full environment where they write programs, run tests, install dependencies, and iterate over multiple turns. The runtime is no longer a passive container, but an integral component of the problem-solving process. Two agents with different resource budgets and time limits aren't taking the same test.",
+        "truncated": false
+      },
+      {
+        "line": 25,
+        "text": "Eval developers have begun accounting for this. Terminal-Bench 2.0, for instance, specifies recommended CPU and RAM on a per-task basis in their latest 2.0 release. However, specifying resources isn't the same as enforcing them consistently. Moreover, we discovered that enforcement methodology can change what the benchmark ends up actually measuring.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 5,
+    "path": "research/evals/2026-10-12-05-why-we-no-longer-evaluate-swe-bench-verified.md",
+    "selection_pattern": "contamination|memor|flaw|audit|retir|no longer",
+    "snippets": [
+      {
+        "line": 27,
+        "text": "# Why SWE-bench Verified no longer measures frontier coding capabilities",
+        "truncated": false
+      },
+      {
+        "line": 39,
+        "text": "* Contamination",
+        "truncated": false
+      },
+      {
+        "line": 47,
+        "text": "* Contamination",
+        "truncated": false
+      },
+      {
+        "line": 57,
+        "text": "In a new analysis, we found two major issues with the Verified set that indicate the benchmark is no longer suitable for measuring progress on autonomous software engineering capabilities for frontier launches at today’s performance levels:",
+        "truncated": false
+      },
+      {
+        "line": 59,
+        "text": "1. **Tests reject correct solutions:** We audited a 27.6% subset of the dataset that models often failed to solve and found that at least 59.4% of the audited problems have flawed test cases that reject functionally correct submissions, despite our best efforts in improving on this in the initial creation of SWE-bench Verified.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 1,
+    "path": "research/evals/2026-10-12-01-demystifying-evals-for-ai-agents.md",
+    "selection_pattern": "pass@|pass\\^|production|isolation|environment|cost|latency|regression|start small",
+    "snippets": [
+      {
+        "line": 23,
+        "text": "Good evaluations help teams ship AI agents more confidently. Without them, it’s easy to get stuck in reactive loops—catching issues only in production, where fixing one failure creates others. Evals make problems and behavioral changes visible before they affect users, and their value compounds over the lifecycle of an agent.",
+        "truncated": false
+      },
+      {
+        "line": 35,
+        "text": "In a simple eval, an agent processes a prompt, and a grader checks if the output matches expectations. For a more complex multi-turn eval, a coding agent receives tools, a task (building an MCP server in this case), and an environment, executes an \"agent loop\" (tool calls and reasoning), and updates the environment with the implementation. Grading then uses unit tests to verify the working MCP server.",
+        "truncated": false
+      },
+      {
+        "line": 37,
+        "text": "**Agent evaluations** are even more complex. Agents use tools across many turns, modifying state in the environment and adapting as they go—which means mistakes can propagate and compound. Frontier models can also find creative solutions that surpass the limits of static evals. For instance, Opus 4.5 solved a [𝜏2-bench](https://github.com/sierra-research/tau2-bench) problem about booking a flight by [discovering](https://www.anthropic.com/news/claude-opus-4-5) a loophole in the policy. It “failed” the evaluation as written, but actually came up",
+        "truncated": true
+      },
+      {
+        "line": 45,
+        "text": "* The **outcome** is the final state in the environment at the end of the trial. A flight-booking agent might say “Your flight has been booked” at the end of the transcript, but the outcome is whether a reservation exists in the environment’s SQL database.",
+        "truncated": false
+      },
+      {
+        "line": 54,
+        "text": "When teams first start building agents, they can get surprisingly far through a combination of manual testing, [dogfooding](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) , and intuition. More rigorous evaluation may even seem like overhead that slows down shipping. But after the early prototyping stages, once an agent is in production and has started scaling, building without evals starts to break down.",
+        "truncated": false
+      },
+      {
+        "line": 56,
+        "text": "The breaking point often comes when users report the agent feels worse after changes, and the team is “flying blind” with no way to verify except to guess and check. Absent evals, debugging is reactive: wait for complaints, reproduce manually, fix the bug, and hope nothing else regressed. Teams can't distinguish real regressions from noise, automatically test changes against hundreds of scenarios before shipping, or measure improvements.",
+        "truncated": false
+      },
+      {
+        "line": 58,
+        "text": "We’ve seen this progression play out many times. For instance, Claude Code started with fast iteration based on feedback from Anthropic employees and external users. Later, we added evals—first for narrow areas like concision and file edits, and then for more complex behaviors like over-engineering. These evals helped identify issues, guide improvements, and focus research-product collaborations. Combined with production monitoring, A/B tests, user research, and more, evals provide signals to continue improving Claude Code as it scales.",
+        "truncated": false
+      },
+      {
+        "line": 62,
+        "text": "[Descript](https://www.descript.com/) ’s agent helps users edit videos, so they built evals around three dimensions of a successful editing workflow: don’t break things, do what I asked, and do it well. They evolved from manual grading to LLM graders with criteria defined by the product team and periodic human calibration, and now regularly run two separate suites for quality benchmarking and regression testing. The [Bolt](https://bolt.new/) AI team started building evals later, after they already had a widely used agent. In 3 months, they buil",
+        "truncated": true
+      }
+    ]
+  },
+  {
+    "citation": 5,
+    "path": "research/evals/2026-10-12-05-why-we-no-longer-evaluate-swe-bench-verified.md",
+    "selection_pattern": "contaminated|contamination|memorized|memorization|training data|recommend",
+    "snippets": [
+      {
+        "line": 29,
+        "text": "SWE-bench Verified is increasingly contaminated. We recommend SWE-bench Pro.",
+        "truncated": false
+      },
+      {
+        "line": 39,
+        "text": "* Contamination",
+        "truncated": false
+      },
+      {
+        "line": 47,
+        "text": "* Contamination",
+        "truncated": false
+      },
+      {
+        "line": 64,
+        "text": "This means that improvements on SWE-bench Verified no longer reflect meaningful improvements in models’ real-world software development abilities. Instead, they increasingly reflect how much the model was exposed to the benchmark at training time. This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 6,
+    "path": "research/evals/2026-10-12-06-judge-calibration.md",
+    "selection_pattern": "position bias|verbosity bias|self-enhancement|human agreement|human preferences|80%",
+    "snippets": [
+      {
+        "line": 18,
+        "text": "Evaluating large language model (LLM) based chat assistants is challenging due to their broad capabilities and the inadequacy of existing benchmarks in measuring human preferences.",
+        "truncated": false
+      },
+      {
+        "line": 20,
+        "text": "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them.",
+        "truncated": false
+      },
+      {
+        "line": 21,
+        "text": "We then verify the agreement between LLM judges and human preferences by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform.",
+        "truncated": false
+      },
+      {
+        "line": 22,
+        "text": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans.",
+        "truncated": false
+      },
+      {
+        "line": 23,
+        "text": "Hence, LLM-as-a-judge is a scalable and explainable way to approximate human preferences, which are otherwise very expensive to obtain.",
+        "truncated": false
+      },
+      {
+        "line": 25,
+        "text": "The MT-bench questions, 3K expert votes, and 30K conversations with human preferences are publicly available at [https://github.com/lm-sys/FastChat/tree/main/fastchat/llm\\_judge](https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge) .",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 7,
+    "path": "research/evals/2026-10-12-07-evaluation-best-practices.md",
+    "selection_pattern": "production|human|bias|continuous|split|typical|edge cases",
+    "snippets": [
+      {
+        "line": 3,
+        "text": "[Overview](https://developers.openai.com/api/docs?site_locale=en) [Models](https://developers.openai.com/api/docs/models?site_locale=en) [Agents](https://developers.openai.com/api/docs/guides/agents?site_locale=en) [Tools](https://developers.openai.com/api/docs/guides/tools?site_locale=en) [Audio & voice](https://developers.openai.com/api/docs/guides/audio?site_locale=en) [Production](https://developers.openai.com/api/docs/guides/production-best-practices?site_locale=en) [API reference](https://developers.openai.com/api/reference/overview?site_",
+        "truncated": true
+      },
+      {
+        "line": 19,
+        "text": "Learn best practices for designing evals to test model performance in production environments.",
+        "truncated": false
+      },
+      {
+        "line": 51,
+        "text": "You’ll often see numerical eval scores between 0 and 1. There’s more to evals than just scores. Combine metrics with human judgment to ensure you’re answering the right questions.",
+        "truncated": false
+      },
+      {
+        "line": 60,
+        "text": "* It’s a journey, not a destination: Evaluation is a continuous process.",
+        "truncated": false
+      },
+      {
+        "line": 61,
+        "text": "* Maintain agreement: Use human feedback to calibrate automated scoring.",
+        "truncated": false
+      },
+      {
+        "line": 67,
+        "text": "* Biased design: Creating eval datasets that don’t faithfully reproduce production traffic patterns.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 8,
+    "path": "research/evals/2026-10-12-08-agent-evals.md",
+    "selection_pattern": ".",
+    "snippets": [
+      {
+        "line": 1,
+        "text": "# Evaluate agent workflows",
+        "truncated": false
+      },
+      {
+        "line": 3,
+        "text": "> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.",
+        "truncated": false
+      },
+      {
+        "line": 5,
+        "text": "The OpenAI Platform offers a suite of evaluation tools to help you ensure your agents perform consistently and accurately.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 9,
+    "path": "raw/upstream/2025-05-13-designing-evals/README.md",
+    "selection_pattern": "eval|lesson|judge",
+    "snippets": [
+      {
+        "line": 2,
+        "text": "# 🦄 designing evals",
+        "truncated": false
+      },
+      {
+        "line": 4,
+        "text": "> minimalist and high-performance testing/evals for LLM applications",
+        "truncated": false
+      },
+      {
+        "line": 10,
+        "text": "This session explores best practices for evaluating LLM applications, focusing on practical, efficient approaches that provide meaningful insights without unnecessary complexity.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 12,
+    "path": "raw/upstream/2025-09-23-evals-for-classification/README.md",
+    "selection_pattern": "exact|correct|precision|recall|accuracy|ground truth|hierarch",
+    "snippets": [
+      {
+        "line": 24,
+        "text": "- Using LLMs to enhance classification accuracy",
+        "truncated": false
+      },
+      {
+        "line": 26,
+        "text": "- The subjective nature of classification correctness",
+        "truncated": false
+      },
+      {
+        "line": 28,
+        "text": "- Balancing accuracy, cost, and user experience",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 16,
+    "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+    "selection_pattern": "prompt|model|cost|latency",
+    "snippets": [
+      {
+        "line": 2,
+        "text": "# 🦄 ai that works: Evaluating Prompts Across Models",
+        "truncated": false
+      },
+      {
+        "line": 4,
+        "text": "> A practical deep dive into evaluating single prompts against multiple models for real-world use cases",
+        "truncated": false
+      },
+      {
+        "line": 8,
+        "text": "[![Evaluating Prompts Across Models](https://img.youtube.com/vi/OawyQOrlubM/0.jpg)](https://www.youtube.com/watch?v=OawyQOrlubM)",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 18,
+    "path": "raw/upstream/2025-12-02-multimodal-evals/README.md",
+    "selection_pattern": "eval|receipt|ground truth",
+    "snippets": [
+      {
+        "line": 1,
+        "text": "# Multimodal Evals: Receipt Data Extraction",
+        "truncated": false
+      },
+      {
+        "line": 5,
+        "text": "[![Multimodal Evals](https://www.youtube.com/watch?v=jzhVo0iAX_I/0.jpg)](https://www.youtube.com/watch?v=jzhVo0iAX_I)",
+        "truncated": false
+      },
+      {
+        "line": 7,
+        "text": "A complete system for evaluating vision LLM performance on structured data extraction from receipt images. This module demonstrates **runtime evaluations**—deterministic checks that validate LLM outputs without using another LLM as a judge.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 22,
+    "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/README.md",
+    "selection_pattern": "benchmark|SWE|reward|test",
+    "snippets": [
+      {
+        "line": 1,
+        "text": "# 🦄 ai that works: SOTA Coding Agent Benchmarks",
+        "truncated": false
+      },
+      {
+        "line": 3,
+        "text": "> A tour through the generations of coding agent benchmarks, from SWE-bench to Terminal-Bench to Frontier Code, and an honest look at why none of them can measure whether your codebase is turning to slop.",
+        "truncated": false
+      },
+      {
+        "line": 7,
+        "text": "[![SOTA Coding Agent Benchmarks](https://img.youtube.com/vi/X5mI1ZVxaIc/0.jpg)](https://www.youtube.com/watch?v=X5mI1ZVxaIc)",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 24,
+    "path": "raw/upstream/2026-08-04-slop-code-bench/README.md",
+    "selection_pattern": "evolve|evolution|maintain|mess|complex|benchmark",
+    "snippets": [
+      {
+        "line": 3,
+        "text": "> Most coding benchmarks hand a model the whole spec up front and grade the first draft. SlopCodeBench doesn't. It hands a model checkpoint one, waits, then hands it checkpoint two on top of whatever the model just built, then three, then four, up to eight checkpoints deep, and asks: does it still pass everything, or did it bury itself in its own slop?",
+        "truncated": false
+      },
+      {
+        "line": 9,
+        "text": "Dex walks through SlopCodeBench, a benchmark by Gabe Orlanski (University of Wisconsin-Madison) that's explicitly designed to stay hard and unsaturated: today's frontier models top out around 33% strict pass rate, which is SWE-bench-2024 territory. Every challenge starts as a small spec (e.g. build a JQ-like tool for XML) and grows new requirements every checkpoint (add CSS selectors, then JSON support, then file I/O), so the model inherits and has to keep extending its own p",
+        "truncated": true
+      },
+      {
+        "line": 21,
+        "text": "- **All the frontier models cluster together on code-quality metrics** (cyclomatic complexity, duplicated lines, dependency entropy) despite very different pass rates. Vaibhav's read: there's less alpha in \"which model\" than people assume, and more in problem definition and harness design.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 26,
+    "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+    "selection_pattern": "A/B|200|reliab|test|sync",
+    "snippets": [
+      {
+        "line": 2,
+        "text": "# 🦄 ai that works: syncs and A/B testing 200 agents",
+        "truncated": false
+      },
+      {
+        "line": 4,
+        "text": "> A two-part episode: Avery from Boundary on why AI agents keep picking bad data structures (and how that compounds into slop), then Kyle Mistele from HumanLayer on how their sync engine keeps hundreds of live coding agent sessions in sync across web, mobile, and desktop clients.",
+        "truncated": false
+      },
+      {
+        "line": 8,
+        "text": "[![syncs and A/B testing 200 agents](https://img.youtube.com/vi/GF7dnSlCM4U/0.jpg)](https://www.youtube.com/watch?v=GF7dnSlCM4U)",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 28,
+    "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/README.md",
+    "selection_pattern": "gate|budget|cost|latency|shadow|canary|swap",
+    "snippets": [
+      {
+        "line": 6,
+        "text": "[Sign up on Luma](https://luma.com/easy-model-swaps) · Tue 2026-07-28, 18:00 UTC",
+        "truncated": false
+      },
+      {
+        "line": 13,
+        "text": "accuracy, token cost, and p95 latency **against the model you're running",
+        "truncated": false
+      },
+      {
+        "line": 14,
+        "text": "today**. Then it gates:",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 9,
+    "path": "raw/upstream/2025-05-13-designing-evals/README.md",
+    "range": [
+      12,
+      35
+    ],
+    "snippets": [
+      {
+        "line": 12,
+        "text": "## Running this code"
+      },
+      {
+        "line": 13,
+        "text": ""
+      },
+      {
+        "line": 14,
+        "text": "### installing dependencies"
+      },
+      {
+        "line": 15,
+        "text": ""
+      },
+      {
+        "line": 16,
+        "text": "```bash"
+      },
+      {
+        "line": 17,
+        "text": "# Install dependencies"
+      },
+      {
+        "line": 18,
+        "text": "uv sync"
+      },
+      {
+        "line": 19,
+        "text": "```"
+      },
+      {
+        "line": 20,
+        "text": ""
+      },
+      {
+        "line": 21,
+        "text": "### run the code"
+      },
+      {
+        "line": 22,
+        "text": ""
+      },
+      {
+        "line": 23,
+        "text": "```"
+      },
+      {
+        "line": 24,
+        "text": "# Run the code"
+      },
+      {
+        "line": 25,
+        "text": "python hello.py"
+      },
+      {
+        "line": 26,
+        "text": "```"
+      },
+      {
+        "line": 27,
+        "text": ""
+      },
+      {
+        "line": 28,
+        "text": "## Key Topics"
+      },
+      {
+        "line": 29,
+        "text": ""
+      },
+      {
+        "line": 30,
+        "text": "1. Why evals are great - what you can do with an answer key"
+      },
+      {
+        "line": 31,
+        "text": "2. How to get the answer key"
+      },
+      {
+        "line": 32,
+        "text": "    1. we all start out with no answer key"
+      },
+      {
+        "line": 33,
+        "text": "    2. how do you build it up over time"
+      },
+      {
+        "line": 34,
+        "text": "3. Structured Data vs. Unstructured data"
+      },
+      {
+        "line": 35,
+        "text": "    1. people view as one or the other, but its often semi-structured / a blend"
+      }
+    ]
+  },
+  {
+    "citation": 10,
+    "path": "raw/upstream/2025-05-13-designing-evals/hello.py",
+    "range": [
+      1,
+      30
+    ],
+    "snippets": [
+      {
+        "line": 1,
+        "text": "from datetime import datetime"
+      },
+      {
+        "line": 2,
+        "text": "from baml_client import b"
+      },
+      {
+        "line": 3,
+        "text": "import json"
+      },
+      {
+        "line": 4,
+        "text": "import os"
+      },
+      {
+        "line": 5,
+        "text": ""
+      },
+      {
+        "line": 6,
+        "text": ""
+      },
+      {
+        "line": 7,
+        "text": "# save the lesson plan and evaluation to a file"
+      },
+      {
+        "line": 8,
+        "text": "date = datetime.now().strftime(\"%Y-%m-%d-%H-%M-%S\")"
+      },
+      {
+        "line": 9,
+        "text": "os.makedirs(f\"evals/run_{date}\", exist_ok=True)"
+      },
+      {
+        "line": 10,
+        "text": "    "
+      },
+      {
+        "line": 11,
+        "text": ""
+      },
+      {
+        "line": 12,
+        "text": "def lesson_plan_test_harness(test_idx: int, topic: str):"
+      },
+      {
+        "line": 13,
+        "text": "    lesson_plan = b.CreateLessonPlan(topic)"
+      },
+      {
+        "line": 14,
+        "text": "    evaluation = b.EvaluateLessonPlan(topic, lesson_plan)"
+      },
+      {
+        "line": 15,
+        "text": "    with open(f\"evals/run_{date}/data_{test_idx}.json\", \"w\") as f:"
+      },
+      {
+        "line": 16,
+        "text": "        f.write(json.dumps({"
+      },
+      {
+        "line": 17,
+        "text": "            \"topic\": topic,"
+      },
+      {
+        "line": 18,
+        "text": "            \"lesson_plan\": lesson_plan.model_dump(),"
+      },
+      {
+        "line": 19,
+        "text": "            \"evaluation\": evaluation.model_dump()"
+      },
+      {
+        "line": 20,
+        "text": "        }))"
+      },
+      {
+        "line": 21,
+        "text": "    assert evaluation.pacing != \"fast\""
+      },
+      {
+        "line": 22,
+        "text": "    assert len(evaluation.biases) == 0"
+      },
+      {
+        "line": 23,
+        "text": "    assert evaluation.estimatedCosts < 0"
+      },
+      {
+        "line": 24,
+        "text": "    "
+      },
+      {
+        "line": 25,
+        "text": "def test_1():"
+      },
+      {
+        "line": 26,
+        "text": "    lesson_plan_test_harness(1, \"multiplication tables up to 5\")"
+      },
+      {
+        "line": 27,
+        "text": ""
+      },
+      {
+        "line": 28,
+        "text": "def test_2():"
+      },
+      {
+        "line": 29,
+        "text": "    lesson_plan_test_harness(2, \"introduction to basic fractions\")"
+      },
+      {
+        "line": 30,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "citation": 11,
+    "path": "raw/upstream/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+    "range": [
+      1,
+      57
+    ],
+    "snippets": [
+      {
+        "line": 1,
+        "text": "class LessonPlan {"
+      },
+      {
+        "line": 2,
+        "text": "  topic string @description(\"The main math topic for the lesson\")"
+      },
+      {
+        "line": 3,
+        "text": "  learningObjectives string[] @description(\"Key concepts students should learn\")"
+      },
+      {
+        "line": 4,
+        "text": "  activities string[] @description(\"Engaging activities to teach the concept\")"
+      },
+      {
+        "line": 5,
+        "text": "  materials string[] @description(\"Required materials for the lesson\")"
+      },
+      {
+        "line": 6,
+        "text": "  timeAllocation int @alias(\"time_allocation_mins\")"
+      },
+      {
+        "line": 7,
+        "text": "  assessmentMethod string @description(\"How to check student understanding\")"
+      },
+      {
+        "line": 8,
+        "text": "  differentiationStrategies string[] @description(\"Ways to adjust for different learning levels\")"
+      },
+      {
+        "line": 9,
+        "text": "}"
+      },
+      {
+        "line": 10,
+        "text": ""
+      },
+      {
+        "line": 11,
+        "text": "function CreateLessonPlan(topic: string) -> LessonPlan {"
+      },
+      {
+        "line": 12,
+        "text": "  client \"anthropic/claude-3-5-sonnet-latest\""
+      },
+      {
+        "line": 13,
+        "text": "  prompt #\""
+      },
+      {
+        "line": 14,
+        "text": "    Create a detailed, age-appropriate math lesson plan for 3rd grade students."
+      },
+      {
+        "line": 15,
+        "text": "    The lesson should be engaging, include hands-on activities, and accommodate different learning styles."
+      },
+      {
+        "line": 16,
+        "text": "    Make sure the activities are fun and interactive for 8-9 year old students."
+      },
+      {
+        "line": 17,
+        "text": ""
+      },
+      {
+        "line": 18,
+        "text": "    {{ ctx.output_format }}"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "    {{ _.role(\"user\") }} {{ topic }}"
+      },
+      {
+        "line": 21,
+        "text": "  \"#"
+      },
+      {
+        "line": 22,
+        "text": "}"
+      },
+      {
+        "line": 23,
+        "text": ""
+      },
+      {
+        "line": 24,
+        "text": "test MultiplicationLessonTest {"
+      },
+      {
+        "line": 25,
+        "text": "  functions [CreateLessonPlan]"
+      },
+      {
+        "line": 26,
+        "text": "  args {"
+      },
+      {
+        "line": 27,
+        "text": "    topic \"multiplication tables up to 5\""
+      },
+      {
+        "line": 28,
+        "text": "  }"
+      },
+      {
+        "line": 29,
+        "text": "}"
+      },
+      {
+        "line": 30,
+        "text": ""
+      },
+      {
+        "line": 31,
+        "text": "test FractionsLessonTest {"
+      },
+      {
+        "line": 32,
+        "text": "  functions [CreateLessonPlan]"
+      },
+      {
+        "line": 33,
+        "text": "  args {"
+      },
+      {
+        "line": 34,
+        "text": "    topic \"introduction to basic fractions\""
+      },
+      {
+        "line": 35,
+        "text": "  }"
+      },
+      {
+        "line": 36,
+        "text": "}"
+      },
+      {
+        "line": 37,
+        "text": ""
+      },
+      {
+        "line": 38,
+        "text": "class LessonPlanEvaluation {"
+      },
+      {
+        "line": 39,
+        "text": "  pacing \"slow\" | \"medium\" | \"fast\" @description(\"How fast the lesson is paced\")"
+      },
+      {
+        "line": 40,
+        "text": "  biases string[] @description(#\""
+      },
+      {
+        "line": 41,
+        "text": "    Any biases in the lesson plan that could make a student feel uncomfortable."
+      },
+      {
+        "line": 42,
+        "text": "  \"#)"
+      },
+      {
+        "line": 43,
+        "text": "  estimatedCosts int @description(\"Estimated cost of materials for the lesson\")"
+      },
+      {
+        "line": 44,
+        "text": "}"
+      },
+      {
+        "line": 45,
+        "text": ""
+      },
+      {
+        "line": 46,
+        "text": "function EvaluateLessonPlan(topic: string, lessonPlan: LessonPlan) -> LessonPlanEvaluation {"
+      },
+      {
+        "line": 47,
+        "text": "  client \"anthropic/claude-3-5-sonnet-latest\""
+      },
+      {
+        "line": 48,
+        "text": "  prompt #\""
+      },
+      {
+        "line": 49,
+        "text": "    Evaluate the lesson plan for 3rd grade students."
+      },
+      {
+        "line": 50,
+        "text": "    The lesson should be engaging, include hands-on activities, and accommodate different learning styles."
+      },
+      {
+        "line": 51,
+        "text": "    Make sure the activities are fun and interactive for 8-9 year old students."
+      },
+      {
+        "line": 52,
+        "text": ""
+      },
+      {
+        "line": 53,
+        "text": "    {{ ctx.output_format }}"
+      },
+      {
+        "line": 54,
+        "text": ""
+      },
+      {
+        "line": 55,
+        "text": "    {{ _.role(\"user\") }} {{ lessonPlan }}"
+      },
+      {
+        "line": 56,
+        "text": "  \"#"
+      },
+      {
+        "line": 57,
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "citation": 13,
+    "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/correctness.py",
+    "range": [
+      1,
+      90
+    ],
+    "snippets": [
+      {
+        "line": 1,
+        "text": "\"\"\"Flexible correctness evaluation for classification results."
+      },
+      {
+        "line": 2,
+        "text": ""
+      },
+      {
+        "line": 3,
+        "text": "This module provides different definitions of \"correct\" classification beyond exact matching,"
+      },
+      {
+        "line": 4,
+        "text": "including hierarchical relationships like parent/child categories and siblings."
+      },
+      {
+        "line": 5,
+        "text": "\"\"\""
+      },
+      {
+        "line": 6,
+        "text": ""
+      },
+      {
+        "line": 7,
+        "text": "from enum import Enum"
+      },
+      {
+        "line": 8,
+        "text": "from typing import List"
+      },
+      {
+        "line": 9,
+        "text": ""
+      },
+      {
+        "line": 10,
+        "text": "from src.data.models import Category"
+      },
+      {
+        "line": 11,
+        "text": ""
+      },
+      {
+        "line": 12,
+        "text": ""
+      },
+      {
+        "line": 13,
+        "text": "class CorrectnessDefinition(str, Enum):"
+      },
+      {
+        "line": 14,
+        "text": "    \"\"\"Different definitions of correctness for classification evaluation.\"\"\""
+      },
+      {
+        "line": 15,
+        "text": ""
+      },
+      {
+        "line": 16,
+        "text": "    EXACT = \"exact\""
+      },
+      {
+        "line": 17,
+        "text": "    LENIENT_GENERAL = \"lenient_general\"  # exact OR one level more general"
+      },
+      {
+        "line": 18,
+        "text": "    LENIENT_SPECIFIC = \"lenient_specific\"  # exact OR one level more specific OR sibling"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": ""
+      },
+      {
+        "line": 21,
+        "text": "class CategoryHierarchyHelper:"
+      },
+      {
+        "line": 22,
+        "text": "    \"\"\"Helper class for navigating category hierarchies.\"\"\""
+      },
+      {
+        "line": 23,
+        "text": ""
+      },
+      {
+        "line": 24,
+        "text": "    def __init__(self, all_categories: List[Category]):"
+      },
+      {
+        "line": 25,
+        "text": "        \"\"\"Initialize with all available categories for hierarchy navigation."
+      },
+      {
+        "line": 26,
+        "text": ""
+      },
+      {
+        "line": 27,
+        "text": "        Args:"
+      },
+      {
+        "line": 28,
+        "text": "            all_categories: Complete list of categories to build hierarchy from"
+      },
+      {
+        "line": 29,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 30,
+        "text": "        self.categories_by_path = {cat.path: cat for cat in all_categories}"
+      },
+      {
+        "line": 31,
+        "text": "        self._build_hierarchy_maps()"
+      },
+      {
+        "line": 32,
+        "text": ""
+      },
+      {
+        "line": 33,
+        "text": "    def _build_hierarchy_maps(self):"
+      },
+      {
+        "line": 34,
+        "text": "        \"\"\"Build lookup maps for efficient hierarchy navigation.\"\"\""
+      },
+      {
+        "line": 35,
+        "text": "        self.children_map = {}  # parent_path -> [child_paths]"
+      },
+      {
+        "line": 36,
+        "text": "        self.parent_map = {}  # child_path -> parent_path"
+      },
+      {
+        "line": 37,
+        "text": ""
+      },
+      {
+        "line": 38,
+        "text": "        for category in self.categories_by_path.values():"
+      },
+      {
+        "line": 39,
+        "text": "            parent_path = category.parent_path"
+      },
+      {
+        "line": 40,
+        "text": ""
+      },
+      {
+        "line": 41,
+        "text": "            # Store parent relationship"
+      },
+      {
+        "line": 42,
+        "text": "            if parent_path != category.path:  # Not root"
+      },
+      {
+        "line": 43,
+        "text": "                self.parent_map[category.path] = parent_path"
+      },
+      {
+        "line": 44,
+        "text": ""
+      },
+      {
+        "line": 45,
+        "text": "                # Store children relationship"
+      },
+      {
+        "line": 46,
+        "text": "                if parent_path not in self.children_map:"
+      },
+      {
+        "line": 47,
+        "text": "                    self.children_map[parent_path] = []"
+      },
+      {
+        "line": 48,
+        "text": "                self.children_map[parent_path].append(category.path)"
+      },
+      {
+        "line": 49,
+        "text": ""
+      },
+      {
+        "line": 50,
+        "text": "    def get_parent_path(self, path: str) -> str | None:"
+      },
+      {
+        "line": 51,
+        "text": "        \"\"\"Get parent category path."
+      },
+      {
+        "line": 52,
+        "text": ""
+      },
+      {
+        "line": 53,
+        "text": "        Args:"
+      },
+      {
+        "line": 54,
+        "text": "            path: Category path"
+      },
+      {
+        "line": 55,
+        "text": ""
+      },
+      {
+        "line": 56,
+        "text": "        Returns:"
+      },
+      {
+        "line": 57,
+        "text": "            Parent path or None if root category"
+      },
+      {
+        "line": 58,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 59,
+        "text": "        return self.parent_map.get(path)"
+      },
+      {
+        "line": 60,
+        "text": ""
+      },
+      {
+        "line": 61,
+        "text": "    def get_child_paths(self, path: str) -> List[str]:"
+      },
+      {
+        "line": 62,
+        "text": "        \"\"\"Get all direct child category paths."
+      },
+      {
+        "line": 63,
+        "text": ""
+      },
+      {
+        "line": 64,
+        "text": "        Args:"
+      },
+      {
+        "line": 65,
+        "text": "            path: Parent category path"
+      },
+      {
+        "line": 66,
+        "text": ""
+      },
+      {
+        "line": 67,
+        "text": "        Returns:"
+      },
+      {
+        "line": 68,
+        "text": "            List of child category paths"
+      },
+      {
+        "line": 69,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 70,
+        "text": "        return self.children_map.get(path, [])"
+      },
+      {
+        "line": 71,
+        "text": ""
+      },
+      {
+        "line": 72,
+        "text": "    def get_sibling_paths(self, path: str) -> List[str]:"
+      },
+      {
+        "line": 73,
+        "text": "        \"\"\"Get all sibling category paths (same parent, excluding self)."
+      },
+      {
+        "line": 74,
+        "text": ""
+      },
+      {
+        "line": 75,
+        "text": "        Args:"
+      },
+      {
+        "line": 76,
+        "text": "            path: Category path"
+      },
+      {
+        "line": 77,
+        "text": ""
+      },
+      {
+        "line": 78,
+        "text": "        Returns:"
+      },
+      {
+        "line": 79,
+        "text": "            List of sibling category paths"
+      },
+      {
+        "line": 80,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 81,
+        "text": "        parent_path = self.get_parent_path(path)"
+      },
+      {
+        "line": 82,
+        "text": "        if parent_path is None:"
+      },
+      {
+        "line": 83,
+        "text": "            return []  # Root has no siblings"
+      },
+      {
+        "line": 84,
+        "text": ""
+      },
+      {
+        "line": 85,
+        "text": "        siblings = self.get_child_paths(parent_path)"
+      },
+      {
+        "line": 86,
+        "text": "        return [sibling for sibling in siblings if sibling != path]"
+      },
+      {
+        "line": 87,
+        "text": ""
+      },
+      {
+        "line": 88,
+        "text": "    def is_parent_of(self, potential_parent: str, child: str) -> bool:"
+      },
+      {
+        "line": 89,
+        "text": "        \"\"\"Check if one category is the parent of another."
+      },
+      {
+        "line": 90,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "citation": 16,
+    "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+    "range": [
+      10,
+      40
+    ],
+    "snippets": [
+      {
+        "line": 10,
+        "text": "## Episode Summary"
+      },
+      {
+        "line": 11,
+        "text": ""
+      },
+      {
+        "line": 12,
+        "text": "This week's session focused on systematically deciding which LLM is right for your specific use case. We demonstrated how to build a simple evaluation tool to benchmark models side-by-side on your specific prompts, weighing output quality against latency and cost."
+      },
+      {
+        "line": 13,
+        "text": ""
+      },
+      {
+        "line": 14,
+        "text": "### Key Points"
+      },
+      {
+        "line": 15,
+        "text": "1. Be open to trying new models but ensure they fit your specific needs before adopting them."
+      },
+      {
+        "line": 16,
+        "text": "2. Automate evaluations when possible to minimize the manual effort involved in testing."
+      },
+      {
+        "line": 17,
+        "text": "3. Consider the business use case when defining what constitutes 'accuracy' in AI generated outputs."
+      },
+      {
+        "line": 18,
+        "text": "4. Build tools to simplify the evaluation of multiple models and prompt variations to streamline the analysis process."
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "### Main Topics"
+      },
+      {
+        "line": 21,
+        "text": "- Model evaluation strategies"
+      },
+      {
+        "line": 22,
+        "text": "- User experience in AI applications"
+      },
+      {
+        "line": 23,
+        "text": "- Benchmarking LLM performance"
+      },
+      {
+        "line": 24,
+        "text": "- Prompt engineering and its impact on model accuracy"
+      },
+      {
+        "line": 25,
+        "text": ""
+      },
+      {
+        "line": 26,
+        "text": "## Key Takeaways"
+      },
+      {
+        "line": 27,
+        "text": ""
+      },
+      {
+        "line": 28,
+        "text": "- **Evaluate new LLM models based on performance, cost, and speed.** When a new model drops, don't just look at its upper bound - benchmark it against your specific use cases."
+      },
+      {
+        "line": 29,
+        "text": ""
+      },
+      {
+        "line": 30,
+        "text": "- **User experience often drives the decision to switch models.** A slightly \"less accurate\" but significantly faster model can often provide a better user experience. Automating these evaluations allows you to confidently decide when a model switch is justified by both the metrics and the end-user's delight."
+      },
+      {
+        "line": 31,
+        "text": ""
+      },
+      {
+        "line": 32,
+        "text": "- **Build bespoke evaluation tools.** Vibe code UIs that help you understand the comparisons you need to make. Model vs Model for the same prompt/task. Task vs Task for the same model/prompt. Prompt vs Prompt for the same task/model. There's a lot of parameterization, don't get overwhelmed and make a 1 tool for everything. Bespoke tools all the way (at least when you start)."
+      },
+      {
+        "line": 33,
+        "text": ""
+      },
+      {
+        "line": 34,
+        "text": "- **Establish personal benchmarks to assess new models effectively.** The importance of context engineering and iterative evaluation in improving model outputs."
+      },
+      {
+        "line": 35,
+        "text": ""
+      },
+      {
+        "line": 36,
+        "text": "## The One Thing to Remember"
+      },
+      {
+        "line": 37,
+        "text": ""
+      },
+      {
+        "line": 38,
+        "text": "> Systematically evaluate new models against your own benchmarks for performance, cost, and speed. The 'best' model is the one that best serves your specific use case and user experience."
+      },
+      {
+        "line": 39,
+        "text": ""
+      },
+      {
+        "line": 40,
+        "text": "## Running the Code"
+      }
+    ]
+  },
+  {
+    "citation": 19,
+    "path": "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+    "selection_pattern": "reconcile|arithmetic|total|ground truth|deterministic",
+    "snippets": [
+      {
+        "line": 39,
+        "text": "shipping real AI products to the enterprise with high reliability in situations where like, it doesn't work. Like, let's blame the AI is like not an acceptable excuse. Like it has to work. It has to work almost as good as deterministic software. And how do you get the reliability? And exactly, exactly. What's the hard problem, right? What's the thing that a lot of people may want to just like note out on and...",
+        "truncated": false
+      },
+      {
+        "line": 71,
+        "text": "extracts the information from the receipt, such as the item amounts, the grand totals and everything like that, and does so in a reliable fashion. And what's interesting about receipt data is that there's a lot of, for one, the actual size of the data, or the size of the images are kind of all over the place, right? Like receipts are, you know, everyone, I think here's probably been to CBS and gotten the receipt that's like 30 feet long, and it's kind of comical.",
+        "truncated": false
+      },
+      {
+        "line": 97,
+        "text": "I suppose for privacy, not a lot of vendor information here per se. It really focuses on the totals themselves. This is just the data set. This is from Hugging. It's a Hugging Face data set. Yeah, I mean, I can just...",
+        "truncated": false
+      },
+      {
+        "line": 103,
+        "text": "I mean, can see how this is not only this silly, it's comically silly in the form of CVS. In that scenario, you can barely see the total. If you really squint, and you can make out some pixels of what it might be.",
+        "truncated": false
+      },
+      {
+        "line": 109,
+        "text": "I this one in, I don't know if this is actually, this probably is not actually part of the data set, because you cannot see the actual totals.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 23,
+    "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+    "selection_pattern": "contamination|memor|maintain|complex|SWE|reward|terminal",
+    "snippets": [
+      {
+        "line": 93,
+        "text": "Yes. And this includes all of your testing, code review, et cetera. There's something that happens that gets new code into production, basically. so this is not a yeah, this is spans DevOps and all these all these different things. so I want to look at basically like we're gonna look at a leaderboard for terminal bench. So terminal bench is a benchmark that is basically the way these benchmarks work is you give the model a challenge. So you have some challenge like, you know.",
+        "truncated": false
+      },
+      {
+        "line": 119,
+        "text": "Getting there. Or it failed. And then you take all these scores on, you know, I think terminal bench is like a couple thousand challenges, and you see what percent did it pass on. and so here is all of the basically like the agents and the models and how they scored on terminal bench.",
+        "truncated": false
+      },
+      {
+        "line": 133,
+        "text": "Where we actually go try to use the git server and then we output whether it worked or not. so here's the test, there's like the make sure it has the output here's the outputs, and then the verify. And so basically the the flow is we do this for a thousand challenges and then the model gets a score. Does it make sense so far, ViB? Yep. cool. and so terminal length is",
+        "truncated": false
+      },
+      {
+        "line": 139,
+        "text": "fairly new. I'm gonna kinda talk through kind of like what I will call like Gen Zero, which was this thing called Sweep Bench. And which was just, you know, problems from Django.",
+        "truncated": false
+      },
+      {
+        "line": 142,
+        "text": "Yeah, they expanded it, but roughly it's still the same concept. It like tries to find a GitHub issue that is open, basically replays and like Sweet Ventures the simplest version, goes back to that version of the commit and sees if the model is able to solve the commit.",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 25,
+    "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+    "selection_pattern": "checkpoint|evolv|complex|maintain|pass|regress",
+    "snippets": [
+      {
+        "line": 82,
+        "text": "One, to be really hard and to be unsaturated by today's models. And two, to show the mod to give the model increasing complexity of problem over time. So that as it works, you end up Let me pull this up. As it works, you end up basically every time the model does a challenge, it inherits the previous code base. And this one actually doesn't have the thing that I like. so basically the way it works is like you give it an initial spec.",
+        "truncated": false
+      },
+      {
+        "line": 84,
+        "text": "And then it writes some code. And then you say, actually, we also want to add support for something else. And then it writes more code on top of the existing code. And you give it more features and more. And some of these some of these challenges have like eight plus checkpoints. And so every single time that the problem starts easy and then gets harder and weirder as you go. And you're not just measuring can the model solve a hard and build a complicated thing, but if you just if it's if it doe",
+        "truncated": true
+      },
+      {
+        "line": 129,
+        "text": "the frontier frontier models. We just did like Opus five against Opus four point eight and Sonnet five. and you see Opus five got a twenty five percent pass rate, twenty three percent pass rate, and the other one's got like a six percent pass rate, which is basically the strict go ahead.",
+        "truncated": false
+      },
+      {
+        "line": 132,
+        "text": "And just yeah, and just to help me understand, when you say pass rate, so for example, you just showed me can you sh can you open two tabs side by side so you can show me the pass rate and then the checkpoint things too? so man, you gotta get yourself some some ray cast. I'll sh anyway, that's a separate thing, I'll show you later.",
+        "truncated": false
+      },
+      {
+        "line": 144,
+        "text": "that's actually pretty interesting. I don't know how to do that. That sounds advanced. So when I look at these checkpoints and when I look at pass rates, help ground me. What do what does that mean? What is a pass rate here?",
+        "truncated": false
+      }
+    ]
+  },
+  {
+    "citation": 27,
+    "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+    "selection_pattern": "A/B|AB test|experiment|eval|200|feedback",
+    "snippets": [
+      {
+        "line": 144,
+        "text": "But do agents actually make these mistakes is the real question. And to get to the bottom of this, I devised an experiment where I had Codex GPT 5.6 sole on high. So like the frontier model, frontier harness, build ticket master. But instead of like one-shotting the entire thing all at once, I had it build it one feature at a time.",
+        "truncated": false
+      },
+      {
+        "line": 329,
+        "text": "Think we're gonna go into part two. But for those of you interested, this is the kind of concepts that we had coming in. You can get Kyle really fast. for those of you interested, this is the kinds of conversations that were going on at the AI and conference that we held. These are the kinds of topics that we'd like to go into. There's data behind them, there's meaning behind it, and we're like we're actively trying to share knowledge from experiments and workflows that are going on. So hopefull",
+        "truncated": true
+      }
+    ]
+  },
+  {
+    "citation": 29,
+    "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+    "selection_pattern": "gate|accuracy|latency|cost|canary|shadow",
+    "snippets": [
+      {
+        "line": 183,
+        "text": "Yeah. so the the first thing that you need to do is you need to define like what you care about, right? What the obvious one is accuracy, right? Like does it actually perform well? So but you need to define the di the dimensions along which you're going to grade these models. The I think the obvious three are accuracy, cost and latency.",
+        "truncated": false
+      },
+      {
+        "line": 187,
+        "text": "Your current are the incumbent performance. And it can tell you performance or accuracy did this, cost did this, latency did this.",
+        "truncated": false
+      },
+      {
+        "line": 229,
+        "text": "And then you can see, okay, like GPT 5.5 got a 14.8%. You can see Opus f Opus 4.7 got an 8.2%. And like this, like for me, this first column is the most interesting one of like can the model ace the problem and actually get everything correct? And what percentage of the of the problem is gonna do that? But there's all these other data, like cost and time, and also they have these like quality metrics here. and so I guess like",
+        "truncated": false
+      },
+      {
+        "line": 259,
+        "text": "Hey, look, like there is a lot of room for improvement. And in Slop Code Bench, it's like, most models get in the 10 to 20% range. If you're a model builder or you are someone who cares about, like, okay, what is the frontier? What is the hardest problem we can solve? Then you want an unsaturated benchmark. But when you're building your evals for yourself, you probably actually want a very saturated benchmark because your whole goal is to get to 99% accuracy or 99.9% accuracy.",
+        "truncated": false
+      },
+      {
+        "line": 365,
+        "text": "And so and that gives you your initial answer of how similar is the output from these, right? So that gives you that answer. It doesn't tell you about like the latency and speed and cost. I mean you can't you can do that analysis, but that is kind of a a a shortcut for test cases. And and ones where they disagree, those are the ones I that I think are probably the most interesting cases that I would kick to a human or an engineer or or an ex a SME, have that person label it.",
+        "truncated": false
+      }
+    ]
+  }
+]

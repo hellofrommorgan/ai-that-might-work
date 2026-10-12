@@ -1,0 +1,82 @@
+{
+  "id": "aitw-007",
+  "page": "wiki/episodes/2025-05-27-mcp-with-10000-tools.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-05-27-mcp-with-10000-tools.md",
+    "audit/batch-08.json",
+    "raw/captions/2025-05-27-mcp-with-10000-tools.txt",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/README.md",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/meta.md",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/tools.py",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/parse_json_schema.py",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity and documented inventory.",
+      "evidence": "meta.md L2-L17; selected manifest/recovery records; README L45-L49.",
+      "result": "aitw-007 and May 27, 2025 are supported. The 10,674-tool, 1,285-server inventory remains a README claim; the inventory was not independently inspected."
+    },
+    {
+      "claim": "Complete recovered captions read.",
+      "evidence": "Captions L1-L1975, read in contiguous chunks 1-400, 401-800, 801-1200, 1201-1600, 1601-1975.",
+      "result": "Opening context, audience questions, live coding and failures, reduced-catalog result, and closing discussion were all read."
+    },
+    {
+      "claim": "Retrieval and final tool selection require separate probes.",
+      "evidence": "Captions L393-L477, 00:14:28-00:17:23; L1798-L1822, 01:08:00-01:08:51.",
+      "result": "Supported as the speakers' proposed test design, not a measured retrieval or accuracy result."
+    },
+    {
+      "claim": "Embedding descriptions and model-facing descriptions should be independently editable.",
+      "evidence": "Captions L1421-L1487 and L1798-L1848.",
+      "result": "Supported as a speaker recommendation. Deterministic filters, small relevance models and classifiers are alternatives discussed, not all demonstrated implementations."
+    },
+    {
+      "claim": "Dynamic typed schema conversion and its limits.",
+      "evidence": "parse_json_schema.py L15-L59, L61-L122, L129-L152; resume.baml L1-L28.",
+      "result": "Corrected the universal-conversion wording. Only tools with a properties map enter conversion; exceptions are silently skipped. Local references, supported types, reserved code identity and function_name alias are supported by static inspection."
+    },
+    {
+      "claim": "Final saved narrowing path uses first 100 parsed candidates, embeddings and ten cosine-ranked matches.",
+      "evidence": "tools.py L14-L44, L46-L47, L57-L59; captions L1909-L1958, 01:12:16-01:14:05.",
+      "result": "Supported. The first-50 helper is unused by the final main path. Catalog embeddings are recomputed on each call; caching is proposed, not implemented."
+    },
+    {
+      "claim": "Live outcomes are qualitative and do not cover the full catalog.",
+      "evidence": "Captions L1745-L1750, L1879-L1883, L1909-L1963; L1253-L1276 and L1354-L1369.",
+      "result": "The larger embedding attempt is abandoned. The speakers report clarification, Notion/database and browser-related selections from the smaller example, and acknowledge irrelevant retrieved tools. No benchmark or completed external action is established."
+    },
+    {
+      "claim": "Tool execution remains unimplemented, with a captured chat-history defect.",
+      "evidence": "Captions L1311-L1316, 00:48:23-00:48:32; L1354-L1369; tools.py L60-L72.",
+      "result": "Supported. The script prints the tool and arguments then exits. It appends the user's next input as both assistant and user rather than preserving the actual assistant message."
+    },
+    {
+      "claim": "Human-first ordering described in speech is not implemented by the saved helper.",
+      "evidence": "Captions L1114-L1125, 00:40:44-00:41:16; tools.py L49-L50 and L52-L72.",
+      "result": "The saved ascending boolean sort places non-human actions before HumanMessage values and is unused. Page distinguishes discussion from captured implementation."
+    },
+    {
+      "claim": "Server trust and validation are discussed without solved security guarantees.",
+      "evidence": "Captions L575-L638, 00:20:54-00:23:02; L1044-L1072 and L1131-L1140.",
+      "result": "Supported as speaker warnings and proposed application checks. Editorial recommendations remain explicitly labeled."
+    }
+  ],
+  "limitations": [
+    "Recovered English captions contain speech-recognition errors; no independent visual inspection of the video, terminal or whiteboard.",
+    "Code inspection was static. The prototype and external MCP servers were not run during this review.",
+    "The documented full inventory was not inspected, and no routing accuracy, full-inventory retrieval score, embedding latency benchmark or external execution result is verified.",
+    "Aggregate manifest, source index, graph, coverage and build integration remain parent-owned. Only this episode page and its individual audit were changed."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-05-27-mcp-with-10000-tools.txt",
+    "lines": 1975,
+    "ranges": [[1, 400], [401, 800], [801, 1200], [1201, 1600], [1601, 1975]]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "sources": [
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/README.md",
+      "sha256": "e9c2fa57e7b7431b4e210b10b8119e7e06260beb937393376a258fab6a742e1a",
+      "bytes": 2238,
+      "episode_id": "aitw-008",
+      "episode_date": "2025-06-03",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "sha256": "586bd9152e9d2d26bea42914280838e9f207511a8a0cd7fb6456156347800176",
+      "bytes": 3803,
+      "episode_id": "aitw-008",
+      "episode_date": "2025-06-03",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/state.ts",
+      "sha256": "693292236f7ade9c1dc10bd54fbe149c07af0a6d02909c5ebae73b48bcb5f6b7",
+      "bytes": 1851,
+      "episode_id": "aitw-008",
+      "episode_date": "2025-06-03",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/README.md",
+      "sha256": "9ccb750b7efb3a7c8deec1e451af16234ba12ad0492d9e5657cd5a1d662e3258",
+      "bytes": 2683,
+      "episode_id": "aitw-014",
+      "episode_date": "2025-07-15",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+      "sha256": "a3b425100f07f64d9918070222a38edd15eee58056fdae0ca0ad8e13c451e610",
+      "bytes": 2809,
+      "episode_id": "aitw-019",
+      "episode_date": "2025-08-19",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "sha256": "2253b5013c1bcc2cc94dff9bf3f76bfe68c066d33224e84672eb8ff1f622b1b4",
+      "bytes": 8444,
+      "episode_id": "aitw-019",
+      "episode_date": "2025-08-19",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/README.md",
+      "sha256": "d15b4d4ad9acbcb1a1c542edba52cdcddf7839c8aa7eeec92d29d862cb7d128c",
+      "bytes": 7355,
+      "episode_id": "aitw-030",
+      "episode_date": "2025-11-04",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "sha256": "9efa44f4d6992aa2732577f30ba2eb900c3282a14d21e0528e80e2ee3585f578",
+      "bytes": 82236,
+      "episode_id": "aitw-040",
+      "episode_date": "2026-01-13",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/transcript.txt",
+      "sha256": "2c02a7c09d5fff6f2e10bef06287788e730c603e49890b2ec702a005046793ff",
+      "bytes": 72954,
+      "episode_id": "aitw-041",
+      "episode_date": "2026-01-20",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "sha256": "3eddcf46ee9775c47e577389d25e530e4cdf1550b8fc549c98419facf7016676",
+      "bytes": 64263,
+      "episode_id": "aitw-044",
+      "episode_date": "2026-02-10",
+      "kind": "episode",
+      "full_read": true
+    },
+    {
+      "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "title": "Interrupts",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:18:01.917927+00:00",
+      "sha256": "0e7d9cf501c82df692f6ac99916730734025e472c464d47a82f364677640b7c4",
+      "bytes": 47310,
+      "full_text_captured": true,
+      "publisher_date": null
+    },
+    {
+      "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+      "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+      "title": "Checkpointers",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:18:02.623098+00:00",
+      "sha256": "f45567afb5367d8ba0eaaf74ff4653889af11e48e29533f228ce94821cbca86e",
+      "bytes": 46196,
+      "full_text_captured": true,
+      "publisher_date": null
+    },
+    {
+      "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+      "url": "https://docs.restate.dev/foundations/key-concepts",
+      "title": "Key Concepts",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:18:03.018001+00:00",
+      "sha256": "91ccafd93856ca45622e1c8fcd13e86804e7c5c1d76d9acce6bbd9f1ca3bb13e",
+      "bytes": 9069,
+      "full_text_captured": true,
+      "publisher_date": null
+    },
+    {
+      "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+      "url": "https://docs.temporal.io/workflows",
+      "title": "Temporal Workflow | Temporal Documentation",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:08.702825+00:00",
+      "sha256": "ba3c325b4f2322cfb79b6f45c11b32eb034bde6ad2eda02a37418374bee1c907",
+      "bytes": 6619,
+      "full_text_captured": true,
+      "publisher_date": null
+    },
+    {
+      "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+      "url": "https://docs.temporal.io/activity-definition",
+      "title": "Activity Definition | Temporal Documentation",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:09.155527+00:00",
+      "sha256": "290e2d2324104d327cba05b9ecb624e10d80497a63362fb18deaf26b8ef2e89d",
+      "bytes": 13139,
+      "full_text_captured": true,
+      "publisher_date": null
+    },
+    {
+      "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+      "url": "https://docs.restate.dev/develop/ts/durable-steps",
+      "title": "Durable Steps",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:09.570760+00:00",
+      "sha256": "fe16dff074e984597f2927bc65b1112f40d88f799284639aaee163c620064092",
+      "bytes": 3941,
+      "full_text_captured": true,
+      "publisher_date": null
+    },
+    {
+      "path": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "title": "Persistence",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:09.985349+00:00",
+      "sha256": "2506a1b2d7b4bd8ed2ef7f0d1d1779a4fe66ce6c58c329852a24053543dc3a9f",
+      "bytes": 5290,
+      "full_text_captured": true,
+      "publisher_date": null
+    }
+  ],
+  "manifest_commit": "738a9c18b0302737d5d354d9988f34482966cce6"
+}

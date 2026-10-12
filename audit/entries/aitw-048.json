@@ -1,0 +1,103 @@
+{
+  "id": "aitw-048",
+  "page": "wiki/episodes/2026-03-10-claude-agent-skills-deep-dive.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/README.md",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/meta.md",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/whiteboards.md",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/email.md",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/transcript.txt",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/.claude/commands/backend-engineer.md",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/SKILL.md",
+    "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/references/the_secret.md",
+    "wiki/concepts/context-engineering.md",
+    "wiki/concepts/tool-boundaries.md",
+    "wiki/episodes/2025-09-16-coding-agent-tools-bash-vs-mcp.md",
+    "audit/entries/aitw-036.json"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity is aitw-048 with March 10, 2026 event date and October 12, 2026 compilation dates.",
+      "evidence": "Selected manifest record; meta.md lines 2-16; live date command.",
+      "result": "Supported; publication date and review date remain separate."
+    },
+    {
+      "claim": "Dex traces commands, general-purpose and custom subagents, the earlier slash-command tool, then skills.",
+      "evidence": "transcript.txt lines 210-245, 345-434, 472-480.",
+      "result": "Supported as the speakers historical account, not an independently validated release chronology."
+    },
+    {
+      "claim": "Subagents isolate intermediate work and return summaries; poor delegation prompts and rebuilding context are limitations.",
+      "evidence": "transcript.txt lines 247-337; README.md lines 16-17.",
+      "result": "Supported; token numbers in examples are illustrative and omitted from the page."
+    },
+    {
+      "claim": "The speakers discuss retaining concise findings by forking sessions instead of exploratory history.",
+      "evidence": "transcript.txt lines 282-334.",
+      "result": "Supported discussion of alternative context management, not a prescribed universal workflow."
+    },
+    {
+      "claim": "Skills separate instruction reuse from context isolation, and the demo loads a reference file after instruction injection.",
+      "evidence": "transcript.txt lines 393-498 and 623-631.",
+      "result": "Supported as historical demonstration and speaker explanation. No current instruction-priority guarantee is asserted."
+    },
+    {
+      "claim": "The authored backend-engineer command is an illustrative role prompt with empty testing bullets.",
+      "evidence": ".claude/commands/backend-engineer.md lines 1-5.",
+      "result": "Supported static observation, not a completed engineering procedure."
+    },
+    {
+      "claim": "Descriptions and schemas have context cost; full instruction bodies differ from advertised descriptions; tool-search thresholds are tentative.",
+      "evidence": "transcript.txt lines 553-618; README.md line 18.",
+      "result": "Supported. Differing approximate thresholds and absence of the intended trace are retained; no exact current cutoff is stated."
+    },
+    {
+      "claim": "The MCP-versus-Bash episode is explicitly revisited.",
+      "evidence": "transcript.txt lines 509-540; existing aitw-023 page frontmatter identifies its canonical episode ID.",
+      "result": "Supported named-source relationship, not an invented semantic link."
+    },
+    {
+      "claim": "An invocation-disable setting remains slash-accessible; a descriptive permission prompt is a separate heuristic.",
+      "evidence": "transcript.txt lines 824-861; README.md line 19.",
+      "result": "Supported as demonstration. README spelling disable_model_invocation is not normalized or promoted into current configuration guidance."
+    },
+    {
+      "claim": "Shared workflows, monorepo arrangements, symlink limits, and coordination repositories with task workspaces are alternatives discussed.",
+      "evidence": "transcript.txt lines 639-816; README.md line 23.",
+      "result": "Supported as speaker experience and proposed workflow. No coordination template was fetched or executed."
+    },
+    {
+      "claim": "The captured secret skill reference path does not match its bundled reference filename.",
+      "evidence": ".claude/skills/secret/SKILL.md line 1; manifest reference path .claude/skills/secret/references/the_secret.md and its complete content.",
+      "result": "Supported; neither immutable source file was repaired and no live failure is inferred."
+    },
+    {
+      "claim": "Parallel-team success requires decomposition and human design judgment; code-review opinions differ.",
+      "evidence": "transcript.txt lines 866-927 and 934-976.",
+      "result": "Supported speaker positions; no performance benchmark, external-company incident, current price, or universal failure claim is imported."
+    },
+    {
+      "claim": "Subscription and Agent SDK policy discussion is disputed and uncertain.",
+      "evidence": "transcript.txt lines 1002-1069.",
+      "result": "Supported limitation. No current terms, entitlement, API restriction, or pricing guidance is supplied."
+    },
+    {
+      "claim": "Canonical links and recommendations distinguish context engineering, tool boundaries, and verification requirements.",
+      "evidence": "transcript.txt lines 333-337, 565-626, 872-946; context-engineering.md and tool-boundaries.md inspected as taxonomy context.",
+      "result": "Explicit editorial classification; not attributed to the episode as a measured result."
+    }
+  ],
+  "limitations": [
+    "Read the entire 1102-line committed transcript in contiguous bounded chunks 1-180, 181-360, 361-540, 541-720, 721-900, and 901-1102, including pre-session material and the final live-broadcast remark. Automatic transcription errors remain.",
+    "Read every captured episode source file listed in the selected manifest entry, including the complete small authored examples. Manifest selection was programmatic and limited to assigned entries.",
+    "whiteboards.md and README image references were inspected as text only. No image content, video, live trace, external coordination repository, vendor documentation, social post, or external news claim was independently reviewed.",
+    "No Claude CLI, SDK, skill invocation, token benchmark, browser delegation, or multi-repository workflow was executed. Speaker demonstration and recollection are historical evidence.",
+    "Approximate tool-search thresholds, configuration scope, instruction-loading behavior, and the README invocation-setting spelling are not asserted as current validated contracts. Captured reference filename mismatch remains visible.",
+    "Amazon and social-media claims, prices, provider plans, and policy speculation in late discussion are not independently corroborated and do not supply current facts or operational guidance.",
+    "Only the assigned page and per-entry audit were written. Manifest updates, shared indexes, graph, log, builds, commits, and deployment remain outside this assignment."
+  ],
+  "review_status": "reviewed"
+}

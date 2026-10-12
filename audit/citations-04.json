@@ -1,0 +1,945 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "* 10:30 AM \\- 12:00 PM: MORNING SESSION",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "* Interactive instruction led by Vaibhav and Dex",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "* Live code-along format where participants follow along on their devices",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "* We’ll build a 12-factor agent from nothing to fully working",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/meta.md",
+      "title": "Workshop NYC – Twelve Factor Agents / meta.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/00-hello-world/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / pre-requisites/00-hello-world/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / pre-requisites/01-cli-and-agent/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / pre-requisites/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / pre-requisites/final/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/02-calculator-tools/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/03-tool-loop/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/04-baml-tests/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/05-human-tools/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/06-customize-prompt/README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "this is core to [factor 2 - own your prompts](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-2-own-your-prompts.md)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/07-context-window/README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "this is core to [factor 3 - own your context window](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-3-own-your-context-window.md)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/08-api-endpoints/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/09-state-management/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/10-human-approval/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/README.md",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/walkthrough/03b-agent.ts",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/03-tool-loop/walkthrough/03b-agent.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export async function agentLoop(thread: Thread): Promise<string> {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "while (true) {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "const nextStep = await b.DetermineNextStep(thread.serializeForLLM());",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/walkthrough/04c-agent.baml",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/04-baml-tests/walkthrough/04c-agent.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "@@assert(intent, {{this.intent == \"done_for_now\"}})",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "@@assert(answer, {{\"18\" in this.message}})",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/walkthrough/05-agent.ts",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/05-human-tools/walkthrough/05-agent.ts",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/walkthrough/06-agent.baml",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/06-customize-prompt/walkthrough/06-agent.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/walkthrough/07b-agent.ts",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/07-context-window/walkthrough/07b-agent.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "return this.events.map(e => this.serializeOneEvent(e)).join(\"\\n\");",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/walkthrough/09-state.ts",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/09-state-management/walkthrough/09-state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export class ThreadStore {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "private threads: Map<string, Thread> = new Map();",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-agent.ts",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/10-human-approval/walkthrough/10-agent.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// divide is scary, return it for human approval",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-server.ts",
+      "title": "Workshop NYC – Twelve Factor Agents / workshop-agents/10-human-approval/walkthrough/10-server.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "} else if (thread.awaitingHumanApproval() && body.type === 'approval' && body.approved) {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "// approved, run the tool, pushing results onto the thread",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "await handleNextStep(lastEvent.data, thread);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/README.md",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Provide context for page-spanning data",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "To handle data split between pages, pass both the current page image and a cropped image of the bottom section of the previous page in a single prompt. This gives the model the visual context it needs to stitch the information together correctly.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "## Build validation into your prompts",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "When extracting structured data like financial transactions, also prompt the model to extract summary figures. Then, write simple, deterministic code to validate that the parts add up to the whole. If they don't, you've successfully caught a hallucination.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/baml_src/clients.baml",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / baml_src/clients.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/baml_src/generators.baml",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / baml_src/generators.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/baml_src/resume.baml",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / baml_src/resume.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function HasTransactions(page: image) -> Answer {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Does this page have specific financial transactions (credit / debit)?",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "{{ ctx.output_format }}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/data/psuedocode.py",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / data/psuedocode.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# crop top 75% of previous page",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "prev_page_cropped = previous_page.crop((0, 0, previous_page.width, int(previous_page.height * 0.75)))",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/main.py",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / main.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Step 1: Compute difference and invert so white = same",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "diff = ImageChops.difference(reference, compare)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "sameness_mask = ImageChops.invert(diff.convert(\"L\"))",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Step 4: Detect and draw horizontal sameness bands",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "bands = find_horizontal_bands(sameness_mask)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "boxed_img = draw_horizontal_bands(reference, bands)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "def main() -> None:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "images: List[PILImage] = convert_from_path(\"./example.pdf\")",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/meta.md",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: S02E11 – PDFs, Multimodality, Vision Models",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/pyproject.toml",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / pyproject.toml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-22-multimodality/socials.md",
+      "title": "S02E11 – PDFs, Multimodality, Vision Models / socials.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/IMPLEMENTATION_PLAN.md",
+      "title": "Unconference SF / dex-ralph-demo/IMPLEMENTATION_PLAN.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "## Current Status",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Last Updated:** 2025-10-12 (Updated after completing authentication)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Current Focus:** Jira Integration (next priority)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Completed Features:** 1/5 (20%)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **In Progress:** None",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Recently Completed:** Email Authentication with Magic Link ✓",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/PROMPT.md",
+      "title": "Unconference SF / dex-ralph-demo/PROMPT.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "1. read @IMPLEMENTATION_PLAN.md and implement the single highest priority feature using up to 50 subagents",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "2. ensure all tests and linting passes, then update IMPLEMENTATION_PLAN.md with your progress",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "3. use `git add -A` and `git commit -m \"...\"` to commit your changes - do not include any claude attribution",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/README.md",
+      "title": "Unconference SF / dex-ralph-demo/README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/loop.sh",
+      "title": "Unconference SF / dex-ralph-demo/loop.sh",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "while true; do",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "cat PROMPT.md | claude -p \\",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "| npx repomirror visualize",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/prisma/migrations/20251012214243_init/migration.sql",
+      "title": "Unconference SF / dex-ralph-demo/prisma/migrations/20251012214243_init/migration.sql",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "CREATE UNIQUE INDEX \"User_email_key\" ON \"User\"(\"email\");",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "CREATE UNIQUE INDEX \"Session_token_key\" ON \"Session\"(\"token\");",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/specs/overview.md",
+      "title": "Unconference SF / dex-ralph-demo/specs/overview.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/src/app/dashboard/page.tsx",
+      "title": "Unconference SF / dex-ralph-demo/src/app/dashboard/page.tsx",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export default async function DashboardPage() {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "const session = await auth.api.getSession({",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "headers: await headers(),",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if (!session) {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/src/lib/auth.ts",
+      "title": "Unconference SF / dex-ralph-demo/src/lib/auth.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "sendMagicLink: async ({ email, url }) => {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/meta.md",
+      "title": "Unconference SF / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "\"title\": \"Unconference SF\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-30-founding-boundary/README.md",
+      "title": "Founding Boundary: Vaibhav's Journey / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "A candid conversation about Vaibhav's path to founding Boundary and creating BAML:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Early builder**: From Yu-Gi-Oh inspired card games to convincing parents to invest in cruise ships",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Learning to code**: PHP and SVN with a friend, selling software to his boarding school",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **The grind**: Writing 50-100k lines of code per year in college, skipping classes to build",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **FAANG to founder**: Microsoft, Google, and the leap to YC",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **12 pivots**: The winding road to BAML and building the programming language for AI",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-30-founding-boundary/meta.md",
+      "title": "Founding Boundary: Vaibhav's Journey / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"Founding Boundary: Vaibhav's Journey\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-30-founding-boundary/transcript.md",
+      "title": "Founding Boundary: Vaibhav's Journey / transcript.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Yeah, exactly. Like if you start from day one and you're in the golden land, sure. But if you, if you don't and you want to use anything outside, it just doesn't work. So that didn't work. So then I said, okay, what if we built an algorithm that could predict what code had to, what tests have to run based on a get diff? and that is very hard for reasons that are not obvious in Python, but like, if you have global variables, you can change a variable from being a function name to a variable later in the code that just works.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "dynamic imports can have impacts on global variables in ways that you cannot predict. You can do all sorts of lazy loading and other parameters. So it ended up being a much harder problem than I originally thought out to do, but it worked. We actually built it. We reduced the CI-CD time to under, I think, well under 10, five minutes from 33 hours, so like 90 % of commits.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And then eventually you do a slow rollout with like all sorts of contingencies built in, like don't kill the old system, like leave the old system in place.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "So then literally one night I was just like, we're just hanging out like late night and I was like, let's build a programming language. And then that was it.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Literally, literally what happened. We literally did this. We sketched out the hypothetical syntax as a pure joke. And then we had a compiler ready by like that Sunday. I went home, wrote it, and then turns out getting users for programming language is really, really, really hard. Somehow some of them used us. And all this started working. But then we realized how hard this actually is. If know what someone thought about it, it's just, there's a lot like",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "But the, I think the big shift here was really what we had this mentality of like, I think we use this bet. We use this a lot now in the company, which is like a time bounded bet. So in this sense of like where we're feeling like shit and our customers were not wanting to use us, we basically just said, let's give ourselves to the end of the year. That's it. We just give ourselves until the end of the year. If we didn't get anything until the end of the year, then we'll, we'll pivot, screw it. We'll be out.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Exactly. So I actually, should, we've shown the internal team this and just so they get an idea. And then we tried to talk about this and try and look at this. then like, eventually we just found a better syntax. We basically redesigned the syntax from scratch. We migrated every single customer. No one pivoted, which is really nice. We finally had a hundred stars. Like it's absurd. took us seven months to hit a hundred stars. And then we finally, finally, finally decided to.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Exactly. And that's what you care about way more than like how easy it is to get started. And the problem is almost every framework that I have seen, like everyone else was like, I'm going to pivot out. And then we did, I think that was the nice thing about Bamel. We saw that people weren't really pivoting out. actually just asked Bamel to do more and more and more. This was around the time when our JSON parsers started getting really, really good. Big, big shout out to Gabe. Gabe had this absurd use case where he was trying to get an LLMs to generate every single form of weird things possible.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Exactly. Right. So you can see how like these edge cases just get bigger and bigger and bigger. It just gets worse and worse and worse. and we just hash the algorithms one by one. have tons of people just reporting all sorts of things that they're like, Hey, I see an LL I'm behaving in this way. I see an LL behaving this way. And the reason the parser is really good is not because like we've encountered every scenario ourselves. It's just because every single person at this point has really contributed to us being able to see.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "That's a really, really good question. I've been asked that a few times, often by many like yourselves, many, many good engineers. It's probably the first question people ask is like, is BAML by Jason Parsing? It's actually not at all about that. I think it started off that way because that was the biggest problem people had back in the early day. But I think the way that I have seen it and like, I know a lot of people are saying like, like maybe like two or three years will definitely have really good structured outputs.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "But firstly, that's not the code base we live in today. So you got to write code for today. And that's something that bamboo does really, really well. And then there's another part of it. That's just like, how are you going to actually like streaming streaming semantics? You can't possibly do streaming semantics in the lab side. It's an application level construct. There's nothing that the labs can. Yeah, it has nothing to do with that. And I'll show you like a, well, like here, let me screen share my screen. I'll just screen share my whole screen.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Exactly. It's just context windows. So like, for example, when I do streaming, when I'm, when I'm parsing like this experience array, whether I want like the whole thing to arbitrarily stream or whether I want the experience to stream or whether I want, whether I want the list to stream, whether I want the object to stream or whether I want every single character to stream is a choice. And how do you express that choice in a sensible way? That's really hard. That's not a lab construct because the LLM is still going to do the same thing, regardless of the behavior.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "You can't do it in TypeScript. Yeah. Exactly. You can't do it in TypeScript. And the reason you can't do it in TypeScript is because fundamentally what you have here is when you have a dual type system, you have a type where during streaming you have one type. And then during, during non-streaming, have a totally different type. And how you can't, most languages don't have a way to represent two type systems at the same time. So even if you wanted to, you can't do this.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-24-mcp-is-dead/README.md",
+      "title": "MCP is Dead? / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **MCP is a plugin system, not an SDK replacement.** Its core job is just two things: list all functions and call a function. It shines when it lets your *users* bring their own tools — like a Jira MCP your app never had to integrate — but breaks down when you reach for it instead of calling an SDK yourself. If you control the code and know what you need, write the integration.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Build first-class integrations for what everyone uses; reserve MCP for the long tail.** If 80% of your users need GitHub access, build the OAuth integration properly. When a niche MCP starts getting popular, treat that as your signal to migrate it into a first-class integration — and remember users who bring their own MCPs are already primed to expect lower quality, because they brought the code, not you.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **The real question is \"who is bringing this tool to the conversation?\"** MCP isn't dead, but most people use it wrong. If *you* are building the integration, use an SDK. If *your users* are bringing functionality you didn't anticipate, that's exactly what MCP is for.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-24-mcp-is-dead/email.md",
+      "title": "MCP is Dead? / email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 48,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-24-mcp-is-dead/meta.md",
+      "title": "MCP is Dead? / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"MCP is Dead?\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-24-mcp-is-dead/transcript.txt",
+      "title": "MCP is Dead? / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Yeah, okay, cool. Yeah, we can talk about it. like, think, I mean, my take is basically like MCP as a protocol has a lot going on. And actually, I think my co-founder, Kyle, put this best, which is like, MCP does not cause context rot. The same tools in a CLI could also cause a bunch of context rot in terms of just using up too much of your context window with like garbage or inefficient token, inefficient prompts and things like this. So it's like,",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "the way you design the tools that is most important, more so than the actual, the protocol or the transport or the standard. You can build incredibly valuable, tight, useful tools using MCP the same way can use CLIs with a bash tool. and I think there's, there's other nuances of like, who should be embracing MCP because I think in the early days it was like, this replaces tools or this replaces SDKs. that's",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "That's not what it's for, but it does give you this interesting plugin ecosystem and makes your software extensible in a really powerful way. And so I think we can run through all the ways that think that people use MCP wrong. And then we can talk through what maybe some of the right ways might be. But all right, you want to start drawing? Yeah.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Etc. And like if you already know what functionality you want, then I would say like just use the SDKs. But what makes this really, really interesting is if like there's functionality that you want to let your users bring new functionality to your app. Let's say I have an agent and like the user wants to bring a JIRA MCP or something.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And I don't want to integrate Jira into my app. The user can bring install and configure and own the MCP. And I, in my application, if I'm building a chatbot or something, I now suddenly have a way to let my users extend the functionality of my application without me having to do anything. As long as I implement an MCP client, I can give my users the ability to bring whatever tools they want. And that in my mind is what MCP is for. MCP is not",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, the same thing with like directories, right? If it's like, if you know that the agent is working in a specific context with a directory, don't put the directory in the system prompt and make the agent pass that directory to every tool. Just remove the directory as a parameter because the deterministic side of the system is going to inject it.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "you just remove it from the schema entirely. just have the model pass the slug. And then you have a closure over that function definition where the known users connected thing is just passed in.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "So it's like if there's zero, then you just don't include it. If they don't have something connected, don't return anything. If the length of the sources is one, then you return a closure over that source. And then if they have multiple, then you return the full tool that has access to both sources. But the idea here is like you are putting some annotate. The idea here is this defines the schema that",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And again, this is all everything we do on this show. And Evan's question is like, I'm new to AI that works. Are we coming from the perspective of agent builder, MCP server, MCP end user? This is really about like, you are building an application to serve users, I think is the primary thing we're talking about here. Obviously as an MCP server builder, you should give people as many levers as they can to context engineer. Like the GitHub MCP has flags that let you turn off sets of tools. You can say, I only want the repo tool set, or I only want this and that. And that's definitely part of it.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Like I said, I've seen the agent have to search to use the right tool and search to use the skill tool. And so my take is basically like, instead of just search and run, you should have like search and run. then those things that you built into your system, whether it's, you know, right edit bash, whether it's, know, fetch, fetch ticket. and so like the things that are super, super common should be here and you should just offload.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Merge this PR on this repo for the next 30 seconds Otherwise, you have to come back and ask again and we have technology for this. It's called JWT's And there was actually a paper called rich authorization which is like a subset of the oauth spec where you actually just sign a token that is like You know, so the agent could could basically furnish token, which is all of those parameters, right? And it has like, you know cost flight",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "A's ID, whatever my passkey is. And then GitHub on the server side, GitHub server has my public key and they can validate it basically. And so now I've created a system where like when an agent asks for permission to do a thing, I have deterministic like guardrails around like it can only do exactly the thing that I approved and the...",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "The enforcement of that is rather than having a long-lived OAuth token or something like that, it is for the most risky stuff, it is a one-time action. And maybe I can issue a token like, hey, you're allowed to browse my bank account and read all my transactions for the next 30 minutes. You auth a session to go look at my stuff. But when it wants to send money, that's a permission escalation.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "very few systems are willing to give a model access to bash or to an open coding environment where you have access to stuff. And people really want to keep it very locked down in terms of like, what exactly can this agent do? it's the sacrifice. When you use a bashful, you sacrifice a little bit of like security and determinism for the sake of like more flexibility and like better context engineering or better context, you know, I don't know what to say.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-09-fable-5/README.md",
+      "title": "Hands-on with Fable 5 / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Test a new model on the hardest problem you're already living in, not a toy.** Handing a release something Opus already nails tells you nothing about the gap. Vaibhav's rule is \"hardest problem only,\" ideally one you have fresh mental context on. He pointed Fable at an in-progress design doc for the BAML VM's observability layer, a problem the team had been grinding on for weeks, because only then can you actually judge the answer.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Keep a personal benchmark of problems that beat the models.** Dex keeps a text file of git SHAs paired with prompts: check out this commit, run this prompt, and you've recreated a bug that took a week to solve. His Fable test was an old Human Layer race condition where Claude Code approvals get correlated to the wrong session. Fable added correlation but piped through a key that isn't unique per tool call, so it still missed the root cause.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **Most model releases are more hype than day-to-day value, and that's fine.** Fable is probably smarter than Opus, but it failed to one-shot both of the hardest problems and felt noticeably slower and thinkier (slow enough that real-time product pipelines may need a UX redesign). Still, if it handles even one more constraint before you step in, that's worth switching for. Cutting corrections from five per conversation to two roughly doubles your effectiveness.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-09-fable-5/email.md",
+      "title": "Hands-on with Fable 5 / email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 52,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-09-fable-5/meta.md",
+      "title": "Hands-on with Fable 5 / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"Hands-on with Fable 5\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-09-fable-5/transcript.txt",
+      "title": "Hands-on with Fable 5 / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "This will be open source and you'll be able to read it. But the main goal is very simple. I basically want to be able to run, it's a multi-threaded execution environment, so I need to be to run like a thousand plus threads at any given time and have all of them be profiled. I'm willing to pay a 2% print penalty in terms of how slow the code gets in favor of having this constant profiling. I want to be able to do diffing on profiles. So if I run the code once and run the code again, so I want to be able to see the diffs between them. I want it to take less than 10 nanoseconds per",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event that I send out. Because if it's less than 10 nanoseconds, then I know we'll stay under the 2% profiling benchmarks. And then it needs to be maximally correct and lossless data. I'm not willing to throw away any function call. Even things like array.length and stuff. I just want all of them recorded everywhere so I know all the data. So I have a doc. I've been working on this for quite some time. This is a it's a MIDI doc. It's like a",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "So like here's one thing that I would use to judge this model. I'm gonna give it this problem that I've been working on for a while with quite a few models and then also just like talking to engineers on our team. I'm gonna give it these two documents and I'm gonna say, is there anything major that I've missed or architecture that is wrong? Or if it's architecture correct, can you describe the architecture to me so that I can explain it to someone else? And if it describes it back to me in a way that's very coherent and like picks out one or two key details that I haven't thought about before, it is a solid win.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Do you have any like tasks you go back? Like I keep a couple like commits logged in a TXT file somewhere, that is like my personal notes of like, if I check out this repo to this SHA and give it this prompt, that is a problem that took me a week to solve and the model sucked at helping with it. Like you kind of like accumulate your own like little collection of mini bench.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yep. I mean I'm running f Fable I'm I'm actually gonna go see if I can find the the the the fix for this PR and set up a a little test for this over here. Mine's moving really, really fast, so it might just be your internet, dude.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, it's going it feels about the same as Opus for me. Here I can I can take over the sharing while yours is running.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "So the new architectural insights are not proposed in either docs is one, the per step exec step ring pointer. exec is synchronous, so a back thread cannot migrate OS threads mid step. Yes, we know that. Therefore the engine can resolve and lazily create the TLS ring once per step. And hand the VM a raw pointer. This eliminates the TLS. that's kind of interesting. From a push path entirely and makes all on-thread s on-thread start hooks unnecessary. The gap review found the seven.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Which is interesting. I'd have to look into that if it's actually correct. Conte context is engine ID, back spread ID, and the tick base. That's c we do need a tick base.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "That would reduce the amount of data that we're writing to disk. And if we're writing a lot sorry, to memory and we're writing less memory stuff to memory, then we can save a lot of context and it will basically make the throughput much better. This is interesting. I have to go think if the collision ratio ha works with a U thirty two or not.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah. Pose yield capture was actu never actually an option. cap seven framed. Heat pointers aren't stable across yield, so the deep pop yes, this is correct. Okay, so it found one inconsistency that we had in the docks, that's good. speed scope's event focus is zero synthesis. Match.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "I probably would need to use it over some like longer time horizon and then just see, is it finding something interesting? Like one thing that's interesting is we actually had a conversation about this on the team yesterday. Like a U32 thread ID is actually quite dangerous. You actually can't have a U32 ID. and I'll I'll see what Opus says. Shouldn't we have U64s as thread IDs? and like can you help me understand why or why not and like what programs would break if we had U32 thread IDs versus U64 thread IDs?",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, exactly it's exactly it's like basically you'll never run out of threats. and like this is again like a b a great model to me would have proactively suggested this and it didn't seem like this one did.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "is to add a parameter here because Cloud Code when it calls the MCP, it includes the like tool call ID from the upstream model provider. But this was not being sent through the flow. And so what would happen is it would try to correlate because these would come through and we would have no idea about the actual like because the UI lets you manage multiple different Claud Code sessions. The demon would have to guess which session this approval was about.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "and so the correct answer is to like map the tool call ID into the database so that you can correlate the exact like claude code instance with with what session this one is about deterministically because this is guaranteed to be unique across tool calls. and that's the correct answer. And the demon actually the our our fable did the wrong approach.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "What yeah, so we added correlation, but it didn't pipe it through. It used a different key that is not guaranteed to be unique per tool call. So Fable still fails our at least it can't it can't one shot with a three sentence prompt debugging this very hard problem that I am glad I still keep around. So there are still there are still benchmarks that that the model can't solve.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Debugging a weird race condition that we had in Human Layer several, several months ago and like checking out an old Git Shaw and seeing if the model could one-shot it. I mean, one shot versus like, hey, if I left this in a loop for a day, would it solve it? Is different kinds of things. So you have to kind of like bring your own understanding to the model and like it's like, okay, if this if Opus X could not solve this, even if you left in a loop for six weeks, but Fable can solve it in a couple hours.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "That's great. We haven't had time to do that level of experiments. But this was fun. You got to see a little bit under the hood of how it was very ad hoc how we jump in and test new models. So I hope you have fun watching the episode and thanks Bybob for sharing and thank you all for watching. Let's get into it.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-08-hands-on-software-factories/README.md",
+      "title": "Software Factories: Hands on with Real Builders / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Tyler's team runs a plan, do, verify loop, and the plan phase is the part that's still hard.** He and his co-founder switched from iterative plans to declarative ones: describe the end state and let the agent figure out how to get there. Every week they turn postmortems from failed runs into GitHub issues and use them to upgrade the harness itself, so the bottleneck has moved from code review to planning.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **An \"orchestrator chat\" lets one person run six PRs at once without losing the thread.** Tyler pastes a day's worth of feature ideas, pulled from customer demo notes, into a single chat that manages multiple agent sessions underneath it. When a customer reports a bug, the agent creates sub-tickets in `Linear`, pulls context from `Sentry` and `PostHog`, and comes back with root-caused fixes for review, \"Tinder style, swipe left, swipe right.\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- **The orchestrator is the easy part; the dev environment is the hard part.** Cole has deployed Open Inspect at companies with up to 500 engineers, and his read is that spinning up an agent session from a Slack message or web request is a solved problem. The real difficulty is what's running inside the compute, especially once a company has hundreds of internal repos and services the agent needs to understand.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-08-hands-on-software-factories/email.md",
+      "title": "Software Factories: Hands on with Real Builders / email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 56,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-08-hands-on-software-factories/meta.md",
+      "title": "Software Factories: Hands on with Real Builders / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"Software Factories: Hands on with Real Builders\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-08-hands-on-software-factories/transcript.txt",
+      "title": "Software Factories: Hands on with Real Builders / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "yeah. Okay, cool. Yeah. So it's actually this is gonna be a really interesting one. So it's just me and my co-founder that are working full time on this. so two. he's in his twenties. and he's he's sort of what I would call the more AI pilled engineer, and I'm more of like the traditional software, you know, traditional been around for 10 years engineer. So we c sort of like butt heads a bit on how to do our software factory.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And I feel like the best of both worlds kind of emerges in our process and design. So I would say he goes a little too fast, I go a little too slow, and then we end up somewhere you know, the optimal middle ground. so yeah, so revenue-wise, we're at we just grew the product from around two 270 K ARR to just under 400 in the last three months.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "on the surface, but there's a lot of depth to this. So, you know, basically the the main takeaway here is there there's three sort of phases to our development work. The first is sort of figuring out the plan. And I would say that's kind of the art currently is is creating really, really good plans. and that's that's sort of what I would consider to be like pretty ad hoc still. and then there's this phase called the do phase, which is almost completely automated at this point, where we just sort of hand off our plan to a harness or a",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "factory and we let it do its thing. And if everything goes well, you just merge that sucker in right away. however, if there's anything wrong with what came out here, then so we basically will still do a human review at the end of every you know every PR or every feature. but ideally we look at that and we say great. but if there's any issues, then a post mortem is generated that we then create a GitHub issue for.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And then every week we look at all of our postmortems and we upgrade the whole harness based off of them. And I can show you some examples of what what that looks like. Sure. Yeah.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, yeah. So this is a good call out. Verifiers, in my opinion, are the most important thing now. like I sort of consider like code review anything that you can't verify, right? And the goal is to verify as much as possible. and and give the L L verifiers to use so that it can loop through using them. so there's a lot of different ways you can do verification, right? And I'm sure you guys, everyone listening is familiar with a lot of, you know, like linting verifiers and",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "That's right. So it's going back to that same foundation that I showed you guys in this diagram. The only difference is you have an agent on top managing this now. But it's still not automated because that agent on top is is actively triaging the work. It's surfacing, hey, agent number one has a plan ready for you to review. Agent number two is like you know just finished and is ready to show you the prototype. So we're basically going to like a Tinder style, swipe left, swipe right.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, 100%. and so with that, then you know, you can make a lot of different decisions whether you want to build or buy this. But I think the actual hard part here of a system like this is what is actually running in that compute, because that is running your dev environment, ideally, assuming that you we want to verify our changes. And running that in that compute, especially if you're a large company that has a lot of internal services.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, with Open Inspect, the biggest team, or I guess, or you could say that we deployed it to is 500, 500 engineers. but I think the people count is maybe less of the problem. I think it's more the surface area of your company. As you have more services, as you have more kind of internal dependencies, actually getting a system that is, you know, mirroring that environment becomes increasingly more complex because you have additional services.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yeah, I think the dev environment is where you're going to spend the majority of that time. Getting that set up is kind of the precursor to having valuable work. The phase two then is actually connecting it into the company. And so that could be the production logs, production databases, kind of a any context that that agent needs to be able to answer the tasks that you're giving it. And I think then",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Well, if your agent now needs to verify these changes, we have a problem here because the agent is not going to be able to, you know, Google login. I mean, I guess it could, but like probably not. and so we need to then build bypasses into the system that allows the agent to actually be able to test the environment so that it can verify those front end changes.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And that could be adding skills, it could be adding documentation, linters. I think, you know, really depends on kind of the issues you're seeing. But as the code that the PM is producing becomes more trusted, we can then let the scope of what they can actually ship increase. I think letting them, you know, create proof of concept vibe coded things is great, but the expectation should not be that this is going to go into production.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "I mean don't let an intern do a database migration. Like just don't make that possible. Right? Like and if you if you do make it possible, like I'm sorry, you had a process error. Don't blame the intern, blame the process error. Patch that process system. Make sure there's no other similar processes at that time that are gonna ha have the same other or other thing and like just deal with it. And if you can't support that, then like don't bring interns onto your team, you know? Like that's kind of how I think about it. If you want to pay the",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Just because you need like Tyler showed this perfectly before where like they have a human review step for parts of their code base and they recognize some stuff doesn't need human review. So they accept that risk. And it's always a trade-off of this like risk versus correctness trade-off. So like decide where you are on the spectrum and decide that for every single part of your system. Some parts you don't have to be one or the other for your whole stack. I think it's interesting that open code kind of lets you build kind of this stuff. So thank you for sharing all that today, Cole.",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

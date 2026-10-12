@@ -1,0 +1,90 @@
+{
+  "id": "aitw-023",
+  "page": "wiki/episodes/2025-09-16-coding-agent-tools-bash-vs-mcp.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-09-16-coding-agent-tools-bash-vs-mcp.md",
+    "raw/captions/2025-09-16-coding-agent-tools-bash-vs-mcp.txt",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/CLAUDE_linear_cli.md",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/CLAUDE_linear_mcp.md",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/README.md",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/linear-cli/linear-cli.ts",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/meta.md",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/src/index.ts",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/src/inspect-logs.ts"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode compares Linear tool discovery and output control, not a universal Bash superiority claim.",
+      "evidence": "meta.md lines 2-15; captions lines 13-28, 495-567, 749-872.",
+      "result": "Supported; speaker advice and editorial recommendations remain separate."
+    },
+    {
+      "claim": "README totals 13,225 and 18,957 are illustrative cache-creation outputs.",
+      "evidence": "README.md lines 116-165; captions lines 321-370, 736-748.",
+      "result": "Supported totals; qualified differing prompts and non-equivalent live tool selection. No independent benchmark or cost result claimed."
+    },
+    {
+      "claim": "MCP issue-fetch attempt uses Bash and tool allowlisting is uncertain.",
+      "evidence": "Captions lines 716-748 at 24:46-26:14; 470-493.",
+      "result": "Retained failed comparison and deferred prompt correction."
+    },
+    {
+      "claim": "GitHub MCP inspector connection fails before documentation inspection.",
+      "evidence": "Captions lines 590-604 at 20:48-21:14.",
+      "result": "Added failure; no successful GitHub MCP integration inferred."
+    },
+    {
+      "claim": "CLI selects issue fields and optional comments.",
+      "evidence": "linear-cli.ts lines 127-190 and 242-251; CLAUDE_linear_cli.md lines 9-17; CLAUDE_linear_mcp.md lines 9-11; captions lines 672-711.",
+      "result": "Supported as code behavior by inspection; comment pagination not implemented. Raw-file verification confirms the authentication code uses the environment variable despite tool-output masking. No local execution claimed."
+    },
+    {
+      "claim": "Counter deduplicates assistant cache tokens but not tool-use blocks and ignores parse errors.",
+      "evidence": "inspect-logs.ts lines 23-90, 109-118, 130-139.",
+      "result": "Qualified measurement limits; no unique-tool-call guarantee."
+    },
+    {
+      "claim": "Proxy persists request and response headers and bodies without redaction.",
+      "evidence": "src/index.ts lines 28-56, 73-108, 126-134.",
+      "result": "Supported code finding; credential exposure is an editorial risk classification."
+    },
+    {
+      "claim": "Dynamic /ctx context selection and changing context thresholds are speaker reports.",
+      "evidence": "Captions lines 1131-1219 at 39:31-42:18.",
+      "result": "Added attributed workflow and counterpoint; no universal context percentage or measured accuracy increase."
+    }
+  ],
+  "limitations": [
+    "Recovered automatic captions read completely through 53:03; speaker labels and recognition errors prevent treating every token as an exact quotation.",
+    "Video and screenshots not visually inspected.",
+    "Reviewed authored code only; no Linear requests, proxy startup, counter execution, or LLM comparison rerun.",
+    "Comments lack pagination, and token examples vary in prompt and cache conditions.",
+    "Shared index, graph, coverage, build and log regeneration remain parent-owned; only assigned page and entry audit changed."
+  ],
+  "metadata_read_scope": "Selected corpus id only in data/manifest.json and data/transcript-recovery.json",
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-09-16-coding-agent-tools-bash-vs-mcp.txt",
+    "lines": 1522,
+    "ranges": [
+      [
+        1,
+        500
+      ],
+      [
+        501,
+        1000
+      ],
+      [
+        1001,
+        1522
+      ]
+    ]
+  }
+}

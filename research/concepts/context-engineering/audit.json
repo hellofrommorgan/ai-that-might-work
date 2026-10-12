@@ -1,0 +1,278 @@
+{
+  "id": "context-engineering",
+  "date": "2026-10-11",
+  "page": "wiki/concepts/context-engineering.md",
+  "ledger": "research/concepts/context-engineering/ledger.json",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2025-07-08-context-engineering/README.md",
+    "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+    "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+    "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md"
+  ],
+  "read_verification": [
+    {
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "read_in_full": true,
+      "sha256": "3c62fb9d061b8e024bdb211df510bc67e42cc64d1301cc5069de534eed7eb81a",
+      "lines": 60,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+      "read_in_full": true,
+      "sha256": "12afebba12e465072d2f5b20b95b786883dd571c93fb04d68b7338703e06d6f2",
+      "lines": 69,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "read_in_full": true,
+      "sha256": "8d22f0b2692212c242ead18a8140691b1fbf850c78dcbb9907d80375f59bf371",
+      "lines": 126,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+      "read_in_full": true,
+      "sha256": "175d1580a2a917e79d34958239b0465188168eba797ae37928b2910b1af37ca4",
+      "lines": 164,
+      "matches_manifest_hash": true
+    }
+  ],
+  "claim_checks": [
+    {
+      "claim": "Input assembly and deterministic injection",
+      "source_ids": [
+        1
+      ],
+      "finding": "README lines 19, 28, 30, and 32 explicitly describe token assembly, history-aware summaries, invariant inputs, and code-owned timezone conversion.",
+      "status": "supported"
+    },
+    {
+      "claim": "User-scoped calendar and inbox tools",
+      "source_ids": [
+        1
+      ],
+      "finding": "README lines 24 and 39 describe named tools and sandboxing to the current user.",
+      "status": "supported"
+    },
+    {
+      "claim": "Coding research, planning, compaction, and review",
+      "source_ids": [
+        2
+      ],
+      "finding": "README lines 26 through 42 state subagents, compaction, reviewed markdown, and the research-plan-implementation sequence.",
+      "status": "supported"
+    },
+    {
+      "claim": "Proposed validation change and acceptance criteria",
+      "source_ids": [
+        4
+      ],
+      "finding": "Plan lines 17 through 26 preserve grammar and runtime. Lines 65 through 75 list unchecked verification criteria, including no false positives.",
+      "status": "supported"
+    },
+    {
+      "claim": "Stale evidence failure",
+      "source_ids": [
+        3
+      ],
+      "finding": "Journal lines 89 through 99 record fixation on bad research, a six-month-old checkout, and a fresh canary checkout.",
+      "status": "supported"
+    },
+    {
+      "claim": "No-research speed without correctness conclusion",
+      "source_ids": [
+        3
+      ],
+      "finding": "Journal lines 117 through 121 report faster completion but end the comparison mid-sentence.",
+      "status": "supported"
+    },
+    {
+      "claim": "Task-specific decision boundary",
+      "source_ids": [
+        1,
+        2,
+        3
+      ],
+      "finding": "Editorial recommendations are marked as inference. No causal performance estimate or compulsory research policy is claimed.",
+      "status": "editorial-inference"
+    }
+  ],
+  "verbatim_evidence": [
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "Treat RAG, memory, and prompts as a single, unified context engineering problem. Think about how to best assemble all necessary information into the final set of tokens for the model.",
+      "lines": [
+        19,
+        19
+      ]
+    },
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "When creating summarization tasks, provide the model with the existing memory context. This allows it to understand what is 'notable' in the new information relative to the entire history.",
+      "lines": [
+        28,
+        28
+      ]
+    },
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "For tasks where you know the agent will always need certain information (e.g., today's date, user profile), fetch it deterministically and inject it into the context yourself. Don't rely on the agent to ask for it every time.",
+      "lines": [
+        30,
+        30
+      ]
+    },
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "Avoid solving complex, deterministic problems like timezone conversions inside a prompt. Handle that logic in your application code and provide the model with a normalized, simple format to work with.",
+      "lines": [
+        32,
+        32
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+      "quote": "**Use intentional compaction:** Actively manage and shrink your context to keep the agent focused on what's most important.",
+      "lines": [
+        28,
+        28
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+      "quote": "**Phase 1 - Research:** Understanding the problem and how the system works today, including filenames.",
+      "lines": [
+        38,
+        38
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+      "quote": "**Review markdown docs to catch problems BEFORE implementation:** Review the research and plan the agent creates to foster mental alignment and ensure it's on the right track.",
+      "lines": [
+        32,
+        32
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "quote": "was produced badly, it decided, among other things, that there was no bug and that the issue should be closed.",
+      "lines": [
+        11,
+        11
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "quote": "It failed, it fixated on the previous bad research, and told us we were wrong",
+      "lines": [
+        93,
+        93
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "quote": "at this point I realized I was on a baml branch that handn't been updated in 6+ months, so I threw both research docs out",
+      "lines": [
+        95,
+        95
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "quote": "Step 7 with no research finished more quickly, and its plan",
+      "lines": [
+        119,
+        119
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+      "quote": "Changing the parser grammar (it correctly accepts both syntaxes)",
+      "lines": [
+        19,
+        19
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+      "quote": "Add semantic validation to reject `@assert` and `@check` attributes on test fields with a clear error message. Follow the established pattern used for type alias attribute restrictions.",
+      "lines": [
+        26,
+        26
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+      "quote": "No false positives for valid @@assert usage",
+      "lines": [
+        75,
+        75
+      ]
+    }
+  ],
+  "limits": [
+    "Authored episode notes and preparation records, not full transcripts.",
+    "The implementation plan contains unchecked tests and manual criteria.",
+    "The journal comparison is incomplete and supplies no measured correctness or research benefit.",
+    "Full site build and global navigation updates belong to the parent and were not run by this slice worker."
+  ],
+  "checks": {
+    "markdown_render": {"engine": "marked", "rendered": true, "html_characters": 5402, "editorial_synthesis_and_sources_headings_present": true},
+    "link_target_files_not_yet_present": ["aitw-013", "aitw-017"],
+    "integration_note": "All targets are allowed ids. Missing compiled episode and design pages are outside this worker scope and must be resolved by parent before the full build.",
+    "body_word_count": 524,
+    "body_prose_lines": 29,
+    "every_prose_line_has_citation": true,
+    "wikilinks": [
+      "aitw-013",
+      "aitw-017",
+      "memory-systems",
+      "model-selection",
+      "tool-boundaries"
+    ],
+    "source_file_count": 4,
+    "published_episode_ids": [
+      "aitw-013",
+      "aitw-017"
+    ],
+    "source_hashes_match_manifest": true,
+    "source_pairs_match_manifest": true,
+    "urls_pinned_to_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+    "frontmatter_valid": true,
+    "tags_valid": true,
+    "relationships_valid": true,
+    "strict_evidence_verification": {
+      "exit_code": 0,
+      "stdout": "info: stats: 38 prose sentence(s), 34 with declared provenance (89%) — 34 cited, 0 marked [unverified] (a sentence may be both); 4 distinct source(s) cited, 4 in ledger (4 with evidence quotes)\ncitations OK",
+      "stderr": ""
+    }
+  },
+  "principles_applied": [
+    {
+      "principle": "principle-prove-it-works",
+      "decision": "Parse and inspect each written page, verify citations with the ledger, and compare source hashes against the manifest."
+    },
+    {
+      "principle": "principle-sequence-verifiable-units",
+      "decision": "Complete and verify one page before advancing to the next page."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "aitw-020",
+  "page": "wiki/episodes/2025-08-26-claude-for-non-code-workflows.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "wiki/episodes/2025-08-26-claude-for-non-code-workflows.md",
+    "raw/captions/2025-08-26-claude-for-non-code-workflows.txt",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/ctx.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/daily_review.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/COMPANY.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/README.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/company/dailies/2025-08-26-daily-review.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/dailies/2025-08-26-daily-review.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/meta.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/running_investor_updates.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/sops/daily-review-sop.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/sops/investor-updates.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/thoughts/shared/research/2025-08-26_09-29-35_humanlayer-self-structure.md",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/pull-metrics.ts",
+    "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts"
+  ],
+  "claims_checked": [
+    "BurritoNow is explicitly fictional; its company, daily-review and investor-update figures are example material.",
+    "Dex describes a linked Markdown CRM and demonstrates deterministic context/index commands alongside optional agentic file retrieval.",
+    "The ctx command requests make print-context and make print-index, but the captured episode file set lacks the supporting Makefile.",
+    "The daily review SOP instructs a human checkpoint before its write phase; it does not establish a code-enforced authorization gate.",
+    "The metrics script uses random values and simulated delays, and the captured review states the waitlist tool is unavailable and Phase 2 remains to be executed.",
+    "The live demo includes a context-command typo, an untested daily-review start and a later metrics run, not a verified completed write workflow.",
+    "The release-notes trace is a separate private workflow; reported coding effort savings and merge status are anecdotes distinct from the fictional demo.",
+    "The hosts recommend turning stable repeated steps into scripts and keeping editable compaction files rather than depending only on chat history.",
+    "The slice-files script and monthly-update command are empty; statements about Claude Code internals and background tasks are historical speaker descriptions."
+  ],
+  "limitations": [
+    "Automatic captions may misrecognize names and code; screen contents were not independently verified.",
+    "No captured workflow, model call, API integration, email send, ticket creation or financial-reporting process was executed during this re-review.",
+    "The public demo contains simulated business metrics, unfinished files and unavailable integrations.",
+    "Private CRM, release-note and coding anecdotes do not establish public end-to-end reproducibility, measured savings, multiuser safety or current Claude Code behavior.",
+    "Existing citation numbers, source URLs, IDs, paths, taxonomy and typed relationships were preserved."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-08-26-claude-for-non-code-workflows.txt",
+    "lines": 1946,
+    "ranges": [[1, 500], [501, 1000], [1001, 1500], [1501, 1946]]
+  }
+}

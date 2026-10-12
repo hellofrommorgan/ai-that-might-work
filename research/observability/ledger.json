@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/README.md",
+      "title": "research/observability/recovered-primary-01.md",
+      "accessed": "2026-10-11T22:07:03-07:00",
+      "path": "research/observability/recovered-primary-01.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "e78dca1c37b3dfafcf555f1ba2678a3b967c50687b04940ef725840faaa9f53d",
+      "chars": 1617,
+      "original_url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/README.md",
+      "quotes": [
+        {
+          "text": "# Semantic conventions for generative AI systems\n\n**Status**: [Development][DocumentStatus]",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "Semantic conventions for generative AI systems"
+    },
+    {
+      "id": 2,
+      "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/gen-ai-agent-spans.md",
+      "title": "research/observability/recovered-primary-02-full.md",
+      "accessed": "2026-10-11T22:07:03-07:00",
+      "path": "research/observability/recovered-primary-02-full.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "018ffd339be99c7e56ddba7265dd3095ca0735ddf680d28f96036043641384f4",
+      "chars": 146974,
+      "original_url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/gen-ai-agent-spans.md",
+      "original_capture": {
+        "path": "research/observability/recovered-primary-02.md",
+        "sha256": "fa6e933f08054be9802cf9af7d33faeadcae98d190b73b7f4b325e9792826e2c",
+        "chars": 60387
+      },
+      "recovery_note": "Complete cached extraction recovered; original head and tail match.",
+      "quotes": [
+        {
+          "text": "Represents an operation that executes a coordinated process composed of multiple agents or other operations involving generative AI.\n\nThe `gen_ai.operation.name` SHOULD be `invoke_workflow`.\n\nThe workflow span SHOULD be reported for operations that trigger the execution\nof composable processes (e.g., graphs, orchestrators) coordinating multiple\nagents or GenAI calls. It SHOULD NOT be reported for standalone agent invocations.\n\nThe `invoke_workflow` span SHOULD NOT be reported when the workflow invocation is\nan internal implementation detail of another operation (e.g., an agent or tool that\nspins up a runner/workflow under the hood to delegate to a sub-agent) rather than\na user-facing entry point. Workflows defined by the application SHOULD be reported\neven when nested, for example a sub-graph invoked as a node of another graph.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "Describes GenAI agent invocation over a remote service.\n\nThe `gen_ai.operation.name` SHOULD be `invoke_agent`.\n\nExamples: OpenAI Assistants API, AWS Bedrock Agents.\n\n**Span name** SHOULD be `invoke_agent {gen_ai.agent.name}` if `gen_ai.agent.name` is readily available.\nWhen `gen_ai.agent.name` is not available, it SHOULD be `invoke_agent`.\nSemantic conventions for individual GenAI systems and frameworks MAY specify different span name format.\n\n**Span kind** SHOULD be `CLIENT`.\n\n**Span status** SHOULD follow the [Recording Errors](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/general/recording-errors.md) document.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "**[4] `gen_ai.agent.id`:** For hosted agents, this SHOULD be the provider-assigned stable identifier of the agent resource such as [AWS Bedrock agent ARN](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_Agent.html) or [GCP Agent Registry identifier](https://docs.cloud.google.com/agent-registry/concepts#agent-identifier).\nIt's NOT RECOMMENDED to record in-memory agent instance ids on this attribute due to their transient nature.\n\n**[5] `gen_ai.conversation.id`:** If and only if the instrumented library has one readily available, or the user application provides one through OpenTelemetry context or library-specific mechanisms.\n\n**[6] `gen_ai.conversation.id`:** Instrumentations SHOULD populate conversation id when they have an identifier\nfor the conversation readily available for a given operation, for example:\n\n- when the client framework being instrumented manages conversation history\n(see [LlamaIndex chat store](https://docs.llamaindex.ai/en/stable/module_guides/storing/chat_stores/),\n[LangChain `session_id`](https://reference.langchain.com/python/langchain-core/runnables/history/RunnableWithMessageHistory),\nand [Google ADK sessions](https://adk.dev/sessions/session))\n- when instrumenting GenAI client libraries that maintain a conversation on the backend\n(see [AWS Bedrock agent sessions](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session-state.html),\n[OpenAI Assistant threads](https://platform.openai.com/docs/api-reference/threads))\n\nWhen no identifier for the conversation is available, instrumentations SHOULD NOT\npopulate conversation id. For example, a new UUID, a trace identifier, or a hash\nof request content SHOULD NOT be used as a fallback value.\n\nApplication developers that manage conversation history MAY add conversation id to GenAI and other\nspans or logs using custom span or log record processors or hooks provided by instrumentation\nlibraries.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "**[15] `gen_ai.usage.audio.cache_read.input_tokens`:** The value SHOULD be included in `gen_ai.usage.cache_read.input_tokens` and in `gen_ai.usage.audio.input_tokens`.\n\n**[16] `gen_ai.usage.audio.input_tokens`:** The value SHOULD be included in `gen_ai.usage.input_tokens`.\n\n**[17] `gen_ai.usage.audio.output_tokens`:** The value SHOULD be included in `gen_ai.usage.output_tokens`.\n\n**[18] `gen_ai.usage.cache_read.input_tokens`:** The value SHOULD be included in `gen_ai.usage.input_tokens`.\n\n**[19] `gen_ai.usage.cache_write.input_tokens`:** The value SHOULD be included in `gen_ai.usage.input_tokens`.\n\n**[20] `gen_ai.usage.image.cache_read.input_tokens`:** The value SHOULD be included in `gen_ai.usage.cache_read.input_tokens` and in `gen_ai.usage.image.input_tokens`.\n\n**[21] `gen_ai.usage.image.input_tokens`:** The value SHOULD be included in `gen_ai.usage.input_tokens`.\n\n**[22] `gen_ai.usage.image.output_tokens`:** The value SHOULD be included in `gen_ai.usage.output_tokens`.\n\n**[23] `gen_ai.usage.input_tokens`:** This value SHOULD include all types of input tokens, including cached tokens.\nInstrumentations SHOULD make a best effort to populate this value, using a total\nprovided by the provider when available or, depending on the provider API,\nby summing different token types parsed from the provider output.\n\nWhen the provider reports both billed token counts and model-consumed\ntoken counts (for example, Cohere exposes both `usage.billed_units` and\n`usage.tokens`), instrumentations SHOULD report the billed count so the\nvalue matches the units the customer is charged for.\n\nDetailed usage attributes are subsets of total and aggregate counts. For example,\nif a request has 100 text tokens (40 cached) and 200 image tokens:\n- `gen_ai.usage.input_tokens`: 300\n- `gen_ai.usage.cache_read.input_tokens`: 40\n- `gen_ai.usage.text.input_tokens`: 100\n- `gen_ai.usage.text.cache_read.input_tokens`: 40\n- `gen_ai.usage.image.input_tokens`: 200\n\n**[24] `gen_ai.usage.output_tokens`:** When the provider reports both billed token counts and model-consumed\ntoken counts (for example, Cohere exposes both `usage.billed_units` and\n`usage.tokens`), instrumentations SHOULD report the billed count so the\nvalue matches the units the customer is charged for.",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "Semantic Conventions for GenAI agent and framework spans"
+    },
+    {
+      "id": 3,
+      "url": "https://arize-ai.github.io/openinference/spec/semantic_conventions.html",
+      "title": "research/observability/recovered-primary-03.md",
+      "accessed": "2026-10-11T22:07:03-07:00",
+      "path": "research/observability/recovered-primary-03.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "1ef79be0f94ad50c9a40b8756c60ca5993426d0845805698f8af21b6dcb2e877",
+      "chars": 41092,
+      "original_url": "https://arize-ai.github.io/openinference/spec/semantic_conventions.html",
+      "quotes": [
+        {
+          "text": "The `openinference.span.kind` attribute is **required** for all OpenInference spans and identifies the type of operation being traced. The span kind provides a hint to the tracing backend as to how the trace should be assembled. Valid values include:\n\n|Span Kind Value |Description |\n| --- | --- |\n|`LLM` |A span that represents a call to a Large Language Model (LLM). For example, an LLM span could be used to represent a call to OpenAI or Llama for chat completions or text generation. |\n|`EMBEDDING` |A span that represents a call to an LLM or embedding service for generating embeddings. For example, an Embedding span could be used to represent a call to OpenAI to get an ada embedding for retrieval. |\n|`CHAIN` |A span that represents a starting point or a link between different LLM application steps. For example, a Chain span could be used to represent the beginning of a request to an LLM application or the glue code that passes context from a retriever to an LLM call. |\n|`RETRIEVER` |A span that represents a data retrieval step. For example, a Retriever span could be used to represent a call to a vector store or a database to fetch documents or information. |\n|`RERANKER` |A span that represents the reranking of a set of input documents. For example, a cross-encoder may be used to compute the input documents’ relevance scores with respect to a user query, and the top K documents with the highest scores are then returned by the Reranker. |\n|`TOOL` |A span that represents a call to an external tool such as a calculator, weather API, or any function execution that is invoked by an LLM or agent. |\n|`AGENT` |A span that encompasses calls to LLMs and Tools. An agent describes a reasoning block that acts on tools using the guidance of an LLM. |\n|`GUARDRAIL` |A span that represents calls to a component to protect against jailbreak user input prompts by taking action to modify or reject an LLM’s response if it contains undesirable content. For example, a Guardrail span could involve checking if an LLM’s output response contains inappropriate language, via a custom or external guardrail library, and then amending the LLM response to remove references to the inappropriate language. |\n|`EVALUATOR` |A span that represents a call to a function or process performing an evaluation of the language model’s outputs. Examples include assessing the relevance, correctness, or helpfulness of the language model’s answers. |",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "|`llm.token_count.completion` |Integer |`15` |The number of tokens in the completion |\n|`llm.token_count.completion_details.reasoning` |Integer |`10` |The number of tokens used for model reasoning |\n|`llm.token_count.completion_details.audio` |Integer |`10` |The number of audio input tokens generated by the model |\n|`llm.token_count.prompt` |Integer |`10` |The number of tokens in the prompt |\n|`llm.token_count.prompt_details.cache_read` |Integer |`5` |The number of prompt tokens successfully retrieved from cache (cache hits). Maps to `cached_tokens` in OpenAI responses |\n|`llm.token_count.prompt_details.cache_write` |Integer |`0` |The number of prompt tokens not found in cache that were written to cache (cache misses). Maps to `cache_write_tokens` in OpenAI responses |\n|`llm.token_count.prompt_details.audio` |Integer |`10` |The number of audio input tokens presented in the prompt |\n|`llm.token_count.total` |Integer |`20` |Total number of tokens, including prompt and completion |\n|`llm.cost.prompt` |Float |`0.0021` |Total cost of all input tokens sent to the LLM in USD |\n|`llm.cost.completion` |Float |`0.0045` |Total cost of all output tokens generated by the LLM in USD |\n|`llm.cost.total` |Float |`0.0066` |Total cost of the LLM call in USD (prompt + completion) |\n|`llm.cost.prompt_details.input` |Float |`0.0003` |Total cost of input tokens in USD |\n|`llm.cost.completion_details.output` |Float |`0.0009` |Total cost of output tokens in USD |\n|`llm.cost.completion_details.reasoning` |Float |`0.0024` |Cost of reasoning steps in the completion in USD |\n|`llm.cost.completion_details.audio` |Float |`0.0012` |Cost of audio tokens in the completion in USD |\n|`llm.cost.prompt_details.cache_write` |Float |`0.0006` |Cost of prompt tokens written to cache in USD |\n|`llm.cost.prompt_details.cache_read` |Float |`0.0003` |Cost of prompt tokens read from cache in USD |\n|`llm.cost.prompt_details.cache_input` |Float |`0.0006` |Cost of input tokens in the prompt that were cached in USD |\n|`llm.cost.prompt_details.audio` |Float |`0.0003` |Cost of audio tokens in the prompt in USD |",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "|`message_content.type` |String |`\"text\"` , `\"image\"` , `\"audio\"` , `\"video\"` , `\"reasoning\"` , or `\"tool_use\"` |The type of the content. Use `\"reasoning\"` for reasoning/thinking content, including Anthropic `redacted_thinking` blocks. Use `\"tool_use\"` when a provider returns a tool call as an ordered content part. Use `\"video\"` for video parts. |\n|`message_content.text` |String |`\"This is a sample text\"` |The text content of the message. Used when `message_content.type` is `\"text\"` or `\"reasoning\"` (visible reasoning or summary text). For OpenAI `summary_text` arrays, concatenate the array items into this single text value for now. |\n|`message_content.image` |Image Object |`{\"image.url\": \"https://sample-link-to-image.jpg\"}` |The image content of the message, if the type is “image”. |\n|`message_content.audio` |Audio Object |`{\"audio.url\": \"https://example.com/audio.mp3\"}` |The audio content of the message, if the type is “audio”. Nested leaves are `audio.url` and `audio.transcript` . |\n|`message_content.video` |Video Object |`{\"video.url\": \"gs://bucket/clip.mp4\"}` |The video content of the message, if the type is “video”. The nested leaf is `video.url` . Consumers infer MIME type from the URL path extension or a data URI prefix. |\n|`message_content.id` |String |`\"rs_abc123\"` |Provider-assigned identifier for this message content item. For OpenAI Responses reasoning items, this maps to `ResponseReasoningItem.id` and should be preserved for stateless replay. |\n|`message_content.signature` |String |`\"EuYBCkQYAiJA...\"` |Opaque vendor-issued signature captured verbatim. Maps to provider `signature` fields, and to Gemini `thoughtSignature` fields when the signature is attached to a non-tool content part such as text. |\n|`message_content.data` |String |`\"EmwKAhgBEgy3...\"` |Opaque vendor-issued data captured verbatim. Maps to Anthropic `redacted_thinking.data` . |\n|`message_content.encrypted_content` |String |`\"gAAAAA...==\"` |OpenAI `encrypted_content` captured verbatim. |",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "OpenInference semantic conventions"
+    },
+    {
+      "id": 4,
+      "url": "https://opentelemetry.io/docs/collector/resiliency",
+      "title": "research/observability/recovered-primary-04.md",
+      "accessed": "2026-10-11T22:07:03-07:00",
+      "path": "research/observability/recovered-primary-04.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "11249d1f2988ee544303561c4734d1612592fbeb8d6d6ddac0ea961adeb13fc2",
+      "chars": 10209,
+      "original_url": "https://opentelemetry.io/docs/collector/resiliency/",
+      "quotes": [
+        {
+          "text": "1.  Network Unavailability + Timeout: The downstream endpoint is unavailable for\n    longer than the configured `max_elapsed_time` in the `retry_on_failure`\n    settings.\n2.  Network Unavailability + Queue Overflow: The downstream endpoint is\n    unavailable, and the sending queue (in-memory or persistent) fills to\n    capacity before the endpoint recovers. New data is dropped.\n3.  Collector Crash (No Persistence): The Collector instance crashes or is\n    terminated, and it was only using an in-memory sending queue. Data in memory\n    is lost.\n4.  Persistent Storage Failure: The disk used by the `file_storage` extension\n    fails or runs out of space.\n5.  Message Queue Failure: The external message queue (like Kafka) experiences\n    an outage or data loss event, and the producing collector doesn't have\n    adequate local buffering.\n6.  Misconfiguration: Exporters or receivers are incorrectly configured,\n    preventing data flow.\n7.  Disabled Resilience: Sending queues or retry mechanisms are explicitly\n    disabled in the configuration.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "## Persistent storage (write-ahead log - WAL)\n\nTo protect against data loss if the Collector instance itself crashes or\nrestarts, you can enable persistent storage for the sending queue using the\n`file_storage` extension.\n\n- How it works: Instead of just buffering in memory, the sending queue writes\n  data to a Write-Ahead Log (WAL) on disk before attempting to export it.\n- Handling Collector Crashes: If the Collector crashes while data is in its\n  queue, the data is persisted on disk. When the Collector restarts, it reads\n  the data from the WAL and resumes attempts to send it to the endpoint.\n- Data Loss Scenario: Data loss can still occur if the disk fails or runs out of\n  space, or if the endpoint remains unavailable beyond the retry limits even\n  after the Collector restarts. Guarantees might not be as strong as dedicated\n  message queues.",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "Resiliency"
+    },
+    {
+      "id": 5,
+      "url": "https://opentelemetry.io/docs/concepts/sampling",
+      "title": "research/observability/recovered-primary-05.md",
+      "accessed": "2026-10-11T22:07:03-07:00",
+      "path": "research/observability/recovered-primary-05.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "9a05954b6bee4c5997c39320d620664257d8d5953e485d2b0f9c226b8bf7d7f5",
+      "chars": 9743,
+      "original_url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "quotes": [
+        {
+          "text": "The primary downside to head sampling is that it is not possible to make a\nsampling decision based on data in the entire trace. For example, you cannot\nensure that all traces with an error within them are sampled with head sampling\nalone. For this situation and many others, you need tail sampling.\n\n## Tail Sampling\n\nTail sampling is where the decision to sample a trace takes place by considering\nall or most of the spans within the trace. Tail Sampling gives you the option to\nsample your traces based on specific criteria derived from different parts of a\ntrace, which isn’t an option with Head Sampling.",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "Sampling"
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability/transcript.txt",
+      "title": "raw/upstream/2026-07-07-agent-observability/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-07-07-agent-observability/transcript.txt",
+      "sha256": "732e1eb401c9837be842406e1b324cf24229d3e637d8b1ead46733367455cf88",
+      "bytes": 69503,
+      "episode_id": "aitw-064",
+      "published_status": "published",
+      "original_url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability/transcript.txt",
+      "retrieved_at": "2026-10-12T04:21:55.654215+00:00",
+      "quotes": [
+        {
+          "text": "Vaibhav (38:17.501)\nYeah, or saving to disk or anything like that. So like what you really want to do is by default you don't want to capture values at all. And then unless something is like extremely dynamic. So in our case, the compiler knows whenever you're interacting with a function that calls an LLM. Boom. As soon as you interact with an LLM, we store the input outputs. And of course we do a bunch of deduping. So if you pass the same image around, we don't like copy and paste the image like sixty times.\n\nBut this is kind of how you can get extremely fast performance without having to worry about performance effectively. And that makes a huge difference in terms of like being able to like introspect a program without any extra work. We know fetch calls are like interacting with external systems, so fetch calls get recorded. We also know headers are really risky, so by default we don't save headers. so like API keys and\n\ndex (39:06.381)\nMaybe authentication and stuff in there, yeah.\n\nVaibhav (39:08.463)\nExactly. So we just like store them. We know environment variables are risky, so any environment variable value gets automatically omitted. And there's a lot of things like that that we just do by default to make it safe. And like if you're using sentry or something else, they do the similar kinds of stuff. But most tracing systems I think are built for error handling and most proactive telemetry systems are built very much like users have to opt into it. And I think that's really the fundamental flaw in most tracing systems, which is users have to go write something like",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "dex (58:50.989)\nwe use a wonderful platform called Century and all of our code is we have kind of a shared library that goes into every service and we do\n\nTrace sampling, we do metrics, we do error reporting, we do events eventing, all of our logs get captured as well. And we have a skill called application reliability engineering, which tells Claude to one, use what I we're calling like RLM mode, where your parent model is only using sub agents. The sub agents are not dumber or anything, it's the same model as the parent space, but it's basically like you keep your context pretty sparse at the top.\n\nAnd you prompt the sub agents to fetch logs, to check sentry, to all this like kind of like data that can be quite like not it's very sparse, right? Like it's a ton of tokens to find the thing. And then we basically tell it, like, cool, launch sub agent, do this, we'll launch a couple sub agents to go look into these things, but you're just reading the subagent summaries. You're never going to and then it will generate an outage or\n\nincident report and it does mermaid diagrams with gan charts and timelines and all this stuff. So that's that's how we dug debug stuff is you know we point our agents at at the systems and a lot of these platforms like Honeycomb and Sentry. We also we also use Honeycomb 'cause some of our like open source stuff that we run from off the shelf is is instrumented with for for Honeycomb and not for Sentry. So we got a big grab bag of everything and we just throw agents at it and it works pretty well. It's you know\n\nVaibhav (01:00:10.504)\nYeah.\n\ndex (01:00:13.087)\nSaves a lot of time. You know, every once in a while, you know, Claude likes to get excited and come to conclusions that are false, as we as we all know. so it's like, just tell me what happened. Don't don't tell me what's wrong, just tell me what happened and I will like or at least like surface like ten different things that could be wrong. And like obviously the last four will be bullshit because it's just like trying to do the completion and making stuff up, but\n\nVaibhav (01:00:22.943)\nDon't make decisions. Yeah.\n\ndex (01:00:35.369)\nyeah, keeping it from jumping to conclusions is hard, but it's like, okay, how do we how do we use LLMs to kind of take a lot of really exactly what they're good for, right? Transforming a lot of data and summarizing it into a small amount that's digestible.",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "agent observability"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "title": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "sha256": "7cba8a99aee8688a46542403066c75fab8ba30b588b782d631fd0297be5b15b5",
+      "bytes": 74081,
+      "episode_id": "aitw-047",
+      "published_status": "published",
+      "original_url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "retrieved_at": "2026-10-12T04:21:55.654215+00:00",
+      "quotes": [
+        {
+          "text": "Vaibhav (40:15.143)\nYeah, okay, I'll write some. While this is writing, I suspect that this will probably just work, but I want to go talk about some of the questions that people had, which was like, why do I believe that check redaction would work? Well, I think the best analogy for this is actually like data labellers. like, scale built a whole business model on this, which is, it's fundamentally different for a model to label something than it is for someone, something to check something. Checking and labeling are two different tasks. The redact method is a labeling task.\n\nThe check method is a check task. You're validating. It's not to say the model cannot catch it. It's just spending intention in different ways to do different kinds of tasks. like humans are very, very similar. Answering a multiple choice question is very different than grading a multiple choice test. So that's why the check-redact method is likely to capture something as an eval system as it won't. That said, of course, it's an LLM. It's a probabilistic system. So it might also fail. So you have to...\n\nYou kind of have to build evals on top of evals on top of evals. And at some point you're just like, okay, we trust the system enough. It's like distributed systems. You build fallbacks on fallbacks and fall off and system fail. Like that's good enough. And that meets our requirement. And then you stop. And then the way you check for this is you just AB test all the time. So you just sample like 5 % of check reduction and be like, Oh, is that actually a correct redaction? Like did there are check redaction system fail? You just spot checking all the time.\n\nDex (41:35.746)\nYou're just spot checking it all the time or you're like doing the thing we did in the eval's flow, right? Which was like the, you snap, you snapshot the results of different cases and then you eyeball the diff basically.\n\nVaibhav (41:48.142)\nExactly. And you just do that over and over again until you find pretty good confidence there. And then someone asked, why is this different than LM as a judge on an eval? Well, it's not really about LM as a judge. It's about where are you running this in your orchestration system. LM's as a judge are just functions that you are running on your data. It doesn't matter. But what we're really trying to say is...\n\nI don't want to run this in my main control loop. I want the data to come to some data storage layer. And then I want to trigger the system more like a post analysis system. If it runs in my main prod loop, my users get a degraded slow experience. That's really the more important part about how you architect this over everything else.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "Vaibhav (01:47.183)\nAll right. But while we're here, let's go chat. Everyone that has had to do with PIA data, I think there's two classes of PIA data. And I want to talk about both of them in slightly different ways. Class number one is if you leak it, are, you are legally liable and there's zero risk tolerance for that data. And class two is you would strongly prefer not to leak the data. And I put those, I put those in two slightly different categories because the way that you have to handle them, the way that you think about them,\n\nDex (02:10.958)\nI sent it to you.\n\nVaibhav (02:17.396)\nis fundamentally different. And I think that's often the first mistake that people make. They think about everything in a single, in a single class of data. So I'm sure tab. So we have the whiteboard going on. So when we go through like class one, just really quickly, the way that you, at least I think people should think about this is the fact that if you really must not leak this data, then you have to build.\n\nsecurity controls in your code base. I'm not even talking about FAI layer. I mean in your code itself to prevent that data from leaking. So for example, a really trivial example of this is RBAC. If you're going to use RBAC in your databases, that's a great way to prevent a security control. But most people don't design security controls for their companies because you don't need this.\n\nMost people do not need class one security. You should not do this even if you're in the medical space. Most people like you just need to make sure the data is secured sturdily in the database layer. But what you do with it post is it can mostly be handled by keeping all your system running on intranet. As long as you're running an intranet, most of class one is kind of dealt with.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "Vaibhav (06:46.775)\nYeah, exactly. And like that's kind of the level that you need for that. and there's, if you're building AI pop in there, again, nothing you can do, but just pure software. There's, can make cloud code, write it and everything, but like fundamentally just software. And you have to like do a security analysis and make sure that you're not leaking data. I am not talking about any of that today. We are going to be talking about class two, which is you would just like to not leak it. and I say like to, because like it just, it perhaps it erodes customer trust. Perhaps it erodes like.\n\nyour ability to trust the AI foundation models to not leverage the data incorrectly or store data incorrectly. There might be a variety of reasons there, but there's something around the fact that you don't want to give this data to someone else. Maybe you have HIPAA compliance and your stuff can only run locally, but you want to use OpenAI as best models. How do you get around that sort of system? So, first thing I think you have to recognize is it is effectively impossible to get 100 % PII guarantees on here.\n\nDex (07:34.414)\nLet's do it.\n\nVaibhav (07:44.108)\nAnd the reason I say effectively impossible to get 100 % guarantees is because if any of you have ever played, think the best way that at least I model PII is it's really, really good masking. You want to mask the data in some way that sends the concept of the data across, but doesn't actually send the raw data itself. And if you've done that, you've done a pretty good PII system. So I'll talk about why I think it's really hard to provide a guarantee and the best analogy is video games.\n\nIf you've ever played an online video game, many of these video games ban certain words. Because they're not, They're not, They're not friendly. Is the way that I'd use them.\n\nDex (08:13.558)\nOkay.\n\nDex (08:24.59)\nThey're not conducive to the gaming company's goal of creating a healthy environment that invites people in and causes more people to play the game. In most cases, it's like people will spend less money on the game if they jump in and every five minutes they're getting called a slur or something.\n\nVaibhav (08:30.199)\nfostering a positive exactly that they all talk about.\n\nVaibhav (08:44.627)\nExactly. So, but, as many of you that may be gamers probably know, those rules are very, very, you can make the word unicorn mean something new all of a sudden in a certain ecosystem without it doing anything. And there's also various ways to say the same word with slightly different spelling, slightly different, slightly different annotations that gets the same concept across, but basically makes it impossible for the gaming companies to prevent all of it. And you can only really react.\n\nDex (09:11.906)\nRight, well, because they were using regex for almost the entire history of this. And every company has just this long, like, you thousand line regex that it, I mean, you can probably go download a regex off of NPM that is like profanity filter.\n\nVaibhav (09:16.874)\nExactly.\n\nVaibhav (09:25.357)\nExactly. like step one is like you do regex, but then like step two is like, you use an LLAM, but the problem with step two is you kind of live on this spectrum of like, where do you want it? Where do you want to live? You want to live on, you want to live on the line of sometimes we'll let stuff leaks happen and we react or do you want to live on the line of data doesn't make it through.\n\nDex (09:51.469)\nand maybe you degrade the experience in other ways because you misidentified. You're always gonna be either like, you would rather have false positives or false negatives, but it's hard to get it perfect, right?",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "Vaibhav (58:57.54)\nbuild the system independently. Don't think about your end users. So you're going to build this detect redactions function. And after you build the detect redaction function, the next thing that you want to build is test cases. And the next thing you want to build is like this check redaction function. And you want to have this running. So now you have a loop that's running in prod that detect redactions run stuff and then periodically runs check redactions on X percentage of your data and gives you an eval suite to constantly add more and more test cases. Once you've built, go ahead.\n\nDex (59:25.646)\nwould you use a smarter model in check reduction since you're using it low volume? Or how would you think about that trade off?\n\nVaibhav (59:34.028)\nI would just spot check and just look at the quality. It's like you're, you don't need to build evals for everything. Like many times you can just look at a hundred samples and be like, is this roughly what it is? We know redactions is a constantly moving target, but check redactions are like pretty well defined. And like, you'll get a sense if you're looking at the data regularly, you should get a sense of if check redaction is working or not without building evals, just because you're going to be looking at the data at some cadence anyway. And if you're feel like you're\n\nDex (59:59.841)\nYeah, I could see a system where like it checks the redactions and rather than returning a bool, it returns like, here's the one that looks iffy either like it's too aggressive or it's not aggressive enough and just sends a slack message and be like, Hey, we found this one. then like give the user a UI to be like, no, it's fine. Or like, yes, add this to our eval suite. And then you get a PR and then someone can go iterate on the prompt to make sure that that pass is consistent.\n\nVaibhav (01:00:23.775)\nExactly, exactly. Or you can do the thing that Google did where you could run on the cloud and you can pull the real customer data and run the system, but you can't access that. You can't pull the message locally. So you get a unique ID of a new check reduction system. Regardless, once you build the check reduction system, now you have this. And then you're like, okay, well, now we detect that certain customers are asking us for customer actions. And we can't keep adding customer actions every single time. So how do we give them the power to design their own reduction?\n\nDex (01:00:36.461)\nNice.\n\nVaibhav (01:00:53.015)\nThat's when you get to the next phase, which is you start designing dynamic, dynamic redactions, which aren't just like users adding names and categories, but you're giving them more control over like what redactions actually mean along the way. And then now you've built a full system because you, get check redactions. Now you expose your check redactions to your end users who are building dynamic redaction. Now you're basically, you've even given the feedback loop.\n\nDex (01:01:17.386)\nand then you give them a pipeline to turn to basically give you feedback human in the loop, but you're making them do the work of like, yes, that's good. No, that's bad. And then you just kind of like store the results and then you can ingest them periodically and improve the system.\n\nVaibhav (01:01:31.479)\nWell, you don't even have to improve it for them. You can actually just run check redactions automatically on all of these systems and all the rules that you have. And then you show the user for their defined categories. Here's some examples of recent redactions that failed. Are these good? Are these bad? Do you want to change your rules? Do you want to change your dynamic system to capture these better?\n\nDex (01:01:47.511)",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "PII Redaction and Sensitive Data Scrubbing"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "title": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "sha256": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a",
+      "bytes": 58037,
+      "episode_id": "aitw-065",
+      "published_status": "published",
+      "original_url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "retrieved_at": "2026-10-12T04:21:55.654215+00:00",
+      "quotes": [
+        {
+          "text": "dex (10:04.145)\nAnd actually, I was gonna try to get Rishi on here. He's the author of Sui Marathon. but he's in Korea right now. So if this episode goes off and you guys want to do more on this, we can do a follow-up with Rishi. this is tracking so far. Cool. the kind of like next generation I would call it, like Gen 1 ish, is like Suibench, multilingual. So this is like what a lot of like new like\n\nOpus and and and codex and and and all these models are kind of checked against. And again, like it's important to know that like verifiers are different from training, and we'll get into how the training works as well. But it's like the first thesis is like the benchmarks cannot evaluate whether this loop will produce slop. They can evaluate whether an agent can solve a one-off ticket and and like make the test pass, but they cannot evaluate like long-term, is the code getting worse in terms of maintainability.\n\nAnd the frontier ones are getting better there, but they're not quite there yet. So I'm gonna look at Sweet Bench Multilingual. We'll look at a couple of",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "SOTA Coding Agent Benchmarks"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "title": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "sha256": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5",
+      "bytes": 70416,
+      "episode_id": "aitw-070",
+      "published_status": "published",
+      "original_url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "retrieved_at": "2026-10-12T04:21:55.654215+00:00",
+      "quotes": [
+        {
+          "text": "Kyle Mistele (55:12.748)\nYeah. So so the the actual answer here is like the thing which you are perceiving as slow cancellation is us waiting for the daemon to finish flushing the events that it has written like out to the API before we do that. one of the cool things that we do have in our sync system is optimistic mutations. And the reason that that feels slow to you is because we're not doing one right there. We could. we we just like have not done that. which is there's an entirely like, yeah.\n\n@vaibcode (55:35.277)\nI see.\n\n@dexhorthy (55:37.9)\nYeah, we don't wanna tell you it's cancelled until the demon actually like is acknowledges like yes I've stopped the clawed session.",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "@vaibcode (20:35.779)\nYeah. yeah, invalid. There's there's tons of ways to have invalid representation here. But the thing about this is that twelve point five percent of the time, this is per feature. That's a lot. Like that compounds over features. You're gonna end up with slop in your data structures if you don't watch them. Like basically like yeah, twelve and I yeah. and then I I hit something, even with the right overarching shape,\n\nSome of them added a second source of true truth for this time. I I don't know why this was. I think it was some some difference between like the system time and like the time semantics. Very strange.\n\n@dexhorthy (21:17.174)\nYeah, you have determinism time and wall time, which is like human human readable.\n\n@vaibcode (21:21.883)\nYeah. Yeah. so this is not something you can really catch in CI. The tests were green the entire time. I had all of them write tests. Like they all passed, I guess. this yeah, you you can't really Yeah. There's no way to catch this. So the options to prevent it are either one, know your know like your representation, all your features ahead of time.\n\nAnd if you do this, the models are very good. Like I struggled to get them to produce incorrect output when I gave them all the features up front. So what I'm hearing is skill issue. Yeah, skill issue. Rewrite your entire code base every single time you add a feature. Yeah. yeah. Obviously this is not feasible for a lot of projects or teams. Yeah, you we I just took like a week and a half to rewrite our type system.\n\nOr you can review the data structures. And this is at least at this point with these models, what I implore you to do to actually review the data structures, because I think they're the most significant thing that affects downstream code the most. And if you can simplify those, you can simplify downstream code and be more confident in it, especially if you're not reading any downstream code.",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "syncs and A/B testing 200 agents"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/transcript.txt",
+      "title": "raw/upstream/2026-09-15-performance-engineering/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-09-15-performance-engineering/transcript.txt",
+      "sha256": "d31ec73fedfb6f5a0d05e14d146c9bd39098221fe89a06b76ca56db59bcb936a",
+      "bytes": 80013,
+      "episode_id": "aitw-074",
+      "published_status": "published",
+      "original_url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/transcript.txt",
+      "retrieved_at": "2026-10-12T04:21:55.654215+00:00",
+      "quotes": [
+        {
+          "text": "@vaibcode (01:14:27.575)\nYeah. If I were to go through this entire chat log and have it be summarized, I bet ninety percent of what you'd find my annotations are is catching fatal mistakes.\n\nMy only job is to read here and be like, is there anything fatal that's happening here? Is there a fundamental axiom that is introduced being screwing us over, doing something wrong? Because if I catch a fatal mistake, and I know that there's no fatal mistakes, I'm mostly good. And as long as I codify the keys, and that's all we really need. Like one of the things that we had to do was if the machine wasn't doing this by default, was some stuff needs to be default hidden in telemetry, like string dot length. We don't want telemetry for that function by default. It makes the function way slower with no benefit.\n\nSo just like telling the machine that hey, even though I said I wanted telemetrize everything, what I really meant was this. Like ignore specific built-in functions. That just requires me to like really comb through it and like read very, very carefully about all the code I'm doing. But this was tons of fun. Thank you both for joining. Hopefully you guys had fun as well. what should it",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "Cause like you're right that during design you want to think about performance, and we'll share that a little bit later today when we show the chat GPT LOPS about how we're just thinking about it without writing any code, but then there's also an implementation loop side of it. Now, one of the key things that you're probably noticing on here is that there's this measurement stage that is very, very, very important. What does the measurement stage mean? That means you are bottlenecked on how fast you can measure your system. So, for example, if measuring your system\n\n@vaibcode (06:22.199)\nIt requires like nanosecond level precision. Well then not only your bottleneck and how you measure your system, there's another bottleneck. Your system cannot be doing any other work at that time because your measurements will be too diverse. So now you need a different machine that has some measurement capabilities that is somewhat stable to go do this in some way. So the amount of paralyzation that you can do at that time is highly limited. You can't run like we we run a Rust Great base. I can't run five workspace at the same time and do performance optimization in one of them. It will make wrong decisions. Yeah, I know in\n\nIn our our test suite, there's a few tests that are performance or timing dependent with just like multi-threading and stuff to test that. And they consistently fail whenever I'm running like three work trees at the same time. Yeah. Yeah. How do you get around that? Even beyond that, just like if you're running too much Chrome, it's gonna\n\nChrome is a resource hungry application and it's gonna\n\nIt's gonna mess up your measurements. Yeah, there's this really interesting blog post going around right now, or this image going around right now, if you haven't seen it, it's like the bottleneck is basically moved downstream. And the thing is like if I were to think about what the most expensive time was beforehand when I was writing doing any performance engineering before AI, literally the most expensive part was thinking of a better idea and implementing a better idea. So therefore, it didn't matter. And once agents write all the code, my only bottleneck is how much can I measure at any given time. So like we're kinda just stuck.\n\nSo like what I do, for example, if I do performance measurements, we don't have remote machines that we can run on yet, sadly. Maybe we should. And we sh we should do that. But what I end up doing is I just only do like re like non coding tasks while I do this, and I only do like design docs while I'm doing any performance measurements on my machine to guarantee it's stable. Always have the wire plugged in and such. But that's just a mechanical thing that I would recommend everyone think about if you're caring about precision for like timing level sensitive. If you're thinking about like I would say like",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "performance engineering"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "title": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "sha256": "3eddcf46ee9775c47e577389d25e530e4cdf1550b8fc549c98419facf7016676",
+      "bytes": 64263,
+      "episode_id": "aitw-044",
+      "published_status": "published",
+      "original_url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "retrieved_at": "2026-10-12T04:21:55.654215+00:00",
+      "quotes": [
+        {
+          "text": "And it was basically like if you resume a session, there was a behavior where the session would always get a new ID, not equals prev session.id. And then they changed this behavior. And so what you get with this, with a set of learning tests, you don't run all the time. The same with your evals. You don't run your evals on every CI CD loop, right?\n\nVaibhav (24:36.232)\nYeah.\n\nDex (24:36.398)\nbut you can go run them manually or you can run specific evals if you have a feeling about what's wrong. If you think the contract with your external library has changed, which is a thing, but from Cloud SDK 1 to Cloud SDK 2, they changed the default behavior where now you have to pass in this fork session equals true. And so you have a literally like a documented list. We have probably a hundred of these now that.\n\nwe have documented our contract with the external things that we don't control. And then when we pull in a new version, all we have to do is rerun the learning tests and we know if something broke. And like, it's not 100 % coverage, but every time a contract with our external system breaks, we had another learning test. And so you wouldn't do this for every single library you use, but if you have a library that likes to change APIs sometimes, then this can be a really valuable way of like,",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "Agentic Backpressure Deep Dive"
+    },
+    {
+      "id": 12,
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces",
+      "title": "research/observability/primary-06-traces.md",
+      "accessed": "2026-10-12T00:19:55.058318-07:00",
+      "original_url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "path": "research/observability/primary-06-traces.md",
+      "retrieved_at": "2026-10-12T00:19:55.058318-07:00",
+      "sha256": "75a17a1785a6f87a58ca6b390f490cf95b255b0ec3f2a123441a02b6530e02aa",
+      "chars": 13067,
+      "quotes": [
+        {
+          "text": "Links exist so that you can associate one span with one or more spans, implying\na causal relationship. For example, let’s say we have a distributed system where\nsome operations are tracked by a trace.\n\nIn response to some of these operations, an additional operation is queued to be\nexecuted, but its execution is asynchronous. We can track this subsequent\noperation with a trace as well.\n\nWe would like to associate the trace for the subsequent operations with the\nfirst trace, but we cannot predict when the subsequent operations will start. We\nneed to associate these two traces, so we will use a span link.\n\nYou can link the last span from the first trace to the first span in the second\ntrace. Now, they are causally associated with one another.\n\nLinks are optional but serve as a good way to associate trace spans with one\nanother.\n\nFor more information see [Span Links](/docs/specs/otel/trace/api/#link).",
+          "added": "2026-10-12"
+        }
+      ],
+      "display_title": "OpenTelemetry traces"
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://youtu.be/PU2h0V-pANQ",
+      "title": "S02E05 – Cracking the Prompting Interview / 2025-06-10-cracking-the-prompting-interview.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "01:22:16 this a lookup table based on strings.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-10-cracking-the-prompting-interview/README.md",
+      "title": "S02E05 – Cracking the Prompting Interview / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Provide content with simple IDs",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-10-cracking-the-prompting-interview/baml_src/codegen.baml",
+      "title": "S02E05 – Cracking the Prompting Interview / codegen.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Generate code for the following input as a lesson with diffs.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-10-cracking-the-prompting-interview/baml_src/diarization.baml",
+      "title": "S02E05 – Cracking the Prompting Interview / diarization.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Identify the speakers.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-10-cracking-the-prompting-interview/baml_src/labels.baml",
+      "title": "S02E05 – Cracking the Prompting Interview / labels.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "index of the content",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-10-cracking-the-prompting-interview/baml_src/plan.baml",
+      "title": "S02E05 – Cracking the Prompting Interview / plan.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Companies and people to prioritize connecting with",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-10-cracking-the-prompting-interview/meta.md",
+      "title": "S02E05 – Cracking the Prompting Interview / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-009\ntitle: S02E05 – Cracking the Prompting Interview",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://youtu.be/UCqD_KUyUJA",
+      "title": "Voice Agents and Supervisor Threading / 2025-09-02-voice-agent-supervisor-threading.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:38:11 little bit buggy because it only checks",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-02-voice-agent-supervisor-threading/README.md",
+      "title": "Voice Agents and Supervisor Threading / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "This supervisor isn't necessarily a single model;",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-02-voice-agent-supervisor-threading/baml_src/clients.baml",
+      "title": "Voice Agents and Supervisor Threading / clients.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "client<llm> SmallModel {\n  provider \"openai-generic\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-02-voice-agent-supervisor-threading/baml_src/functions.baml",
+      "title": "Voice Agents and Supervisor Threading / functions.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Review the conversation below and check if the LAST assistant message violates any rule or goes off track.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-02-voice-agent-supervisor-threading/meta.md",
+      "title": "Voice Agents and Supervisor Threading / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-021\ntitle: \"Voice Agents and Supervisor Threading\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-02-voice-agent-supervisor-threading/voice_agent.py",
+      "title": "Voice Agents and Supervisor Threading / voice_agent.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "supervisor_task = asyncio.create_task(run_compliance_check(convo_snapshot))",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-18-building-an-animation-pipeline/transcript.md",
+      "title": "Building an Animation Pipeline / transcript.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "JSON must be summarized by bash or scripts and JSON must be written by programs, not by models.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-18-building-an-animation-pipeline/README.md",
+      "title": "Building an Animation Pipeline / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Custom slash commands that let Claude handle the entire pipeline",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-18-building-an-animation-pipeline/meta.md",
+      "title": "Building an Animation Pipeline / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-032\ntitle: \"Building an Animation Pipeline\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "title": "Agentic Backpressure Deep Dive / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "you cannot accidentally steer a type checker.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/00c-collect-and-check.ts",
+      "title": "Agentic Backpressure Deep Dive / 00c-collect-and-check.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Now check what we learned",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/01-hello-world.test.ts",
+      "title": "Agentic Backpressure Deep Dive / 01-hello-world.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "query() returns an AsyncIterable of events",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+      "title": "Agentic Backpressure Deep Dive / 02-wrong-assumptions.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "The SDK has an `allowedTools`",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/02b-the-fix.test.ts",
+      "title": "Agentic Backpressure Deep Dive / 02b-the-fix.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "disallowedTools is the real mechanism for restricting tool access",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/04-structured-output.test.ts",
+      "title": "Agentic Backpressure Deep Dive / 04-structured-output.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Validate against our Zod schema",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/05-hooks-and-side-effects.test.ts",
+      "title": "Agentic Backpressure Deep Dive / 05-hooks-and-side-effects.test.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "If you need to log/track systemMessages, you must do it inside the hook",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/README.md",
+      "title": "Agentic Backpressure Deep Dive / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Code and web research is great for understanding the current codebase and finding documentation",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/meta.md",
+      "title": "Agentic Backpressure Deep Dive / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-044\ntitle: \"Agentic Backpressure Deep Dive\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "title": "No Vibes Allowed - Building Design Docs with AI / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "We actually have removed select after talking about this design decision.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-28-no-vibes-design-docs/README.md",
+      "title": "No Vibes Allowed - Building Design Docs with AI / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Each BEP documents why a feature is needed, the trade-offs considered, and what decision was made",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-28-no-vibes-design-docs/meta.md",
+      "title": "No Vibes Allowed - Building Design Docs with AI / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-055\ntitle: \"No Vibes Allowed - Building Design Docs with AI\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "title": "Your Model is Already Obsolete / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "I did run it, but I didn't hand label all the test cases.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/README.md",
+      "title": "Your Model is Already Obsolete / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "An unverified price is not zero.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/baml_src/expense.baml",
+      "title": "Your Model is Already Obsolete / expense.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Apply this expense policy exactly. It overrides your own judgement.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "title": "Your Model is Already Obsolete / budget.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "max_accuracy_drop: float = 0.0",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/corpus.py",
+      "title": "Your Model is Already Obsolete / corpus.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "The anchor set: hand-labelled cases, gold determined by the policy.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/differ.py",
+      "title": "Your Model is Already Obsolete / differ.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "this buys RELATIVE\nsafety, not absolute quality.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "title": "Your Model is Already Obsolete / gate.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "gate() needs measured results on both sides;",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/models.py",
+      "title": "Your Model is Already Obsolete / models.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "None` means NOT VERIFIED",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/optimize.py",
+      "title": "Your Model is Already Obsolete / optimize.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Temporarily rewrite the function's client, then restore it.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "title": "Your Model is Already Obsolete / runner.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "DEFAULT_REPEATS = 3",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/meta.md",
+      "title": "Your Model is Already Obsolete / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-067\ntitle: \"Your Model is Already Obsolete\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py",
+      "title": "Your Model is Already Obsolete / test_gate.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "def test_an_unpriced_baseline_is_also_refused(self):\n        unpriced_baseline = report(\"gpt-4o\", passed=30, total=30, usd_in=None, usd_out=None)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-10-20-building-evals-on-production-data/meta.md",
+      "title": "Building Evals on Production Data / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-079\ntitle: \"Building Evals on Production Data\"",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

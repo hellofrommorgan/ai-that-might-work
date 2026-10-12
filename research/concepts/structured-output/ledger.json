@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-03-31-large-scale-classification/baml_src/pick_best_category.baml",
+      "title": "aitw-001 2025-03-31 pick_best_category.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function PickBestCategory(text: string) -> Category {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-03-31-large-scale-classification/hello.py",
+      "title": "aitw-001 2025-03-31 hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "matches = sorted(best_matches, key=lambda x: x[1], reverse=True)[:max_matches]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-17-entity-extraction/baml_src/resume.baml",
+      "title": "aitw-010 2025-06-17 resume.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "company_type \"well_known\" | \"well_known_subsidary\" | \"startup\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-17-entity-extraction/hello.py",
+      "title": "aitw-010 2025-06-17 hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "raise ValueError(f\"Unknown company type: {exp.company.company_type}\")",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+      "title": "aitw-025 2025-09-30 generate_baml.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function GenerateBAML(content: string | image | audio | image[]) -> Schema @stream.not_null {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/backend/server.py",
+      "title": "aitw-025 2025-09-30 server.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "tb.add_baml(f\"\"\"\n        {baml_code}\n\n        dynamic class Response {{\n            data {return_type}\n        }}\n        \"\"\")",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

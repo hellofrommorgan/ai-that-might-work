@@ -1,0 +1,37 @@
+[
+  {
+    "path": "research/observability/recovered-primary-01.md",
+    "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/README.md",
+    "retrieved_at": "2026-10-11T22:07:03-07:00",
+    "sha256": "e78dca1c37b3dfafcf555f1ba2678a3b967c50687b04940ef725840faaa9f53d",
+    "chars": 1617
+  },
+  {
+    "path": "research/observability/recovered-primary-02.md",
+    "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/gen-ai-agent-spans.md",
+    "retrieved_at": "2026-10-11T22:07:03-07:00",
+    "sha256": "fa6e933f08054be9802cf9af7d33faeadcae98d190b73b7f4b325e9792826e2c",
+    "chars": 60387
+  },
+  {
+    "path": "research/observability/recovered-primary-03.md",
+    "url": "https://arize-ai.github.io/openinference/spec/semantic_conventions.html",
+    "retrieved_at": "2026-10-11T22:07:03-07:00",
+    "sha256": "1ef79be0f94ad50c9a40b8756c60ca5993426d0845805698f8af21b6dcb2e877",
+    "chars": 41092
+  },
+  {
+    "path": "research/observability/recovered-primary-04.md",
+    "url": "https://opentelemetry.io/docs/collector/resiliency/",
+    "retrieved_at": "2026-10-11T22:07:03-07:00",
+    "sha256": "11249d1f2988ee544303561c4734d1612592fbeb8d6d6ddac0ea961adeb13fc2",
+    "chars": 10209
+  },
+  {
+    "path": "research/observability/recovered-primary-05.md",
+    "url": "https://opentelemetry.io/docs/concepts/sampling/",
+    "retrieved_at": "2026-10-11T22:07:03-07:00",
+    "sha256": "9a05954b6bee4c5997c39320d620664257d8d5953e485d2b0f9c226b8bf7d7f5",
+    "chars": 9743
+  }
+]

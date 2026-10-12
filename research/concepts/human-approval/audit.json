@@ -1,0 +1,147 @@
+{
+  "id": "human-approval",
+  "date": "2026-10-11",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+    "raw/upstream/2025-06-03-humans-as-tools-async/baml_src/agent.baml",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/server.ts",
+    "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+    "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+    "raw/upstream/2025-08-19-interruptible-agents/baml_src/research.baml"
+  ],
+  "reading_method": "Full authored code/readme reads. No episode wiki pages used as evidence.",
+  "claim_checks": [
+    {
+      "claim": "Code-enforced approval differs from model-selected human contact, and approver may differ from user.",
+      "citations": [
+        1
+      ],
+      "check": "Full README key takeaways explicitly state both distinctions.",
+      "result": "supported"
+    },
+    {
+      "claim": "Typed clarification differs from a refund proposal and denial can lead to clarification.",
+      "citations": [
+        2
+      ],
+      "check": "Full agent.baml read confirms HumanTools, ProcessRefund fields, and ProcessRefundDenied assertion.",
+      "result": "supported"
+    },
+    {
+      "claim": "Inner loop returns for division/refund before executing them.",
+      "citations": [
+        3
+      ],
+      "check": "Full agent.ts confirms action append, return cases, and automatic arithmetic cases.",
+      "result": "supported"
+    },
+    {
+      "claim": "Callback reloads thread, executes last proposal on approval, and stores denial feedback.",
+      "citations": [
+        5
+      ],
+      "check": "Full server.ts confirms function_call.completed handling and spec.state.thread_id use. Incomplete later refund branch is separately acknowledged.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "Filesystem store writes JSON/transcript and reconstructs Thread from events.",
+      "citations": [
+        4
+      ],
+      "check": "Full state.ts confirms .threads, fs.writeFile calls, and new Thread(JSON.parse(data).events).",
+      "result": "supported"
+    },
+    {
+      "claim": "August runtime supports info/replan/cancel at phase boundaries with concurrent searches.",
+      "citations": [
+        6,
+        7,
+        8
+      ],
+      "check": "Full runtime.py, manager.py, research.baml read confirms dedicated thread, three pre-phase boundary checks, queue processing, and concurrent tasks.",
+      "result": "supported"
+    },
+    {
+      "claim": "Replan changes query without rebuilding search plan; cancellation cannot preempt a phase.",
+      "citations": [
+        6
+      ],
+      "check": "run() plans once, then boundary checks do not invoke planning. No cancellation check inside in-flight run_until_complete phase calls.",
+      "result": "supported-control-flow-limit"
+    },
+    {
+      "claim": "June refund helper predicate and loop differ; HTTP branch is unfinished; refund success is simulated.",
+      "citations": [
+        3,
+        5
+      ],
+      "check": "awaitingHumanApproval recognizes only divide. server.ts leaves if approval.approved open around later case. handleNextStep adds refund processed successfully without a payment call.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "August registry does not establish crash recovery.",
+      "citations": [
+        6
+      ],
+      "check": "InMemoryAgentSystem owns dictionaries and exposes no persistence in the full file.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "Proposal-specific approval and invalidation rules are recommendations.",
+      "citations": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "check": "Editorial synthesis explicitly marks recommendations as inference.",
+      "result": "editorial-inference"
+    }
+  ],
+  "limits": [
+    "June approval helper checks only division despite the loop stopping for refunds.",
+    "June HTTP refund branch is syntactically unfinished.",
+    "June refund execution appends a success message instead of contacting a payment service.",
+    "August cancellation is cooperative at phase boundaries.",
+    "August replanning does not rebuild prior search plans and the runtime registry is in memory.",
+    "No production exactly-once execution, authenticated callback, or restart-recovery claim is made."
+  ],
+  "checks": {
+    "required_frontmatter": "pass",
+    "dates_type_confidence_status": "pass",
+    "taxonomy_tags": "pass",
+    "body_words_excluding_frontmatter_sources_and_reference_markers": 472,
+    "body_range_300_600": "pass",
+    "minimum_two_published_primary_episodes": "pass",
+    "published_episode_ids": [
+      "aitw-008",
+      "aitw-019"
+    ],
+    "all_sources_exact_manifest_pairs": "pass",
+    "all_sources_pinned_to_manifest_commit": "pass",
+    "raw_source_sha256_matches_manifest": "pass",
+    "all_cited_sources_have_verbatim_quotes": "pass",
+    "numbered_sources_rendered_by_ledger_script": "pass",
+    "relationships_target_known_ids": "pass",
+    "editorial_synthesis_explicit": "pass",
+    "citation_verification": {
+      "command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/concepts/human-approval/ledger.json verify wiki/concepts/human-approval.md --strict --evidence --min-coverage 0.9",
+      "exit_code": 0,
+      "stdout": "info: stats: 31 prose sentence(s), 30 with declared provenance (97%) — 30 cited, 0 marked [unverified] (a sentence may be both); 8 distinct source(s) cited, 8 in ledger (8 with evidence quotes)\ncitations OK",
+      "stderr": ""
+    },
+    "local_verification_command": "python3 research/concepts/human-approval/verify.py"
+  },
+  "principles_applied": [
+    {
+      "principle": "Prove It Works",
+      "choice": "Verify the actual page, manifest pairs, raw hashes, quotation matches, and citation ledger with a rerunnable local check."
+    }
+  ],
+  "integration_scope": "No navigation, manifest, schema, raw, global audit, graph, build outputs, skills, or commits were written. Root build and navigation integration belongs to the parent task."
+}

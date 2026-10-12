@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/README.md",
+      "title": "S02E04 – Humans as Tools: Async Agents and Durable Execution / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- Two types of human interaction - deterministic (code enforces human approval) and non-deterministic (agent chooses to contact a human)",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+          "line": 20
+        },
+        {
+          "text": "- Separate concerns of inner loop (agent) and outer loop (human interaction)",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "title": "S02E04 – Humans as Tools: Async Agents and Durable Execution / src/agent.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "awaitingHumanApproval(): boolean {",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 43
+        },
+        {
+          "text": "return lastEvent.data.intent === 'divide';",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 45
+        },
+        {
+          "text": "case \"process_refund\":",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 90
+        },
+        {
+          "text": "thread.events.push({",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 91
+        },
+        {
+          "text": "\"type\": \"tool_response\",",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 92
+        },
+        {
+          "text": "\"data\": \"refund processed successfully\"",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 93
+        },
+        {
+          "text": "case \"divide\":",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 116
+        },
+        {
+          "text": "case \"process_refund\":",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 117
+        },
+        {
+          "text": "return thread;",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/state.ts",
+      "title": "S02E04 – Humans as Tools: Async Agents and Durable Execution / src/state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "await Promise.all([",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 27
+        },
+        {
+          "text": "fs.writeFile(filePath, JSON.stringify(thread, null, 2)),",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 28
+        },
+        {
+          "text": "fs.writeFile(txtPath, thread.serializeForLLM())",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 29
+        },
+        {
+          "text": "async get(id: string): Promise<Thread | undefined> {",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 34
+        },
+        {
+          "text": "const filePath = path.join(this.threadsDir, `${id}.json`);",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 35
+        },
+        {
+          "text": "const data = await fs.readFile(filePath, 'utf8').catch(() => null);",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 36
+        },
+        {
+          "text": "if (!data) return undefined;",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 37
+        },
+        {
+          "text": "return new Thread(JSON.parse(data).events);",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/README.md",
+      "title": "S02E10 – Implementing Decaying-Resolution Memory / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "The key insight of DRM is that not all memories need the same resolution over time. Recent events stay detailed, while older events naturally compress into higher-level summaries.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+          "line": 12
+        },
+        {
+          "text": "- Decaying-Resolution Memory provides a scalable approach to agent memory by automatically summarizing and compressing information over time",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+      "title": "S02E15 – Interruptible Agents / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Architecture Matters (Threading vs. Loop):** Building this isn't magic. We dove into two main architectures: a simpler main loop that checks for user input between steps, and a more complex multi-threaded model that allows for true simultaneous operation. The choice depends entirely on your application's needs for responsiveness and complexity.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+          "line": 20
+        },
+        {
+          "text": "> Don't use a framework. The nuances that you build by choosing an architecture is what gives your agent its identity. Own your own identity.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+          "line": 24
+        },
+        {
+          "text": "- Choose your architecture based on your needs: simple loop for straightforward cases, threading for true concurrent operation",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "title": "S02E15 – Interruptible Agents / runtime.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if self._boundary_check():",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 97
+        },
+        {
+          "text": "if self._boundary_check():",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 109
+        },
+        {
+          "text": "if self._boundary_check():",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 117
+        },
+        {
+          "text": "def _boundary_check(self) -> bool:",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 140
+        },
+        {
+          "text": "if self.runtime.cancel_event.is_set() or self._stopped.is_set():",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 142
+        },
+        {
+          "text": "class InMemoryAgentSystem:",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 191
+        },
+        {
+          "text": "self._convos: dict[str, ConversationRuntime] = {}",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/README.md",
+      "title": "Event-driven agentic loops / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "> Stop mutating conversational state in-place—log every user input, tool result, and LLM chunk, then project that event stream into the UI, the prompt, and persistence as independent views.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 3
+        },
+        {
+          "text": "- Linear agent loops crumble once you need interrupts, approvals, or queued inputs; events give you a single truth you can replay.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 15
+        },
+        {
+          "text": "- Different surfaces want different stories: the UI should show pending approvals, while the LLM should never see queued user messages until they are active.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 16
+        },
+        {
+          "text": "- Testing becomes deterministic—replay the same event log and assert the derived state without standing up the UI or the model.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 17
+        },
+        {
+          "text": "```16:40:2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 23
+        },
+        {
+          "text": "publish: (event: Event) =>",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 25
+        },
+        {
+          "text": "PubSub.publish(pubsub, event),",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "title": "Applying 12-Factor Principles to Coding Agent SDKs / transcript.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Every time you put in all caps, like you must, important, critical, never, the model can only attend to so many instructions at a time. And so what we ended up doing in some experiments in the code we'll walk through today is basically like breaking this up into separate workflows and then using structured outputs to like define those workflows.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+          "line": 348
+        },
+        {
+          "text": "And so we talked about microagents and 12 factor agents, but basically what we have is we have like, you know, user ticket or like query. and we would pull in like a research doc as well. Usually, this whole workflow can be broken down, but we're just going to focus on planning here. and we put it into a like agent that is just the design phase, right? And so, this thing is basically like goes and calls tools. And then the final answer is like a structured object.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+          "line": 350
+        },
+        {
+          "text": "All questions answered. And if so, we move into a totally different prompt that is constructed for the structure phase and it has different instructions and it's basically like feeding slices of this prompt into the model incrementally throughout the workflow. And so this looks exactly the same. think this one's structured output was like, instead of open questions, it was, we kept, we kept this stuff at the top because we want to keep feeding that same information in, but we would.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+          "line": 380
+        },
+        {
+          "text": "Don't use prompts for control flow. If you know what the workflow is, use control flow for control flow because it's very, very good. And like start with something broad and robust in terms of being able to accept a wide range of inputs. And then when you learn about what the actual inputs look like, refine your workflow and try to have more happy paths available. And then you can still have the escape hatch of go fully agentic. You guys got takeaways?",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+          "line": 1086
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/transcript.txt",
+      "title": "Email is All You Need / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Yeah, so in your handler, right, you would have, I mean, we could draw up the schema if you want, but the gist is that you would have these events, you would create events, and then you would create actions on those events. I would imagine probably two tables, like events and then actions. And you can have foreign keys to, from the actions to the events themselves. The events have GUIDs, the actions have GUIDs. And then when you have a specific action that the user wanted to",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 839
+        },
+        {
+          "text": "Yeah, because you could also have a lock on this, right? Like you could even within your queue, you could actually have a lock on each event or like each action so that only one, you know, queue handler can actually process this at once. You don't get any like weird states.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 880
+        },
+        {
+          "text": "this code will communicate with this database. It will read and write from it whenever it wants. Now, what I would do is I would build a system that says read actions are always available and read actions are never blocked in this system. We always allow read actions from async candidate to here. At the point of write, we actually do a verify on write.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 920
+        },
+        {
+          "text": "Just like you would do a verify and write, you also want to do this at send time. So at the point of sending, you want to do another verification that actually does this. Exactly. Because at some point you're going to handle the thread in the very end, not only are you doing database things, you might actually want to reply on email as well. Reply on email has to have this.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 974
+        },
+        {
+          "text": "Well, so this is, yeah, this is the difference. This is why I think it should be planned rights because like a transaction can only impact your database and you can roll back a transaction on your database, but you can't roll back an email send or a calendar event create. And so if you're going to be interacting with the external world, even if it's just sending a reply to the user, you kind of need to like cue up all the changes you're going to make and then flush them at the end.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 980
+        },
+        {
+          "text": "And exactly. Did the processing workflows send an email? So first we look T0 from S3, we do all this. And in between the time that T1 kicked off, did I send another email because of some weird race condition and the way that it came through? Like technically the sender sent it, but then I sent it in between that time window, which can happen. It's just networking. There can be all sorts of weird race conditions. If you did, then you have to add more context into your LLM workflow saying, this is the email that I sent and pull that down.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 994
+        },
+        {
+          "text": "No, this is amazing, yeah. So just a couple things off the top of my head. So first is, MyMax does not have a threading API yet, but it will have it very soon. And so I will have information about threading in the JSON for you, because that's one of the other big philosophies here is you don't need to call an API. Yeah.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+          "line": 1021
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "title": "Agentic Backpressure Deep Dive / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "And then the last one is actually as part of research, it's write learning tests. So we're not writing code to ship a feature, we're writing code to like, some people also call this like proof-based development, where it's like we're proving the system works in the way that we think it does, rather than like, instead of, if we didn't do this, we would just carry some assumptions through.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+          "line": 241
+        },
+        {
+          "text": "So the assumption lands in the research based on either what we read in the docs or just what is baked into the model weights. That makes it into the plan. That makes it into our implementation. then like, you know, we do phase one and everything's working and then we do phase two and then everything's working. And then in phase three, we actually hit this thing that like, our assumption was actually wrong.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+          "line": 243
+        },
+        {
+          "text": "we have documented our contract with the external things that we don't control. And then when we pull in a new version, all we have to do is rerun the learning tests and we know if something broke. And like, it's not 100 % coverage, but every time a contract with our external system breaks, we had another learning test. And so you wouldn't do this for every single library you use, but if you have a library that likes to change APIs sometimes, then this can be a really valuable way of like,",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+          "line": 363
+        },
+        {
+          "text": "It's a very shortcut for research where you don't own the code and you can't get it. You can do something like this. You can just be like, cool, here's how I think it works. Or here's how you think it works. Go prove it. And then we won't proceed to implementation or planning or anything until we verify that this thing behaves for the parts of it that we care about, the surface area that we care about. We're not gonna proceed to implementation until we verify that it works the way we think it does.",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+          "line": 584
+        },
+        {
+          "text": "Yep. So back pressure is exactly this, is you give the model a way to fix its own mistakes. whether it's unit test, like whether you have a hundred unit tests and then the model makes changes, then it runs the test and it's like, I broke something over there. You basically want to like reduce it's, it's a feedback loop for the AI. So it's like, rather than you having to check and read every line of code or click around a web app, it's like,",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+          "line": 590
+        },
+        {
+          "text": "Dex (44:19.906)",
+          "added": "2026-10-11",
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+          "line": 650
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "title": "Interrupts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "1. A **checkpointer** to persist the graph state (use a durable checkpointer in production)",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+          "line": 25
+        },
+        {
+          "text": "* You must use the **same thread ID** when resuming that was used when the interrupt occurred",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+          "line": 91
+        },
+        {
+          "text": "* The node restarts from the beginning of the node where the [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) was called when resumed, so any code before the [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) runs again",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+          "line": 93
+        },
+        {
+          "text": "When a node contains multiple interrupt calls, LangGraph keeps a list of resume values specific to the task executing the node. Whenever execution resumes, it starts at the beginning of the node. For each interrupt encountered, LangGraph checks if a matching value exists in the task's resume list. Matching is **strictly index-based**, so the order of interrupt calls within the node is important.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+          "line": 750
+        },
+        {
+          "text": "Because interrupts work by re-running the nodes they were called from, side effects called before [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) should (ideally) be idempotent. For context, idempotency means that the same operation can be applied multiple times without changing the result beyond the initial execution.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+          "line": 868
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+      "title": "Checkpointers",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "A checkpointer saves a snapshot of graph state at each super-step, organized into **threads**. Compile a graph with a checkpointer to enable human-in-the-loop workflows, time travel debugging, fault-tolerant execution, and conversational memory.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 9
+        },
+        {
+          "text": "* **Pending writes**: When a graph node fails mid-execution at a given [super-step](#super-steps), LangGraph stores pending checkpoint writes from any other nodes that completed successfully at that super-step. When you resume graph execution from that super-step you don't re-run the successful nodes.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 33
+        },
+        {
+          "text": "Replay re-executes steps from a prior checkpoint. Invoke the graph with a prior `checkpoint_id` to re-run nodes after that checkpoint. Nodes before the checkpoint are skipped (their results are already saved). Nodes after the checkpoint re-execute, including any LLM calls, API requests, or [interrupts](/oss/python/langgraph/interrupts) — which are always re-triggered during replay.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 249
+        },
+        {
+          "text": "* `\"exit\"`: LangGraph persists changes only when graph execution exits — successfully, with an error, or due to a human-in-the-loop interrupt. This provides the best performance for long-running graphs but means intermediate state is not saved, so you cannot recover from system failures (like process crashes) mid-execution.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 276
+        },
+        {
+          "text": "* `\"async\"`: LangGraph persists changes asynchronously while the next step executes. This provides good performance and durability, but there is a small risk that LangGraph does not write checkpoints if the process crashes during execution.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 277
+        },
+        {
+          "text": "* `\"sync\"`: LangGraph persists changes synchronously before the next step starts. This ensures that LangGraph writes every checkpoint before continuing execution, providing high durability at the cost of some performance overhead.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 278
+        },
+        {
+          "text": "Checkpointers can optionally encrypt all persisted state. To enable this, pass an instance of [`EncryptedSerializer`](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.serde.encrypted.EncryptedSerializer) to the `serde` argument of any [`BaseCheckpointSaver`](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.base.BaseCheckpointSaver) implementation. The easiest way to create an encrypted serializer is via [`from_pycryptodome_aes`](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.serde.encrypted.EncryptedSerializer.from_pycryptodome_aes), which reads the AES key from the `LANGGRAPH_AES_KEY` environment variable (or accepts a `key` argument):",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://docs.restate.dev/foundations/key-concepts",
+      "title": "Key Concepts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "An **invocation** represents a request to execute a handler. Restate tracks each invocation through completion, ensuring it runs exactly once regardless of failures.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+          "line": 38
+        },
+        {
+          "text": "Restate tracks every step of your code execution in a **journal**. When you call other services, update databases, set timers, or perform any side-effecting operation, Restate records both the operation and its result. If your function crashes or fails, Restate replays the journal, skipping completed steps and resuming from exactly where it left off.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+          "line": 48
+        },
+        {
+          "text": "When running handlers on function-as-a-service platforms (FaaS), like AWS Lambda, Restate can suspend functions while they wait for external events (like user input or long-running tasks).",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+          "line": 134
+        },
+        {
+          "text": "For example, if a handler needs to wait for a user to approve an order, Restate can suspend the function until the user responds.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://docs.temporal.io/workflows",
+      "title": "Temporal Workflow | Temporal Documentation",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Each Workflow Execution emits a series of **Commands** and processes a sequence of **Events** , which are recorded in an **Event History** .",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 47
+        },
+        {
+          "text": "When it's time to continue the Workflow, Temporal doesn't restore memory from a snapshot. It starts the Workflow code from the beginning, replays the Event History step by step, and uses that history to guide the code back to the exact state as before. So the Workflow code is re-run, but uses the recorded events instead of redoing work. Although Temporal doesn't always have to start from the beginning if the state is cached.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 64
+        },
+        {
+          "text": "* It has to make the same decisions when given the same history.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 68
+        },
+        {
+          "text": "* It shouldn't depend on any values _not_ recorded in the history which would be different between runs.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 69
+        },
+        {
+          "text": "These APIs make sure the Workflow receives the same values during replay as it did originally. Activities handle everything that interacts with the outside world, like:",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 83
+        },
+        {
+          "text": "* API calls",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 85
+        },
+        {
+          "text": "* LLM invocations",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 87
+        },
+        {
+          "text": "When a Workflow calls an Activity, the Activity runs once, its result is recorded in the Event History. During replay, that result is reused, not recomputed. So Activities aren't executed again during replay.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://docs.temporal.io/activity-definition",
+      "title": "Activity Definition | Temporal Documentation",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "By design, completed Activities will not re-execute as part of a [Workflow Replay](https://docs.temporal.io/workflow-execution) . However, Activities won’t record to the [Event History](https://docs.temporal.io/encyclopedia/retry-policies) until they return or produce an error. If an Activity fails to report to the server at all, it will be retried. Designing for idempotence, especially if you have a [Global Namespace](https://docs.temporal.io/global-namespace) , will improve reusability and reliability.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 67
+        },
+        {
+          "text": "Idempotence for Activities is also important due to a particular edge case inherent in distributed computing. Consider a scenario in which a Worker polls the Temporal Service, accepts the Activity Task, and begins executing the Activity. The Activity function completes successfully, but the Worker crashes just before it notifies the Temporal Service. In this case, the Event History won’t reflect the successful completion of the Task, so the Activity will be retried. If the Activity is not idempotent, this could have negative consequences, such as duplicate charges in a payment processing scenario.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 89
+        },
+        {
+          "text": "You can achieve idempotency in your application through the use of unique identifiers, known as idempotency keys, which are used to detect duplicate requests. These are enforced by the service you are calling from your Activity, not by the Activity itself.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 91
+        },
+        {
+          "text": "In Temporal, the request to the payment service would be made from within an Activity. You can use a combination of the Workflow Run ID and the Activity ID as an idempotency key since this is guaranteed to be consistent across retry attempts but unique among Workflow Executions.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 95
+        },
+        {
+          "text": "For example, Temporal will keep track of the [exponential backoff delay](https://docs.temporal.io/encyclopedia/retry-policies) even if the Worker crashes. Since Temporal can’t tell when a Worker crashes, Workflows rely on the [start\\_to\\_close timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures) to know how long to wait before assuming that an Activity is inactive.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 104
+        },
+        {
+          "text": "For an Activity with a [Retry Policy](https://docs.temporal.io/encyclopedia/retry-policies) that allows retries, Temporal guarantees that the Activity will be observed as completed exactly once. However, the Activity may be executed multiple times and may even partially complete more than once during this process. This could lead to a scenario where certain parts of the Activity are executed multiple times before a successful execution is completed.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 106
+        },
+        {
+          "text": "* Activities have [timeouts](https://docs.temporal.io/develop/python/activities/timeouts) and [retry policies](https://docs.temporal.io/encyclopedia/retry-policies) . For Activities, your operation should either complete within a few minutes or it should heartbeat. This way it will be clear to the Workflow when the Activity is still making progress.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://docs.restate.dev/develop/ts/durable-steps",
+      "title": "Durable Steps",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Restate uses an execution log to replay operations after failures and suspensions. Non-deterministic operations (database calls, HTTP requests, UUID generation) must be wrapped to ensure deterministic replay.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+          "line": 9
+        },
+        {
+          "text": "Use `ctx.run` to safely wrap any non-deterministic operation, like HTTP calls or database responses, and have Restate store its result in the execution log.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+          "line": 13
+        },
+        {
+          "text": "Failures in `ctx.run` are treated the same as any other handler error. Restate will retry it unless configured otherwise or unless a [`TerminalError`](/develop/ts/error-handling) is thrown.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+          "line": 27
+        },
+        {
+          "text": "If Restate doesn't receive new journal entries from a service for more than one minute (by default), it will automatically suspend the invocation and retry it.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+          "line": 55
+        },
+        {
+          "text": "The SDK provides deterministic helpers for random values — seeded by the invocation ID — so they return the **same result on retries**.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+          "line": 67
+        },
+        {
+          "text": "To get the current millis since midnight, January 1, 1970, that is consistent across retries:",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "title": "Persistence",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "* **[Checkpointers](/oss/python/langgraph/checkpointers)** persist a thread's graph state as checkpoints. Use them for short-term, thread-scoped memory, including conversation continuity, human-in-the-loop workflows, time travel, and fault tolerance.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+          "line": 25
+        },
+        {
+          "text": "* **[Stores](/oss/python/langgraph/stores)** persist application-defined data outside the graph state. Use them for long-term, cross-thread memory, including user preferences, facts, and shared knowledge.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+          "line": 26
+        },
+        {
+          "text": "`MemorySaver` and `InMemorySaver` store checkpoints in RAM. When the process restarts, all checkpoints are lost.",
+          "added": "2026-10-11",
+          "path": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+          "line": 80
+        }
+      ]
+    }
+  ]
+}

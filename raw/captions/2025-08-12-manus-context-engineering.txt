@@ -1,0 +1,2231 @@
+00:00:02 All right, welcome back everyone. Um, I
+00:00:05 think this week is going to be a really,
+00:00:06 really fun conversation between Dasher
+00:00:08 and I about a topic that I thought was
+00:00:11 going a little viral for a bit. Uh, many
+00:00:14 of you might have seen the Manis paper
+00:00:16 that came out about all their findings
+00:00:17 about context engineering and other such
+00:00:19 related things about what benefit um
+00:00:22 what benefits that they saw with some of
+00:00:24 the techniques that they did. For those
+00:00:25 of you that didn't, no worries. we're
+00:00:26 gonna go describe all of them and we'll
+00:00:28 talk about the trade-offs. But I think
+00:00:30 in general the most interesting thing
+00:00:31 about that whole thing that I saw was
+00:00:34 just how deep this stuff goes. Like it a
+00:00:36 lot of us take for granted or it's like
+00:00:39 we learned the first level. It's good.
+00:00:41 But a lot of the stuff goes really deep
+00:00:42 and it's all based out of the
+00:00:44 foundational stuff behind how these LLMs
+00:00:46 work. It's not always even obvious how
+00:00:49 you would predict that if you don't
+00:00:51 actually understand how an LM produces
+00:00:53 tokens. I think that's kind of what we
+00:00:55 should talk about today and how these
+00:00:57 findings cannot Go ahead, Dexter.
+00:01:00 >> Sorry. No, and like I I really love the
+00:01:02 the way you frame that which is like um
+00:01:05 there are things that are just
+00:01:06 completely beyond your understanding and
+00:01:08 they're not hard to understand, but if
+00:01:10 you don't know to learn about them and
+00:01:11 you don't know to go research them and
+00:01:13 figure out how the stuff works under the
+00:01:14 hood, uh because none of us is going to
+00:01:16 go and get a machine learning PhD in the
+00:01:19 next two weeks. But um if you can find
+00:01:23 certain things and find understanding of
+00:01:25 how things work under the hood um there
+00:01:27 are certain slices you can take of that
+00:01:30 knowledge that can make you a much
+00:01:31 better AI engineer.
+00:01:33 >> Yeah. And I think part of the
+00:01:34 conversation today is not just going to
+00:01:36 be about how what those learnings are
+00:01:39 but how you could derive them for first
+00:01:40 principles so that you can go on and
+00:01:43 perhaps find new things on your own
+00:01:45 because I think that's the most valuable
+00:01:46 insight. It's not about being able to
+00:01:47 copy what other people do. It's being
+00:01:49 able to figure out what is a thing that
+00:01:50 you can invent and help the rest of us
+00:01:52 along the way because if all of us with
+00:01:54 all our different backgrounds can go and
+00:01:55 investigate these areas, I think we can
+00:01:57 converge on what makes good AI pipelines
+00:01:59 way faster as a general community
+00:02:02 building this stuff out.
+00:02:04 >> So,
+00:02:05 >> with that,
+00:02:05 >> do you want to do quick intros and then
+00:02:07 I have a quick announcement and then
+00:02:08 let's get into it.
+00:02:09 >> Um, cool. So, I'm Dex. Uh, I, uh, well,
+00:02:13 the announcement is basically if you're
+00:02:14 new to the show, we post every episode
+00:02:16 on GitHub. Um, and so you can come here
+00:02:18 and see all of them. Uh, if you're
+00:02:20 looking for the recaps of the context
+00:02:23 engineering for AI agent stuff, you can
+00:02:24 find that here. We've done a lot of
+00:02:25 episodes on context engineering in the
+00:02:27 past. Um, and so just another reminder,
+00:02:31 encouragement, we put all of the links,
+00:02:32 all the show notes will be here in the
+00:02:34 Git repo, um, including links to sign up
+00:02:37 for the next episode and all the
+00:02:38 whiteboards that we publish. So, um,
+00:02:40 without without, uh, further ado, I'm
+00:02:43 Dex. I'm the founder of Human Layer. Um,
+00:02:44 we've been doing the show since March.
+00:02:46 Uh, and uh, this is this is AI that
+00:02:48 works, where we teach you to be a better
+00:02:49 AI engineer. I don't know. By, you're
+00:02:52 gonna have to you're gonna have to pitch
+00:02:53 the show for me.
+00:02:54 >> Um, I'm Bob. I write some code. That's
+00:02:58 about it. Let's talk about fun stuff.
+00:02:59 Let's get to the meat.
+00:03:01 >> Let's do it.
+00:03:02 >> Um, one second. Context engineering.
+00:03:11 ESD. Cool.
+00:03:14 And now I'm going to go ahead and
+00:03:15 screen.
+00:03:17 So, I want to go straight into the manus
+00:03:20 paper and just go talk about this uh
+00:03:22 from the very beginning. I Dexter, I
+00:03:25 don't have a second screen today, so
+00:03:26 you're going to have to keep be on the
+00:03:27 lookout for questions people ask and
+00:03:29 just let me know
+00:03:30 >> as we go.
+00:03:31 >> So, I think
+00:03:31 >> you want to make me a host.
+00:03:33 >> Yes. I'm surprised I did not do that
+00:03:34 already.
+00:03:37 >> All right. So, the first thing is like
+00:03:39 what is Manis? For those that haven't
+00:03:41 seen, it's a pretty pretty cool project
+00:03:42 that got a lot of popularity. Um, it's
+00:03:45 based I've not signed in. It's bas uh
+00:03:49 they still have the the like videos on
+00:03:50 the website where you can like see the
+00:03:53 like example use cases.
+00:03:55 >> Yeah, I think it's probably worth
+00:03:56 looking at because I think it tells you
+00:03:58 roughly what it is. It basically kind of
+00:03:59 just does stuff. It's an agent that is
+00:04:01 very generalized and does stuff. Um, and
+00:04:03 it's really impressive what it was able
+00:04:05 to do.
+00:04:07 Um, from it's going to make me sign and
+00:04:10 I'll show you guys. And I think part of
+00:04:12 what made this app so viral and
+00:04:15 impressive is the fact that these folks
+00:04:16 figured out some ways to
+00:04:20 stop asking just let me show you
+00:04:23 what to do. But you'll notice, okay, I
+00:04:25 don't have enough credits. Okay, I
+00:04:26 already used all my credits when I was
+00:04:27 doing this earlier. But um part of what
+00:04:30 made the app really impressive was just
+00:04:31 how broad of a task it was able to do
+00:04:33 and how like how high quality it was
+00:04:36 able to handle for the generality of
+00:04:38 what it did. And there's small things
+00:04:40 like I don't know if you guys noticed
+00:04:42 just like when I was even on the
+00:04:43 homepage
+00:04:44 there's small things here that get
+00:04:46 really fast. I do this and it
+00:04:47 immediately fills in these things. How
+00:04:49 is it so freaking fast? We're all using
+00:04:51 the same models. It's not like they have
+00:04:52 anything special under the hood. And
+00:04:54 these small things around how they
+00:04:55 design the UX, how they design the
+00:04:57 interfaces, how they make the models
+00:04:58 slightly faster are what I think made
+00:05:01 Madness go viral because it's one of the
+00:05:02 first apps to go do that. I think when
+00:05:04 they announced on their techniques, one
+00:05:06 of the most talked about techniques was
+00:05:08 around this idea of a KV cache, but I'll
+00:05:12 talk about that in a little bit later.
+00:05:13 Um, it talked about another concept
+00:05:15 called masking not removing. And there's
+00:05:17 this concept when we use MCPS which goes
+00:05:20 around this idea of like how do you deal
+00:05:22 with the fact that I don't want to give
+00:05:24 my model every single tool all the time
+00:05:27 and why you don't want to do that makes
+00:05:29 sense cuz I don't want my model to be
+00:05:31 dumb and like have choices between tools
+00:05:32 it shouldn't have. If it's going to
+00:05:34 choose between writing a document and I
+00:05:35 know the user wants a notion document,
+00:05:37 don't give it the Google Docs tools.
+00:05:39 That is literally just going to confuse
+00:05:40 it. That makes a lot of sense. But
+00:05:43 there's trade-offs in this and what
+00:05:44 happens. So we'll talk about that in a
+00:05:46 second.
+00:05:47 It talked about how you actually
+00:05:48 engineer for super large context and
+00:05:50 context compression. I didn't use that
+00:05:52 word specifically, but I think that's
+00:05:54 what they were hinting at, which help
+00:05:56 you intelligently compress context when
+00:05:59 you have
+00:05:59 >> and it's using right.
+00:06:01 >> Yeah,
+00:06:02 >> this is using basically the same tools
+00:06:03 that agents already know how to use a
+00:06:05 file system basically. And so it becomes
+00:06:06 a really nice way for the agent to
+00:06:08 organize its own memories, right?
+00:06:10 >> Kind of at least from what I understood.
+00:06:12 It might be slightly different. Um, and
+00:06:14 I think the other thing that I thought
+00:06:15 was um, when he talked about this
+00:06:18 concept of how it actually summarizes
+00:06:19 steps, this was very similar if you were
+00:06:20 here in last episode when Dexter was
+00:06:23 talking about how it he does
+00:06:24 summarization for his coding workflow
+00:06:26 where he does like a research step, a
+00:06:27 planning step, and then an execution
+00:06:29 step. And the whole idea is you're able
+00:06:31 to compress context in a more concise
+00:06:33 way simply by some of the techniques
+00:06:36 that they discuss here. Um, they talked
+00:06:39 about keeping the wrong stuff in and
+00:06:41 like how that hurts your system. And
+00:06:43 then thing that I often say which is
+00:06:45 fuchia prompting sucks. They talk about
+00:06:48 why they also found fuchia prompting
+00:06:50 sucks
+00:06:51 uh more often than not but we'll go into
+00:06:54 some of these now for everyone else. Um
+00:06:56 just to give us an idea how many of you
+00:06:58 have actually read through this or have
+00:07:00 ideas around what this thing is so we
+00:07:01 know what kind of conversation we're
+00:07:03 going to be having today.
+00:07:04 >> Is this the one that mentions I think I
+00:07:06 saw it as you scrolled up the number of
+00:07:08 tool uses that an agent should make.
+00:07:11 That's something I remember. I can't
+00:07:12 remember if that was talked about here
+00:07:14 or not.
+00:07:14 >> No, that's not this one. This one does
+00:07:15 not talk about the number of tool uses.
+00:07:17 >> Okay, so that was like five or something
+00:07:19 that I remember.
+00:07:20 >> Perfect. In that case, let's just start
+00:07:22 with the first one. Designing around the
+00:07:23 KV cache. I think that is the most
+00:07:25 interesting one out of all of them
+00:07:27 because it really inspires
+00:07:29 um for everything else around this. And
+00:07:31 there's no reason to actually do any
+00:07:32 pre-ereading. That's kind of why we have
+00:07:33 this conversation over here. Dexter and
+00:07:36 I do this stuff for fun and we just get
+00:07:38 share about it with you everyone.
+00:07:40 >> So, one second. I'm gonna go screen
+00:07:41 share, but I think the most important
+00:07:42 thing I'm gonna want is a whiteboard.
+00:07:44 So, let me pull that up, Dexter.
+00:07:46 >> Oh, yeah. Let me let me ship you a
+00:07:47 whiteboard.
+00:07:50 I'm just gonna buy you a $7 a month for
+00:07:52 a whiteboard account. Just Just
+00:07:55 >> I don't know if you just like it because
+00:07:56 the best part is when you do it, I can
+00:07:58 ask you to take the screenshots and not
+00:08:00 me. [laughter]
+00:08:02 >> Fair enough.
+00:08:03 Um, I sent it to you at Slack.
+00:08:07 >> Perfect.
+00:08:12 And I'm going to go back to screen
+00:08:13 sharing. So let's talk about what it
+00:08:14 means to design around the K KV cache.
+00:08:17 So firstly, when we're act what does it
+00:08:20 what what does a KV cache mean? What
+00:08:22 what is actually happening? So let's
+00:08:24 just start off with the basics of what
+00:08:25 an LM is. An LM is a thing that takes in
+00:08:28 a bunch of tokens, spits out a bunch of
+00:08:30 token probabilities and then you somehow
+00:08:33 will apply some algorithm typically like
+00:08:35 a soft max or something.
+00:08:38 um
+00:08:40 to then pick out what is the token that
+00:08:41 I should actually be selecting.
+00:08:47 And these are just probabilities of
+00:08:48 final output tokens. And once you select
+00:08:51 your next token, then the LLM will take
+00:08:53 this thing back. I don't know how to
+00:08:55 draw this arrow, but I suspect will fix
+00:08:57 it for me. It'll add this to it'll
+00:09:00 append this selected token to the very
+00:09:03 next um uh item on the array. and then
+00:09:06 it'll just append it and it'll go back
+00:09:08 in a loop over and over again. Most of
+00:09:10 us probably know this how alams work.
+00:09:12 The thing that I think a lot of people
+00:09:14 don't realize
+00:09:16 is this if you've done software probably
+00:09:19 looks like a dynamic programming
+00:09:21 problem. This looks like a thing where
+00:09:23 you have almost the same array going in
+00:09:25 over and over again but then you just
+00:09:27 have one new element every single time.
+00:09:29 It sounds like we should be able to
+00:09:31 repeat some of the math and not have to
+00:09:33 redo everything all the time.
+00:09:36 If you actually go look into here, what
+00:09:38 you'll find is the LM has some
+00:09:40 architecture stuff in here that allows
+00:09:41 it to not have to repeat all the math
+00:09:43 all the time, assuming that you have
+00:09:45 some of the stable, some stability
+00:09:47 guaranteed. So you can premputee some of
+00:09:49 this stuff as a part of the encoder
+00:09:51 decoder layer that the LM has inside of
+00:09:53 itself. The problem is that precomputed
+00:09:57 section is purely dependent on
+00:10:00 continuity. So you it's very hard for
+00:10:03 you to premputee
+00:10:06 um like random segments of it. What you
+00:10:08 can do is much easier to premputee
+00:10:10 chunks of it along the way. And I should
+00:10:12 be using different colors.
+00:10:15 So you can premp compute this part, you
+00:10:17 can premputee this part, and then you
+00:10:19 can premputee this part.
+00:10:21 >> I I'm sorry. I'm not quite clear what
+00:10:24 like the vertical access means in here.
+00:10:27 >> What I mean by here is like the tokens
+00:10:28 going in. These are all the tokens that
+00:10:29 are in from like index zero. So I should
+00:10:32 what I mean by here is like this is
+00:10:33 index zero this is index one
+00:10:36 and like these are just tokens
+00:10:38 >> okay zero index zero index one might be
+00:10:41 like
+00:10:43 >> the word exactly
+00:10:44 >> it would be like
+00:10:45 >> think of it like a string that I drew
+00:10:47 vertically because of how the model is
+00:10:48 laid out and that's easier for me to
+00:10:49 think about
+00:10:54 >> uh and then you have like index like
+00:10:56 >> I see okay so you're caching the first
+00:10:58 three words in the sentence and then
+00:11:00 once you come back with this next like
+00:11:02 once you come back with the the fourth
+00:11:03 word in the sentence here that is like
+00:11:06 four
+00:11:07 uh
+00:11:14 and then you ask okay what's the next
+00:11:16 token all of all of this part of it
+00:11:18 basically is is cached all the math for
+00:11:20 this part of it is cached and so you're
+00:11:22 just kind of like taking that pre-filled
+00:11:24 um whatever they're like matrix of the
+00:11:27 meaning of what's being accumulated in
+00:11:29 the transformer and so you're just kind
+00:11:31 of it's all cost and timing, right? It's
+00:11:33 like it's much faster to just say,
+00:11:34 "Okay, cool. Now here's the next token.
+00:11:36 Now give me the next inference bit."
+00:11:38 Right.
+00:11:38 >> Exactly. And just to be very clear, like
+00:11:40 I know some of you are like, "Ah, but
+00:11:42 technically doesn't the walking word
+00:11:44 impact what all the other words mean. So
+00:11:45 like how can you actually cache this?"
+00:11:47 Very
+00:11:48 >> great question.
+00:11:50 >> Turns out
+00:11:50 >> I would not have asked that question.
+00:11:51 That's a great question.
+00:11:53 >> Well, it turns out the transformer has
+00:11:54 like two different parts, encoders and
+00:11:56 decoders that are all laid out.
+00:11:58 As it turns out, you don't actually run
+00:12:00 all the computation all at once. You
+00:12:02 actually break down the input string
+00:12:03 into smaller subsequences of strings
+00:12:04 that then can each be individually
+00:12:07 computed and then you can go on stacking
+00:12:09 that along the way. So if you go on to
+00:12:11 like Enthropic's caching docs,
+00:12:17 um we just go here for example,
+00:12:20 you'll find that Enthropic has a minimum
+00:12:22 cacheable prompt. They do that because a
+00:12:26 problem less than 10 24 tokens probably
+00:12:28 doesn't fit in whatever cache alignment
+00:12:30 block that they have for actually doing
+00:12:31 the computation behind some architecture
+00:12:33 decisions that they have made. And it
+00:12:35 wouldn't make sense for them to catch
+00:12:36 that because it's basically throwaway
+00:12:37 work because every token outside of 124
+00:12:40 is going to cross compete cross um uh
+00:12:43 need to do some like cross tension stuff
+00:12:45 and actually layer the information
+00:12:46 between the words. by the 124 boundaries
+00:12:49 they probably have some layer of their
+00:12:50 network that can be done in parallel and
+00:12:53 have deterministic results. So that is
+00:12:55 why it's not just important to go read
+00:12:57 the docs but just to understand that
+00:12:58 there's some architecture decision that
+00:12:59 everyone implementing these models is
+00:13:01 going to make that dramatically changes
+00:13:05 how fast this works and some of you
+00:13:07 might be wondering why is it so much
+00:13:09 smaller in opus versus haiku one
+00:13:12 intuition I could have I don't know
+00:13:14 can't guarantee it is that it's possible
+00:13:17 that these haiku models use a different
+00:13:18 token vocabulary that is much smaller
+00:13:21 than the original models therefore
+00:13:22 they're able to compress it better or
+00:13:24 these These might be uh these might be
+00:13:26 using float 16 instead of float 32 or
+00:13:28 float 64. So they can comp double
+00:13:30 compress it along the way in terms of
+00:13:32 how much data they can stuff into the
+00:13:33 same amount of comput computational
+00:13:35 unit. But I think the point stands is
+00:13:38 that there's some computation in every
+00:13:40 uh LLM that can be cached to some degree
+00:13:43 of it and that the amount of degree that
+00:13:45 can be done is based on how much
+00:13:47 similarity you have and how big of an
+00:13:49 input space you have that is changing.
+00:13:52 But what that is to say is that if you
+00:13:54 are constantly running a chat thread and
+00:13:56 you're dynamically changing the system
+00:13:57 message all the time somewhere in here,
+00:14:00 you're basic basically breaking the
+00:14:02 entire KV cache every single time. That
+00:14:05 means you're having to recomputee all
+00:14:06 the work always and you can't take any
+00:14:09 benefit of the caching system. That
+00:14:11 means
+00:14:11 >> so just just to make this a little more
+00:14:12 concrete um can I like just draw a
+00:14:16 little bit more? So like let's say you
+00:14:17 have your your system prompt here.
+00:14:19 >> Yeah.
+00:14:20 uh system prompt and then you have your
+00:14:23 tools are technically like end up part
+00:14:25 of the system prompt but I'll just put
+00:14:26 them separately. The idea would be like
+00:14:28 if at some point you wanted to tell the
+00:14:30 agent like okay based on some decision
+00:14:32 that's happening way over way over on
+00:14:34 the right here uh we want to make sure
+00:14:38 that the tool set is like only
+00:14:40 browserbased tools or whatever it is.
+00:14:43 >> You've basically you're going to get a
+00:14:45 slower iteration speed on the max token
+00:14:47 that gets generated.
+00:14:48 >> Yeah. So when you change this, you
+00:14:49 completely if you just like even if
+00:14:50 you're just removing stuff, when you
+00:14:52 change things, you completely kill the
+00:14:54 cache. And so this has to be recomputed
+00:14:56 from scratch, which is going to be way
+00:14:58 slower and also like four times the
+00:15:00 cost.
+00:15:01 >> Exactly. There's another subtle thing
+00:15:04 that probably isn't even obvious here.
+00:15:05 Almost everyone I know that's doing some
+00:15:07 sort of chatbot will say like date
+00:15:09 in here in their system prompt
+00:15:12 >> and that
+00:15:14 >> that's killing the KV cache for no
+00:15:17 reason. You're literally just hurting
+00:15:18 the cash every single time.
+00:15:20 >> I mean, if you include the time, right?
+00:15:22 If you just put the date, it might be
+00:15:23 okay, right?
+00:15:24 >> Yes. If you're putting the date, sorry,
+00:15:26 I should you are correct on that.
+00:15:28 There's some time resolution that you're
+00:15:29 definitely killing the KB cache. But
+00:15:31 even if you don't include the date, if
+00:15:33 you have a longunning thread, like last
+00:15:34 time we talked about DRM that was coming
+00:15:36 through from that uh last time, the
+00:15:39 problem with DRM is it's a long process
+00:15:41 >> decaying resolution memory. There's like
+00:15:43 the context engineering for a model that
+00:15:44 can remember stuff that happened months
+00:15:46 ago.
+00:15:47 >> Exactly.
+00:15:47 >> Not a model, but an agent.
+00:15:49 >> But in that case, today's date is going
+00:15:50 to break the KV cache all the time.
+00:15:52 You're just going to be slower for the
+00:15:54 entire workload that's happening. It's
+00:15:56 generally always going to be good to put
+00:15:58 the dynamic stuff of your system as late
+00:16:00 as possible. That means if you have a
+00:16:02 giant chat thread that you're running
+00:16:04 on, it might actually be if you want
+00:16:06 like the best performance.
+00:16:09 Why is why can't I not draw a rectangle?
+00:16:11 it's probably going to be better for you
+00:16:13 to have system prompt or your chat
+00:16:15 messages and then your like dynamic
+00:16:17 variables at the very end because then
+00:16:19 as your chat message grows, you're
+00:16:22 actually going to have the ability to KV
+00:16:24 cache a chat history as well along with
+00:16:27 everything else. So it's better to say
+00:16:29 today's date at the very end of this
+00:16:33 rather than putting it anywhere
+00:16:35 beforehand even at the end of the system
+00:16:37 message.
+00:16:40 I don't know if these kinds of things I
+00:16:42 see
+00:16:42 >> align with what
+00:16:43 >> this is.
+00:16:44 >> So I imagine you're going to go to the
+00:16:46 point of like oh if you really want to
+00:16:47 dynamically change the tools and you
+00:16:49 don't want to think about what we're
+00:16:50 about to go to which is like using the
+00:16:52 like log probabilities and like zeroing
+00:16:54 things out to remove them from the from
+00:16:57 the tool set that you could change your
+00:16:59 tools and put the tools at the end of
+00:17:00 the context window instead of at the
+00:17:02 beginning.
+00:17:03 >> Exactly. So if you're not if same thing
+00:17:06 with the tool set like if you want to
+00:17:07 dynamically change your tools you got to
+00:17:09 put them at the bottom. If you put them
+00:17:11 at the top you are just shooting
+00:17:12 yourself in the foot in this system. You
+00:17:14 will just get slower API calls more
+00:17:16 expensive API calls with no real benefit
+00:17:18 that you're really having. There's a
+00:17:21 secondary benefit that you get for free
+00:17:23 um which is at the very very end if you
+00:17:26 put things down here the model is just
+00:17:27 likely to pay more attention to it. So
+00:17:29 anything that is actually relevant and
+00:17:30 highly dynamic, it's way easier to
+00:17:33 guarantee that the model won't
+00:17:34 accidentally forget it because it has
+00:17:35 recency bias in general. So question
+00:17:38 like application of that um and I think
+00:17:40 that's this is maybe also in the paper
+00:17:41 and like I've actually like was doing
+00:17:44 some more like reverse engineering of
+00:17:45 cloud code with a proxy the other day
+00:17:47 trying to figure out what the to-do tool
+00:17:49 does and like what I would think would
+00:17:51 be hey once you write to the to-dos the
+00:17:52 system will occasionally reingject the
+00:17:55 list of to-dos near the end of the
+00:17:57 context window and say hey by the way
+00:17:59 here's what you said you were going to
+00:18:00 be working on and so you force the
+00:18:01 attention to be on that stuff rather
+00:18:03 than like hoping that claude will
+00:18:05 remember it did that 15 turns ago.
+00:18:08 >> Exactly. And that's kind of what one of
+00:18:10 the steps down here talks about. Oh,
+00:18:12 bump dashing doesn't really matter. Uh
+00:18:14 in the manus paper where they release
+00:18:17 some of the same stuff which is
+00:18:21 >> where is this?
+00:18:24 Where's the repetition one? Oh,
+00:18:26 repetitation. So the whole point of this
+00:18:28 is saying the same thing.
+00:18:29 >> Oh yeah, this is it.
+00:18:30 >> Simply just stacking stuff all the way
+00:18:32 down. Eventually, your information will
+00:18:34 get lost. It's not a just like with a
+00:18:37 normal human, if you gave them a giant
+00:18:39 to-do list of everything to do and you
+00:18:40 have one single paper at the very front
+00:18:42 that they have to somehow remember, they
+00:18:44 will forget steps. We build processes in
+00:18:47 place to make sure that stuff gets
+00:18:48 duplicated and done more than once in
+00:18:50 like high yield scenarios. If I have a
+00:18:52 rocket ship that's going to launch, I
+00:18:54 will make sure 15 people make check
+00:18:56 every single thing because it's just way
+00:18:58 less likely that someone will slip up
+00:18:59 and make a mistake on all different
+00:19:00 things. the model kind of behaves
+00:19:03 similarly as well. The more steps you
+00:19:05 put on it and as the models get better,
+00:19:06 the distance between how long it can
+00:19:08 remember and what can remember does go
+00:19:10 up. That's undeniably true. But there's
+00:19:13 always a distance at which it will never
+00:19:15 work as well. So having some repetition
+00:19:17 in there is going to make a huge impact
+00:19:19 on your output quality for that same
+00:19:21 reason. Because what they're really
+00:19:23 saying here is like they found that you
+00:19:25 can do about 50 tool calls to actually
+00:19:27 produce their task, but most models will
+00:19:29 basically go off track somewhere in the
+00:19:31 middle. really really fast. What we
+00:19:33 found in general and like why does this
+00:19:36 happen? Well, if you think about how
+00:19:37 attention works, you'll often see the
+00:19:38 needle in the haststack problem as a
+00:19:40 giant benchmark that people go and
+00:19:42 evaluate for.
+00:19:43 >> Well,
+00:19:44 >> terrible benchmark.
+00:19:45 >> I don't know about terrible benchmark,
+00:19:46 but like in general in English language,
+00:19:49 it makes sense that words near each
+00:19:51 other have way more impact than words
+00:19:53 far away from each other. It's just the
+00:19:56 any sort of data set that you're going
+00:19:58 to go train on is always going to have
+00:20:00 that the sentence I said at the very
+00:20:02 beginning of this uh talk matters way
+00:20:05 less than the sentence I just said two
+00:20:07 minutes ago and that's the whole point
+00:20:09 cont
+00:20:10 >> well it matters way less to what you're
+00:20:12 about to say next
+00:20:13 >> yes sorry yes exactly and that's the
+00:20:16 same thing the model is going through
+00:20:17 the thing that I want to produce over
+00:20:19 here is way way more likely to be
+00:20:22 related to something that I'm linking
+00:20:24 over here. I don't know how to connect
+00:20:26 those than it is to be something I'm
+00:20:27 linking over here. Now, that it's true
+00:20:31 that system messages
+00:20:34 are special and I do want system message
+00:20:36 to be treated differently and that's why
+00:20:37 the model trainers are working on
+00:20:39 training the model to understand that
+00:20:40 better. That system messages do have
+00:20:42 impact throughout the entire span of the
+00:20:44 conversation. But that's a training task
+00:20:46 and we can wait for the models to get
+00:20:48 trained to do that better. But we don't
+00:20:51 have that guarantee. So the easiest way
+00:20:53 to provide the guarantee and just to get
+00:20:54 the best results is to again just put
+00:20:57 things that are most relevant to what
+00:20:59 the user needs to do as close to what it
+00:21:00 needs to happen next. So if I need to
+00:21:03 complete a new task and I know that the
+00:21:05 model just checked off. Let's say I I'm
+00:21:07 building clawed code and the model just
+00:21:09 finished task one,
+00:21:12 I should probably repeat the task list
+00:21:13 again, assuming I'm using a very dumb
+00:21:15 model to say this is the task, which
+00:21:17 task should you do next? it's just going
+00:21:20 to work better than just having the task
+00:21:22 at the top saying I completed task one
+00:21:24 now what do I do next because the
+00:21:26 distance is just further and in that
+00:21:28 case I happen to know exactly what needs
+00:21:30 to happen which is I need to make
+00:21:32 progress on a task list so it's easy for
+00:21:34 me to manually inject that but the more
+00:21:37 I can do that sort of behavior the more
+00:21:40 um consistency I'll get out of my model
+00:21:43 outputs
+00:21:45 >> and this this just feels like another
+00:21:46 recitation of kind of that same theme of
+00:21:48 Like, yeah, you could just go back and
+00:21:50 forth with the model forever and use the
+00:21:52 default like tool call tool tool call
+00:21:54 tool call context window, but if it lets
+00:21:56 you push your accuracy by 5% or your
+00:21:59 speed or your cache efficiency by 5%,
+00:22:01 then why not engineer the thing to be as
+00:22:04 good as possible?
+00:22:06 >> Exactly. Exactly.
+00:22:09 Um, there's two questions really fast
+00:22:11 and I want to make sure we talk about
+00:22:12 them before we go too deep. Um,
+00:22:13 >> oh, sorry. I know I'm supposed to be on
+00:22:15 question duty. If you have users using
+00:22:17 the same models, how will this cache be
+00:22:20 h how this cache will be preserved
+00:22:21 between the same user calls? Well, the
+00:22:24 way that the model providers do this,
+00:22:25 the caching is not something you own
+00:22:26 unless you're actually running it on
+00:22:27 inference. If you do, then you can
+00:22:29 control how long the cache runs. The
+00:22:31 model bas the model providers basically
+00:22:32 compute some of this work ahead of time
+00:22:35 and they just save it into like some
+00:22:36 data structure, probably a Reddit cache
+00:22:38 or something. I have no idea what they
+00:22:39 use under the hood and they just say,
+00:22:41 "Hey, if we get the sequence of tokens
+00:22:42 again, just pull this data out." It's
+00:22:44 almost independent
+00:22:46 of your user message because uh Dexter
+00:22:50 says this all the time. The only thing
+00:22:51 that impacts the model is actually like
+00:22:53 tokens in tokens out. So like the fact
+00:22:56 that it's a user doesn't really matter.
+00:22:58 The model doesn't know that. OpenAI
+00:23:00 anthropic don't need to know that as
+00:23:01 well. And that's how they kind of um
+00:23:04 manage this. Hopefully
+00:23:06 >> I think in general most of them will not
+00:23:08 preserve the same cache between like
+00:23:10 technically if it's content addressable
+00:23:12 then like the the hash of the content
+00:23:14 will always be the hash of the content.
+00:23:15 So you're not leaking you know
+00:23:17 precomputed attention between users but
+00:23:20 like I think technically people still do
+00:23:22 segment it out where it's like hey
+00:23:23 you're never going to use the cache from
+00:23:25 another user. Yeah, I assume that they
+00:23:27 did it. Um
+00:23:30 I assume that they did it uh because of
+00:23:33 uh oh Eugene I yes that is also true.
+00:23:36 The model also has its own cache that
+00:23:38 computes stuff because of the
+00:23:39 architecture. I'm assuming the caching
+00:23:41 the model providers are doing are
+00:23:43 slightly different. I think that also
+00:23:44 helps quite a lot. The actual inference
+00:23:46 time is also faster if you have repeated
+00:23:48 tokens. Maybe that is what the paper is
+00:23:51 talking about and I misinterpreted that.
+00:23:54 Um, but really quickly, I suspect the
+00:23:57 model providers don't do the caching
+00:23:58 storage per on a across user bases
+00:24:00 because they need to have TTLs and those
+00:24:03 TTLs are really based on your personal
+00:24:04 usage, not on anyone else's. Um, raycast
+00:24:07 is a fantastic way to test this out
+00:24:09 quickly and locally. Can you introduce
+00:24:11 you can introduce dynamic variables? Is
+00:24:13 there something else you would use for
+00:24:14 the similar purposes? I don't know about
+00:24:15 something myself, Jensen. Um,
+00:24:19 >> I was just thinking about like a quick
+00:24:21 snippet copy paste tool. I don't know if
+00:24:23 you store prompts in anything else or if
+00:24:25 you have a local thing that you guys
+00:24:26 use. I have my own other setup myself
+00:24:29 including that. So, just curious.
+00:24:33 >> I don't have anything, Dex.
+00:24:35 >> Yeah. No, I mean I think I think part of
+00:24:37 it is like this is this is a lot more
+00:24:38 about like building like this this is
+00:24:41 more applicable to like building
+00:24:42 software that interacts with models than
+00:24:44 for like how you prompt them.
+00:24:46 >> Yeah. Yeah. No, I I get that. Um, but I
+00:24:49 guess as I iterate, I still test things
+00:24:52 locally before I like would put them
+00:24:55 into what I'm actually going to use. I
+00:24:58 don't know if that makes sense in the
+00:25:00 way I'm thinking of it, but
+00:25:03 uh if I'm iterating on a prompt
+00:25:05 essentially or a structure or workflow
+00:25:07 that I'm going to be implementing
+00:25:08 through a series of orchestrating
+00:25:10 agents, I will iterate on each part of
+00:25:13 that separately
+00:25:15 through using some sort of way to
+00:25:17 iterate on the snippet. basically. And
+00:25:19 >> I mean, Vibbop's got a lot of opinions
+00:25:21 on how to iterate on prompt snippets.
+00:25:22 Maybe we'll get
+00:25:23 >> So that's I guess that's where I my
+00:25:24 mind's at right now. So sidetracked.
+00:25:27 >> I would say like none of this none of
+00:25:29 the stuff that we're talking about today
+00:25:30 really matters for prompt iteration
+00:25:32 speed. That that really doesn't matter.
+00:25:34 This only matters for like you have a
+00:25:36 prompt, it's working, but you want to
+00:25:38 make that thing work faster and better.
+00:25:40 How do you go do that?
+00:25:42 Cool. Um how should how do we know the
+00:25:44 tlet is or isn't cached? uh should there
+00:25:47 shouldn't this be managed as it changes?
+00:25:49 Yes. Uh to some degree, but really
+00:25:52 there's only one way to know that it's
+00:25:53 cached, which is if the model provider
+00:25:55 tells you that. If they don't actually
+00:25:56 give you that information, you can't
+00:25:57 possibly know. So, it really depends on
+00:25:59 the inference provider.
+00:26:01 >> I mean, you can kind of proxy it because
+00:26:03 of latency, [clears throat] but not
+00:26:05 really definitively.
+00:26:07 >> See, this is why me and Vibbove work
+00:26:08 well together is he's really good at
+00:26:10 just talking through my random questions
+00:26:12 and finishing his point. So, please keep
+00:26:14 doing that. Um question though like are
+00:26:17 you gonna show us today how to use a a
+00:26:21 LM client to actually look at the
+00:26:22 responses and see the like caching to
+00:26:25 like the caching like headers that come
+00:26:27 back like I I think that would be super
+00:26:29 super valuable to like untangle like the
+00:26:32 whether or whatever untangle the
+00:26:34 response and see like hey look let's
+00:26:35 change the end of it and see how many
+00:26:37 cache tokens we got versus changing the
+00:26:39 beginning and see that it blows the
+00:26:41 cash.
+00:26:42 >> Yeah that should be possible. Uh Eugene
+00:26:45 had a really good point actually and I
+00:26:47 realized I actually had totally missed
+00:26:48 this which is there's actually two types
+00:26:51 of caching that are going on here which
+00:26:52 is one caching done by the actual model
+00:26:56 providers in terms of helping with
+00:26:58 encoder decoder blocks and then the
+00:27:00 actual transformer architecture also
+00:27:01 allows you to do another type of cache
+00:27:03 in there. Um
+00:27:05 I think I can pull this up
+00:27:11 architecture. Let's see if I can put up
+00:27:12 there's a very famous image.
+00:27:17 I put up but basically
+00:27:20 uh let's see if I can find this.
+00:27:24 Basically a lot of the actual uh nodes
+00:27:27 in here a lot of the math can also be
+00:27:28 precomputed along the way at any point
+00:27:31 in the way. The part that I was talking
+00:27:32 about was actually this part which is
+00:27:34 the encoder node of the uh transformer
+00:27:37 can actually be precomputed based of the
+00:27:39 actual um uh input tokens that are going
+00:27:42 in and this whole layer can almost be
+00:27:43 cached because it's not really dependent
+00:27:46 on the output probabilities and these
+00:27:47 are going to be able to take some
+00:27:49 advantage of that. The second half of
+00:27:51 this that Eugene is talking about is
+00:27:53 also the K there's a KV cache in the
+00:27:55 actual model like matrix multiplication
+00:27:57 areas and those can also uh dramatically
+00:28:01 improve the amount of computation
+00:28:02 throughput you can get out of the actual
+00:28:04 transform architecture that may be
+00:28:06 actually what the paper is talking about
+00:28:07 Eugene I may have missed that
+00:28:09 >> yeah I think it is about the cache
+00:28:12 inside the model
+00:28:13 >> yes um so in that case it's still the
+00:28:16 principle is still the same
+00:28:17 >> everything's the same except nothing's
+00:28:19 going into reddice I probably is the the
+00:28:21 key detail.
+00:28:22 >> Yes. Well, no, that one's cutting down
+00:28:24 on the actual math that it has to go do.
+00:28:26 But the main difference is the the
+00:28:28 premise is still the same. The number of
+00:28:30 continuity tokens you have dramatically
+00:28:32 changes the amount of caching that
+00:28:35 you're going to get. Anytime you go
+00:28:37 change the continuity of the tokens, the
+00:28:39 more likely you are going to be to break
+00:28:41 the cache at any point and get a miss on
+00:28:43 the cache.
+00:28:45 Um, how do I how do I eval if my updated
+00:28:48 context handling uh will
+00:28:51 improve the quality? Um, I think we've
+00:28:54 had a couple talks on evals. It's
+00:28:56 actually very annoying to do evals and
+00:28:59 it's very frustrating, but I think the
+00:29:00 first step to do evals is just to define
+00:29:02 quality to some degree and what it
+00:29:04 means. Understand what is clearly good,
+00:29:06 what is clearly bad, what is mostly
+00:29:07 good, mostly bad, and then just like buy
+00:29:09 be valid in the beginning. And once you
+00:29:11 have a better understanding of that
+00:29:12 system, then you can go ahead and
+00:29:14 actually make these trade-offs. The only
+00:29:15 reason that the likely can do this work
+00:29:17 or any engineering team can do this work
+00:29:19 is because they first have to go ahead
+00:29:20 and say this is good and this is bad.
+00:29:23 The eval are useless.
+00:29:25 >> And I'd say like most of the stuff we
+00:29:27 talk about about eval here is about
+00:29:30 quality of the outputs in terms of like
+00:29:32 accuracy, hostations, using the right
+00:29:35 context, things like that. um the
+00:29:37 quality improvements that we're getting
+00:29:39 here because like at the end of the day
+00:29:40 whether you cash it or not it's the same
+00:29:42 tokens in which means your chance of
+00:29:43 getting the right tokens out is probably
+00:29:45 about the same. Um so this is a really
+00:29:47 interesting kind of category of eval
+00:29:49 talked as much about which is like how
+00:29:51 do you evaluate the performance not in
+00:29:53 terms of accuracy but in terms of uh
+00:29:56 speed and cost.
+00:29:58 >> Yeah. Um I think VJ asked an interesting
+00:30:01 question. I guess it's Rajes point out a
+00:30:03 different thing. If the model weights
+00:30:04 are the same, everything is new, how do
+00:30:05 you actually get caching? Um, it's
+00:30:08 really hard to describe how the math on
+00:30:10 a GPU gets cached, but you can do
+00:30:12 caching on there. Uh, you should take my
+00:30:14 word for it. There's a beautiful video
+00:30:16 made by um, if any of you are interested
+00:30:19 how this is a this is probably one of
+00:30:22 the best videos I've ever seen.
+00:30:24 >> Hey everyone, I'm by
+00:30:27 >> I'm sorry. I I every time I pull up the
+00:30:31 YouTube channel, I I hear I hear you
+00:30:33 introducing
+00:30:33 >> I'll post the video on here. There's
+00:30:34 like a I think uh there's like a
+00:30:36 90-minute video that I watched that
+00:30:38 actually talked about how deepseek
+00:30:39 actually works under the hood and talks
+00:30:40 about the math behind it. Um I think
+00:30:42 it's actually this one by
+00:30:45 >> this one of the best ones I've ever
+00:30:46 seen. It will describe it. It'll
+00:30:47 probably teach you more about um
+00:30:51 anything you could see. I wish I could
+00:30:52 make [laughter]
+00:30:55 >> John best video I ever seen pulls up
+00:30:57 video of self
+00:30:59 >> and it'll talk to you about like how
+00:31:00 it's possible to get way better
+00:31:02 throughput than anyone else can on the
+00:31:03 same math that everyone else is doing.
+00:31:06 >> Um
+00:31:08 context caching in our app thesis code
+00:31:10 is open source if anyone Okay, cool.
+00:31:12 There's just an example. If Duck has an
+00:31:14 example, then definitely share it, Doug.
+00:31:15 And we'd love to have people go be able
+00:31:17 to see it.
+00:31:18 >> Yeah, drop it in the chat.
+00:31:20 >> VJ, we've got a question. We'll take
+00:31:21 that and then we'll go to the next part
+00:31:22 of the system after that.
+00:31:25 >> So if I understood this correctly, uh
+00:31:29 for example, let's say our uh model has
+00:31:31 an input uh window of 256k tokens and
+00:31:35 we're trying to uh let's say take
+00:31:37 advantage of that entire context window.
+00:31:39 So essentially what you're saying is
+00:31:41 whatever we input in that 256k context
+00:31:44 uh as much as possible
+00:31:47 uh that string should be uh unchanging
+00:31:51 or let's say static it should be the
+00:31:53 same in next iteration so that you can
+00:31:54 get the next token quicker and the end
+00:31:58 of that uh input context will probably
+00:32:01 be varying per call. So I think the next
+00:32:04 step would be to understand how agents
+00:32:06 are iterating between different calls
+00:32:08 and see what is changing what is not
+00:32:10 changing in what we are sending the LLM
+00:32:12 and sort of restructure that entire
+00:32:15 input uh sequence. Is that is that is
+00:32:17 that the next step like is am I thinking
+00:32:20 about this correctly? I
+00:32:21 >> I think maybe I just maybe I didn't
+00:32:25 understand all the words you said
+00:32:26 perfectly and it's probably because I
+00:32:28 woke up at 4 a.m.
+00:32:28 >> Okay, let me simplify it. So we are
+00:32:30 sending tokens to the LLM.
+00:32:32 >> Yes.
+00:32:34 >> The sequence of tokens as much as it is
+00:32:36 unchanged the faster we get a response.
+00:32:39 >> Yes.
+00:32:40 >> Therefore our next step would obviously
+00:32:42 be to understand uh a couple of
+00:32:45 iterations of what we are sending the
+00:32:47 LLM see what is changing what is not
+00:32:49 changing and try to restructure that.
+00:32:51 Correct.
+00:32:52 >> Yes. Exactly. There's
+00:32:54 >> there are caveats though in terms of
+00:32:56 actual implementation details here that
+00:32:58 matter. If you own the model yourself
+00:32:59 and you're doing inference, it's a very
+00:33:01 different game than if you're actually
+00:33:02 using the existing inference providers.
+00:33:04 So for example, Enthropic lets you
+00:33:07 actually control cache control with this
+00:33:08 cache control block. And where you put
+00:33:10 it dramatically matters because if you
+00:33:13 put at the very beginning of a system,
+00:33:15 if you put it your system message, it
+00:33:16 will dramatically change the throughput
+00:33:18 that you are personally able to get. If
+00:33:20 you have a really long chat thread and
+00:33:22 you just put it at the beginning of a
+00:33:23 chat thread and you don't break apart
+00:33:25 your chat threads manually, you're going
+00:33:27 to get worse hits. There's just nothing
+00:33:29 you can do about that because your chat
+00:33:31 thread is basically you put you put a
+00:33:32 cache control block on the first user
+00:33:34 message and then you in the same chat
+00:33:36 control block you put another user
+00:33:37 message. It's just a cache miss. It's a
+00:33:40 guaranteed cache miss. You can't
+00:33:41 actually do anything about that.
+00:33:44 So every time you're not reconstructing
+00:33:45 the prompt in the same way as close to
+00:33:47 possible, you are basically getting a
+00:33:50 miss. Gemini, I think I think the way
+00:33:52 OpenAI does caching is opaque. So what
+00:33:56 that means is I I think they give you
+00:33:59 almost no information on how caching
+00:34:01 works. But I think they actually what
+00:34:03 they do but
+00:34:05 >> it's like less control, but they kind of
+00:34:06 just try to do it for you. This is a lot
+00:34:08 of them just like do a prefix and try to
+00:34:10 guess how to do it. I didn't need
+00:34:12 actually know this,
+00:34:13 >> but now they added like a prompt cache
+00:34:14 key. So, it's like
+00:34:18 >> prompt cache. And the reason that they
+00:34:20 do this, I'm certain uh replace the
+00:34:23 user. I don't know what this is, but I'm
+00:34:25 pretty certain that the reason they do
+00:34:26 this is people just wanted more control
+00:34:27 because if you're able to have access to
+00:34:29 this and you can control this, you can
+00:34:30 just get better hits all the time. Um,
+00:34:34 but it is important to go read this
+00:34:36 stuff. And the only way you can actually
+00:34:37 know if you're hitting this is just by
+00:34:38 looking at the usage. There's no other
+00:34:40 way to really know
+00:34:42 um along unless you own the inference
+00:34:44 and most people don't own inference as
+00:34:46 far as I know u and most people probably
+00:34:48 shouldn't own inference as well. Uh,
+00:34:51 Gemini is probably the most flexible
+00:34:54 thing I have seen for how they cache and
+00:34:55 Eugene is right on that, which is if you
+00:34:58 actually go look into how to get caches,
+00:35:00 like you do a you do some crap to go
+00:35:03 write this code, but the trade-off of
+00:35:05 doing this crap is you do get to go get
+00:35:08 complete control over what it's doing
+00:35:11 and you get to go tell it this and that
+00:35:14 helps you as a developer, but it also
+00:35:16 hurts you because you have to go build
+00:35:17 this stuff yourself.
+00:35:19 Um, you also have to manage the TTL and
+00:35:21 everything automatically. So, there's
+00:35:22 always a trade-off in how much
+00:35:23 engineering effort you want to put in
+00:35:24 versus what you want to do manually. Uh,
+00:35:26 what you want to do automatically. And
+00:35:28 generally, if you do something manually,
+00:35:29 you will always get better throughput if
+00:35:31 you know what you're doing than someone
+00:35:32 that does it automatically. But someone
+00:35:34 that does it automatically will always
+00:35:36 get better than someone that doesn't
+00:35:37 know what they're doing manually
+00:35:40 because if you blow the cache up time,
+00:35:41 it'll be worse.
+00:35:42 >> So,
+00:35:43 >> okay. So, if you know if you know what
+00:35:44 you're doing, use the cache keys. If you
+00:35:45 don't, hope for the prefix things. But
+00:35:47 don't try to mess with the cache keys if
+00:35:49 you don't if you're not willing to go
+00:35:50 learn how these systems work.
+00:35:52 >> Exactly. And lastly, if you're not act
+00:35:54 and if you don't have the time to go
+00:35:55 learn how they work, it's not a matter
+00:35:57 of like you don't want to. Sometimes you
+00:35:58 just don't have the time. We're all
+00:35:59 bouncing a lot of things at once. Um but
+00:36:02 what comes down to is if your cache
+00:36:03 isn't working, you now know why it isn't
+00:36:05 working. It's because your prefix key is
+00:36:07 not continuous and it's breaking somehow
+00:36:09 when whatever system you're using to
+00:36:10 break it, you're getting a cache miss
+00:36:12 for that reason.
+00:36:14 Um, I think the next thing I want to
+00:36:15 talk about
+00:36:17 is actually talking about this one. The
+00:36:20 we talked about recitation a little bit.
+00:36:22 So like recite your systems. Think about
+00:36:24 what makes sense in your workflows to
+00:36:26 recite this. And it can do all sorts of
+00:36:29 different things. So for example in the
+00:36:31 example that they gave over here what
+00:36:33 they're showing in their visual is hey
+00:36:34 instead of producing context one and
+00:36:36 doing this what I will say is before
+00:36:39 even producing action for I will inject
+00:36:42 an objective into the statement and now
+00:36:45 I can go and produce objective 4. So
+00:36:47 there's different ways to go repeat
+00:36:49 yourself in the prompt. There's one is
+00:36:51 just add it to the very end. One is take
+00:36:53 your existing prompt and go inject it
+00:36:56 somewhere else in my history. And yes,
+00:36:59 this is kind of contradictory to what we
+00:37:00 just talked about about breaking the
+00:37:01 cache key, but you're doing this
+00:37:04 deliberately because you're trying to
+00:37:05 get accuracy. So you're like, "Okay,
+00:37:06 cool. I will lose the cache on this part
+00:37:08 of my prompt. I will still preserve the
+00:37:10 cache on everything up until here, but I
+00:37:12 will do that in favor of getting
+00:37:13 slightly better accuracy and helping the
+00:37:15 model understand what's going on."
+00:37:18 And the premise here is this objective.
+00:37:20 It may be obvious to the model at this
+00:37:22 point that action three was best. But
+00:37:24 when it's making action four, the model
+00:37:26 might forget that because of this
+00:37:28 objective, action three was selected
+00:37:29 here. So I'm repeating that here's
+00:37:31 objectives and this is why you picked
+00:37:33 action three. Now pick action four. I
+00:37:35 can also just say
+00:37:37 >> go ahead.
+00:37:38 >> Has anyone ever implemented this like
+00:37:40 kind of deterministic injection of a
+00:37:42 to-do list into the context window as
+00:37:45 it's going?
+00:37:46 >> I would be surprised if cloud code
+00:37:48 doesn't do something like this. That's
+00:37:50 what I'm I'm messing with that idea
+00:37:52 right now is what I
+00:37:54 >> Cool.
+00:37:55 >> Yeah. doing.
+00:38:00 >> Cool.
+00:38:01 >> Um, so this one I think is really
+00:38:02 straightforward and easy to iterate on.
+00:38:04 So if you're finding that you have
+00:38:05 really really long tool call sequences
+00:38:06 and they're diverting from or drifting
+00:38:08 from the main action, just like add some
+00:38:10 repetition there and you might just get
+00:38:11 free throughput uh without having to do
+00:38:14 much work. And I think that's that's the
+00:38:15 cool thing about this trick. This is
+00:38:16 almost no effort.
+00:38:19 Um, I want to talk about this. This is
+00:38:21 something that we've talked about a lot,
+00:38:23 which is a lot of times when in an agent
+00:38:25 loop, it'll try and go do many things
+00:38:27 and then it will go ahead and go correct
+00:38:29 things along the way.
+00:38:32 And in this case, I think what they
+00:38:34 found is they found in their scenario
+00:38:36 keeping if they're running two things in
+00:38:38 parallel, getting all the predictions,
+00:38:40 actually having the incorrect stuff
+00:38:41 helps them. I would just go experiment
+00:38:44 and try this. What we have found is
+00:38:46 having the incorrect stuff hurts in some
+00:38:48 scenarios, but it's possible in their
+00:38:50 use case because they're running like on
+00:38:52 average at least 50 tool calls that
+00:38:54 perhaps having incorrect sequences helps
+00:38:56 the model correct itself and not repeat
+00:38:57 the same behavior in the case of very
+00:38:59 repetitive actions. Eugene, you
+00:39:01 >> funny because this is this is contrary
+00:39:03 to advice we give a lot, which is like
+00:39:05 be smart about sometimes pulling those
+00:39:07 out because it becomes very noisy.
+00:39:10 >> Yeah, Eugene, you've got a question.
+00:39:11 >> Yeah, I got a question. Um yeah, I think
+00:39:13 this one on the incorrect observations
+00:39:16 is quite intuitive to me. One thing
+00:39:17 that's also not so intuitive to me is
+00:39:19 the tool call. Do you just store do you
+00:39:22 just return to the main model, the main
+00:39:24 agent, the output of the tool call or do
+00:39:26 you also keep the tool call itself?
+00:39:31 So I have different opinions on this and
+00:39:32 I think the thing that they're saying
+00:39:34 here is so I found when I was reading
+00:39:37 this is like I think the reason that
+00:39:39 they're seeing this it's that often
+00:39:41 having a stack trace helps even a
+00:39:44 developer debug the problem and I think
+00:39:47 what they're I think the re because this
+00:39:49 feels very wrong to me as well but I
+00:39:51 think what's happening is manis has a
+00:39:53 very broad scope of what it's trying to
+00:39:55 do so many times a model will divert and
+00:39:58 not do the right thing and in that
+00:40:00 scenario assuming that it has to do that
+00:40:02 thing again or some it's somewhat
+00:40:03 related to the final goal and it might
+00:40:05 have to repeat that task again. it's
+00:40:07 more likely that the model will get it
+00:40:08 right the first time around. If we can
+00:40:10 kind of look at it stack trace and say
+00:40:12 what did it take to get to the final
+00:40:13 correct answer.
+00:40:15 That said, I'm not actually yet
+00:40:17 convinced that the best way to represent
+00:40:19 the tool calls are actually the tool
+00:40:21 calling systems that people have. I
+00:40:24 think there's a lot more
+00:40:25 >> really you think there's a better way to
+00:40:27 represent tool calling.
+00:40:29 >> Well, I don't know if that's sarcastic
+00:40:30 or not, but like even [laughter]
+00:40:32 there's like a interesting thing. I'm
+00:40:35 teeing you up, man.
+00:40:37 uh that I thought was really
+00:40:38 interesting. Uh wrong discord
+00:40:41 where sorry I'm usually on a desktop
+00:40:44 monitor when I'm doing this and it's a
+00:40:46 little bit more um showcase. I thought
+00:40:49 this was a fantastic thread here that
+00:40:51 really helped me understand uh kind of
+00:40:52 some of the implications of some of this
+00:40:54 stuff. So Pashant who is one of the
+00:40:56 people that been playing on both DSP and
+00:40:57 BAML learned something really
+00:40:59 interesting. uh what he did was he
+00:41:01 changed how DSPI represents their prompt
+00:41:03 format uh to be away from JSON schema
+00:41:05 and go more into like the BAML way of
+00:41:07 doing it. And what was really
+00:41:08 interesting is just a simple way of
+00:41:10 changing how you represent the tool call
+00:41:11 for every single model by default was
+00:41:14 just better than JSON schema.
+00:41:17 But when you add the two together, it
+00:41:19 got even better. And I think that goes
+00:41:20 into what Eugene is asking is like
+00:41:22 what's the best way to represent tool
+00:41:23 call? To be completely honest, I don't
+00:41:24  know. I have no opinions on
+00:41:26 this. But I think in general simplicity
+00:41:28 is best. So if you have a thing where
+00:41:31 you're generating a bunch of like Luma
+00:41:33 URLs, don't put UU IDs into the uh don't
+00:41:39 put UU IDs into the
+00:41:42 uh into the prompt. It's just going to
+00:41:43 hurt even if tool call generates one.
+00:41:45 Like replace that out. We have a thing
+00:41:46 in our chatbot uh that we made recently
+00:41:49 and I I thought it was kind of funny
+00:41:50 that and we talk about this stuff all
+00:41:52 the time but like if you ask it like um
+00:41:55 how do I do this thing like how do I
+00:41:59 build a super complex agent?
+00:42:04 What I found really funny in here is one
+00:42:05 of our uh someone on my team built this
+00:42:07 and I've tried my best not to influence
+00:42:09 anyone on the team in any meaningful
+00:42:10 way. Okay, I want them to discover their
+00:42:11 own agent assigned decisions, which is
+00:42:14 how do I get help? How do I get help?
+00:42:17 Sorry. Which was when they actually put
+00:42:19 our Discord link in here, they
+00:42:21 originally did this, but this thing was
+00:42:24 inconsistent and they had to reprompt it
+00:42:26 to actually go ahead and actually change
+00:42:28 the boundaryml.com/isord.
+00:42:30 In this case, this one was fine because
+00:42:33 it actually pulled this page as context
+00:42:35 info and fed that into there. So, it was
+00:42:37 able to do regurgitation. But when you
+00:42:39 left on the system prompt as the main
+00:42:41 way of getting help, it didn't work. So
+00:42:43 they actually changed
+00:42:44 >> I'm sorry. This is the you said the
+00:42:46 problem is because this is some weird
+00:42:47 long string token that's hard for the
+00:42:49 model to remember.
+00:42:50 >> And in this case, what they're doing,
+00:42:51 they're actually pruning it out and
+00:42:52 injecting this page in as the only
+00:42:54 contact information page. So it's really
+00:42:56 easy for it to regurgitate. It's a
+00:42:58 pretty beefy model.
+00:42:59 >> But what they found is we actually made
+00:43:01 a link called boundarymail.com/isord
+00:43:03 and putting this in the system prompt
+00:43:05 works almost all the time.
+00:43:08 All right. It's the same context. So
+00:43:09 it's like just thinking about how to
+00:43:10 make these systems work in terms of tool
+00:43:13 calls is I don't really know what the
+00:43:14 best answer is. But the better you can
+00:43:16 do to get towards simplicity in general,
+00:43:19 the way more throughput you will get.
+00:43:21 Yeah, exactly. Random hashes are just
+00:43:23 not good. Like the model is just never
+00:43:24 going to be good at that. And I think
+00:43:27 it's the same thing here. Like I think
+00:43:29 in their scenario kind of works, but I
+00:43:30 would just eval this for your own use
+00:43:32 case. I suspect if you have a simple
+00:43:33 task and it did it wrong twice,
+00:43:36 you'll probably get better by just
+00:43:38 giving it the right output. If you're
+00:43:39 using a smaller model, you probably
+00:43:41 don't want to give a smaller model the
+00:43:42 entire stack trace because a smaller
+00:43:44 model is just going to get lost in the
+00:43:46 sauce. If you have a bigger model, you
+00:43:48 can be more you're more it's more
+00:43:49 forgiving in general for all of this
+00:43:51 information. So trying to figure out
+00:43:53 exactly what you have to do is both a
+00:43:54 parameterization of the problem space
+00:43:56 you're working in and the model you're
+00:43:58 using. And it's like a fine art of
+00:44:00 figuring out what that is exactly.
+00:44:02 But the fact that this works for them,
+00:44:04 like to me, this slightly changed my
+00:44:05 perspective of being completely rigid on
+00:44:07 only using observation 2B in the final
+00:44:09 prompt. Now, what I do,
+00:44:11 >> Go ahead.
+00:44:12 >> Sorry. Go ahead. No, finish your
+00:44:13 thought.
+00:44:14 >> Well, what I was going to say is next
+00:44:15 time I have a really hard problem and I
+00:44:16 use GD5, for example, I'll probably toss
+00:44:18 an entire stack trace and just see how
+00:44:19 well it does because it's possible that
+00:44:22 models have changed. Last time I built
+00:44:23 this opinion was based off of like the
+00:44:25 GP40 models
+00:44:27 >> and perhaps the models are different
+00:44:28 now. And it's good for me to be aware of
+00:44:30 that and like be open to changing my own
+00:44:32 perspectives.
+00:44:34 >> Interesting. I mean, so this is
+00:44:36 interesting. It doesn't say so it's like
+00:44:39 error recovery, but I'm not it's not
+00:44:42 clear as saying like um like this
+00:44:44 picture says, hey, like use the
+00:44:47 observation to get it to get it
+00:44:49 correctly, right? Or use the thing to
+00:44:51 get it to get correctly the first time.
+00:44:53 But it doesn't seem to have an opinion
+00:44:55 on like okay if you have four errors and
+00:44:56 then you get it right that you should
+00:44:58 clear out those four errors before you
+00:45:00 proceed.
+00:45:00 >> Yeah. Yeah. It's how they I think what
+00:45:03 they're saying is typically many people
+00:45:04 never store this information.
+00:45:07 >> I think what they're making a case for
+00:45:08 is hey consider storing the information
+00:45:11 sometimes it might help.
+00:45:13 >> Yeah. This is uh factor nine of 12
+00:45:15 factor agents is like be thoughtful
+00:45:17 about it but yeah tell the model what it
+00:45:18 did wrong because it will probably fix
+00:45:19 it. Um, and the models are getting way
+00:45:23 better. So like the stack traces are
+00:45:25 likely more likely to help, especially
+00:45:27 as the stuff gets bigger and bigger in
+00:45:28 terms of context windows and how well
+00:45:29 models perform over long form context.
+00:45:32 Um, that said, same thing we talked
+00:45:34 about here. Proximity to the cache
+00:45:36 matters. Proximity to the observation.
+00:45:39 Oh, where did it go? Proximity to the
+00:45:40 observations matter. Where? I don't know
+00:45:42 where it went. That image, the
+00:45:44 repetition one. Proximity to the
+00:45:45 observations matter. So like if you make
+00:45:47 it too big, you'll probably get loss of
+00:45:49 performance at some point for your task.
+00:45:51 Um let's talk about prompting. I say
+00:45:53 this all the time. Don't do fot
+00:45:54 prompting. The reason fot prompting is
+00:45:56 bad is for the same reason that we say
+00:45:58 all the time, which is you're most
+00:46:00 people don't do fot prompting correctly.
+00:46:02 You're almost most likely going to bias
+00:46:04 the model away towards your fshot
+00:46:06 example rather than help it understand
+00:46:08 what it's actually meant to do. Well,
+00:46:10 and literally building an agent is fshot
+00:46:13 prompting. Like everything in your past
+00:46:15 context window becomes like influences
+00:46:19 the next step. And so if the model
+00:46:20 starts like starts a task and launches a
+00:46:22 sub agent for the rest of that
+00:46:25 conversation, the model will be more
+00:46:27 likely to launch a sub agent. And so
+00:46:29 like you have to really like understand
+00:46:32 and this is why we always say like use
+00:46:34 clear rather than resteer. If the model
+00:46:36 like starts doing something weird in
+00:46:37 your agentic chat, whatever system it
+00:46:38 is. Obviously, I care a lot about coding
+00:46:40 agents, but like this is true for
+00:46:41 everything is like the model starts
+00:46:43 going about it in the wrong way, you are
+00:46:45 much better off starting with a fresh
+00:46:46 context and adding two sentences of
+00:46:48 steering or two words of steering, by
+00:46:50 the way, don't do this than you are to
+00:46:52 be like, stop, do it a different way.
+00:46:55 And then because then your prompt is
+00:46:57 like your context window says system
+00:46:59 prompt, user message, model tried this,
+00:47:01 user resteered it. And so you're more
+00:47:03 likely for the model to like expect that
+00:47:05 the conversation continues as model
+00:47:07 tries a bad thing, user resteers, model
+00:47:09 tries a bad like you you're telling the
+00:47:11 model it's okay to make a mistake and
+00:47:13 then get corrected. When what you really
+00:47:15 want is the model to think, okay, cool.
+00:47:18 I made the right decision. I made the
+00:47:19 right decision. I made the right
+00:47:20 decision. That's how you craft like
+00:47:22 really good agentic context as you go.
+00:47:24 >> Also contextual. Just remember undo is a
+00:47:26 pretty complex action. The fact that we
+00:47:28 can do command Z is nice on a computer,
+00:47:29 but it's actually really hard to undo
+00:47:31 sequences of actions. And that's why
+00:47:33 many apps, ma, most SAS apps you use
+00:47:35 don't build command Z. It's really
+00:47:37 freaking hard to command Z a lot of
+00:47:39 actions. Uh, and the model is just going
+00:47:42 to have a hard time too. Uh, Photoshop,
+00:47:44 for example, will just eventually forget
+00:47:46 that you have you you're past a certain
+00:47:47 state. It'll just say you can't undo
+00:47:48 past this point. Same thing. Um, in
+00:47:51 terms of fot examples, there are ways to
+00:47:52 do it correctly. It's just that you have
+00:47:54 to be really thoughtful about it. In
+00:47:55 this case, if I have a class object
+00:47:56 where I want product to mean only people
+00:47:59 that actually actively write code, then
+00:48:02 someone that's listed as director of
+00:48:03 engine team, I can just write a small
+00:48:05 thing in here that says because they
+00:48:07 don't code themselves category product.
+00:48:09 And now the model can kind of this is
+00:48:12 perfectly evident that this is an
+00:48:13 example to the model. It's I'm not
+00:48:15 trying to trick it. I'm not trying to do
+00:48:17 anything. It's just like this one is an
+00:48:18 example very clearly. I use dot dot dot
+00:48:21 to simplify that. I'm showing the schema
+00:48:24 without showing the full schema. The
+00:48:26 model cannot possibly confuse Vivov
+00:48:28 Gupta as that person because I mean the
+00:48:31 really really dumb model can but modern
+00:48:33 models are just not going to have that
+00:48:34 problem. So if you're going to do
+00:48:35 fuchsia prompting be clever about it
+00:48:37 think about what you're really trying to
+00:48:38 have the fat example explain to the
+00:48:41 model and only put the minimum number of
+00:48:43 tokens you need to explain that concept
+00:48:44 itself
+00:48:46 >> and not just number of tokens but like
+00:48:48 meaning of tokens right like that dot
+00:48:50 dot token means placeholder to the
+00:48:52 model.
+00:48:52 >> Exactly. Yeah. And to almost anyone else
+00:48:54 reading it. It's same thing same with
+00:48:56 dynamic fshot prompting. Sometimes you
+00:48:58 might want to put few shots that are
+00:48:59 actually similar to your example.
+00:49:01 Sometimes you might want to pick few
+00:49:02 shots because they're completely the
+00:49:04 opposite of your example. And sometimes
+00:49:05 you might want to pick few shots that
+00:49:07 are unrelated to your example. Let's say
+00:49:08 you're in a healthcare setting and
+00:49:10 you're processing doctor patient
+00:49:11 conversations.
+00:49:13 You probably don't want to talk about
+00:49:15 like um I don't know like uh uh like leg
+00:49:19 fractures. If you're talking very
+00:49:22 commonly if the person currently has a
+00:49:24 leg fracture, that's just going to mess
+00:49:26 up the accuracy of the system. No matter
+00:49:28 what you do, you probably don't want to
+00:49:30 put the person's name as the same name
+00:49:32 as your patient in your system. You
+00:49:34 probably don't want the doctor's name to
+00:49:35 be the same. Probably don't want the
+00:49:36 hospital name to be the same. You
+00:49:38 probably don't want to confuse it with
+00:49:40 dates in case of continuity of any kind.
+00:49:42 So, finding this sort of stuff out and
+00:49:44 picking the right fat example can be
+00:49:46 good, but as you're you're probably
+00:49:49 figuring this out, it's a lot of work to
+00:49:51 be fought prompting correctly. So, most
+00:49:53 people are better off not doing it
+00:49:54 rather than doing it.
+00:49:57 Uh, let's go on to the next topic.
+00:49:58 Unless there's more, feel free to keep
+00:50:00 typing questions in the chat. U if you
+00:50:02 have any
+00:50:04 >> um
+00:50:05 >> um we might have to do a follow-up
+00:50:06 session and do the the coding side
+00:50:08 because I don't know if we're gonna have
+00:50:09 time.
+00:50:10 >> Yes,
+00:50:11 >> I really I really want to see an example
+00:50:13 of how to look at the B responses and u
+00:50:18 >> Okay, cool.
+00:50:19 >> Um I think I did want to talk about all
+00:50:20 these topics because I thought they were
+00:50:21 really really interesting. I think the
+00:50:23 most last one that I thought is worth
+00:50:25 actually we'll talk about this one first
+00:50:26 because it's really easy. Um this what I
+00:50:28 read is very much about context
+00:50:30 compression at least the way I
+00:50:32 interpreted this one which wasn't about
+00:50:34 like use the file system in the context
+00:50:35 like that's one way to do it but what I
+00:50:37 was hearing was instead of putting in
+00:50:39 the entire chunk all the time at all
+00:50:41 points
+00:50:43 see if you can break down the system and
+00:50:44 only put in the least amount of system
+00:50:46 that's uh least amount of context that's
+00:50:48 relevant. So for example, if every uh
+00:50:51 and like I think that's the whole point,
+00:50:52 everything is meant to be restoable. The
+00:50:54 idea is that if you're having a whole
+00:50:55 website here, instead of actually
+00:50:57 putting the website over here, just put
+00:50:59 the URL over here and replace the
+00:51:01 original observation action two with
+00:51:03 just the URL and say from this URL, I
+00:51:05 got this action. From this URL, I got
+00:51:07 this action. From this URL, I got this
+00:51:08 action. And then
+00:51:10 >> Oh, I see. So the model the model may
+00:51:12 even load the thing into context and
+00:51:15 then you choose the next action and then
+00:51:17 you stitch the actual content back you
+00:51:20 pull it out of the context window so
+00:51:22 that like it can be restored later it
+00:51:24 can be pulled back in but it's not by
+00:51:26 default present.
+00:51:27 >> Exactly. And you can even tell this is a
+00:51:30 restorable tool, restore data blob,
+00:51:33 restore with this key
+00:51:35 >> and the model can then if it needs to
+00:51:37 call the restore action. And yes, it
+00:51:39 increases the number of tools that you
+00:51:40 have to make to call your system, but it
+00:51:42 dramatically makes your context window
+00:51:44 way more efficient because most of the
+00:51:46 time, for example, for a coding agent,
+00:51:48 imagine trying to keep every single file
+00:51:50 the model had to edit in the context and
+00:51:53 all the edits are made in the context.
+00:51:54 It's kind of useless. like once it's
+00:51:56 made a file edit, I can kind of compress
+00:51:58 it and say, "I'm done with this file.
+00:52:00 The user is happy and it works. Here's a
+00:52:01 summary of what the file, what changes I
+00:52:03 made,
+00:52:05 but keeping the actual code that it
+00:52:07 generated is kind of useless for that
+00:52:08 kind of task." And then when I tell the
+00:52:10 model, hey, actually that file is wrong,
+00:52:12 then it can load the load action to load
+00:52:14 the file again, reread it, and go do the
+00:52:16 work. And there's a trade-off here
+00:52:18 between how many tool calls it takes
+00:52:19 versus how accurate the system is versus
+00:52:21 how uh versus how like u how big of a
+00:52:27 context window I have.
+00:52:29 But
+00:52:30 if you don't make this a possibility,
+00:52:32 then you kind of live in this world
+00:52:34 where you have to live in big context
+00:52:35 land. And then you're just hoping that
+00:52:36 GBT26 has a 20 million token window. And
+00:52:40 like maybe it will, but like
+00:52:42 I really don't want to work in a world
+00:52:44 where like every computer needs to have
+00:52:46 50 terabytes of RAM or else it's
+00:52:48 useless. Like that that's just a sad
+00:52:50 world to have to live in. And also like
+00:52:53 phones.
+00:52:56 Uh I would like stuff to work on my
+00:52:57 phone without needing to go uh go into
+00:52:59 this. Duck asked a question. How does it
+00:53:01 work with KV caching? Well, it really
+00:53:04 depends if your system I think an
+00:53:06 important thing to notice about KV
+00:53:08 caches and like people overindex on this
+00:53:09 sometimes and I I know I I was trying to
+00:53:11 explain it so perhaps that was implying
+00:53:13 this but look KV caches don't caching
+00:53:16 and latency doesn't matter for small
+00:53:18 stuff. If most of your chat messages in
+00:53:20 your app or agentic loops are like one
+00:53:22 or two system calls long, don't do any
+00:53:25 of this crap. It is not worth it. Just
+00:53:27 make your system work. This stuff only
+00:53:30 matters for stuff that is going to run
+00:53:32 for a while. If your tasks are taking
+00:53:34 like a minute to run, uh yes, then KB
+00:53:37 cache matters. But in that case, if your
+00:53:39 task is taking a minute to run because
+00:53:41 it's calling like 50 different tool
+00:53:42 calls, you'll probably get way better KV
+00:53:44 cache optimization simply by changing
+00:53:47 the observations in this way as well
+00:53:49 where like now I get a KV cache here and
+00:53:51 only if I load in a new observation do I
+00:53:53 break the KV cache because then I'm
+00:53:55 going to load observation one and then
+00:53:57 compress it into this format. So now
+00:53:59 this thing becomes compressed. But what
+00:54:02 I can do here is I can design an
+00:54:03 algorithm here that's pretty
+00:54:04 straightforward that goes ahead and
+00:54:08 says, "Hey, after about 15 observations,
+00:54:10 I always compress the oldest one." So
+00:54:13 yes, I broke my KV cache, but at any
+00:54:15 given time, all my previous context is
+00:54:17 always going to be similar and and I'll
+00:54:20 basically force the model to reload it
+00:54:22 because this once it's compressed is
+00:54:24 never reloaded ever again. So this
+00:54:27 becomes stable. This basically
+00:54:28 stabilizes over time. Does that answer
+00:54:31 the question, Doug? [clears throat]
+00:54:39 >> Perfect. Um,
+00:54:42 and then the debate of showing tool
+00:54:44 calls and what to output. Yeah.
+00:54:46 >> Yeah, I think you got it perfectly,
+00:54:47 Doug. Yeah, exactly. Once it once it
+00:54:49 gets the next step and it knows what to
+00:54:50 do, then it can do it. And I think this
+00:54:52 is also like when people do there's like
+00:54:55 certain like compaction strategies that
+00:54:56 you can do. Like anthropic talks about
+00:54:58 micro compaction which is like pulling
+00:55:00 at least like the tool calls out
+00:55:01 automatically but it's really hard to do
+00:55:04 this in a general purpose way which is
+00:55:06 what makes this paper so impressive is
+00:55:07 like they've done this for a general
+00:55:08 purpose agent. If you're building an
+00:55:09 agent for a very specific thing you can
+00:55:11 optimize the heck out of it for that one
+00:55:13 use case and you know exactly like I
+00:55:15 know for sure if a model reads this type
+00:55:17 of medical document it's and it once it
+00:55:20 makes the decision it never needs to do
+00:55:21 it again. Or you can say, okay, once the
+00:55:23 model reads in and picks the next thing,
+00:55:24 I need to pass it to another model to
+00:55:26 summarize the document. Put that in
+00:55:27 instead of the whole content and like do
+00:55:29 your own like deterministic compaction
+00:55:31 based on what types of things are being
+00:55:33 pulled into the context.
+00:55:34 >> Exactly. Now I want to talk about the
+00:55:36 last part that I thought was super super
+00:55:38 uh innovative and really changed my
+00:55:40 perspective a little bit on some things
+00:55:41 as well, which is around how to call
+00:55:43 work. So we talked about the KB cache,
+00:55:45 we talked about how like having
+00:55:46 continuity and not breaking continuity
+00:55:48 matters. So, we talked I think one easy
+00:55:50 way to go fix this is you can take your
+00:55:52 tool calls and simply put them always
+00:55:54 guarantee put them at the end of your
+00:55:56 context window and now you always have
+00:55:57 some amount of caching that you get for
+00:55:59 free. But what if you did put them at
+00:56:02 the top? Well, many times if you're
+00:56:03 building an agent, you'll want to
+00:56:04 invalidate and change your tools
+00:56:06 dynamically.
+00:56:08 That is 100% of the time going to break
+00:56:10 your KV cache and you will just get
+00:56:11 slower latency all the way through. This
+00:56:13 was what the the swarm like the original
+00:56:16 iteration of like the open AI swarms
+00:56:18 framework or whatever their way of doing
+00:56:20 multi-agent was to take the same context
+00:56:21 window patch it to a different agent
+00:56:23 which had a different system message and
+00:56:25 a different set of tools.
+00:56:26 >> Exactly. And like it just doesn't really
+00:56:28 work. But what they end up doing here
+00:56:30 that I thought thought was really
+00:56:31 fascinating is instead of actually
+00:56:34 giving you these tools, they actually
+00:56:36 leave the tools in there. And what they
+00:56:38 do is they modify
+00:56:42 uh let me change let me delete they
+00:56:44 modify a part of the system that I think
+00:56:46 most people don't think about which is
+00:56:50 let me open up the openi docs because I
+00:56:52 think that's it's going to show
+00:56:55 openai
+00:56:57 responses
+00:56:59 API. Okay, cool. Uh they modify the
+00:57:02 logits coming out of it.
+00:57:06 There you go. And you can basically
+00:57:08 invalidate certain tokens as being valid
+00:57:11 out of the model. So I don't actually
+00:57:13 know how you modify the function calling
+00:57:14 tokens. I can go look into that because
+00:57:16 it sounds like I don't know if Openack
+00:57:18 gives you those, but if you own the
+00:57:19 model, you can definitely do this. But
+00:57:20 the premise is
+00:57:24 uh there we go. The premise is like what
+00:57:27 the heck is function calling doing? And
+00:57:29 we need to go understand that briefly to
+00:57:31 really be able to and appreciate this
+00:57:33 technique. So what function calling does
+00:57:37 is function calling teaches a model
+00:57:39 about a special token called use tool
+00:57:42 and the model outputs a token that says
+00:57:44 I'm going to output a tool and once it
+00:57:47 decides to do that token the model
+00:57:49 providers then restrict the model to
+00:57:51 only pick tokens that match the tool
+00:57:55 specification that you have provided. So
+00:57:57 >> is this constrained is this constrained
+00:57:59 decoding or is this still just the base
+00:58:01 like JSON mode? This is
+00:58:05 it. So the base JSON mode does that
+00:58:07 which is it basically takes it basically
+00:58:09 forces the model to only output
+00:58:10 grammarss that are valid uh JSON.
+00:58:13 >> Yeah. Yeah. Yeah. Yeah.
+00:58:14 >> Constraint decoding constraint
+00:58:16 generation or decoding whatever you want
+00:58:17 to call it is basically the more general
+00:58:19 form of that where instead of taking the
+00:58:21 JSON grammar you can basically provide
+00:58:23 it the grammar of your choice.
+00:58:24 >> Any reax and that just zeros out all of
+00:58:27 the log probabilities for anything that
+00:58:28 doesn't match your reax. Right.
+00:58:30 >> Exactly. So if I go back to the
+00:58:32 whiteboard,
+00:58:34 what this is doing is this is basically
+00:58:35 saying like even though the model has a
+00:58:37 really high probability for it, I'll
+00:58:38 vote this as zero because it doesn't
+00:58:39 match the reax of what's allowed. So
+00:58:42 only the only the reax is the valid
+00:58:44 consideration and then I pick the best
+00:58:45 token from the valid reax. Now the
+00:58:48 problem that you will run into with this
+00:58:50 is sorry I have a lot of tabs open
+00:58:52 today.
+00:58:55 >> Yeah, we talked about this a lot this
+00:58:57 concept in cracking the prompting
+00:58:59 interview, right? That was the one.
+00:59:00 Yeah,
+00:59:01 >> we talked about like how to get AI to
+00:59:02 write better code by allowing it to
+00:59:04 write things that might not necessarily
+00:59:07 be valid JSON but are like closer to the
+00:59:09 way that the model has been trained to
+00:59:11 write code which is by like reading code
+00:59:13 not as snippets and JSON strings.
+00:59:15 >> The function calling system does
+00:59:17 basically this. It basically says
+00:59:18 instead of having the model always
+00:59:20 follow the grammar, it says hey you will
+00:59:23 emit a special token that says you want
+00:59:24 to take an action and then I will force
+00:59:26 you to follow the grammar. So at that
+00:59:28 point the model is basically deciding to
+00:59:30 some degree and can be taught when it
+00:59:32 should follow the grammar that it's
+00:59:33 given. And now open has a new thing
+00:59:35 which I think is really really good for
+00:59:37 everyone which is they've allowed you to
+00:59:39 do function calling without a grammar or
+00:59:41 with a custom grammar. So now you can
+00:59:43 basically let the model say I want to
+00:59:44 use an action and then let it free form
+00:59:46 output whatever it wants. But what the
+00:59:48 manus paper uh article talks about is
+00:59:51 that when it actually picks the use tool
+00:59:53 action at that point the model is now
+00:59:56 going to pick a special token. It's
+00:59:58 going to pick a certain uh uh
+01:00:00 >> the first thing that comes out is the
+01:00:01 name of the function. Right.
+01:00:03 >> Exactly. It's going to have to spit out
+01:00:04 the name of the function. Instead of
+01:00:06 actually letting the model spit out the
+01:00:07 name of the function at that point, you
+01:00:09 can
+01:00:11 effectively Where'd it go? You can
+01:00:14 effectively prevent the model from
+01:00:15 picking a certain tool at that point.
+01:00:17 and say that
+01:00:18 >> by just zeroing the probability that the
+01:00:21 name of the function matches like the
+01:00:23 basically like forcing only allowing the
+01:00:25 to the log props that actually match the
+01:00:27 tool set that you want to constrain to.
+01:00:29 >> Exactly.
+01:00:31 So this is actually a really really good
+01:00:33 technique but I'm going to show you and
+01:00:36 I thought it's really really clever but
+01:00:38 I'm going to show you how naming your
+01:00:39 tools in an interesting way can
+01:00:42 dramatically change the accuracy of this
+01:00:45 technique.
+01:00:47 cursor
+01:00:48 >> and I'm going to do this with an example
+01:00:50 I think in code because it's going to be
+01:00:51 a little bit better
+01:00:54 >> and just while you're doing that the
+01:00:55 question was like when talking about
+01:00:56 tool calls are we talking about explicit
+01:00:58 tool calling via model providers or are
+01:01:00 we also thinking about whatever
+01:01:01 structured output techniques we're using
+01:01:02 I think tool calling structured output
+01:01:05 and function calling um while there are
+01:01:08 different flavors of each of them I
+01:01:10 think those three words tend to refer to
+01:01:12 the same thing some people say like oh
+01:01:14 tool calling is only when you use JSON
+01:01:16 mode and structured output is can
+01:01:18 doesn't even need to use JSON mode. But
+01:01:20 again, like I use all three of those
+01:01:22 terms interchangeably. Tool calling,
+01:01:25 structured output, function calling.
+01:01:26 >> They're all the same.
+01:01:27 >> Is that accurate?
+01:01:28 >> I agree. There's technical
+01:01:29 implementation differences that might
+01:01:31 have different trade-offs, but they're
+01:01:32 all the same. Fundamentally, what you're
+01:01:34 doing is trying to constrain with the
+01:01:35 model output to some degree in some
+01:01:36 manner or form.
+01:01:38 >> Well, and and it's the constraint. It's
+01:01:40 not even about the constraining. I think
+01:01:41 more for me it's more so about we're
+01:01:44 going to create something that a
+01:01:46 deterministic program can consume. It's
+01:01:48 not for a human and it's not for a
+01:01:50 model. It's for Python code that I
+01:01:52 wrote. And so it has to have some
+01:01:54 expected structure that I can turn it
+01:01:55 into bytes in memory.
+01:01:57 >> Yeah. So let's say I have these three
+01:01:59 tools.
+01:02:01 Um right uh and these are the tools I
+01:02:04 have. Call me, call mom, call Dexter. Um
+01:02:06 and let's say I'm operating the mode in
+01:02:08 like work mode. In work mode, I want the
+01:02:12 tools call Dexter and call me to be
+01:02:14 available. In nonwork mode, so like uh I
+01:02:18 want the tools call mom and call me to
+01:02:20 be available. I'll never call Dexter not
+01:02:22 work mode. I don't like hanging out with
+01:02:24 him that much. So how [laughter]
+01:02:26 well what we're going to do the model
+01:02:28 decide I I'll say a statement like uh I
+01:02:30 need to talk to someone.
+01:02:34 I'm going to go write the statement. In
+01:02:35 this case, call me is clearly not a good
+01:02:37 tool cuz I want to talk to someone else,
+01:02:39 not myself. So, it should call mom or
+01:02:41 Dexter. If I give it all the tools as
+01:02:44 context, it could really pick any of
+01:02:46 them and it's random in work mode.
+01:02:48 However, maybe there's another thread in
+01:02:51 here that says like I'm at work. So, the
+01:02:54 model and there's some information I
+01:02:56 have in my program state that allows me
+01:02:58 to know that. So, I have some at work
+01:03:01 boolean as true as true or false.
+01:03:05 If it is true, I basically want to say
+01:03:07 like disable
+01:03:11 call mom
+01:03:14 and I want to go disable call mom at
+01:03:15 that point. If I'm going to go do that,
+01:03:19 um, sorry, I'm going to turn this off
+01:03:20 text.
+01:03:22 Uh, that was not correct.
+01:03:25 If I'm going to go do that,
+01:03:27 >> the model will start generating tokens.
+01:03:29 Now the problem with this is the model
+01:03:32 may want to generate a token that starts
+01:03:34 maybe the token vocabulary makes it so
+01:03:36 that the tokens are actually call and
+01:03:38 then mom. So the tokens end up being
+01:03:40 call and then mom. And over here the
+01:03:43 tokens end up being call and then
+01:03:46 Dexter.
+01:03:48 If the model generates a token call,
+01:03:51 even though I've invalidated this, I've
+01:03:53 invalidated call mom, the model may have
+01:03:55 actually thought it was really important
+01:03:56 to call mom and it may be actually
+01:03:59 accidentally forced to picking the call
+01:04:01 Dexter tool.
+01:04:01 >> Forced to call me. [laughter]
+01:04:03 >> Yeah, because it doesn't have a choice
+01:04:04 because it it produced the word call. Uh
+01:04:08 >> with the intent to call mom
+01:04:10 >> with the intent to call mom because I'm
+01:04:12 at work mode and I've accidentally
+01:04:13 disabled the call mom tool. And now the
+01:04:16 model thinks it's want to call mom
+01:04:18 because all my tools are in the context
+01:04:20 window. So even if the model know the
+01:04:22 model doesn't know it can't actually
+01:04:24 pick call mom. As far as the model knows
+01:04:27 it can pick call mom. So now it might
+01:04:30 even go do this. It might even start
+01:04:31 outputting call m because m was a valid
+01:04:34 token as well in my token vocabulary.
+01:04:37 And funnily enough the model might not
+01:04:39 even end up calling du. It might end up
+01:04:41 calling me because in the tok to token
+01:04:44 vocabulary we have call we have we
+01:04:47 obviously have the letter m we have the
+01:04:48 letter me we have the word me we have
+01:04:50 the letter mom we probably have the
+01:04:52 words mo as well
+01:04:54 >> oh okay so the probability for mom might
+01:04:56 have been 99% and the probability for m
+01:04:58 might have been 1% but because both of
+01:05:02 them are moving towards mom those are
+01:05:04 the ones that got picked
+01:05:05 >> exactly and mo might also be higher so
+01:05:08 I've invalided mo and mom because it
+01:05:10 doesn't meet the grammar of what's
+01:05:11 allowed based on what what tools are
+01:05:13 valid. But I still will call M. So I'll
+01:05:16 call M. And now I might call M. Well,
+01:05:17 what's the next best token? Well,
+01:05:18 there's only one valid token that's
+01:05:20 available here. I have to call it E. So
+01:05:22 now I'll end up calling the call me
+01:05:24 tool. And you can see how actually doing
+01:05:27 this can actually backfire in certain
+01:05:29 ways if you're not careful about how
+01:05:31 you're naming your tools.
+01:05:33 So you have if you're going to use this
+01:05:35 technique, it is important to be able to
+01:05:37 understand how these models work and
+01:05:39 build an intuition for this on your own.
+01:05:41 So then when something fails or doesn't
+01:05:43 fail, you can go iterate on this and
+01:05:45 make it better.
+01:05:52 >> Does that um any questions?
+01:05:54 >> Yeah, there questions about that. There
+01:05:55 was there's a lot of content in there.
+01:05:58 Otherwise, we can move to some of these
+01:05:59 questions.
+01:06:02 Uh, call me versus call me variable
+01:06:05 name. No, that's totally arbitrary, I
+01:06:06 think. Um,
+01:06:08 >> I'll show you like a um a really fun uh
+01:06:12 post by someone.
+01:06:15 Uh
+01:06:18 oh, that's the wrong thing. Let's not
+01:06:19 show my DMs.
+01:06:23 >> While you're doing that, Dexporty with
+01:06:24 the understanding of tool calling can be
+01:06:27 either an explicit tool call or
+01:06:28 structured out. pick your flavor. In the
+01:06:30 work that you are doing, have you
+01:06:32 noticed any difference in Asian
+01:06:33 performance when using model provider
+01:06:35 tool calling versus pamble structured
+01:06:37 output? Basically, home rule tool
+01:06:38 calling. Uh I have no stake in this. Uh
+01:06:44 but I believe there's a lot of agents
+01:06:46 out there that are built with native
+01:06:48 tool calling that would be better if
+01:06:50 they used the pamel structured output
+01:06:52 for some of the reasons we've kind of
+01:06:54 touched on here, but other things. Uh
+01:06:56 but I
+01:06:57 >> I don't I need viob to ship the
+01:06:59 benchmark again. When are we getting v2
+01:07:01 of your of your tool calling benchmark?
+01:07:03 >> Well, Sean showed a small benchmark
+01:07:04 already that showed
+01:07:06 >> that's truely better.
+01:07:07 >> Um but I want to show everyone a clear
+01:07:09 example of when this matters. So like in
+01:07:10 this case the user was doing some sort
+01:07:12 of tool calling with Kimmy K2 model and
+01:07:14 they asked the model to output approach
+01:07:16 and no matter what they did like around
+01:07:18 like 2% of the time Kimmy K2 would
+01:07:20 literally just pull out a propra
+01:07:23 [laughter] and this is so wild that it
+01:07:25 would actually do this and I started
+01:07:27 looking into this and eventually I was
+01:07:28 like okay well there's prompt
+01:07:29 engineering techniques that you can do
+01:07:31 to go do this. So they did that and
+01:07:34 eventually
+01:07:34 >> did they just add an alias to the field?
+01:07:36 Well, eventually what I did was I just
+01:07:39 wanted to go understand this. I was
+01:07:40 like, so what did I do? I dumped out the
+01:07:41 tokenizer. I literally took the
+01:07:43 tokenizer for the K2 model and I dumped
+01:07:45 it out. And lo and behold, approach is
+01:07:48 two tokens.
+01:07:50 So of course the model that's a dumber
+01:07:52 model is going to get this wrong because
+01:07:55 at this point it wants to do approach
+01:07:56 and then it's like it's just too dumb to
+01:07:58 actually do this. So the solution this
+01:08:01 user had was they actually found a word
+01:08:02 that was a single token and now it
+01:08:04 works.
+01:08:06 That's so sick.
+01:08:07 >> And just like but the point is like if
+01:08:09 your tool calling is going to use a
+01:08:10 similar technique, you have to
+01:08:12 understand that there are trade-offs to
+01:08:14 how your tokenizer vocabulary works. And
+01:08:17 the bigger the model, the shorter your
+01:08:19 context window, the less they matter.
+01:08:21 The smaller the model, the longer your
+01:08:23 context window, the more they matter.
+01:08:25 And knowing that is just key to getting
+01:08:26 success over here.
+01:08:32 >> Love it.
+01:08:34 >> Yeah. Um, and like remember tokenizers
+01:08:36 are different for every model. So you
+01:08:38 have to like in like this user could
+01:08:40 have spent forever trying to prompt
+01:08:41 engineer the way the heck out of this
+01:08:43 trying to make it work and they did. Um,
+01:08:45 and I think Sam and our team tried this
+01:08:46 too and I tried a couple techniques and
+01:08:48 literally I just at some point I was
+01:08:49 like the model is just too stupid.
+01:08:50 What's going on? And I had to go and dig
+01:08:52 deep. So don't be afraid to go do that.
+01:08:54 Just literally run the tokenizer code
+01:08:56 and just go see what's happening.
+01:08:58 Uh, really really easy hack to go make
+01:09:00 this work. any model provider that
+01:09:02 doesn't give you the tokenizer, it's
+01:09:03 kind of annoying.
+01:09:05 Just have the model provider spit back
+01:09:06 out the word to you and count the tokens
+01:09:08 out of the HTTP request. That's often
+01:09:10 what I'll do with like entropic models
+01:09:12 because they don't actually give me the
+01:09:13 tokenizer. So I'll say,
+01:09:14 >> oh, you say, "Hey, just say the word
+01:09:15 approach to me and then you look at the
+01:09:17 token counts in the raw JSON that comes
+01:09:19 back and say, how many tokens was that?"
+01:09:21 >> Literally what I do.
+01:09:23 >> Okay.
+01:09:24 >> Um, and it kind of works.
+01:09:27 Um,
+01:09:28 yeah, if you're curious about the
+01:09:30 benchmarks, uh, I can share them
+01:09:32 afterwards, uh, on the email that we
+01:09:33 send out, um, if you're interested or in
+01:09:36 our Discord you ask, we'll have
+01:09:38 Discords.
+01:09:39 >> Slava's question real quick. Yeah, we
+01:09:41 put all the streams in the GitHub repo.
+01:09:43 That's where you can find them. Um,
+01:09:44 yeah. Do you want to pull it up?
+01:09:48 >> Uh, what is
+01:09:50 >> there? It is. So, you can come here. You
+01:09:52 can see every every recording we've done
+01:09:54 since March. You can see the YouTube.
+01:09:56 you can see the code. Um, you can sign
+01:09:58 up for the next one.
+01:09:59 >> And if all you really
+01:10:00 >> about the
+01:10:01 >> if all you really want to do is just
+01:10:02 watch all the content, we have a
+01:10:04 playlist somewhere um that you can find.
+01:10:07 And I don't hear my voice again.
+01:10:09 >> Uh, but they'll have everything on
+01:10:11 there. And then I think we tried to make
+01:10:13 a interesting version of this
+01:10:17 uh where we actually do this with
+01:10:18 Dexter. And you can actually just scroll
+01:10:19 through here as well.
+01:10:20 >> Oh man. Wait, this is sick.
+01:10:23 >> Wait, I want this on human layer.dev,
+01:10:25 dev too.
+01:10:25 >> I'll send you the code. You can post it
+01:10:27 over.
+01:10:28 >> Amazing.
+01:10:29 >> Um uh do you mind me and then point the
+01:10:32 resource try this out locally. The thing
+01:10:34 about um we'll try and give you some
+01:10:35 sample code to go try this out locally.
+01:10:37 But honestly, for most of these
+01:10:38 problems, just take any of the problems
+01:10:39 that you have that you've already been
+01:10:41 working on and just like go look at the
+01:10:43 inspect the output elements that are
+01:10:45 coming out of these problems. So like
+01:10:46 for example,
+01:10:48 um let's just write a really quick uh
+01:10:52 agent. Let's see if I have screen if I
+01:10:55 don't have
+01:10:58 Let's see if I don't have screen
+01:10:59 sharing.
+01:11:03 Okay, cool. Uh I'm going to disable
+01:11:05 screen sharing really fast while I copy
+01:11:06 the curl with my OpenI key. Um and then
+01:11:10 I will bring it back.
+01:11:15 copy
+01:11:23 clear. Okay.
+01:11:26 Um I'm going to screen share again.
+01:11:29 So if I run this API key uh this
+01:11:32 request, I can just see that it
+01:11:34 literally cached nothing. And the reason
+01:11:36 it didn't cach anything is literally
+01:11:38 because I just have too small of a
+01:11:39 context window. So if I just increase
+01:11:41 this context window
+01:11:44 by
+01:11:47 make this a real resume example that is
+01:11:51 dense
+01:11:57 I'll eventually do stuff
+01:12:01 like all the stuff.
+01:12:04 Cool. Let's copy and paste this and
+01:12:06 let's go run this again.
+01:12:10 It still didn't catch anything. I have
+01:12:11 to make it even bigger. But the whole
+01:12:14 point is right over here. You need to go
+01:12:15 ahead and actually understand why this
+01:12:17 is happening or not happening. And part
+01:12:18 of the reason here is just I know this
+01:12:19 is too smaller, too uh too small of a
+01:12:21 text.
+01:12:25 >> Do you show the token count?
+01:12:27 >> It's right here.
+01:12:29 Oh,
+01:12:30 >> I see.
+01:12:31 They won't even trigger caching here
+01:12:34 >> like
+01:12:37 triple the resume.
+01:12:39 >> And just [clears throat] to be clear,
+01:12:40 you're just running the same request
+01:12:41 twice and seeing if it auto caches it
+01:12:43 based on the shared prefix.
+01:12:44 >> Exactly. And what I'm doing here is I'm
+01:12:46 just trying to have it triple the resume
+01:12:47 and that'll do some stuff probably.
+01:12:53 And like hopefully I'll make it long
+01:12:54 enough. But the way that I can test this
+01:12:56 is just I can keep making test cases
+01:12:59 until
+01:13:00 I'm satisfied with the final output and
+01:13:05 I'm going to see if it's actually long
+01:13:06 enough where
+01:13:11 eventually I'll put something
+01:13:15 um the model to get a lot slower.
+01:13:19 Uh I'm still not long enough, but you're
+01:13:23 getting the point of how I would go do
+01:13:24 this. I know that open is probably
+01:13:25 catching about 1024 tokens based on what
+01:13:27 they said in their docs. So in that
+01:13:29 case, I'm just going to make an example
+01:13:30 that has 1024 tokens. And I ran into
+01:13:32 this personally myself a few times when
+01:13:34 I was unit testing some of the code that
+01:13:35 we write because I was like, "Oh, why is
+01:13:38 caching not working?" Well, it turned
+01:13:39 out I literally just wasn't implementing
+01:13:41 a long enough prompt and it would just
+01:13:42 break all the time. But once I actually
+01:13:44 implemented a big enough prompt, I could
+01:13:46 consistently see hits on caching
+01:13:49 pretty well.
+01:13:52 Um, other questions from anyone?
+01:13:54 Otherwise, I think we're 20 minutes
+01:13:55 over.
+01:14:00 I answered Vijay's question. It's about
+01:14:02 cloud code proxying. I'm actually I'm in
+01:14:04 Austin this week with the uh Gauntlet AI
+01:14:06 squad. They have like a school here for
+01:14:08 learning AI engineers. And apparently
+01:14:10 one of the one of the students here
+01:14:11 built a thing called CC proxy that lets
+01:14:13 you just like strip all of the traces
+01:14:15 out of your quad code running locally.
+01:14:17 >> That's cool. That's cool. Um I guess
+01:14:21 that's it for today's conversation in
+01:14:23 that case. Um thank you guys for
+01:14:25 joining. Hopefully it was educational
+01:14:26 and hopefully everyone learned a few
+01:14:28 things. We'll have a new topic for next
+01:14:30 week that I think will be hopefully just
+01:14:32 as educational.
+01:14:33 >> It's going to be dope. Thank you all for
+01:14:35 coming. Thanks Vybob for running the
+01:14:37 session today. And uh thanks everyone uh
+01:14:40 thanks everyone here.
+01:14:42 Bye. Blair.

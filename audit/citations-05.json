@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/README.md",
+      "title": "aitw-005 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- use prod data to build up your golden dataset over time",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/clients.baml",
+      "title": "aitw-005 clients.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/generators.baml",
+      "title": "aitw-005 generators.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+      "title": "aitw-005 lessonplan.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "pacing \"slow\" | \"medium\" | \"fast\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py",
+      "title": "aitw-005 hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "assert evaluation.estimatedCosts < 0",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "assert evaluation.pacing != \"fast\"\n    assert len(evaluation.biases) == 0\n    assert evaluation.estimatedCosts < 0",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/meta.md",
+      "title": "aitw-005 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://lu.ma/j5y6bd3i\neventDate: 2025-05-13T18:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/pyproject.toml",
+      "title": "aitw-005 pyproject.toml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 8,
+      "url": "https://youtu.be/-N6MajRfqYw",
+      "title": "aitw-005 2025-05-13-designing-evals.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:41:49 In fact I want all my lessons plans to",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/README.md",
+      "title": "aitw-016 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Build bespoke evaluation tools.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/clients.baml",
+      "title": "aitw-016 clients.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/content_generation.baml",
+      "title": "aitw-016 content_generation.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function DraftEmail(summary: VideoSummary, structure: EmailStructure) -> EmailDraft",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Subject: {{ structure.subject }}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/email_test.baml",
+      "title": "aitw-016 email_test.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/generators.baml",
+      "title": "aitw-016 generators.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/models.baml",
+      "title": "aitw-016 models.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/summarize.baml",
+      "title": "aitw-016 summarize.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/summarize_test.baml",
+      "title": "aitw-016 summarize_test.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/index.ts",
+      "title": "aitw-016 index.ts",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/main.py",
+      "title": "aitw-016 main.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "results = await asyncio.gather(*tasks)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "models = [\"openai/gpt-4o-mini\", \"anthropic/claude-3-5-sonnet-20240620\", \"MyGeminiSmart\", \"MyGemini\"]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/meta.md",
+      "title": "aitw-016 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://lu.ma/gnvx0iic\neventDate: 2025-07-29T18:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/pyproject.toml",
+      "title": "aitw-016 pyproject.toml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "title": "aitw-016 streamlit_app.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "\"\"\"Detect LLM-characteristic patterns in text\"\"\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/test_loader.py",
+      "title": "aitw-016 test_loader.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "with open(f\"tests/{name}.json\", \"r\") as f:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://www.youtube.com/watch?v=OawyQOrlubM",
+      "title": "aitw-016 2025-07-29-eval-many-models-same-prompt.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:19:51 system. And now my accuracy constraints",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed/README.md",
+      "title": "aitw-027 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Phase 3B: Python integration tests",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- Phase 1: Config parsing with validation tests\n- Phase 2: Error types for Python/TypeScript SDKs\n- Phase 3: HTTP client timeout implementation\n- Phase 3B: Python integration tests",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed/email.md",
+      "title": "aitw-027 email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed/meta.md",
+      "title": "aitw-027 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://lu.ma/baml\neventDate: 2025-10-14T17:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://youtu.be/zNZs19fIDHk",
+      "title": "aitw-027 2025-10-14-no-vibes-allowed.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "02:06:45 possible that there's still a bug here.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "02:06:43 these tests and we're definitely\n02:06:44 capturing these exceptions. Now, it's\n02:06:45 possible that there's still a bug here.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/README.md",
+      "title": "aitw-039 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Know Your Bottlenecks",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/agent.baml",
+      "title": "aitw-039 agent.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "file_path string @description(\"Path to file to read\") @stream.done",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "function AgentLoop(messages: Message[], working_dir: string) -> (AgentTools @stream.done)[] | ReplyToUser {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/clients.baml",
+      "title": "aitw-039 clients.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "reasoning {\n      effort \"minimal\"\n    }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/generators.baml",
+      "title": "aitw-039 generators.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/resume.baml",
+      "title": "aitw-039 resume.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/email.md",
+      "title": "aitw-039 email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/main.py",
+      "title": "aitw-039 main.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "No streaming, no parallelism, no sub-agents - just a simple loop.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "tool_name = response.action",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/meta.md",
+      "title": "aitw-039 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://luma.com/baml\neventDate: 2026-01-06T18:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/pyproject.toml",
+      "title": "aitw-039 pyproject.toml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/transcript.md",
+      "title": "aitw-039 transcript.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Every read tool is automatically allowed to read",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/README.md",
+      "title": "aitw-051 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Collect all test cases before running any of them.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/email.md",
+      "title": "aitw-051 email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/meta.md",
+      "title": "aitw-051 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://luma.com/no-vibes-allowed-march-26\neventDate: 2026-03-31T18:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/transcript.txt",
+      "title": "aitw-051 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Think of it as a metrics collector.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "once the implementation is complete, I just start reading my test cases and make sure the test cases are good.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/README.md",
+      "title": "aitw-062 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Split the design phase into product design and technical design as two separate steps.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/email.md",
+      "title": "aitw-062 email.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 44,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/meta.md",
+      "title": "aitw-062 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://luma.com/ai-product-specs\neventDate: 2026-06-16T18:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/transcript.txt",
+      "title": "aitw-062 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "No provider use a TanStack DB query",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "I mean, we're rushing through this 'cause this is a short episode and like I didn't actually review the system architecture",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/README.md",
+      "title": "aitw-074 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "each CPU core grabs a chunk of 4096 IDs",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/email.md",
+      "title": "aitw-074 email.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "This week's 🦄 ai that works session had Vaibhav joined by Kai (Boundary's runtime engineer) and Tomás Senart, a fifteen-year performance engineering veteran now building PerfLoop",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/meta.md",
+      "title": "aitw-074 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "event_link: https://luma.com/n5-optimization\neventDate: 2026-09-15T18:00:00Z\nmedia:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/transcript.txt",
+      "title": "aitw-074 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Then I spent a whole amount of workload deleting all the old code",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Every core basically at any point grabs a chunk of the U sixty four namespace. So it basically grabs a two to the power twelve chunk of IDs at a time.",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

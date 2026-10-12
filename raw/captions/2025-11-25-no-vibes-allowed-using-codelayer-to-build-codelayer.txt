@@ -1,0 +1,3885 @@
+00:00:00 I want to I want to work on two features
+00:00:02 at the same time. So, we're going to
+00:00:03 show off that workflow. But then there's
+00:00:04 a thing I want to actually make me
+00:00:06 better at context switching.
+00:00:07 >> You cannot out outsource the thinking,
+00:00:09 man. I mean, that's the thing I've
+00:00:10 learned in working in complex systems is
+00:00:12 like if you don't come with opinions,
+00:00:14 the model will not I mean, you could ask
+00:00:15 the model to do that, but like if you
+00:00:18 know what you want, just tell the model
+00:00:20 what you want. That's my advice. Hey,
+00:00:22 look at that.
+00:00:24 >> Wow,
+00:00:24 >> it's there cuz now it's just pulling it
+00:00:25 from the database. So, any one of these
+00:00:27 that has the thing in the database is
+00:00:29 going to work. [music]
+00:00:33 All right, we are live. We're going to
+00:00:35 do some live coding today. I'm super
+00:00:38 stoked. Um, welcome to the AI That Works
+00:00:41 podcast where we show you real practical
+00:00:43 examples of how to use AI that works. We
+00:00:45 do a lot of live coding. We do a lot of
+00:00:47 whiteboarding. Um, I'm Dex. I'm the
+00:00:50 founder of Human Layer. We build tools
+00:00:52 to help you solve hard problems with
+00:00:53 coding agents. I'm going to pass it over
+00:00:55 to Vibb.
+00:00:56 >> Hey everyone, I'm Vivof. I build BAML.
+00:00:58 Uh we try and make tools that make it
+00:01:00 really easy to reduce increase the
+00:01:03 reliability of L1 pipelines.
+00:01:05 >> Amazing. And what are we working on
+00:01:06 today?
+00:01:07 >> I think today is going to be a fun live
+00:01:08 coding session. We've done we've done
+00:01:10 one more of these in the past and you
+00:01:12 and I have obviously live coded
+00:01:13 together. But I think today I wanted to
+00:01:16 go ahead and go deep into that
+00:01:18 conversation and just go really hard
+00:01:19 into understanding uh and not just
+00:01:22 understand but showing some features
+00:01:23 here. But also I want to add some
+00:01:26 features to the code layer that I've
+00:01:27 been wanting myself uh and that you have
+00:01:30 around to.
+00:01:31 >> Last time we did I I I coded up a BAML
+00:01:34 feature and Vibb was navigating. Today
+00:01:36 we're going to do Vibb's going to drive.
+00:01:37 He's going to write the code layer
+00:01:39 features that he's always wanted and I'm
+00:01:40 going to help navigate. So, why don't we
+00:01:42 do this? Why don't I start? Um, I will
+00:01:44 share and we can do a quick little
+00:01:46 whiteboard of just like the the three
+00:01:47 things we talked about building today
+00:01:49 and then we'll get right to it and this
+00:01:50 will probably be a little bit of a
+00:01:51 longer episode which is going to be a
+00:01:52 fun time. Amazing. Okay. So, feature
+00:01:55 number one is AI summaries
+00:01:58 or like AI generated session titles,
+00:02:00 right?
+00:02:01 >> Exactly.
+00:02:03 And I guess everyone knows what we're
+00:02:05 talking about. Let me put a snippet of
+00:02:08 uh code learner in there so then people
+00:02:09 know exactly what I'm trying to do.
+00:02:11 >> Oh, screenshot.
+00:02:12 >> Yeah, I'll include one. So, the idea is
+00:02:15 that in this tool I want a couple of
+00:02:16 things. One, I hate manually adding this
+00:02:19 title in every single time. It's a
+00:02:20 really small thing, but it's very
+00:02:21 similar to chat GBT where chat GPT
+00:02:23 autotitles every chat that you're into.
+00:02:25 It's really nice.
+00:02:26 >> The other thing that I want
+00:02:27 >> you're talking about up here basically.
+00:02:29 >> Exactly. I don't want to manually type
+00:02:30 that in. The other thing that I want is
+00:02:33 sometimes you open markdown files and uh
+00:02:36 code generates a lot of markdown files
+00:02:37 especially during the planning phases. I
+00:02:39 personally love using Obsidian for it.
+00:02:41 Obsidian is amazing. Um I want to open
+00:02:44 those files in Obsidian and that's a
+00:02:46 little bit trickier because Obsidian
+00:02:47 really works off of vaults, not really
+00:02:49 pure files. So we'll have to go manage
+00:02:51 that system and understand it.
+00:02:53 >> Yeah. So, just to show um what he's
+00:02:55 talking about, we have this option in
+00:02:57 the settings where you can pick your
+00:02:58 default editor and then when you're
+00:03:00 editing a file or something, you can
+00:03:01 quickly pop this open in VS Code or
+00:03:03 something just to view that file
+00:03:06 directly.
+00:03:06 >> The last part is a part that not a lot
+00:03:08 of people think about when they're live
+00:03:09 coding. Um, which is how do you actually
+00:03:12 context switch really really quickly?
+00:03:15 Now, context switching I think is the
+00:03:18 most important part. Oh, there you go.
+00:03:19 Yeah, you can show that off. So you can
+00:03:22 show Yeah, you can just open this file
+00:03:23 in your editor.
+00:03:24 >> Yeah. And personally looking at markdown
+00:03:26 files in VS Code is trash. So I'm not
+00:03:29 going to do that with my life.
+00:03:30 >> You're entitled to your opinion, man.
+00:03:32 >> My opinions are correct opinions. Um
+00:03:35 >> uh probably.
+00:03:37 >> But h No, I'm just joking. But
+00:03:39 regardless of that fact is like I just
+00:03:41 want to make it really easy as a
+00:03:42 developer to do like Mark a lot of I
+00:03:45 think there's there's a subtlety here
+00:03:47 that not a lot of people think about
+00:03:49 which is just like how are you what
+00:03:50 what's the kind of work that you're
+00:03:51 doing when you're doing work in um in
+00:03:54 like planning mode or generating specs.
+00:03:56 You're actually doing a lot more reading
+00:03:57 than writing. And while code is really
+00:03:59 really good because of syntax
+00:04:00 highlighting in like dark mode, the it
+00:04:03 turns out there's a lot of research that
+00:04:04 shows [laughter] that
+00:04:04 >> specifically dark mode.
+00:04:06 >> Well, code is really good in dark mode
+00:04:08 because uh like the high contrast makes
+00:04:11 it really easy to like understand the
+00:04:12 [snorts] flow and the structure of code
+00:04:14 >> because of syntax keywords.
+00:04:16 >> But on the other hand, markdown files
+00:04:17 aren't actually high contrast because
+00:04:19 they just have headers and they're it's
+00:04:21 contrasting the right thing. And what
+00:04:23 you actually need to do is you actually
+00:04:24 need to read the words carefully. And
+00:04:26 when you're actually reading the words
+00:04:28 carefully, what you really need to do in
+00:04:29 that scenario is you actually do need to
+00:04:33 um
+00:04:35 like let your eyes not just gloss over
+00:04:37 it. In that context, light mode is just
+00:04:39 better. Light mode has been shown to be
+00:04:41 significantly better at reading large
+00:04:43 like reading specs. There's a lot of
+00:04:45 research on this. I can share this in a
+00:04:47 bit. So now this what I want to do is I
+00:04:50 want to use the best tool for that job
+00:04:52 which is in my opinion obsidian. Um,
+00:04:54 >> you know, they have a dark mode. You
+00:04:56 could use it in in dark mode.
+00:04:58 >> Why would you do that? The default is
+00:04:59 light mode for [laughter] a reason.
+00:05:02 >> Okay. All right. All right.
+00:05:04 >> But as we go down this road, um, and
+00:05:07 then the third feature I want to talk
+00:05:09 about is actually context switching. And
+00:05:10 I hope we can we can show this off in
+00:05:12 the time that we have today. And the
+00:05:14 reason for that is because context
+00:05:15 switching is one of the most important
+00:05:17 parts when you're doing AI codegen of
+00:05:19 any kind. And
+00:05:20 >> because it's slow, right? You're often
+00:05:22 waiting a lot and so you're going to
+00:05:23 work on multiple things in parallel.
+00:05:25 >> Exactly. I want to I want to work on two
+00:05:27 features at the same time. So we're
+00:05:29 going to show off that workflow, but
+00:05:30 then there's a thing I want to actually
+00:05:32 make me better at context switching
+00:05:33 because context switching is an
+00:05:34 expensive process. It's expensive for
+00:05:36 programs, expensive context switching is
+00:05:39 the most expensive thing you do in your
+00:05:40 software. Anytime you do
+00:05:41 multi-threading, threading context and
+00:05:43 swapping that over is expensive. Async
+00:05:44 contexts are expensive to swap over.
+00:05:47 >> [snorts]
+00:05:47 >> So, we want to go try and solve that
+00:05:48 problem here for a human.
+00:05:50 >> And I want to do that by doing a quick
+00:05:51 thing, which is every single time I look
+00:05:53 at a certain previous message, I want it
+00:05:56 to both remind me what I was doing
+00:05:57 really quickly in like one or two
+00:05:58 sentences, remind me the directory I was
+00:06:01 last working in, and also remind me what
+00:06:03 it thinks I should be doing next. Uh
+00:06:06 whether it's like actually reviewing the
+00:06:08 plan, whether it's like implementing the
+00:06:10 plan, whether it's looking at a certain
+00:06:11 phase, I just wanted to like quickly
+00:06:13 remind me that context.
+00:06:15 >> [snorts]
+00:06:15 >> Um, and I don't know where it's going to
+00:06:16 go in the UI. I haven't thought about
+00:06:18 that. But I just want that reminder for
+00:06:20 myself because I'll get much faster at
+00:06:22 it. So, without further ado, I think we
+00:06:26 should just go straight to doing this.
+00:06:28 And part of this is we're going to do
+00:06:29 the first two.
+00:06:30 >> I have one thing we should do first. Um,
+00:06:33 and this is the thing I always do. I
+00:06:34 always say is like when you're doing
+00:06:35 this stuff, it's it's helpful to have at
+00:06:37 least one person who's really good at
+00:06:38 the workflow of research plan implement.
+00:06:41 And you need someone who's an expert at
+00:06:42 the code. Um I'm gonna propose we spend
+00:06:45 two minutes. I'm just going to draw a
+00:06:47 little architecture diagram of the parts
+00:06:48 of the system so that we have shared
+00:06:50 language while we're talking about this.
+00:06:52 >> Let's do it.
+00:06:52 >> And so what matters here is in the code
+00:06:54 layer stack you have uh tower which is
+00:06:57 the back end of the desktop app. You
+00:07:00 have what we call the wooi. This is a
+00:07:01 vit application. This is just a plain
+00:07:04 front end application that gets run by.
+00:07:07 Tower will also launch a process called
+00:07:09 CLLD, which is the code layer demon,
+00:07:12 which for legacy reasons launches a
+00:07:14 process called HLD, which is the human
+00:07:16 layer demon. This is in Go. We're moving
+00:07:19 it to TypeScript. And why we're doing
+00:07:20 this is like through the strangler
+00:07:23 pattern. So, right now, most traffic
+00:07:25 gets proxied from the web app, makes
+00:07:27 REST calls to CLD, and just gets proxied
+00:07:29 straight through. um for the new stuff
+00:07:34 because of the value of like having the
+00:07:36 cloud SDK in Typescript, we're just
+00:07:38 going to write new endpoints uh into
+00:07:41 CLLD for the new like AI summarization
+00:07:44 stuff.
+00:07:45 >> Cool. Uh so the title summaries and
+00:07:47 everything else live in there.
+00:07:49 >> Yeah. And then this is going to talk to
+00:07:51 a SQLite database and then this SQLite
+00:07:53 database goes through endpoints here
+00:07:55 which is used to like seccee and send
+00:07:57 updates down to the web app.
+00:08:00 >> Got it. So th that's the I think that's
+00:08:02 the basics of the architecture. Any like
+00:08:04 questions here?
+00:08:04 >> Can I ask you a quick question really
+00:08:05 fast? Um since we're doing this in a
+00:08:07 time frame, I feel like it's going to be
+00:08:09 probably hard to get the data spin up a
+00:08:13 new pipeline that uh initializes in CLLD
+00:08:16 and then goes into HLD and spins back
+00:08:19 around.
+00:08:19 >> Uh yeah. So the idea is literally um the
+00:08:23 the vap will invoke the cloud SDK from
+00:08:27 here. And so we're not going to go all
+00:08:29 the way to SLD. We're not going to
+00:08:30 store.
+00:08:32 Oh, because we do want to store this in
+00:08:34 the
+00:08:34 >> data. That's why it's going to be really
+00:08:36 complicated otherwise.
+00:08:37 >> Okay. Yeah, we can add a new endpoint
+00:08:39 into HLD.
+00:08:40 >> That's what I figured that. And by the
+00:08:42 way, these are the kinds of
+00:08:43 conversations that we can have in like 2
+00:08:45 minutes.
+00:08:46 >> Actually, I'm going to I'm going to I'm
+00:08:47 going to I'm going to I'm going to do
+00:08:48 another pitch because the HLD has an
+00:08:50 endpoint for like post slash session ID
+00:08:54 update title. I'm going to I'm going to
+00:08:57 suggest just cuz like this isn't going
+00:08:58 to be the final state of this code, but
+00:09:00 as we're in this like migration state, I
+00:09:02 say the endpoint here, front end gets it
+00:09:06 back and then sends it to HLD to update
+00:09:08 the title.
+00:09:09 >> So, [snorts] I'll make another
+00:09:10 proposition really fast.
+00:09:11 >> Yeah.
+00:09:12 >> So, the place that I was going to do
+00:09:13 this was the create session tab.
+00:09:17 >> So, when you create a new session, part
+00:09:19 of it that it was going to do was
+00:09:21 >> if you provide a session ID, it's just
+00:09:24 going to provide one right there. So it
+00:09:25 was actually going to be a much faster
+00:09:27 change I think.
+00:09:28 >> Ah okay. So then yeah. So then you don't
+00:09:31 even need to it's just when you
+00:09:33 >> updating the method inside HLD.
+00:09:37 >> Um so the way the draft launcher works
+00:09:41 here like yeah we just see what it does.
+00:09:43 >> Uh I think it can be very helpful when
+00:09:45 you're implementing to again have your
+00:09:47 codebase expert to come with opinions
+00:09:49 and especially with this one we have so
+00:09:50 many different ways to do it. We should
+00:09:52 kind of have an approach in mind.
+00:09:54 >> Cool. Let's do it.
+00:09:55 >> Um, so I think maybe what we can do is
+00:09:58 like when you you're saying when I
+00:10:00 launch the session, just have HLD go
+00:10:02 make a thing during the session
+00:10:04 creation.
+00:10:05 >> So I think the best way to do this is I
+00:10:07 care I I don't want there to be a lag in
+00:10:10 spinning up session cuz like it's just
+00:10:11 annoying for the user. So what I was
+00:10:13 thinking is you create the session then
+00:10:14 the HLD as you named it is going to
+00:10:17 create a new background process like a
+00:10:19 deferred ghost code routine that is just
+00:10:22 going to go ahead at this point and then
+00:10:24 spin up a way to like go retitle that
+00:10:27 retitle that session.
+00:10:28 >> Interesting.
+00:10:30 Um
+00:10:30 >> yeah because I don't want like it's a
+00:10:31 two second lag for every user
+00:10:33 >> to create a title and that's freaking
+00:10:34 dumb.
+00:10:36 >> Okay cool. Um,
+00:10:39 >> and since we have Go, we can do a
+00:10:41 deferred uh we can do a Go routine
+00:10:43 really easily and it'll be really fast.
+00:10:46 >> Okay. I'm
+00:10:48 I think that should work. I'm curious if
+00:10:53 I'm just going to go pull up this
+00:10:54 session because we have two we can test
+00:10:56 actually the like live updates on the
+00:10:58 front end. So, if I go to this say hi
+00:11:00 session over here, I've just have two
+00:11:01 builds running. But if I edit this here
+00:11:05 and change it.
+00:11:09 Okay. So on the next message, the title
+00:11:11 does update over here. It doesn't live
+00:11:14 stream in, but I think that's fine for
+00:11:16 now. I think that's for our MVP.
+00:11:18 >> If you're doing SSE,
+00:11:19 >> we're not doing SSE for title changes
+00:11:22 because it's not expected that it
+00:11:23 happens asynchronously right now.
+00:11:25 >> But we can make that part of the
+00:11:26 asynchronous request to go update that
+00:11:29 >> to go send an event and have it resync.
+00:11:31 Okay,
+00:11:31 >> that's part of the RPI process, I would
+00:11:33 say.
+00:11:34 >> Cool. And yeah, and then my advice is
+00:11:36 basically like we'll leave that to a
+00:11:37 later phase. Uh cuz we want to make sure
+00:11:39 this works and we can test the core of
+00:11:41 it and then we'll uh like move on to
+00:11:44 optimizing the experience.
+00:11:45 >> Cool. Shall I screen share? Do you want
+00:11:47 to do it? Do you want to try?
+00:11:48 >> Uh yeah, let's let's kick it off. I
+00:11:49 think I think that's probably good
+00:11:50 enough. Um, and I think one thing that's
+00:11:53 probably worth doing is like writing up
+00:11:56 the like ticket for I mean we can we
+00:11:58 don't have to, but like when we did it
+00:12:00 with um the VAML features, we did have
+00:12:03 like a somewhat written up like GitHub
+00:12:05 issue of the thing we were doing.
+00:12:07 >> I will I will just articulate this to
+00:12:09 the user and I'll show exactly how I do
+00:12:11 this.
+00:12:12 >> So I already have the repo spun up. Um I
+00:12:14 cloned it out uh and then I can run the
+00:12:18 dev version of this. And before even
+00:12:20 running the dev version, I'm just going
+00:12:21 to start the command. We'll use opus, I
+00:12:23 guess. Is that the best model now?
+00:12:26 >> Uh, yeah, opus is pretty good for
+00:12:27 everything at this point.
+00:12:30 >> Uh, code layer
+00:12:34 research codebase. Okay,
+00:12:38 when a user creates a new session, I
+00:12:41 want to create a AI generated title
+00:12:44 throughout this process. Now, the AI
+00:12:46 generated title should cause no lag. So
+00:12:48 what I want to happen is technically the
+00:12:50 HLD should spin off a go routine that
+00:12:53 creates a
+00:12:55 uh that attempts to create a title based
+00:12:57 on the session as it's running and the
+00:12:59 message that the user gave us and then
+00:13:01 after that what I want to happen is it
+00:13:03 should send an event to the front end
+00:13:05 that actually uh via SSC that actually
+00:13:08 tells the model uh that tells the UI
+00:13:11 exactly what the new title is. So
+00:13:14 therefore there's no lag to the user and
+00:13:16 we get AI generated titles. So users
+00:13:18 don't have to predict what the title is.
+00:13:21 I'd also like some sort of nice UI
+00:13:23 indicator to know that we're actually
+00:13:24 generating a title in the front end in
+00:13:26 this case that it happens so it's not
+00:13:28 like randomly changing for the user.
+00:13:30 >> I'm going to give you some more things
+00:13:32 to add there.
+00:13:33 >> Tell me.
+00:13:33 >> Are you on are you on headphones or if I
+00:13:35 talk will it be able to
+00:13:36 >> If you talk it should go in. So, we're
+00:13:38 going to want to check for um how Claude
+00:13:42 Code sessions are launched um from HLD
+00:13:45 via the Claude Code Go library. Um we're
+00:13:48 going to be creating a new session with
+00:13:52 Haiku and creating it in a temporary
+00:13:54 directory. So, this isn't going to go
+00:13:56 through the main code path where the
+00:13:57 demon like manages a session and tracks
+00:14:00 it in the database. This is just going
+00:14:01 to be a one-off throwaway disposable
+00:14:03 thing where we put in a plain prompt and
+00:14:05 we get an answer back. So, we're going
+00:14:07 to need to override the system
+00:14:08 instructions. We're going to need to run
+00:14:10 it in a small tempter so there's no git
+00:14:12 or codebase context clouding the system
+00:14:14 prompt.
+00:14:17 >> Yeah. Can I make a comment on that?
+00:14:19 Should we try and do this after we
+00:14:20 actually do the research sentence and
+00:14:22 then add that in?
+00:14:23 >> Yeah. So, I think this is really your
+00:14:24 Wait. So, put this in. Hold on. Let's
+00:14:26 keep all of this. All of this is
+00:14:28 implementation details. And what I like
+00:14:30 to do during research is just tell it
+00:14:32 the parts of the codebase that are going
+00:14:33 to matter without telling it what we're
+00:14:35 building. I would almost stash all of
+00:14:38 this in a text file and save it for our
+00:14:40 planning.
+00:14:40 >> That's actually different than how I
+00:14:42 approach it. Um
+00:14:43 >> I know that's why we're going to
+00:14:46 >> do you want to try Okay, I can I can try
+00:14:48 your approach, but I was going to try my
+00:14:49 approach if you're down for it and just
+00:14:50 see what it comes out with and then we
+00:14:51 can just backtrack and retry again with
+00:14:53 the Obsidian system for years.
+00:14:55 >> Okay, let's do this. Let's launch this
+00:14:57 one and we'll launch another one in
+00:14:58 parallel and then we can compare the two
+00:15:00 documents and maybe combine them. The
+00:15:02 problem is is this is going to come with
+00:15:03 a research that includes lots of
+00:15:05 implementation advice which is like when
+00:15:08 you do implementation during the
+00:15:10 research phase, you don't get good
+00:15:12 answers because the model just picks the
+00:15:14 first thing it thinks of. Whereas the
+00:15:15 the whole point of the planning prompt
+00:15:17 is to work back and forth quite a bit in
+00:15:20 order to make sure that you're
+00:15:22 considering all options. the research
+00:15:24 one is just going to dive into okay
+00:15:26 here's how we're doing it great that's
+00:15:28 how we're doing it and it's going to let
+00:15:29 the model decide which is not going to
+00:15:30 yield the best results
+00:15:31 >> so I have a question for that do you
+00:15:33 find that that is necessarily bad u in
+00:15:36 the case of like smaller features like
+00:15:38 the one that we talked about
+00:15:40 >> if you if you already know exactly how
+00:15:42 you want to do it then you can sometimes
+00:15:44 get away with it I don't think this is a
+00:15:46 small feature though like this is
+00:15:48 probably like a a day's worth of work if
+00:15:51 if you were going to really like go
+00:15:52 through and code it by hand or code it
+00:15:54 just like tab complete. So, let's do
+00:15:56 another research and I will I will give
+00:15:57 you like if I were building this not on
+00:15:59 a podcast, here's how I would prompt it.
+00:16:01 So, you ready?
+00:16:02 >> Yeah.
+00:16:03 >> Uh, find everywhere about how the demon
+00:16:06 launches cloud code sessions through the
+00:16:08 cloud code go library. find everything
+00:16:11 related to um
+00:16:15 how the front end uh creates sessions
+00:16:18 and launches draft sessions and uh how
+00:16:23 SSC events are streamed down to the
+00:16:25 front end and everything about how
+00:16:28 titles are set the the logic for
+00:16:30 autotitle versus human specified title.
+00:16:34 What? Uh, so change SSC to SSE.
+00:16:39 Um, and then I'm just going to give you
+00:16:41 I I'm going to do another thing which is
+00:16:43 like just pulling in documentation. Um,
+00:16:45 if you go get the Cloud Code TypeScript
+00:16:47 SD or No, we're not going to use that.
+00:16:49 Damn. Uh, is there a Cloud Code
+00:16:53 SDK like CLI docs?
+00:16:57 Because we want to just have all these
+00:16:58 flags. I suspect that it'll be easier
+00:17:02 than you think here, Dexter.
+00:17:03 >> Okay. Yeah. Uh
+00:17:07 >> because I think the other research will
+00:17:09 mostly do the task. I I can run this if
+00:17:11 you want.
+00:17:12 >> And we need to look at the
+00:17:13 >> Yeah, let's let's see what that looks
+00:17:14 like. That's just a double submit. It's
+00:17:17 fine. It's working.
+00:17:19 >> Okay.
+00:17:20 >> The event fired twice. That's a bug.
+00:17:22 >> Um and now while we're doing this, it's
+00:17:24 going to off actual task.
+00:17:25 >> And then we're going to go do the other
+00:17:26 one, right?
+00:17:27 >> Yeah.
+00:17:28 What I want to do here is I really want
+00:17:30 to add u the ability to open markdown
+00:17:35 files through Obsidian instead of the
+00:17:37 default file editor. What are the parts
+00:17:39 of the codebase that are relevant for
+00:17:40 this?
+00:17:42 >> Perfect.
+00:17:46 Oh, you're hitting that a lot.
+00:17:47 Interesting.
+00:17:49 >> That's really interesting. Um it's
+00:17:50 probably going to take forever to do
+00:17:51 this research. That's why I actually
+00:17:52 hate using Opus, to be honest. Well, the
+00:17:54 new office is faster and also all of
+00:17:56 these sub agents run with sonnet.
+00:17:59 >> Oh, do you do you guarantee that or do
+00:18:02 you
+00:18:03 >> It's hardcoded in the uh in the agent uh
+00:18:07 header.
+00:18:08 >> Oh, interesting.
+00:18:10 >> Um you can look at the tool call
+00:18:11 actually if you hover over one of those
+00:18:13 and hit I uh sorry uh so you can use H
+00:18:17 to contract this.
+00:18:20 So, not here, but actually the tool call
+00:18:22 on the sub agent itself. So, there's no
+00:18:25 way to click and open that one. You have
+00:18:26 to focus the sub agent and hit I use
+00:18:30 >> no use J to go down to the sub agent.
+00:18:34 Sorry, I'm going to make you use the Vim
+00:18:35 key bindings,
+00:18:36 >> right?
+00:18:37 >> Uh down. Keep going down until you're
+00:18:39 focused on the top level of the sub. So,
+00:18:41 go up. Yeah. Now, hit I. So, this will
+00:18:44 tell you what prompt was passed to the
+00:18:46 sub agent. And sometimes I've seen the
+00:18:48 model will actually pick a sub agent. So
+00:18:50 sometimes it will like choose haik coup
+00:18:52 here. It looks like it's just chosen the
+00:18:54 prompts so far.
+00:18:55 >> I see.
+00:18:57 >> Um and then like just to show why this
+00:18:59 is an issue like let's go put titles on
+00:19:01 these so we don't lose track of what
+00:19:02 they are.
+00:19:06 >> Uh this is research uh code
+00:19:11 uh research. Uh what am I doing?
+00:19:13 Obsidian.
+00:19:24 Cool.
+00:19:29 That's interesting. Yeah. What I found
+00:19:31 is when I go do this, um, it usually
+00:19:34 works pretty well without me having to
+00:19:36 do too much work. There we go.
+00:19:39 Uh, and then it's going to write the
+00:19:40 research document. So, this one will
+00:19:41 come out. Let's open obsidian
+00:19:44 file.
+00:19:55 Byopots's working in sync layer, which
+00:19:57 is our kind of like preview playground
+00:20:00 for uh more experimental stuff.
+00:20:06 And then I should get research popping
+00:20:08 out pretty soon if this generates stuff
+00:20:11 correctly.
+00:20:12 And while we're doing this hide
+00:20:16 mo gave us the uh CLI reference which is
+00:20:19 probably useful.
+00:20:22 Um do you want to grab that and add a MD
+00:20:24 on the end and kind of we can we can
+00:20:27 reference that during the planning.
+00:20:33 Let me just read this really fast.
+00:20:37 >> Yeah, this is because what happens is
+00:20:38 like cloud code go is our library that
+00:20:40 wraps the CLI and so it just like if
+00:20:43 we're going to make changes to that to
+00:20:44 create a new kind of like hey just do a
+00:20:46 one-off session that is like text in
+00:20:48 text out no tools.
+00:20:49 >> I'm going to try this really fast. Can
+00:20:51 we just try this and see if this works?
+00:20:53 >> Yeah.
+00:20:54 >> Um so what do we want? And how do you
+00:20:57 delete uh session IDs?
+00:21:00 because it'll always create a new
+00:21:01 session I believe here.
+00:21:03 >> So it creates a new cloud code session
+00:21:06 but human layer creates the human layer
+00:21:08 session. So like it won't actually
+00:21:09 create a human layer unless we unless we
+00:21:11 create one. And I don't think we
+00:21:13 necessarily want to show that because
+00:21:14 this is just like a little one-off
+00:21:15 throwaway session.
+00:21:17 >> Yeah, exactly. And then it's going to be
+00:21:18 recursive in problem.
+00:21:20 >> Yeah. And this is actually a really
+00:21:22 interesting, you do this with claw or by
+00:21:23 hand, but it's really useful to have a
+00:21:25 little proof of concept script before
+00:21:27 you go into planning of like, hey,
+00:21:28 here's an example of how I do this on
+00:21:30 the shell. This is I know this works
+00:21:32 kind of thing.
+00:21:33 >> Do you want to read this?
+00:21:35 >> Yeah, let's do it. Okay, cl go.
+00:21:39 Okay, we add a new event type.
+00:21:46 Go routine can be used in the session
+00:21:48 manager after a session is created.
+00:21:50 Yeah. See, this is a lot of
+00:21:50 implementation details, which is
+00:21:52 probably
+00:21:52 >> I don't think it's a bad thing, though.
+00:21:54 >> It's I will tell you why it's a bad
+00:21:57 thing is like you don't want like you
+00:22:00 want to brainstorm with the model. You
+00:22:02 don't want the model to pick its first
+00:22:03 choice because it's nondeterministic.
+00:22:05 Like what gets much better results
+00:22:07 especially for more complex things or
+00:22:09 like when you have strong opinions about
+00:22:10 the codebase and this happened in the
+00:22:11 last stream where it was like do you
+00:22:12 want to do this, this, or this? Okay,
+00:22:14 for this part, do you want to do this,
+00:22:15 this, or this? Hey, for this part, do
+00:22:16 you want to do this, this, or this?
+00:22:17 Maybe I should show you. When I was
+00:22:19 doing this at least, it actually doesn't
+00:22:21 often pick just one. It actually picks
+00:22:23 like multiple options when it when I
+00:22:25 when I ask it to go propose options
+00:22:26 except for the areas where there's
+00:22:28 really like one or two right choices.
+00:22:29 >> But this is a plan. This is a plan. I'm
+00:22:31 talking about research.
+00:22:32 >> I'll take the research too. Sorry. The
+00:22:34 research is very similar too.
+00:22:36 >> Oh, sometimes it will propose options
+00:22:38 here. Yeah. But like for example like
+00:22:40 this research I worked on it for quite
+00:22:41 some time and it actually generated like
+00:22:43 multiple design like see
+00:22:46 >> it actually just does that uh whenever
+00:22:49 >> okay I have seen that sometimes um
+00:22:52 >> where I go
+00:22:55 >> all right cool let's go back to the yeah
+00:22:57 synchronous oneoff sessions launch and
+00:22:59 wait
+00:23:01 session config options
+00:23:04 okay cool this has uh these are the
+00:23:07 fields we would choose.
+00:23:10 Okay. All right. This is actually
+00:23:12 probably going to be pretty good.
+00:23:14 >> Yeah. Cool. That's what I figured.
+00:23:18 >> Um,
+00:23:21 >> cool. And because we haven't actually
+00:23:23 tried this, I'm actually like when we go
+00:23:24 to the planning, I would like one thing
+00:23:27 in planning that I think is really
+00:23:28 important is like put your biggest
+00:23:29 unknowns as the first phase. And
+00:23:31 >> Oh, you said added an SSC event, too.
+00:23:34 >> Yeah. Well, it's it's it's proposing how
+00:23:37 you could do this. Yeah.
+00:23:38 >> Yeah.
+00:23:40 Title change API
+00:23:43 update session.
+00:24:01 >> Does this look right?
+00:24:03 >> Yeah, this looks pretty good. the um
+00:24:05 yeah, one thing we'll add in the plan is
+00:24:07 I'd like the query to be a little bit
+00:24:09 viewshotted, which is like not just
+00:24:12 here's the prompt, make a title, but
+00:24:14 also here's the prompt and here's the
+00:24:17 last 20 titles that the user put in. And
+00:24:20 there's a difference in the system
+00:24:21 between the like some sessions won't
+00:24:23 have a user user selected title. Some of
+00:24:26 them just use the prefix of the prompt,
+00:24:28 but those are two separate columns in
+00:24:29 the database. And so it's like I want to
+00:24:31 grab the last 20 titles because if we
+00:24:33 can make it follow their pattern, that's
+00:24:35 going to be delightful.
+00:24:36 >> But I think that's going to bias the
+00:24:38 model in the wrong way because we're
+00:24:40 going to have an AI generated title.
+00:24:41 Where is that going to go? Is that in
+00:24:42 the user generated title or the or the
+00:24:45 >> So that's interesting. I think um yeah,
+00:24:48 if the AI is going to generate a title,
+00:24:50 uh a lot of people have already
+00:24:51 developed systems for how they like to
+00:24:53 manage their titles. I would say let's
+00:24:55 plan to split that into separate phases
+00:24:57 where it's like okay phase one or phase
+00:24:59 n is going to be like just generate the
+00:25:02 title and then phase n plus one will be
+00:25:04 now try doing it with injecting the past
+00:25:06 the past 20 titles and we can just play
+00:25:08 with it at the end of each phase and see
+00:25:10 how it feels.
+00:25:11 >> Sorry, let me reframe the reframe the
+00:25:14 thing. Um, what I meant that by that was
+00:25:17 that if the user is generating the
+00:25:18 title, what I'm worried about is going
+00:25:19 to happen is that
+00:25:21 >> how will you differentiate titles that
+00:25:23 are generated by the AI model versus the
+00:25:25 user?
+00:25:26 >> We can add a new column for them. Yeah,
+00:25:28 because at some point if the AI
+00:25:29 generates a bad title, then you want to
+00:25:31 go um Yeah, I think that's also worth
+00:25:33 like that's that's a really good point.
+00:25:35 Yeah, you're not getting that's why like
+00:25:36 I think fuchsia prompting is actually
+00:25:38 not going to work too well here
+00:25:41 >> because it's not you won't know which
+00:25:43 samples to actually use for fuchsia
+00:25:44 unless you distinguish that in your
+00:25:46 database somehow.
+00:25:46 >> We should distinguish that in the
+00:25:48 database though because if there's a
+00:25:49 there's a if there's a AI generated
+00:25:51 title and a user generated title I want
+00:25:53 to I want to show the user title.
+00:25:55 >> Cool. So shall we make a plan in that
+00:25:57 case from this?
+00:25:58 >> Uh yeah, let's make a new one. New new
+00:25:59 session and we'll do create plan.
+00:26:01 >> Uh okay. Do you need a new session?
+00:26:03 We're pretty good on context. I think
+00:26:04 it'll be fine.
+00:26:07 >> Um
+00:26:09 I think we should make a new session
+00:26:11 >> into a plan. Okay, let's do that. Uh
+00:26:14 I'll make a new plan for you. Uh this
+00:26:16 one is still running.
+00:26:18 Uh
+00:26:19 >> yeah, can you just click into that one
+00:26:21 and just can you title these properly?
+00:26:23 >> Yes.
+00:26:26 Research uh research uh what is this
+00:26:29 called? Uh session titles with with
+00:26:33 spec. This is like Yeah. Okay. And then
+00:26:37 this is like research session titles. No
+00:26:39 spec,
+00:26:42 right? No. No. Like implementation that
+00:26:45 we're trying to do.
+00:26:46 >> Cool.
+00:26:48 >> Uh and then I'm going to kick that off
+00:26:49 while I before I go read the
+00:26:52 >> Yep.
+00:26:53 >> Okay. Plan.
+00:26:54 >> So fire this off with nothing.
+00:26:58 No, just No, with nothing in it. just
+00:27:00 just create plan. Again, this is like a
+00:27:03 trajectory thing. The reason why we do
+00:27:05 this is because the thing that makes
+00:27:06 planning really powerful is that it's a
+00:27:08 back and forth conversation.
+00:27:10 >> Uh and so you want to from day one set
+00:27:12 the trajectory to there is user and
+00:27:14 agent back and forth. If you just do
+00:27:16 create plan and give it the research and
+00:27:17 tell it what you want, it is much less
+00:27:20 likely to follow the instructions of
+00:27:22 like ask me questions then tell me the
+00:27:24 outline only then write the file. And
+00:27:27 the idea there is like you want to do as
+00:27:30 much steering as possible before you eat
+00:27:32 the like 8% of the context window that
+00:27:34 is required to write out this 600 line
+00:27:36 markdown document.
+00:27:38 >> That's interesting. I have found it to
+00:27:39 be much faster to not do it that way
+00:27:42 because
+00:27:42 >> depending on how complex it is, right?
+00:27:44 It's like the the answer is like
+00:27:46 depending on how hard and big the
+00:27:47 feature is that it dictates the amount
+00:27:50 of context engineering that you have to
+00:27:52 do. The more context engineering you you
+00:27:54 do, the the the the better the more
+00:27:56 careful you are with guiding the
+00:27:58 session, the bigger and more complex
+00:27:59 features you can solve. And so the only
+00:28:02 way to do this is to get a bunch of reps
+00:28:03 and figure out like, okay, sometimes
+00:28:05 you're going to use way too much context
+00:28:06 engineering. It's going to feel like
+00:28:07 overkill. Sometimes you're going to use
+00:28:09 not enough context engineering and your
+00:28:10 plan's going to suck and you're going to
+00:28:11 have to go do a bunch of manual cleanup
+00:28:13 on it. And the only way to know which
+00:28:14 one is like right is just get a bunch of
+00:28:16 reps and do it all the time.
+00:28:25 I'm just skimming this really fast just
+00:28:27 to make sure this is all correct. Um,
+00:28:29 and what it's doing. I don't know this
+00:28:30 codebase as well, so I just don't know
+00:28:32 if it's picking up the right files.
+00:28:33 That's up to you.
+00:28:35 >> Yeah. Yeah. Yeah.
+00:28:38 No, I think this is all fine.
+00:28:41 We're we're simplifying a lot of this
+00:28:42 architecture soon, so I haven't spent as
+00:28:44 much time in this lately, but
+00:28:47 Kyle's ripping out zoo stand and putting
+00:28:49 in a proper like sync tanstack DV thing,
+00:28:51 which I'm very excited about.
+00:28:54 >> Yeah, when I look at this, I don't uh
+00:28:58 >> No, this is fine. Keep scrolling and
+00:28:59 I'll let you know if I see something.
+00:29:00 Cool.
+00:29:04 >> Yeah, this is probably fine.
+00:29:09 >> Oh god. Actually this is this is useful.
+00:29:12 Yeah. So this is more objective about
+00:29:14 like how does the system work today
+00:29:16 compared to the other one which is like
+00:29:17 here's how it will work.
+00:29:20 And the idea is like if you separate out
+00:29:22 the like you want to keep the model
+00:29:24 objective as long as possible because
+00:29:26 it's very good at explaining what's
+00:29:28 there. Models are very bad at evaluating
+00:29:30 whether something is good or not. They
+00:29:31 just want to tell us what we want to
+00:29:33 hear. Right? We talked about this in the
+00:29:35 like uh the email classification episode
+00:29:38 too of like don't say scale of 1 to 10
+00:29:41 how how bad is this. It's like give me a
+00:29:44 bunch of boolean flags about like what
+00:29:45 is true about this email and then I'll
+00:29:47 use deterministic code to
+00:29:49 >> is this good? Should I use this to
+00:29:50 create the plan? What do I need to do
+00:29:52 here?
+00:29:53 >> So I think you I think you did you
+00:29:54 already kicked off the plan, right? Or
+00:29:55 you want to you like let's just use the
+00:29:57 first one. I think the first one is
+00:29:58 fine.
+00:29:59 >> Oh well I I think we should run both
+00:30:01 because then we can get an idea. um okay
+00:30:03 about it
+00:30:05 >> and then people can get an idea for like
+00:30:06 exactly what the different processes end
+00:30:08 up releasing because I think that's I
+00:30:10 think a key part
+00:30:11 >> okay so let's create another planning
+00:30:13 session and and you give the other one
+00:30:14 the other research but then I would say
+00:30:16 the one with no spec so we made this we
+00:30:18 made this research
+00:30:19 >> we answer this one
+00:30:21 >> so this is um can you which is this the
+00:30:25 one with with spec or no spec no spec oh
+00:30:28 this is with
+00:30:28 >> this is the one with the spec this is
+00:30:30 the one with no spec Yeah.
+00:30:33 >> So this is see these questions are
+00:30:34 objective. This is what these questions
+00:30:36 are supposed to be which is like here's
+00:30:38 the things I couldn't figure out by
+00:30:40 reading the code. The other one is all
+00:30:42 the questions are implementation
+00:30:43 questions and you want to make sure the
+00:30:45 model doesn't start thinking about how
+00:30:46 to build it until it you you're
+00:30:48 confident that it actually understands
+00:30:50 how it works today. That's that's why we
+00:30:52 try to keep the research objective.
+00:30:54 >> So what should we do over here? [snorts]
+00:30:56 >> Um I think most of these are probably
+00:30:57 irrelevant. Um,
+00:31:01 >> okay.
+00:31:04 Time to gaslight.
+00:31:06 >> Time to gaslight. [snorts]
+00:31:07 >> Okay. Um, in that case, u I will even
+00:31:11 >> So, you have your you have your planning
+00:31:13 session.
+00:31:15 >> So, yeah, let's do create plan. CL
+00:31:18 create plan. Yeah,
+00:31:19 >> create plan. And then I will put a path
+00:31:22 as file. But you you prefer doing this.
+00:31:24 >> I'm saying ship ship this and then go.
+00:31:26 And there's the other thing you missed
+00:31:27 on the last one, which is uh what I call
+00:31:29 the magic words, which is like
+00:31:30 reinforcing the instructions and the
+00:31:33 like set of orders. Um, so before you
+00:31:35 hit send on this, I'm going to give you
+00:31:36 something else to add.
+00:31:38 >> That's so interest. I feel like we vibe
+00:31:39 code very very differently. Um,
+00:31:42 >> well, I've learned as I've done this and
+00:31:44 like worked with a lot of different
+00:31:45 people on this, I found the things that
+00:31:47 help like especially people who are
+00:31:49 newer to this, I've found the things
+00:31:51 that help keep this on track because
+00:31:52 like I've done thousands of these at
+00:31:54 this point. I have a very good sense of
+00:31:56 like, oh, this thing skipped the
+00:31:58 questions. That's bad. It needs to ask
+00:32:00 the questions. But if you only done this
+00:32:01 twice, you're not going to notice that
+00:32:02 it's like skipping steps.
+00:32:04 >> Yeah, I think even for like the way that
+00:32:06 we code is very different on this, which
+00:32:07 is just I think fascinating.
+00:32:09 >> Um,
+00:32:09 >> so this is objective. So in order to
+00:32:11 actually get good results, we're going
+00:32:13 to need to give it our spec, which is go
+00:32:15 grab the prompt you used in the first
+00:32:19 one, like the research session titles.
+00:32:23 go like scroll to the top and just get
+00:32:25 that first user message and copy it
+00:32:28 >> the whole thing.
+00:32:29 >> Yeah.
+00:32:31 Yep.
+00:32:32 Because Yeah. Because this one is is
+00:32:34 actually what we're building. And so I
+00:32:36 would tell it that and then before you
+00:32:38 hit send Oh my god. You guys
+00:32:41 >> just hit control X and we're going to
+00:32:42 fork this.
+00:32:44 >> Um wait till it actually emit. Yeah. Hit
+00:32:46 control X. Uh hit command Y to fork.
+00:32:50 Command enter. It's a funny Y bug.
+00:32:53 >> Command enter. Yeah. No. What?
+00:32:58 Command Y and then command enter.
+00:33:01 And then at the end, you're going to put
+00:33:03 something else. Put on the voice thing.
+00:33:05 >> Yo. Okay.
+00:33:06 >> Work back and forth with me starting
+00:33:08 with your open questions and the phases
+00:33:10 outline before you write the plan.
+00:33:14 This is in the slash command. It's just,
+00:33:16 you know, especially actually Opus 4.5.
+00:33:19 Sometimes it follows instructions
+00:33:20 better, but sometimes it skips steps.
+00:33:22 Um, even Opus 4.1 would skip steps all
+00:33:25 the time. So, okay. So, this is the Will
+00:33:27 you just title this so we know which one
+00:33:28 this is? So, this is the uh planning
+00:33:32 session titles from research with spec.
+00:33:42 So, key discoveries and then it's going
+00:33:44 to have some questions.
+00:33:55 I think those prompts are fine.
+00:33:58 So I would just say like we're going to
+00:33:59 write all the feedback in one message
+00:34:01 and then send it all in one go. So you
+00:34:02 can say one. Yes, that's fine.
+00:34:12 Uh
+00:34:14 silently fail and keep the default fall
+00:34:16 back. That's great. Yeah, we can add
+00:34:19 retries later.
+00:34:24 Three
+00:34:29 manual edit wins because we will always
+00:34:33 show the manual the users manual thing
+00:34:37 over the AI generated thing because
+00:34:39 we're going to create a separate
+00:34:43 the AI generated title should actually
+00:34:45 be stored in a separate database column
+00:34:47 that we'll have to create and in the UI
+00:34:49 the manual edit will just generally win
+00:34:51 because that column will take
+00:34:52 precedence.
+00:34:55 Perfect.
+00:35:00 Always haiku for now. We can make it
+00:35:02 configurable later.
+00:35:08 >> Oh, unique.
+00:35:08 >> Uh
+00:35:12 well, which one do you want?
+00:35:17 >> Yeah. Okay,
+00:35:21 >> let's give this more bypass permissions
+00:35:24 expire.
+00:35:25 >> And then this is the planning session
+00:35:28 titles. No spec, right?
+00:35:33 This is the one we didn't give it a spec
+00:35:35 during the research. Okay, cool. Those
+00:35:37 are running. You want to jump to
+00:35:39 Obsidian?
+00:35:40 >> Do it.
+00:35:41 >> Okay, cool.
+00:35:43 And this one is is small. So I'm fine if
+00:35:45 if the research is low quality because
+00:35:47 it has like specification in it. Uh
+00:35:50 that's that's fine because there's
+00:35:51 pretty much only one way to do this
+00:35:53 thing. There's not a lot of like
+00:35:54 brainstorming that needs to happen.
+00:35:58 Um yes, the app name helpers are
+00:36:00 correct. The existence validation looks
+00:36:03 good.
+00:36:05 Um
+00:36:07 preference stuff. Yeah, this looks
+00:36:08 correct.
+00:36:10 Settings dialogue. Yep. Um, file link,
+00:36:13 use file shortcuts, active session,
+00:36:15 additional directories. Yeah, those are
+00:36:17 all fine.
+00:36:18 >> I mean, I don't even know how to open a
+00:36:19 file in Obsidian.
+00:36:22 >> Um, I think I mean we can try it on the
+00:36:24 CLI, but um, can you just find like what
+00:36:28 folder is your Obsidian in?
+00:36:30 >> Research
+00:36:32 to open a file via a CLI command from
+00:36:37 Obsidian.
+00:36:39 >> I think we just use Yeah. And uh
+00:36:42 >> I don't I don't know if Obsidian allows
+00:36:43 this because Obsidian I don't think
+00:36:44 allows for opening files.
+00:36:46 >> Yeah,
+00:36:48 >> but you can't open
+00:36:49 >> I am pretty sure. So yeah, we need to
+00:36:52 figure this out. Yeah.
+00:36:53 >> Yeah, that's my point. So like we'll
+00:36:54 just let this run.
+00:36:57 Um and I think that's the one thing I
+00:36:59 didn't see in the research right away. I
+00:37:00 was like I did not see anything related
+00:37:01 to opening a file in Obsidian.
+00:37:03 >> Yeah. And this is where I get into like
+00:37:05 PC's like if you can get the bash
+00:37:06 oneliner to open a file in Obsidian
+00:37:09 that's great guidance like and prove
+00:37:10 that it works to yourself. This is a
+00:37:12 thing that's like not really baked into
+00:37:13 the methodology yet but is like the
+00:37:15 value of like doing little one-off tests
+00:37:17 as part of your research. Today research
+00:37:19 is like search the web and search the
+00:37:21 codebase as it exists. that there's not
+00:37:23 a stage in here that is more around um
+00:37:28 that is as much around uh what is it
+00:37:32 like reverse engineer a blackbox system
+00:37:34 where we don't have the code for it. Um
+00:37:36 we do this a lot with like the cloud
+00:37:37 code CLI. All right, cool.
+00:37:39 >> Should we generate titles for draft
+00:37:40 sessions? Drafts might not have a
+00:37:42 >> No, do it on launch.
+00:37:56 Two. Sure. Three. Draft session handling
+00:38:01 only on launch. I kind of like the idea
+00:38:03 of drafts having them too. But that's
+00:38:05 okay.
+00:38:07 >> That's later. Yeah. The problem is with
+00:38:08 the draft thing is that if people don't
+00:38:10 know that it's autotitled and they just
+00:38:12 always make a title for all their
+00:38:13 sessions, then they're never going to
+00:38:15 see this feature. But we couldn't kind
+00:38:16 of like this is all this is all stuff
+00:38:17 where I'm like I really want to just get
+00:38:19 this working as quickly as possible and
+00:38:21 then we can go back and iterate on the
+00:38:22 UI a little bit.
+00:38:34 I also um one thing I will say is like
+00:38:37 putting just option B and not like a
+00:38:40 tiny summary of like what it actually is
+00:38:42 is like put more is going to put more
+00:38:44 load on the model's like attention. Um
+00:38:47 so for five I would say like small
+00:38:49 spinner.
+00:38:50 >> Yeah. Especially for like a complex
+00:38:53 thing where there's a lot of options.
+00:38:55 >> I find it to be
+00:38:57 >> um
+00:38:57 >> that's been pretty good at this for you.
+00:38:59 Okay.
+00:38:59 >> It just depends. Um I think what I
+00:39:02 >> it depends but you like the problem is
+00:39:04 what I don't want is like it goes and
+00:39:05 writes the plan and then you're like
+00:39:06  it didn't follow my instructions
+00:39:08 like this
+00:39:09 >> in my opinion like um
+00:39:12 uh no uh
+00:39:15 the AI generator title should be saved
+00:39:16 in a separate database column and
+00:39:18 therefore whenever the user edits it
+00:39:20 they're adding a second database column
+00:39:22 and we can guarantee that the user title
+00:39:23 will always win no matter what.
+00:39:35 Seven. Yeah, just keep the inherited
+00:39:36 title. That's fine.
+00:39:44 >> Cool.
+00:39:46 And then I would um again do like tell
+00:39:49 me the phases I Okay. I would say tell
+00:39:51 me the phases outline before you write
+00:39:52 the plan because sometimes it skips that
+00:39:54 step and that's like part of what makes
+00:39:56 this so powerful.
+00:39:58 >> Okay, so let's try this.
+00:40:01 Um
+00:40:03 >> oh
+00:40:05 yeah, actually everyone in the chat is
+00:40:06 also sending links to how to do this.
+00:40:08 >> Oh, does it work?
+00:40:11 >> If this works, this is this is going to
+00:40:13 change my uh workflow a lot.
+00:40:18 users.
+00:40:23 >> I don't think your shell autocomplete is
+00:40:24 going to work here.
+00:40:29 >> I think you probably need a triple
+00:40:32 slash.
+00:40:40 >> Yeah, I'll just add that in.
+00:40:44 >> Nice. Can you open a directory with
+00:40:46 that?
+00:40:53 Um um let me close
+00:40:54 >> Can you Can you do one that's not Yeah.
+00:40:56 Can you just do like a file on your
+00:40:57 desktop or something that's not already
+00:40:59 open? Cool.
+00:41:01 >> Um I don't think it opened it.
+00:41:05 >> All right, let's try again.
+00:41:08 >> Uh and this is just like making sure
+00:41:10 that this actually works. All right, so
+00:41:11 this definitely works because it's
+00:41:12 already in my thoughts.
+00:41:14 a separate thing.
+00:41:16 >> So yeah, this so then we will use like
+00:41:18 in the planning we're going to use like
+00:41:19 the tower plugin opener.
+00:41:24 >> I'm just going to assume that this
+00:41:25 works.
+00:41:25 >> TildaVbV just do tilda repreos.
+00:41:29 >> Oh yeah, I can do that.
+00:41:36 >> Yeah. So I need to have a vault already
+00:41:38 made in order for it to open it.
+00:41:40 >> Okay. But that's usually like
+00:41:43 >> I should have one.
+00:41:43 >> You're gonna have that.
+00:41:44 >> Yeah. Cool.
+00:41:46 >> Um but we do need to handle that error.
+00:41:48 >> And we can always do a follow on
+00:41:50 feature, right? Like this is still you
+00:41:51 universally adds value and then later
+00:41:53 you can add another feature that it's
+00:41:55 like make the vault if it doesn't exist.
+00:41:56 >> Yes.
+00:41:58 Uh path is here third party. Nope. We
+00:42:01 don't want that. We want method one.
+00:42:04 >> Yep.
+00:42:09 >> Oh, the other one is a tower plugin. I
+00:42:11 think, right?
+00:42:13 >> Um,
+00:42:16 app.opener. Yeah, app.opener is actually
+00:42:19 probably the best one.
+00:42:21 >> App.opener
+00:42:23 is the best one.
+00:42:26 >> So, we're going to tell it to like
+00:42:27 include that in the research.
+00:42:29 >> Yep. Tell do that. Now, we can go read
+00:42:32 this one.
+00:42:33 >> Okay. So, here's our phases.
+00:42:37 Ah,
+00:42:37 >> let's go back to obsidian. Let's read
+00:42:39 this one. I'm not going to
+00:42:40 So it's it's still it's still proposing
+00:42:42 the phases. So it hasn't written a file
+00:42:44 yet.
+00:42:45 >> Did it write a file?
+00:42:46 >> It did. Yeah.
+00:42:48 >> See, this is the thing is you really
+00:42:50 want to iterate on the phases before you
+00:42:51 go write the file. Um because now you've
+00:42:54 used a ton of your context window and
+00:42:56 you're either in the dumb zone or you
+00:42:58 need to go rebuild all that context when
+00:42:59 you want to iterate on this plan.
+00:43:01 >> The idea of having it talk through the
+00:43:03 phases with you is for it to outline the
+00:43:06 phases. still has a ton of meaning, but
+00:43:08 it's only a couple hundred tokens versus
+00:43:10 writing this plan as thousands of tokens
+00:43:12 and now you've like exhausted a lot of
+00:43:14 the like useful part of the context
+00:43:16 window.
+00:43:19 >> But the question I have for that is does
+00:43:21 that matter for a phase where the phases
+00:43:23 are correct? Cuz I can just go back.
+00:43:24 >> No, if everything is correct is is good,
+00:43:26 but I guarantee you that this is wrong.
+00:43:28 >> Uh let's take a look. Let's see if I can
+00:43:30 >> because it's not.
+00:43:32 >> So schema update is fine, but it's it's
+00:43:34 not. So the thing is I want to get the
+00:43:36 unknowns out of the way as quickly as
+00:43:38 possible which means that I want to get
+00:43:40 the like a standalone endpoint to test
+00:43:43 the haiku call and make sure it can pull
+00:43:45 from all this stuff before we update the
+00:43:47 database schema. See this is what the
+00:43:49 models always want to do and we need to
+00:43:50 update our create plan prompt to fix
+00:43:52 this better. They're very horizontal.
+00:43:54 They're like do everything in the
+00:43:55 database then create the service class
+00:43:57 with no like entry point that I can
+00:43:59 access it and then update open API. So
+00:44:01 like by the end of phase three is the
+00:44:03 only time you'll even be able to like
+00:44:05 run a curl command to validate anything.
+00:44:07 And by that time you're going to have
+00:44:08 hundreds of lines of code. And if it's
+00:44:10 wrong, you're like stuck. And so I
+00:44:13 really actually what I will say is like
+00:44:15 I want to fork this session and have it
+00:44:18 create a new plan and tell it what the
+00:44:21 phases should be.
+00:44:23 >> Interesting. But so help me understand
+00:44:26 what's wrong with this plan. So like
+00:44:27 just
+00:44:27 >> so the problem with this plan is like
+00:44:28 you're going to do the database schema
+00:44:29 update which I think that's fine that
+00:44:31 can be phase one but then it's going to
+00:44:32 generate a title generator service which
+00:44:35 there is no way to test that. This is
+00:44:38 the most like critical part of this and
+00:44:43 >> well I can write a unit test in go that
+00:44:45 test that function.
+00:44:46 >> No you can't write a unit test because
+00:44:48 it involves invoking the cloud code.
+00:44:50 It's I mean it's an integration test
+00:44:52 basically.
+00:44:52 >> Yeah that's fine.
+00:44:55 Um, so I mean, yeah, we can iterate on
+00:44:57 this plan in place.
+00:44:58 >> It's going to create one function and
+00:45:00 then I can test that function though.
+00:45:02 >> No, it's going to create the function
+00:45:03 and then it's going to wire it in and
+00:45:05 it's going to add all this stuff. And I
+00:45:06 guess my thought is like
+00:45:09 >> but
+00:45:09 >> I want to you want to split your phases
+00:45:11 up into things that can be individually
+00:45:13 and like where it matters like manually
+00:45:16 verified beyond just reading the code.
+00:45:17 You want to be able to run a shell
+00:45:18 command or run a really like read a
+00:45:20 really good like integration test and
+00:45:22 make sure it's doing what you want.
+00:45:24 because otherwise you're just stuck
+00:45:25 reading the code and like your goal is
+00:45:27 leverage. You want to be able to have
+00:45:29 the AI write the code and as long as the
+00:45:31 code is like clean enough for you, you
+00:45:32 don't want to have to go read the logic
+00:45:34 and make sure it's correct. You want to
+00:45:35 be able to be like, "Yep, I hit a I hit
+00:45:37 that endpoint with a curl and it works."
+00:45:39 >> So,
+00:45:40 >> and I'm ready to proceed.
+00:45:41 >> The question I have for you is what I
+00:45:43 want to do here is like fundamentally
+00:45:44 you're not going to be able to hit this
+00:45:45 endpoint with a curl because it's doing
+00:45:47 a background process. So I mean what you
+00:45:49 can do is you can just build the service
+00:45:51 and hook it up to a endpoint and then
+00:45:54 reuse the same service elsewhere but
+00:45:56 like I want to be able to validate it in
+00:45:58 a running process.
+00:46:00 >> I agree. But do you not think that we
+00:46:02 can just like test this? Like we can
+00:46:03 test the generate method and make sure
+00:46:04 it does something sane.
+00:46:07 So yeah, I the the fastest way and
+00:46:09 probably the thing you'll like the best
+00:46:11 is probably like, hey, add an
+00:46:12 integration test to phase 2 that
+00:46:14 actually doesn't mock anything, actually
+00:46:16 invokes the cloud SDK and just runs the
+00:46:18 service as part of a test.
+00:46:20 >> It like uses my anthropic use actually
+00:46:22 it doesn't even use your anthropic API
+00:46:24 key because we want to make sure it
+00:46:25 inherits your cloudmax subscription.
+00:46:28 >> Yes, but that I think would work.
+00:46:30 Correct.
+00:46:31 >> Yeah. So let's let's give it feedback
+00:46:32 like the first bit of feedback is uh
+00:46:36 need some testing so I can actually make
+00:46:38 sure that the stuff is working
+00:46:39 correctly.
+00:46:40 >> What's Maybe I'm confused. What's the
+00:46:42 thing that you're specifically looking
+00:46:43 to test in phase 2?
+00:46:45 >> I want to make sure that this function
+00:46:48 actually like launches the Cloud Code
+00:46:50 CLI and like builds the thing properly
+00:46:52 and like and like actually like I want
+00:46:55 to be able to put in what's 2 plus two
+00:46:57 and get an answer back or I want to be
+00:46:59 able to like make sure that the part
+00:47:00 where it's like here's the user's
+00:47:02 prompt, give me a title. I want to make
+00:47:03 sure that's working.
+00:47:05 Well, integrated with like the cloud
+00:47:08 stuff. I want to do an integration test
+00:47:10 here.
+00:47:13 >> We I shouldn't tell you that. I should
+00:47:15 have just told the model that, but
+00:47:17 [snorts]
+00:47:19 >> even more so true. But what I'm trying
+00:47:20 to figure out here is like when I go
+00:47:22 look into this, like
+00:47:24 >> I can just generate this async and then
+00:47:25 this will do the trick. But I can just
+00:47:27 go generate.
+00:47:28 >> You don't want to be reviewing the code
+00:47:30 for correctness because then you're not
+00:47:32 getting much leverage. you're just using
+00:47:33 all the same mental space, but you're
+00:47:35 not editing it in an editor. You're
+00:47:37 editing it in markdown. And that's
+00:47:38 actually like less good than just
+00:47:39 writing the code in an editor. So, you
+00:47:41 want a very easy way to convince
+00:47:44 yourself that the code itself is
+00:47:45 correct. And that could be an
+00:47:46 integration test. It could be a shell
+00:47:48 script. It could be like a one-off go
+00:47:50 program with its own main function.
+00:47:51 Like, I don't care what it is, but like
+00:47:54 I wouldn't feel good about this plan
+00:47:56 because we're just going to rip through
+00:47:57 to the very end and like see if it
+00:47:59 works. And I don't I don't like that
+00:48:01 because I want to be able to actually
+00:48:03 like
+00:48:04 >> validate along the way so that if
+00:48:06 something is broken, I'm only working
+00:48:08 with a couple a hundred or a couple
+00:48:09 hundred lines of code rather than trying
+00:48:11 to debug a thousand lines of code cuz
+00:48:13 that just sucks.
+00:48:14 >> But what's going to be broken here?
+00:48:15 Maybe maybe I'm confused.
+00:48:17 >> I don't know. I don't know what's going
+00:48:18 to be broken, but I know that if you
+00:48:20 can't validate it until the end of step
+00:48:21 four, then like you're it's more likely
+00:48:24 to I'm it's like how do I get leverage
+00:48:26 over over the model?
+00:48:30 I I can see that perspective. I think
+00:48:31 what I have found at least when I vibe
+00:48:33 code is I actually do read the code that
+00:48:36 it snips out because I find it
+00:48:38 >> no you do you should read the code but
+00:48:40 also like
+00:48:41 >> I think that it's faster and like the
+00:48:43 thing that makes models like models are
+00:48:45 not good at evaluating whether code is
+00:48:46 correct. Yep.
+00:48:48 >> So, you want a thing that you can valid
+00:48:50 validate is correct, which is like if
+00:48:51 you're just going to read every single
+00:48:53 line of code and try to mentally model
+00:48:54 the whole thing. Like I'm telling you
+00:48:56 that my plan my my my approach here
+00:48:59 would be add unit. So, I don't want unit
+00:49:02 tests. I want full integration tests
+00:49:04 that actually invoke the cloud CLI.
+00:49:08 >> Is this not what this does?
+00:49:10 >> It says unit tests.
+00:49:12 >> Uh I think it's just trying a bunch of
+00:49:13 inputs. Let's go look at the No, because
+00:49:16 this is about publishing events. This is
+00:49:17 about the integration into the demon. I
+00:49:19 just want to make sure that our code
+00:49:20 that like invokes claude is correct. Let
+00:49:23 me add the test.
+00:49:26 >> So, it's it says it's adding a test. It
+00:49:28 said it added test. We can go read what
+00:49:29 the tests are, but I guarantee it's
+00:49:30 going to like mock the things that we
+00:49:32 care about.
+00:49:35 >> Blah blah blah phase two.
+00:49:38 >> So, it's in 2.5.
+00:49:40 >> Yeah.
+00:49:45 Are you worried that the cloud prompt is
+00:49:47 going to fail or the parameters for the
+00:49:49 cloud prompt are cloud CLI are wrong?
+00:49:51 >> I'm worried that there's like seven
+00:49:53 layers of call stack to wire this
+00:49:55 through correctly. And I'm looking for
+00:49:57 an easier way to tell if that's correct
+00:50:00 um
+00:50:03 than to read every line of code or to
+00:50:06 wait till we get to the very end and be
+00:50:07 like, "Oh, it's broken." And I
+00:50:09 have no idea where cuz we just changed
+00:50:11 hundreds and hundreds of lines of code.
+00:50:12 >> Do these unit tests look correct to you?
+00:50:14 Do these look useful?
+00:50:15 >> I don't see anywhere.
+00:50:19 >> No, these don't look useful.
+00:50:21 >> Okay,
+00:50:31 >> keep going
+00:50:32 >> cuz I think this is going to trigger the
+00:50:34 bus and you're looking to see that
+00:50:35 sessions are generated for all of them.
+00:50:37 I'm not I'm not interested in the like
+00:50:39 there's two things that I want to test
+00:50:41 and if they're complexed then it's going
+00:50:43 to be really hard to figure out which
+00:50:45 one of them is broken. One of them is
+00:50:46 like are we sending the right things to
+00:50:48 Claude? Are we correctly overwriting the
+00:50:50 system prompt? Are we setting the model
+00:50:51 correctly? Are we wiring that through?
+00:50:53 And the other part is like the demon
+00:50:55 getting that back publishing to the
+00:50:57 event bus and doing all this like all of
+00:50:59 that should not be in one phase and it
+00:51:01 should be like those two things should
+00:51:02 be independently testable.
+00:51:04 >> I see. You just want to break phase two
+00:51:06 into two separate things. One is like
+00:51:07 calling Claude and one is hooking it up
+00:51:09 to the Damon. That's I mean that's part
+00:51:12 of it, but like the I that's the what
+00:51:14 and the how, but the why is the thing I
+00:51:17 want to like drill in here, which is
+00:51:19 that like we need to be able to
+00:51:22 >> um validate this before we add like we
+00:51:25 cannot if we add like a bunch of
+00:51:27 complexity in one set of and maybe
+00:51:29 that's just like because of the some of
+00:51:31 the complexities in the architecture of
+00:51:32 this system like I know from working in
+00:51:36 this codebase that it's going to be I
+00:51:38 mean we can just go it's also like this
+00:51:40 The other thing that I say is like don't
+00:51:42 obsess too much over getting the plan
+00:51:43 100% right. Like if the logic is wrong,
+00:51:46 that's fine. You just want it right
+00:51:47 enough that you can like if you get to
+00:51:50 the end of the phase, you'll have enough
+00:51:52 context and enough it'll be close enough
+00:51:54 that you can like vibe out the end of
+00:51:56 it.
+00:51:57 >> That's kind of what I was thinking. It
+00:51:59 looks like this thing looks right enough
+00:52:00 to me and like I think models are
+00:52:02 getting better. Like the new cloud model
+00:52:03 is probably pretty good.
+00:52:06 So like the previous assumptions we held
+00:52:08 might not be as true anymore.
+00:52:10 >> But I
+00:52:12 like what we can do I think is just
+00:52:14 launch this see if it generates tests.
+00:52:16 If it generates tests and it all launch
+00:52:17 it in a work tree and while it's running
+00:52:19 I'm I really want to go create a new
+00:52:22 version of this plan because I don't
+00:52:23 like this plan. I wouldn't implement
+00:52:25 this plan. I would throw this out and
+00:52:26 start over.
+00:52:26 >> Okay, then let's do that.
+00:52:28 >> All right. So uh yeah, let's do go back
+00:52:32 to that's fine.
+00:52:35 No, not this one. Go back to before it
+00:52:37 wrote the plan.
+00:52:40 >> Uh, command Y.
+00:52:41 >> So, yeah. Yeah, that one.
+00:52:45 Um, cool. Uh, and then just, um, tell me
+00:52:49 the Yeah, show me the phases outline
+00:52:51 before you write the plan. I want to
+00:52:53 here. Can I can I talk?
+00:52:55 >> Go ahead.
+00:52:56 >> I want to be able to validate early on
+00:52:59 that the integration with the cloud CLI
+00:53:02 and the Haiku model is working. So we
+00:53:04 will need one phase to make the cloud
+00:53:07 code go changes and have an integration
+00:53:10 test in that v phase that shows me that
+00:53:13 that part is working. From there we can
+00:53:16 go to adding phase two we can add the
+00:53:19 database column and then in phase three
+00:53:22 we will wire in the go routine into the
+00:53:25 event bus and publishing. Um but
+00:53:28 actually phase three should just fire
+00:53:29 off the go routine and write the result
+00:53:31 to the database and we'll verify that
+00:53:33 manually like with a command uh just to
+00:53:35 check the SQLite and then in phase four
+00:53:38 we will wire up the SSC and event bus
+00:53:41 stuff to make sure that the front end is
+00:53:42 notified and then in phase five then we
+00:53:45 can we can actually like catch the event
+00:53:47 on the front end and do something with
+00:53:49 it.
+00:53:53 This is how I would build this. This is
+00:53:55 optimized for being able to verify that
+00:53:57 the parts of it like we have very strong
+00:53:59 opinions about how this should be built
+00:54:00 now after reading through it and talking
+00:54:02 about it. I want to build this the way
+00:54:04 that I would build this as an engineer
+00:54:05 which is like that's the order I would
+00:54:07 go in because that's how you like kind
+00:54:09 of like consolidate all your
+00:54:11 >> I feel like you're not leveraging the
+00:54:13 model as much.
+00:54:14 >> Uh you cannot outsource the thinking
+00:54:16 man. And I mean that's the thing I've
+00:54:17 learned in working in complex systems is
+00:54:19 like if you don't come with opinions the
+00:54:21 model will not I mean you could ask the
+00:54:23 model to do that but like if you know
+00:54:26 what you want just tell the model what
+00:54:27 you want. That's my advice. I mean you
+00:54:29 could see if the model could get there
+00:54:30 but it's the same thing with 12 factor
+00:54:32 agents right? Like if you know what the
+00:54:33  workflow is that you want just
+00:54:35 make that in deterministic code and then
+00:54:37 let the model do what the model is good
+00:54:38 at which is like writing correct code
+00:54:40 writing tests running the tests and
+00:54:41 fixing it.
+00:54:42 >> So check out what it's doing now. It's
+00:54:43 using anthropic API key.
+00:54:46 Yeah, that's uh so
+00:54:50 um phase one doesn't need anthropic API
+00:54:52 key. We need to test that the invocation
+00:54:54 of the cloud code will uh use the user's
+00:54:57 cloud code max plan.
+00:55:01 >> Oh, you might um try it.
+00:55:03 >> All right, try it again.
+00:55:04 Read phase two meanwhile.
+00:55:20 Yeah, this is great. We can go to phase
+00:55:22 two. Uh that's uh sorry. Uh
+00:55:28 that that's not good enough.
+00:55:30 Uh no, your phase one is not is not
+00:55:32 enough.
+00:55:34 Uh we want to make sure that um we are
+00:55:37 using the user's claude code max
+00:55:39 subscription when invoking the haiku
+00:55:41 call.
+00:55:46 Fine. Uh okay. Go routine integration.
+00:55:53 Yeah. Phase three looks good.
+00:56:00 Phase four looks good.
+00:56:04 Uh yeah, I think this is good. Again,
+00:56:06 like I'm not going to micromanage this.
+00:56:08 This took the plan for me from like 70%
+00:56:10 to 90%. And 90% for me is good enough.
+00:56:13 And like this is the other thing that
+00:56:14 like I'm always advising people is
+00:56:16 people like this takes so long.
+00:56:18 I'm spending an hour reading the plan.
+00:56:19 It's like, okay, one is as you get reps,
+00:56:22 you'll you'll learn to you'll learn what
+00:56:23 good looks like.
+00:56:25 Um,
+00:56:30 yeah, this looks fine.
+00:56:32 >> That's incorrect, right? You don't
+00:56:33 actually want to use the CLI. You want
+00:56:34 to use the routine thing that you have,
+00:56:36 the manager thing that you have.
+00:56:37 >> No, no, no, no. Um,
+00:56:40 so
+00:56:45 no, that's good because cloud code go is
+00:56:47 just invoking the cloud CLI off your
+00:56:49 like system path.
+00:56:52 All right.
+00:56:56 This is the one without spec that we had
+00:56:58 from earlier.
+00:56:58 >> Yeah, I I'm I'm I'm happy to throw this
+00:57:01 one out. I think the other one is good
+00:57:02 enough.
+00:57:05 >> Um
+00:57:08 >> Oh, I like that. This Yeah, the other
+00:57:10 thing we could have done is like test
+00:57:11 the event stream wiring and just have it
+00:57:14 like do a mock event and show it in the
+00:57:15 front end and get the front end right.
+00:57:17 That's another like tactic that I think
+00:57:18 that's really useful is like figure out
+00:57:20 the contract between the front end and
+00:57:21 the back end and figure out a way to
+00:57:23 like mock the backend side and get the
+00:57:24 front end right and then go implement
+00:57:26 the back end
+00:57:27 >> because when you know the front end is
+00:57:29 right and you know the contract is
+00:57:30 connected correctly then you have a
+00:57:32 visual way to debug.
+00:57:34 >> I'm going to spin up a great
+00:57:38 >> create plan.
+00:57:39 >> You going to do it in the same session?
+00:57:40 >> I am. I think you're actually wrong on
+00:57:42 how much context you can use personally.
+00:57:44 Like I'm not saying it's like always
+00:57:46 true, but I do think that for a lot of
+00:57:47 things it's actually quite you I think
+00:57:49 people can push the context windows
+00:57:51 further than they think.
+00:57:53 Especially
+00:57:53 >> Yeah. But also you're the guy who told
+00:57:55 me that you don't do as much coding in
+00:57:57 in code layer because you don't really
+00:57:58 trust the plans and the execution of the
+00:58:00 plans. And I'm like maybe that's a side
+00:58:02 effect of the fact that you're
+00:58:03 constantly pushing the context window to
+00:58:04 70%.
+00:58:06 >> Well, that's not what I mean. I do use
+00:58:08 code for more complicated features.
+00:58:09 Actually, I use it for most of the
+00:58:11 complicated features, but for simpler
+00:58:12 features, I found it to be like uh too
+00:58:14 much.
+00:58:15 >> Jump a cursor and do it in 15 minutes.
+00:58:16 >> It just Yeah, exactly. It's just like
+00:58:18 context switching. It's actually not
+00:58:19 about like not using it, just like
+00:58:20 what's the app I have open. That's the
+00:58:22 one I use.
+00:58:23 >> That's actually code.
+00:58:25 >> You've been working in your codebase in
+00:58:27 cursor for over a year now. And I have
+00:58:31 pretty much only worked in this codebase
+00:58:33 using using clot and code layer. Um, but
+00:58:37 I think what I'm trying to say is like
+00:58:38 for me it's more about context switching
+00:58:39 over anything else. And like when I have
+00:58:41 like a really complicated research
+00:58:42 pipeline to do, then I love using code
+00:58:43 layer. It's amazing for that.
+00:58:45 >> Yeah.
+00:58:45 >> Oh, there we go.
+00:58:47 >> Okay, we got a plan. Let's uh let's peep
+00:58:49 it.
+00:58:49 >> There. Look.
+00:58:51 >> Oh, did it overwrite the other one?
+00:58:52 >> I deleted it.
+00:58:54 >> Ah, okay. Cool.
+00:58:56 >> Smart.
+00:58:56 >> Yes, because again, I'm not going to
+00:58:58 make the model do that.
+00:59:01 >> Cool.
+00:59:04 Okay.
+00:59:10 Okay. We make attempter.
+00:59:12 >> I don't think this prompt is going to
+00:59:13 work every single time, but that's okay.
+00:59:14 That's separate.
+00:59:14 >> Yeah, we can go we can come back and fix
+00:59:16 the prompt. I actually was thinking we
+00:59:17 should have it do JSONish and then pull
+00:59:20 in the BAML parser or at the very least
+00:59:22 like do XML tags and like string
+00:59:24 splitting.
+00:59:27 >> Yeah, we can try a few different things.
+00:59:32 Cool. Does this look right to you?
+00:59:36 >> Um, yeah, this looks great.
+00:59:38 >> Cool.
+00:59:39 >> This is good enough to test and then
+00:59:40 we'll we'll try it and then uh Okay. And
+00:59:42 then add integration test. Yeah, let's
+00:59:44 kick it off and tell it to just do phase
+00:59:46 one.
+00:59:47 >> Um, don't you want to read all of it
+00:59:48 first?
+00:59:49 >> Uh, no. So, this is the thing we did
+00:59:51 last time, too, which I think is great
+00:59:52 is like if phase one is good, kick it
+00:59:53 off and then we'll come back and read
+00:59:55 phase two. So, we'll just kick it off
+00:59:56 and say just do phase one. And there's a
+00:59:58 new command I'm going to show you as
+00:59:59 well which we're rolling into the
+01:00:00 product system which is like
+01:00:01 >> this is not going to work very well
+01:00:02 because
+01:00:03 >> yeah make make a new session.
+01:00:06 >> Oh yeah. Uh have it make a work tree for
+01:00:08 the work. Do you have cloud instructions
+01:00:09 for work trees?
+01:00:11 >> No, we'll find out. Um
+01:00:17 >> oh that'll work.
+01:00:27 Uh well, you want to create a you'll
+01:00:29 have to create a new session in the work
+01:00:31 tree to do the implementation.
+01:00:34 >> Uh I'm going to let this run really fast
+01:00:36 once it makes a work tree.
+01:00:38 >> Yeah.
+01:00:44 >> And then I'll hit control X.
+01:00:53 Okay, let's see.
+01:00:56 Tell it to run the script with the no
+01:00:58 thoughts flag
+01:01:06 and uh don't do a human layer launch.
+01:01:08 Just make the work tree.
+01:01:19 >> Let's see what else it does.
+01:01:21 >> Cuz this is going to launch it to do the
+01:01:23 full implementation. And actually like
+01:01:24 this part of this command is like very
+01:01:27 alpha
+01:01:28 >> which is why we're like resteering it a
+01:01:30 lot.
+01:01:32 >> And the war is rid of it. Okay. So I
+01:01:35 have war tree.
+01:01:37 >> Okay. It's going to go do the setup.
+01:01:38 Yeah, it tries to copy yourcloud
+01:01:41 settings local and if you don't have
+01:01:42 one, that part's probably going to fail.
+01:01:44 >> I see.
+01:01:46 >> But now it's going to go do the setup.
+01:01:47 And then yeah, you can make a new
+01:01:49 session in that work tree and tell it to
+01:01:50 start implementing.
+01:01:51 >> Cool. And how do I tell it to use that
+01:01:53 work tree?
+01:01:54 >> So you it's just um yeah, hit C.
+01:02:01 Yeah. So just hit make a new code layer
+01:02:03 session and in that directory let me
+01:02:06 copy and paste this.
+01:02:16 >> Yep. And then do slashphased implement.
+01:02:19 This is a new one. We moved all our
+01:02:20 implementation to sub agents. Uh this is
+01:02:22 a cool thing we'll be rolling out soon.
+01:02:24 Yep.
+01:02:26 thoughts, [snorts] shared plans.
+01:02:32 Boom. Ship it.
+01:02:35 >> Interesting. Did you use phase
+01:02:36 implement? I have found that the model
+01:02:38 once it does the testing, I don't need
+01:02:39 to actually go validate anything.
+01:02:41 >> Well, so here's what's cool is with
+01:02:43 phased implement, it launches a sub
+01:02:44 agent to do the work. The sub agent does
+01:02:46 the testing and validation and then
+01:02:47 reports to the parent model and the
+01:02:49 parent model also checks it and then
+01:02:51 asks you for for manual validation.
+01:02:54 All
+01:02:55 right, [snorts] let's look at the
+01:02:56 Obsidian thing. Well, so also I want to
+01:02:58 try to like focus on one thing at a
+01:03:00 time. So, we just launched phase one of
+01:03:01 that one, and we need to review the rest
+01:03:03 of the plan. Yeah, you can answer this,
+01:03:05 too.
+01:03:11 >> Wait, well, you're saying yes, but it's
+01:03:12 giving you two options.
+01:03:14 >> It wants to make No, I'm answering these
+01:03:15 questions.
+01:03:18 >> Uh oh. Here, let me see what it does.
+01:03:20 >> No, just add obsidian to the existing
+01:03:22 editor list. Wait, why?
+01:03:24 >> Because I don't want to add another type
+01:03:26 of setting that is markdown editor.
+01:03:28 >> But how are you going to open code
+01:03:30 files?
+01:03:33 >> All right, fine.
+01:03:34 >> Cool.
+01:03:36 I think the [laughter] the thing it's
+01:03:38 saying is actually correct.
+01:03:40 >> Yeah, I guess it makes sense.
+01:03:44 Like it's not even like it's not an
+01:03:46 incorrect choice, right? Like you do
+01:03:47 need a secondary setting for this where
+01:03:49 it's like it's just
+01:03:50 >> Yeah. Okay. And they can be the same
+01:03:52 thing. Like the the one thing I want to
+01:03:54 make sure is that the markdown editor
+01:03:56 like that it has all the same options.
+01:04:02 >> Well, we'll just read the plan and we'll
+01:04:04 see what it does.
+01:04:04 >> Yeah. Yeah.
+01:04:06 >> Yeah. Okay. Cool. So, it did say the
+01:04:07 code editors handle both code and
+01:04:09 markdown. So, that they should all be in
+01:04:10 the list.
+01:04:11 >> Yeah.
+01:04:17 >> Okay. Yeah. The Obsidian URI requires
+01:04:20 file files to be in a vault. I'm
+01:04:21 curious. I'm going to test something
+01:04:22 real quick with just like if you do
+01:04:25 open- a obsidian and give it a path to a
+01:04:27 file that's not in a vault.
+01:04:41 >> Oh, your phase implement has like a sub
+01:04:43 agent that does stuff.
+01:04:44 >> It does the the Yes. All the
+01:04:46 implementation instructions are in a sub
+01:04:47 agent. So this way you can actually do
+01:04:49 all the phases in one session.
+01:04:54 >> Yeah.
+01:04:56 >> This worked for me. I'm going to just
+01:04:58 put this in the in the chat here in the
+01:05:00 public chat. But if you just do open and
+01:05:02 give it a directory, you can actually
+01:05:04 have you can do Obsidian
+01:05:07 uh without needing to
+01:05:09 >> really. Are you sure you don't accident?
+01:05:12 >> Let me try again. Let me make sure it
+01:05:13 actually worked.
+01:05:15 Let me send it.
+01:05:17 >> Yeah, that just works if you give it a
+01:05:19 path. So, we can actually maybe we don't
+01:05:21 want to use the Obsidian URL and we just
+01:05:23 want to use open- a, which is what all
+01:05:25 the other editor opens use
+01:05:28 because then you don't need a vault in
+01:05:29 there.
+01:05:34 Yeah, try that.
+01:05:38 Nope.
+01:05:39 >> Give it a sec.
+01:05:44 No chance.
+01:05:47 >> It's probably just really big. Use a
+01:05:48 smaller thing. You have a ton of
+01:05:50 rep. Yeah, there you go.
+01:05:51 >> No, then it just opens.
+01:05:54 >> Uh, give it a smaller repo. Give
+01:05:56 [snorts] it like just your thoughts
+01:05:58 repo.
+01:05:59 >> Um, well, I already have a thing on
+01:06:01 there. I can do like um I can do like
+01:06:03 AI.
+01:06:05 >> Yeah. See,
+01:06:06 >> it doesn't open it.
+01:06:08 >> What version of Obsidian do you have?
+01:06:10 Mine just did this perfectly.
+01:06:12 Maybe I already had one in there.
+01:06:16 >> Yeah, you can't run it that way.
+01:06:19 I I mean, it makes sense. Obsidian works
+01:06:21 off of vaults for everything.
+01:06:23 >> Okay. All right, fine. We'll just
+01:06:25 require a vault. We can figure that out
+01:06:26 later.
+01:06:27 >> Cool.
+01:06:28 Running this.
+01:06:32 Lots of good conversation in the chat.
+01:06:35 >> What do we have? Add uh Yeah, I'm not
+01:06:36 seeing the chat at all while I'm working
+01:06:38 today.
+01:06:39 >> Yep. Backend preferences
+01:06:43 UI components settings UI. Yeah, that's
+01:06:46 fine.
+01:06:49 >> Are these good scopes?
+01:06:51 >> Yeah, that's fine. Yeah, this one also
+01:06:53 like isn't really like eminently like us
+01:06:56 unit testable. So, we can just ship this
+01:06:59 or there's not a lot of like if there's
+01:07:00 testing patterns in place, it'll add
+01:07:01 them. But otherwise, I don't want to
+01:07:03 force it to write tests because parts of
+01:07:05 this are just like kind of plumbed
+01:07:06 through.
+01:07:17 So, it built some test cases and then it
+01:07:20 has this. So, do you want me to go open
+01:07:21 this? How do I open this file? Why
+01:07:22 wouldn't it open?
+01:07:24 >> Uh, you can only open We're getting
+01:07:26 there. Uh, this is another AI feature
+01:07:28 you could do is just detect file paths
+01:07:30 and add links to them. But we only um
+01:07:35 Yeah. Um, so if you scroll up to the
+01:07:37 write call, yeah, it only works on like
+01:07:39 edit and write call basically like tool
+01:07:41 calls where like one of the JSON fields
+01:07:43 is a file path and we know that it is.
+01:07:46 >> I see.
+01:07:47 >> Um, but it looks like it ran our test.
+01:07:49 So, um, I would be interested to read
+01:07:51 that test and like see that it's passing
+01:07:53 because that's kind of how I do this.
+01:07:54 Like, okay, if the integration test
+01:07:55 passes, then I don't have to worry too
+01:07:57 much about the You need to set your
+01:07:59 default editor.
+01:08:01 >> Go into settings
+01:08:03 uh, at the bottom.
+01:08:06 Yeah, there you go.
+01:08:09 Uh, yeah, set your default editor to
+01:08:11 whatever you want to use. Yeah, there
+01:08:13 you go.
+01:08:18 Oh, I didn't know what. Okay.
+01:08:24 >> Yeah. Cool. Okay. So, what is this
+01:08:27 actually going to do? Client.generate
+01:08:28 title. Can you click into client
+01:08:30 gengenerate title?
+01:08:31 >> Well, we can just look at the results,
+01:08:32 right?
+01:08:34 I Well, I just want to make sure that
+01:08:35 that's the right function.
+01:08:38 Yeah, this is the one we wrote. Okay,
+01:08:39 cool. Um, sick. Okay. And uh let's yeah,
+01:08:44 let's look at the test cases.
+01:08:47 Query generated title. And it's just
+01:08:49 doing basic sanity checks. Uh, so let's
+01:08:51 go look at the test output and look at
+01:08:53 the logs because it's it's just logging
+01:08:55 the stuff and then doing like a sanity
+01:08:56 check.
+01:08:57 >> Where's the test output?
+01:08:58 >> So if you go into the code layer
+01:08:59 session, you can see where it ran that
+01:09:01 test.
+01:09:05 Nice.
+01:09:07 All right. Yeah, this looks pretty good.
+01:09:09 Okay. This was one of the bigger
+01:09:10 unknowns for me. So, I'm glad we got
+01:09:11 this working. Let's uh let's tell it
+01:09:14 we're good and we can proceed to phase
+01:09:15 two.
+01:09:16 >> Okay, cool.
+01:09:19 >> It's just did it in tail. So,
+01:09:26 >> phase two.
+01:09:27 >> Yep. Let's do it. Yeah, because we can
+01:09:30 always come back and mess with the
+01:09:31 prompting. Um, I just want to make sure
+01:09:33 this is wired all the way through. This
+01:09:34 is again, this is like vertical slices.
+01:09:36 Get it like you should be sprinting to
+01:09:39 as quickly as possible get to wired all
+01:09:41 the way through. [snorts]
+01:09:43 >> That's interesting. I think I
+01:09:47 It's interesting. We develop it very
+01:09:49 differently, I think, in our repos.
+01:09:52 >> Yeah. Well, this is why we we hang out
+01:09:54 and swap ideas and learn things from
+01:09:56 each other. That's the goal of the show,
+01:09:58 right? Yeah. Uh what we end up doing is
+01:10:00 we actually just focus on building a
+01:10:02 really good test harness where we can
+01:10:04 add more tests incrementally.
+01:10:06 >> Yeah.
+01:10:06 >> And then just focus on um getting each
+01:10:10 layer perfectly correct and then work
+01:10:11 through the to the end.
+01:10:14 >> Yeah, that's what I found to be red
+01:10:16 green refactor iterate right.
+01:10:19 >> TDD.
+01:10:21 >> Yeah,
+01:10:21 >> red green. Sorry, I don't know what that
+01:10:22 is. TDD is like you write the red test
+01:10:25 and then you make it green and then you
+01:10:26 refactor it and you keep it green.
+01:10:28 >> Yeah, exactly. And then I found well
+01:10:30 I've also found like in general like
+01:10:32 just for example like making it work
+01:10:33 from like the very back end layer is at
+01:10:36 least in our repo it's very hard to make
+01:10:37 it work all the way end to end and just
+01:10:39 get something plumbed all the way
+01:10:40 through.
+01:10:41 >> Yeah.
+01:10:42 >> So we just try and make it so that uh
+01:10:44 the right data
+01:10:46 >> is present as much as possible in each
+01:10:49 layer and then just test each layer
+01:10:50 individually.
+01:10:52 >> Yep. Um, okay, cool. Let's just scroll
+01:10:54 down. This looks fine. Obsidian open
+01:10:57 path equals. That's what we were doing.
+01:10:59 I don't think that's right. I think the
+01:11:01 format was just
+01:11:02 >> It just requires you to have a vault.
+01:11:03 That's all it is. That's a URI.
+01:11:05 >> No, but wasn't the command you were
+01:11:06 running was very different.
+01:11:08 >> No,
+01:11:10 >> go in your terminal. You were opening
+01:11:12 obsidian and it's just the path.
+01:11:15 Uh,
+01:11:21 we also have the app thing that we were
+01:11:23 doing before, right?
+01:11:29 I would just give it that feedback.
+01:11:33 I don't know if that also works. I mean,
+01:11:35 you could try it, but
+01:11:44 also where'd it go?
+01:11:50 >> What is it called?
+01:11:53 Also, we want to use appetite opener.
+01:11:55 Oh, this is this we told it to do this.
+01:11:59 >> Well, it it decided that that's that's
+01:12:01 the thing. I don't know if it
+01:12:02 hallucinated this or if this also works.
+01:12:04 You can try we can test it if you go to
+01:12:06 the your terminal. Just try just try
+01:12:08 doing the open with that with that um
+01:12:10 path.
+01:12:11 >> Yeah, that's true.
+01:12:14 >> So, it's open question mark path equals
+01:12:21 >> Yeah, it is.
+01:12:21 >> Okay, don't worry.
+01:12:22 >> That's fine. All right, we'll do that.
+01:12:26 Uh, cool. So, let's keep reading the
+01:12:28 plan then.
+01:12:33 Cool.
+01:12:35 Uh, updating file link.
+01:12:40 Uh,
+01:12:41 >> there's nothing else with the markdown
+01:12:42 file.
+01:12:45 >> Wait a minute. Scroll down.
+01:12:48 >> Yeah, this is wrong because it's like it
+01:12:50 should be open in. So, so look at how it
+01:12:52 does the editor stuff
+01:12:55 >> where.
+01:12:55 >> So, scroll down a little bit. So, editor
+01:12:56 is get preferred editor.
+01:12:58 >> Yeah. Y
+01:12:58 >> and then it does invoke open in editor
+01:13:01 with the path and the editor.
+01:13:03 >> The other one if you scroll up it's
+01:13:05 calling a special function called open
+01:13:07 in no uh down
+01:13:11 like literally in that same function
+01:13:12 like five lines up it's doing get
+01:13:15 preferred markdown editor and then it's
+01:13:17 like if the markdown file is this and
+01:13:19 the markdown editor is obsidian then we
+01:13:21 do open in obsidian.
+01:13:24 Uh oh I see. Okay. It's trying to be
+01:13:27 clever. I mean, this code is ugly, but
+01:13:28 it's technically like slightly less code
+01:13:31 to write because it's just doing if it's
+01:13:34 Obsidian, then we just open in Obsidian.
+01:13:36 Otherwise, we fall through and open it
+01:13:38 in your editor.
+01:13:39 >> Yep.
+01:13:40 >> I'm fine with this. It's not beautiful,
+01:13:42 but it's I'm
+01:13:44 >> What do you want to do?
+01:13:45 >> Uh, propose alternative.
+01:13:47 >> Uh, I was thinking that it would like
+01:13:49 match. There's basically like we always
+01:13:52 calling open in editor and the rust side
+01:13:55 of it because this is calling like
+01:13:57 invoking a rust function from the front
+01:13:58 end. I would prefer if open and editor
+01:14:02 just handles like the markdown logic on
+01:14:05 the back end.
+01:14:06 >> Okay, let's just do that. That I mean
+01:14:08 that's the good thing about vibe coding.
+01:14:09 It's not hurting my feelings, right?
+01:14:11 Like model doesn't care.
+01:14:13 >> Yeah. Um Yeah. I So it's like I'd prefer
+01:14:16 if the markdown splitting happens in
+01:14:19 >> I'd prefer if the markdown splitting was
+01:14:21 happening in the open and editor
+01:14:23 capability rather than in the logic
+01:14:25 ahead of uh in front of this function
+01:14:33 for this function.
+01:14:35 Yes.
+01:14:37 Cool. All right. Let's keep reading
+01:14:39 while it's fixing that.
+01:14:44 I personally take everything my model
+01:14:46 does personally. [laughter]
+01:14:50 Um, okay.
+01:14:55 Yeah, because then we have that that
+01:14:56 block duplicated in this function too,
+01:14:58 which is annoying.
+01:15:00 Um, oh, then settings UI.
+01:15:05 Did we add a database column for
+01:15:09 this setting or is it just in local
+01:15:11 storage? Oh, I think it's cuz the
+01:15:14 preferred editor is in local storage.
+01:15:16 It's not in the It's not in the It's not
+01:15:18 in the database.
+01:15:22 All right, fine. Just leave it as is.
+01:15:26 Um,
+01:15:27 this one's still implementing phase two.
+01:15:29 Let's go back to the Obsidian one. I
+01:15:31 Let's just keep this how it is. That's
+01:15:32 fine. We I will go back and refactor
+01:15:34 this to use settings later.
+01:15:36 >> I think it should be really easy for it
+01:15:37 to do. Oh, because you need the
+01:15:38 database.
+01:15:40 >> Oh, no, no, no. It can just fetch it and
+01:15:41 then send it in the endpoint. Yeah.
+01:15:43 >> Yeah.
+01:15:44 >> Yeah. Yeah. Okay. We just send them
+01:15:46 both. Open an editor has a new thing
+01:15:48 called markdown editor. Yeah, that's
+01:15:49 much better.
+01:15:53  yeah. Okay, cool. Yeah, this is
+01:15:55 going to work.
+01:15:57 >> Cool.
+01:15:59 Let's go read this.
+01:16:01 >> Um,
+01:16:07 cool. We already read this. Yeah, we've
+01:16:09 been through this. It made a whole new
+01:16:10 thing.
+01:16:11 >> Uh, okay. Cool.
+01:16:13 >> It It updated. You can't skip.
+01:16:14 >> Okay. So, it takes editor and markdown
+01:16:16 editor. Yep. Okay. So, he's markdown,
+01:16:33 >> right? Then it has a way for obsidian.
+01:16:35 Otherwise, it just does it that way.
+01:16:37 >> Yeah. I'm okay. This could be factored a
+01:16:39 little more nicely, but I'm I'm I'm
+01:16:40 happy with this. This keeps all that
+01:16:43 like logic like kind of isolated to one
+01:16:45 place that's testable.
+01:16:47 >> Cool. Should I do it?
+01:16:49 >> Yeah, let's let it rip.
+01:16:51 >> Okay. I don't think we need phase
+01:16:52 [snorts] implementation for this. I'm
+01:16:53 just going to
+01:16:54 >> do phased implementation. It's just
+01:16:56 better. You just want to give yourself
+01:16:58 >> It's be It's the same reason why you use
+01:17:00 a bigger model even though you might
+01:17:02 want to use a smaller one.
+01:17:05 CL implement plan.
+01:17:08 >> Fine. [snorts]
+01:17:09 >> Just trust me.
+01:17:10 >> All right.
+01:17:12 Vibes.
+01:17:13 I trust you, buddy.
+01:17:15 >> The I think a lot of what a lot of
+01:17:16 people underestimate is just like, like
+01:17:18 I said, this is something I say a lot
+01:17:19 like a lot of people start locking in
+01:17:21 their perspective of model way too fast.
+01:17:24 >> Yeah. You got to you got to binary
+01:17:25 search on either side and like try
+01:17:27 things that you really think won't work
+01:17:29 and see because that's how you learn
+01:17:30 what the boundaries are. I I suspect
+01:17:32 that you're like, "Hey, we need phase
+01:17:33 implementation." Like looking at this,
+01:17:35 I'm like, "No, you probably don't." Like
+01:17:36 I my personal opinion says like, "And
+01:17:38 even if I don't, worst case, I waste
+01:17:39 like five minutes or a couple with a
+01:17:41 thousand tokens. I just redo it."
+01:17:43 >> Phase implement you can just tell it
+01:17:45 like, "Do every single phase in a row.
+01:17:46 Don't wait for my input." And all that's
+01:17:48 the only difference is you're doing the
+01:17:50 exact same work, but you're using
+01:17:51 smaller context windows to do the work.
+01:17:58 >> Uh, you're in the work tree, dude.
+01:18:00 Oh
+01:18:02 >> Yeah. Um, so you'll have to go do that
+01:18:05 work tree thing again or go to the one
+01:18:06 where you made the work tree and be
+01:18:07 like, make another one for this thing.
+01:18:09 >> No, I'm just not going to do the work
+01:18:11 tree.
+01:18:12 >> All right. You're so confident.
+01:18:16 >> Um, I think this is the other thing that
+01:18:18 I really want like in any coding editor.
+01:18:20 I want it to detect when I'm making
+01:18:21 mistakes like that to be honest.
+01:18:23 >> Yep. No, I mean that's that's uh
+01:18:26 >> like that's what actually makes this
+01:18:28 stuff really good. like this like part
+01:18:29 of
+01:18:29 >> well I mean giving you a first class
+01:18:31 like you hit command K implement and it
+01:18:34 like looks at the plan and figures out
+01:18:36 what it should be and like having the
+01:18:37 stuff organized into tests and projects
+01:18:39 is a big part of that too. One of the
+01:18:40 things I would push back on on that is
+01:18:42 like I think while that is kind of
+01:18:44 interesting, what I really want is just
+01:18:45 like I just want to catch mistakes for
+01:18:47 me
+01:18:48 >> and like if it's the more opinion it is
+01:18:50 and how I do my work, the harder it is
+01:18:52 as a edi as a developer to really abide
+01:18:55 by it 100% of the time because as a
+01:18:58 developer
+01:18:58 >> that's the trade-off. There's there's
+01:19:00 other tools that like really do all the
+01:19:02 work tree for you, but they also
+01:19:04 bring a lot of opinions, which like I
+01:19:06 for me some of some some of my like
+01:19:08 friction there was like I don't like how
+01:19:10 opinionated this is and I want something
+01:19:12 a little more like I want to be able to
+01:19:14 decompose it like and the goal is like
+01:19:17 first experience it does it all for you
+01:19:19 but then you can decompose it into
+01:19:20 building blocks and get more flexibility
+01:19:22 as you grow
+01:19:24 >> kind of. So maybe I can show you a
+01:19:25 couple things that at least I'll show
+01:19:26 you that I have found interesting now.
+01:19:28 So like what I have found is like this
+01:19:29 tool is freaking dumb to be honest. But
+01:19:32 like whenever I actually create a plan
+01:19:33 now what I actually do is I'll show you
+01:19:35 exactly what I do. Um like let's say I
+01:19:38 was doing uh
+01:19:40 >> this is read your quad commands now.
+01:19:42 >> Yeah.
+01:19:42 >> I see.
+01:19:43 >> Exactly. Um but I'll show you like
+01:19:46 exactly what I would have done from
+01:19:47 scratch if I were doing this. Uh like
+01:19:50 what I actually do is whenever I create
+01:19:51 plans I actually do this uh cl
+01:19:56 like research codebase I'd say something
+01:19:59 like um figure out how I can add AI
+01:20:04 generated summaries
+01:20:08 and I just like swap it on like this
+01:20:12 and this has been um
+01:20:16 >> Oh and then you do like four in
+01:20:17 parallel.
+01:20:18 >> Exactly.
+01:20:19 And I don't even care. Just go read at
+01:20:21 the end because it's just saving me a
+01:20:23 bunch of time, right? Like um and this
+01:20:27 GPT codeex is so dumb. I hate codeex.
+01:20:30 Um and now that it's doing this, it
+01:20:32 doesn't really even matter what model
+01:20:33 I'm using to be honest because I don't
+01:20:35 I'm not tied to a model. I'm not tied to
+01:20:37 anything else. But like the ability to
+01:20:38 like multiplex is super useful. And what
+01:20:41 I have found at least for a lot of our
+01:20:42 code bases is rather than focus on
+01:20:45 getting this one prompt really right,
+01:20:46 what I let it do is I let like three or
+01:20:48 four models produce similar uh similar
+01:20:51 outputs and then based on what the
+01:20:53 models produce cuz it's way faster than
+01:20:55 me going down to this is
+01:20:58 then what I do is I just read this thing
+01:21:00 and this I hate so I actually end up
+01:21:01 reading this in Obsidian.
+01:21:04 Uh and the way I do that is I have to do
+01:21:06 some stupid process of like syncing this
+01:21:09 back. So, what do I have to do? I have
+01:21:11 to like accept this thing.
+01:21:15 Where do I go?
+01:21:17 >> Yeah, this is the funny thing, too, is
+01:21:19 like
+01:21:19 >> it's uh the like cursor UX is for for
+01:21:23 like code changes that matter versus
+01:21:25 like if you're just dumping a markdown
+01:21:27 doc like we don't use work trees for
+01:21:29 that. We don't really feel that you need
+01:21:31 like it's just like you're you're doing
+01:21:32 it's like a write only like single.
+01:21:35 >> The minute I start doing stuff in
+01:21:37 parallel, it's actually super useful.
+01:21:41 to have if you're editing code, but if
+01:21:43 you're just dumping out new research
+01:21:45 documents, I'm like, I don't know if
+01:21:47 super useful. And the reason that it
+01:21:49 ends up being super useful even in that
+01:21:50 scenario is because
+01:21:52 >> you just
+01:21:54 >> is because it will end up over if I have
+01:21:56 like two parallel things. Sometimes
+01:21:57 it'll end up overwriting each other with
+01:21:58 the same name that it generates for the
+01:22:00 thought for the research that it
+01:22:01 produces.
+01:22:02 >> Oh yeah, that's bad. I mean, that's why
+01:22:04 you would want Yeah.
+01:22:05 >> work trees. It's more about when I'm
+01:22:07 multipplexing, right? cuz that's really
+01:22:09 the problem when I end up doing things.
+01:22:11 It's easy to have like a single work
+01:22:14 work experience and like that is the
+01:22:15 only reason I actually found like it was
+01:22:17 kind of interesting with multipplexing
+01:22:19 for like really really complex things
+01:22:20 cuz there's just no way.
+01:22:23 Uh
+01:22:25 how do I do this? Okay, I'll just try
+01:22:27 this. Why not?
+01:22:28 >> Yeah. So, you have to so you have to go
+01:22:30 take your running version and actually
+01:22:33 go like check that out. This is wrong. I
+01:22:36 will give you the this is the other
+01:22:37 thing is like we read the plans but we
+01:22:38 didn't actually this is the thing
+01:22:40 everybody does including myself is you
+01:22:42 like forget to check the like actual
+01:22:43 testing steps uh but I can just help you
+01:22:46 do this. So uh you have sync layer
+01:22:48 running somewhere. So what you want to
+01:22:49 do is you want to create a new session
+01:22:50 and then go make sure that it wrote the
+01:22:52 new title to the database.
+01:22:55 Yeah, there we go.
+01:22:58 >> So I'll run this.
+01:22:59 >> Yep.
+01:23:05 Yeah, the multiplexing has been super
+01:23:06 clutch. I really am excited for when you
+01:23:09 add that in because I think it'll be
+01:23:10 super nice to be able to just be
+01:23:12 >> talking about multiplexing. You mean
+01:23:13 like being able to launch multiple
+01:23:14 sessions with different models?
+01:23:16 >> Different models and then be able to
+01:23:17 merge them trivially.
+01:23:20 >> I like that. Cool.
+01:23:21 >> Yeah, it's really like in this case like
+01:23:23 see in this case it's not too bad.
+01:23:26 >> Yeah.
+01:23:26 >> Uh where is this? Okay, so this the
+01:23:28 thing and
+01:23:29 >> so I'm going to I'm going to show you a
+01:23:30 couple things. Number one, you're not
+01:23:31 going to run that command again. You're
+01:23:33 not going to run that. So, uh, at the
+01:23:34 bottom there, click on the debug, uh,
+01:23:36 button. Yeah, that one. That's going to
+01:23:38 tell you your database path. Uh, yeah.
+01:23:40 Okay. So, at the bottom there, there's a
+01:23:42 path to your database in the bottom.
+01:23:46 Uh, debug information path. Yeah. So,
+01:23:50 you're going to you're going to use that
+01:23:52 as the path instead
+01:23:56 into SQLite 3.
+01:24:01 I actually have no one ones today
+01:24:02 because technically I'm on vacation.
+01:24:05 >> Nice. What better way to spend your
+01:24:07 vacation?
+01:24:08 >> Okay.
+01:24:09 >> Okay. So, it's not in there yet.
+01:24:19 Okay. Uh, was there a migration to run?
+01:24:24 Can you go see Can we go read the code
+01:24:26 layer output instead of just pasting in
+01:24:28 random commands?
+01:24:30 >> I don't know. Let's look at diffs.
+01:24:33 >> No, can we can we go see what it said to
+01:24:34 do? Because it might have had you like
+01:24:36 run something before you actually go and
+01:24:38 do this.
+01:24:40 >> Um, let me pull this up. Okay.
+01:24:43 >> Yeah. Okay.
+01:24:44 >> Oh, it wants me to go run the test.
+01:24:46 >> No. So, it said it says those work. It
+01:24:48 actually, if you scroll up, it actually
+01:24:49 ran these for you.
+01:24:51 >> And then it says start the demon and
+01:24:52 verify migration applies cleanly. So,
+01:24:54 you probably have to
+01:24:57 Yeah, that's interesting.
+01:25:00 Um,
+01:25:02 can you just do it into GP AI? Um, or we
+01:25:05 can go look in the migrations.go and
+01:25:07 just see if it actually added it.
+01:25:09 >> I mean, I think it's the title's not
+01:25:11 here. So, it's like I I suspect it's not
+01:25:13 there.
+01:25:14 >> It's definitely not here.
+01:25:17 >> So, that's interesting. It's also
+01:25:19 interesting like can you uh can we do
+01:25:22 something else? Can you in your bun can
+01:25:23 you add one more uh parameter to your
+01:25:26 end bars or just export like build type
+01:25:28 equals experimental cuz this is actually
+01:25:31 sharing your prod database for your
+01:25:32 stable version and I don't like that.
+01:25:35 >> Build type
+01:25:36 >> type equals experimental semicolon and
+01:25:39 then yeah then run it. This should give
+01:25:44 you like a dev database that is
+01:25:46 >> I think I'm running experimental dev
+01:25:47 build. I would stop.
+01:25:49 >> No, you're running the front end in
+01:25:50 experimental mode, but not the back end
+01:25:52 because it's using your prod database.
+01:25:55 We also onboarded Vib into into how to
+01:25:58 run this stuff last night. So, uh, some
+01:26:02 some speed bumps perhap perhaps
+01:26:04 expected.
+01:26:06 All right. So, now if you go into debug,
+01:26:08 you should have a different database
+01:26:09 path. And let's try that SQLite again.
+01:26:12 Uh, not here.
+01:26:14 Debug.
+01:26:16 Oh, why is it still using that database?
+01:26:20 I don't like that.
+01:26:22 >> Is Is that the right build type?
+01:26:25 >> Yeah, that should be right.
+01:26:29 >> Spelled experimental wrong.
+01:26:30 >> Mine.
+01:26:31 >> I spelled experimental wrong.
+01:26:33 >> Oh, okay. Nice.
+01:26:35 >> Yes. I mean, that should have been
+01:26:37 obvious. It loaded a bunch of my
+01:26:38 prompts.
+01:26:42 I mean also like I said this this to me
+01:26:44 is like so sort of debug this like
+01:26:46 clearly the database doesn't have any
+01:26:47 SQLite
+01:26:48 >> so my hunch says
+01:26:52 >> nope
+01:26:56 um
+01:26:56 >> we can look at this code
+01:26:59 >> are you sure you spelled it right
+01:27:01 experimental well it's like I think this
+01:27:03 code is definitely correct but the
+01:27:04 problem is we can't validate it because
+01:27:06 when you I think when you run the local
+01:27:07 demon it falls back to the one that's
+01:27:09 already running part of your like prod
+01:27:11 instance.
+01:27:13 >> Um,
+01:27:15 >> when I run this, does it use the prod
+01:27:17 database?
+01:27:20 >> But why does that matter?
+01:27:23 >> Uh, cuz I think that like if there's
+01:27:26 already a demon running for your prod
+01:27:29 build, it may be basically like cuz this
+01:27:31 migration happens when the go back end
+01:27:33 spins up. And so if there's already one
+01:27:35 running, then it's like not working.
+01:27:38 like I just I don't want these things
+01:27:39 competing over the same database.
+01:27:42 That's the number one thing that I am
+01:27:45 quite certain is not the right idea. So
+01:27:47 this is an issue with your dev
+01:27:48 environment though at the core.
+01:27:50 >> Okay. So I mean I have AI generated
+01:27:52 titles here.
+01:27:54 >> Yeah, it's all coming through.
+01:27:57 >> Do you want me to turn off code layer
+01:28:01 like close it and then run it through
+01:28:02 developing it?
+01:28:04 Uh, I don't like that either because
+01:28:07 Yeah, mine's doing the same thing. Um,
+01:28:17 uh, just in your end set, uh, human
+01:28:20 layer database path.
+01:28:23 >> Okay. Or
+01:28:23 >> just export path equals. Yeah, that's
+01:28:26 fine. tilda slash.hum human layer/human
+01:28:31 layer experimental db.
+01:28:33 >> Uh, you want to send me the command?
+01:28:35 >> You're not sharing.
+01:28:36 >> We have some We have some questions from
+01:28:37 people. I'm not me sharing.
+01:28:39 >> That I think should work.
+01:28:40 >> And we're getting a bunch of questions
+01:28:42 from people actually.
+01:28:44 >> People have questions on this show.
+01:28:46 That's crazy.
+01:28:48 >> That end.
+01:28:49 >> Can the research agents panel of cursor
+01:28:51 spawn sub agents? I don't know. I don't
+01:28:53 think so.
+01:28:54 >> Um, that's a good question. Yeah, it
+01:28:56 doesn't actually use the sub agents, so
+01:28:58 it probably won't work as well. I'm sure
+01:29:00 cursor will have sub agents in no time.
+01:29:02 I'm sure it's happening.
+01:29:04 >> I figured out the problem. It's because
+01:29:05 of work trees. Actually, work trees need
+01:29:07 a end file that is copied over and that
+01:29:09 is not tracked by git. [snorts]
+01:29:11 >> Oh, so we did update that script to also
+01:29:14 copy in your end file, but I don't know
+01:29:15 if that got merged yet.
+01:29:16 >> I'll add it to both. Uh, yeah.
+01:29:18 >> Oh, wait. Are you running sync layer in
+01:29:20 the work tree or are you running it in
+01:29:22 your main branch? Cuz that would also do
+01:29:23 it. I was running in the work tree, but
+01:29:25 I'll run it again in the work tree, but
+01:29:27 the work tree definitely did not have
+01:29:28 nvars. Uh, let me just make sure I'm not
+01:29:30 going to copy and bars and show them on
+01:29:32 screen.
+01:29:33 >> Yeah, I tested with the database path
+01:29:34 and it is working better now. Yeah, we
+01:29:37 had this working in the other repo and
+01:29:40 some
+01:29:40 >> Yeah, David, the go repo is directly
+01:29:42 directly in the BAML repo.
+01:29:46 >> Uh, you can just but most the go layer
+01:29:48 is actually quite thin. So if you need
+01:29:50 if we want to add support to stuff and
+01:29:51 you have ideas, I would love to take you
+01:29:52 up on it.
+01:29:55 >> Um
+01:29:55 >> yeah, today we're working on on human
+01:29:57 layer code, not on BAML. All right. So
+01:29:59 you launched it.
+01:30:08 >> Uh what is the command called?
+01:30:10 >> Did you Wait, did you export that?
+01:30:16 >> Did you export it or did you file just
+01:30:18 set it? Oh, okay.
+01:30:21 Cool.
+01:30:22 >> All right, cool. Uh, this is running.
+01:30:27 And again, I think like a lot of people
+01:30:28 underestimate like like should I be
+01:30:31 running this cursor? Maybe. But I don't
+01:30:32 have the work to reopening cursor. So,
+01:30:33 it's just not worth it. I think my
+01:30:35 default behavior as an engineer is I
+01:30:37 just use the lowest friction task to go
+01:30:38 do it. Like when it comes to like any
+01:30:40 sort of coding agent or tool, I always
+01:30:42 want to just like have it contextualized
+01:30:44 because it just makes me way faster.
+01:30:46 >> We're putting a terminal in code layer
+01:30:48 soon.
+01:30:49 Um,
+01:30:49 >> so you can just run it from your from
+01:30:51 your uh from your ter code layer session
+01:30:54 >> then I might do that but it's really
+01:30:56 about contextualizing stuff for me.
+01:30:59 >> Yeah. Yeah. You want to keep everything
+01:31:01 grouped in the same place. And when you
+01:31:04 contact switch you want everything to
+01:31:05 get updated.
+01:31:06 >> Yeah. It's the same reason what I really
+01:31:08 want is I really just want like freaking
+01:31:09 like AI chatbot in in Obsidian. That'd
+01:31:11 be freaking sick for me when I'm working
+01:31:13 on plans.
+01:31:14 >> How about Obsidian in your AI chatbot?
+01:31:18 Either way, it doesn't really matter. I
+01:31:19 just figured it's harder to probably
+01:31:20 more import Obsidian.
+01:31:22 >> Yeah,
+01:31:23 >> because there's just way more code. And
+01:31:25 like the UX of editing Obsidian is so
+01:31:27 fast and it's so nice.
+01:31:28 >> Yeah.
+01:31:30 >> Damn, you came around fast on that one.
+01:31:32 All right, here we go. This one's going
+01:31:34 to be empty.
+01:31:37 Amazing. All right, this should have
+01:31:39 like launched and done the database
+01:31:40 updates and stuff. So, can you Yeah, get
+01:31:42 that path and let's run the SQL. Well,
+01:31:44 you have to make a session. Well, I
+01:31:46 guess we can check the schema.
+01:31:49 Well, you killed it.
+01:31:52 Yeah, fine.
+01:32:02 >> I hate code. I should really be using
+01:32:04 warp.
+01:32:05 >> All right, it's there. Sick.
+01:32:07 >> All right, so make a session and then
+01:32:08 like query that field and then
+01:32:10 >> No, it's probably in there. I don't need
+01:32:12 to do that.
+01:32:13 >> No, I want to do that. I want to make
+01:32:14 sure this is working because if it's
+01:32:16 broken later, I want the confidence that
+01:32:18 it was working after phase two.
+01:32:22 Sorry, dude.
+01:32:24 >> This is how it's done.
+01:32:25 >> Well,
+01:32:26 >> I'm sorry we don't have two years of
+01:32:28 incredible test coverage and our problem
+01:32:30 is in a programming language which is
+01:32:32 immensely verifiable.
+01:32:34 >> Well, I would say there's different
+01:32:35 parts of it. Our VS Code extension is
+01:32:37 not very verifiable. That's actually
+01:32:39 like the hardest part about our system.
+01:32:42 >> Uh, cool. All right. Pick a session.
+01:32:43 Don't put a title. Yeah.
+01:32:49 Amazing. How fast can we do this?
+01:32:53 Um,
+01:32:56 so what we should see
+01:32:59 is
+01:33:03 >> Oops.
+01:33:04 >> Oh no.
+01:33:06 >> I got to cut the stream. Uh,
+01:33:09 Um,
+01:33:10 >> you want to pause it and go delete that
+01:33:11 key real quick? Yes, I do.
+01:33:13 >> Love some visual organizational feature
+01:33:15 whereby related code layer sessions are
+01:33:17 grouped together in the main view. Yes,
+01:33:18 nested under a title. Once we have AI
+01:33:20 session titles, then we can also have
+01:33:21 grouping by themes. We can have
+01:33:23 classification and labeling.
+01:33:25 Um, I noticed I can get super indignant
+01:33:27 when it confidently does something I
+01:33:29 later think is obviously stupid. Instead
+01:33:31 of treating it okay, yeah, I agree. All
+01:33:35 right, I'm going to go find actual
+01:33:36 questions
+01:33:38 instead of comments.
+01:33:41 How do I disable key?
+01:33:43 >> Yes, Max. 100% agree. Yeah. Uh being
+01:33:46 able to have nested sessions on we're
+01:33:47 actually not going to call them projects
+01:33:48 because people use projects as like too
+01:33:51 big. Project just becomes a bucket of
+01:33:53 stuff.
+01:33:54 >> Um I think the lowest unit of like
+01:33:57 grouping will probably be a task because
+01:33:59 for one linear ticket or one GitHub
+01:34:01 issue, you will likely have
+01:34:04 >> you know one or two researches, one or
+01:34:06 two plan sessions and then one or two
+01:34:09 implementation sessions. And that's just
+01:34:10 to ship one thing. Um, and so that's
+01:34:13 kind of the idea of of of of how we we
+01:34:15 might also have projects or workspaces
+01:34:17 or something, but I think the top level
+01:34:20 dimen like the lowest like grouping
+01:34:21 dimension is like more like task than
+01:34:23 project.
+01:34:24 >> Cool. Let me rerun the stream again and
+01:34:26 then we'll be back.
+01:34:27 >> Nice. Sorry about that, dude.
+01:34:30 >> That's fine. The key is now revoked.
+01:34:32 >> If you manage to go spend 5 cents on by
+01:34:34 open AI account, I'm impressed.
+01:34:36 >> Um, yes. The problem is that key has a
+01:34:39 lot of spending power,
+01:34:40 >> a lot of lot of budget. Yeah, but you
+01:34:42 still can't get the throughput.
+01:34:45 >> Um, I think you can on that key. Uh, but
+01:34:48 in within 1 hour you can do some serious
+01:34:50 damage on that key.
+01:34:52 >> You can just tell this to keep going.
+01:34:54 >> Um, well, first I wanted to Okay, sure.
+01:35:04 >> Yeah, you can just tell it to do the
+01:35:05 whole plan if you want. Uh, just put
+01:35:07 this back on DSP.
+01:35:09 >> One second. I want to go look at what's
+01:35:11 the command that I have to run.
+01:35:14 >> Oh, yeah.
+01:35:18 And now we can go run this thing.
+01:35:23 Tilda. Layerhuman layer experimental
+01:35:30 human layer. Yeah.
+01:35:32 Amazing. And then just do select star
+01:35:34 from set. Select select AI generated
+01:35:36 title from sessions
+01:35:38 >> from here.
+01:35:40 >> Yeah.
+01:35:49 Uh
+01:35:51 I think maybe you can only run one query
+01:35:53 this way. Oh yeah, there you go. Yeah,
+01:35:55 just get rid of the pragma stuff.
+01:35:59 >> I understand. I didn't know you can only
+01:36:00 run one query from that way.
+01:36:02 Maybe there's a flag you need.
+01:36:05 >> Nope. You can run multiple. Just
+01:36:08 >> Why is this empty?
+01:36:12 >> Oh, this was just creating the column,
+01:36:15 not doing the backend thing. So, it just
+01:36:17 created the column. Yeah.
+01:36:18 >> Yeah.
+01:36:20 >> Okay.
+01:36:24 >> So, I'm going to let this rip.
+01:36:26 >> Yeah. Throw this back on DSP.
+01:36:30 Option Y.
+01:36:35 Will you will you turn on the auto
+01:36:37 accept flag?
+01:36:38 >> Yes, I will.
+01:36:40 >> Thanks.
+01:36:42 Um, okay. You want to go back to the
+01:36:43 other one?
+01:36:45 >> Um, I do need to do one more thing. I
+01:36:47 need to stop this from running in the
+01:36:48 background
+01:36:50 because it's going to hot reload on
+01:36:51 every file change.
+01:36:54 >> That's fine. Is that not fine? Can your
+01:36:56 computer not handle that?
+01:36:58 >> [snorts]
+01:36:58 >> Uh, it can, but it's going to hot reload
+01:37:00 calling cloud code over and over and
+01:37:02 over again. And you don't want that to
+01:37:04 happen as a developer.
+01:37:08 >> Sorry. It's going to what?
+01:37:09 >> It's just going to call cloud code over
+01:37:11 and over again on every single grade
+01:37:12 session launch, right?
+01:37:15 >> Um,
+01:37:16 >> because that's the part
+01:37:17 >> only when you go launch a session over
+01:37:19 there. Not it's not going to do it on
+01:37:21 this one. These two are now sharing like
+01:37:23 separate database, separate demon,
+01:37:24 separate state. So
+01:37:26 >> that's true. Okay.
+01:37:28 Let's see what this does. One second.
+01:37:33 >> Kind of new here. What is human layer?
+01:37:34 How does human layer plug into BAML?
+01:37:37 >> Great question. Well, the goal for today
+01:37:39 was to put some BAML into human layer.
+01:37:41 But, uh, I talked by into doing a
+01:37:43 smaller, simpler thing to start. Um, but
+01:37:45 once we get the TypeScript demon
+01:37:46 working, there will be lots of BAML in
+01:37:48 human layer. But, um, human layer plugs
+01:37:52 into Yeah, human layer is the ORC. We're
+01:37:54 building code layer. Yeah. So, we talk a
+01:37:56 lot on this show about AI engineering
+01:37:57 and AI pipelines and ended up being like
+01:38:00 the first show to start talking a lot
+01:38:01 about uh this idea of context
+01:38:03 engineering, which was honestly
+01:38:05 something that like I will say like I I
+01:38:07 made the word, but it was uh mostly come
+01:38:09 from spending way too much time talking
+01:38:11 to Vib and naming a thing that he uh is
+01:38:14 constantly rearticulating in different
+01:38:16 ways. Um and so the bridge here is that
+01:38:20 uh code layer is a way to apply context
+01:38:22 engineering to how you use coding
+01:38:24 agents. Um and BAML I would say among
+01:38:28 any among many other things is a
+01:38:30 framework that makes it really easy to
+01:38:31 do really good context engineering and
+01:38:33 to test it and to validate and to
+01:38:34 iterate on it.
+01:38:35 >> Let's see what this does.
+01:38:38 Uh keep going.
+01:38:43 >> Now I'm stuck. This is why I need to
+01:38:44 paralyze. This is why I usually try and
+01:38:46 run four things in parallel at once. Uh
+01:38:48 because when I don't do this, I get
+01:38:50 bored and now I want to go on Twitter.
+01:38:51 >> Well, so let's make another plan to
+01:38:53 because the third feature you wanted was
+01:38:55 like session summaries, right?
+01:38:56 >> Can't do that until this this one is
+01:38:58 done cuz once it knows how to do AI
+01:38:59 stuff, it's way easier to go replicate
+01:39:01 that. Doing that from scratch is going
+01:39:02 to be silly.
+01:39:04 >> Yeah, but we validated the AI parts that
+01:39:06 matter.
+01:39:07 >> No, because what's going to end up
+01:39:08 happening is I want to really leverage
+01:39:10 the same plan and the same code that it
+01:39:12 generated as a git diff and say here's
+01:39:13 the diff. I now want you to take this
+01:39:15 diff and then now go study this and then
+01:39:18 produce a new feature.
+01:39:20 >> That's actually the best way to go do.
+01:39:21 >> So you don't want to use the plan. You
+01:39:22 you want to use the diff cuz like the
+01:39:24 plan's going to be very close to the
+01:39:25 diff, but I understand you want to
+01:39:26 actually use the diff because
+01:39:28 >> the diff is like verifiably true. It's
+01:39:30 it just works way better. We do this all
+01:39:32 the time. We produce sample git diffs
+01:39:34 that are really small features that are
+01:39:35 guaranteed to be really generalizable.
+01:39:37 And boom. Now you just like tell
+01:39:38 everyone to use that PR and that diff
+01:39:40 number and that commit ID to say this
+01:39:42 diff this commit does this feature
+01:39:45 implement a very similar feature to this
+01:39:47 one.
+01:39:48 >> Makes sense.
+01:39:50 >> Yeah,
+01:39:50 >> I'm I mean I'm with you. If you want to
+01:39:52 get the best results for the least
+01:39:55 amount of effort, the get diff will
+01:39:56 probably be better.
+01:39:58 >> Yeah, it's there you go.
+01:40:01 >> Uh ID title AI. Okay, so test. So make
+01:40:05 another one that is like you know
+01:40:06 refactor the XYZ or whatever.
+01:40:09 >> Um
+01:40:10 >> in your in your like dev in instance of
+01:40:13 code layer.
+01:40:14 >> Oh
+01:40:16 >> it wants you to launch wants you to
+01:40:18 launch a new session. Yeah
+01:40:20 >> we should just keep this running.
+01:40:22 >> Let's see what it does.
+01:40:24 >> Yeah.
+01:40:26 >> I think we'll be done soon.
+01:40:29 >> Yeah. We've been going for almost almost
+01:40:31 two hours.
+01:40:33 >> Yes. So, I think we'll be done at right
+01:40:35 around the two-hour mark. And if we're
+01:40:37 not, I will have pop up because I have
+01:40:39 vacation stuff to do today.
+01:40:42 >> Okay. Hey, listen. Uh, vacation work's
+01:40:44 really important.
+01:40:45 >> Vacation.
+01:40:45 >> If you do not pick a time to relax and
+01:40:48 recharge, your body will pick it for
+01:40:49 you.
+01:40:50 >> Hey,
+01:40:52 help me.
+01:40:57 >> Will you make a real prompt like, "Hey,
+01:40:58 we're going to re we're going to refac."
+01:41:03 Um, I just want to see
+01:41:04 >> like a long prompt that needs to be
+01:41:06 summarized because otherwise it's just
+01:41:08 going to
+01:41:09 >> Well, it should still produce a summary,
+01:41:10 right?
+01:41:14 >> Hey, so that works.
+01:41:16 >> Uh, so the summary is just going to be
+01:41:17 the prompt itself. So we don't have the
+01:41:19 AI generated title being generated here.
+01:41:22 >> It's right here.
+01:41:24 >> No, it's that column is empty though.
+01:41:26 Yeah,
+01:41:26 >> only the last column is populated.
+01:41:29 >> But it should have that in there. No,
+01:41:31 >> no. So the idea of this testing of this
+01:41:33 phase is that when you launch a session
+01:41:35 the background thing runs and then you
+01:41:37 actually get the output from it.
+01:41:41 >> Um add generate and store title method.
+01:41:44 So it should be storing it. No,
+01:41:46 >> I'm saying it should be it thinks it is.
+01:41:48 That's the test it's giving you. But the
+01:41:50 problem is is that AI generated title is
+01:41:52 not actually being populated or it's
+01:41:54 taking way too long.
+01:41:57 >> Well, we can just see like a debug log
+01:42:00 maybe. Um, I think because it's a
+01:42:03 process managed by another process, you
+01:42:05 might not actually get the HL you might
+01:42:07 have to get the HLD logs from a file.
+01:42:09 So, click click the little debug panel
+01:42:11 >> right here.
+01:42:13 >> No, in the in the code layer, you can
+01:42:15 get the you can get the path to the log
+01:42:17 file.
+01:42:20 Um,
+01:42:22 it might be in settings.
+01:42:26 Yeah, see the uh yeah, the logs actually
+01:42:29 you can see the logs in the terminal
+01:42:31 console too. If you just command I,
+01:42:33 command shift I or whatever in in code
+01:42:35 layer, you get you can get the web
+01:42:37 console and it'll show.
+01:42:40 >> Okay. So, are there any errors here in
+01:42:42 the
+01:42:52 >> might be okay?
+01:42:55 Uh, this is t logs.
+01:42:57 >> No, it also includes the demon logs. If
+01:42:59 you scroll up, you should see demon logs
+01:43:01 in here. Yeah. See,
+01:43:11 that's the client that talks to the
+01:43:12 demon. This is fine. This is a error
+01:43:14 that we're going to get rid of.
+01:43:16 Um, scroll down. Can you go to the
+01:43:18 bottom? This is way too verbose. also
+01:43:23 um
+01:43:25 okay so let's go back to the model
+01:43:27 imprompt this is why like phase this is
+01:43:28 why I split the phases here because if
+01:43:30 this doesn't work we need to go debug
+01:43:31 this live and I don't want to have
+01:43:33 written too much code to have to debug
+01:43:34 in one so we know phase one is working
+01:43:36 we know phase two made the column so I'm
+01:43:39 going to tell it here um
+01:43:43 isn't working
+01:43:48 uh don't hit send yet Um,
+01:43:53 >> one second. Here's here's how I do it. I
+01:43:55 try and give it like a
+01:43:58 um what are is there any other file that
+01:44:00 I can give it?
+01:44:02 >> Um,
+01:44:04 no, this is this is it. I Yeah, you can
+01:44:07 give it the command and you can say like
+01:44:08 see the summary isn't populated.
+01:44:21 Um, say you may need to add some logs.
+01:44:26 >> Oh, interestingly, I think the model
+01:44:28 infers that, but we can tell it that.
+01:44:30 >> No, I always tell it that I sometimes it
+01:44:31 doesn't, and I don't want to wait for it
+01:44:33 to figure it out
+01:44:35 to see. Yeah.
+01:44:38 Uh the only thing other thing I would
+01:44:40 tell it is like you like I need to
+01:44:44 restart the demon. You can't do it. So
+01:44:45 tell me when you've added the logs and I
+01:44:47 will restart it for you.
+01:44:48 >> Why do you need to restart it? Doesn't
+01:44:50 it auto restart?
+01:44:50 >> Because the hot reloading doesn't reload
+01:44:52 the go process right now, which is also
+01:44:54 part of why we're moving to TypeScript
+01:44:55 cuz that's a pain.
+01:44:57 >> Oh, that's funny.
+01:44:58 >> So you need to like control C it and
+01:44:59 restart it and have it rebuild the Go
+01:45:01 process.
+01:45:08 And rather than interrupting it here, I
+01:45:10 would just controll X and fork it and
+01:45:12 just add that to your original
+01:45:14 instructions.
+01:45:16 All right.
+01:45:19 No, I need to restart the go process.
+01:45:24 So when the logs are ready, ask me.
+01:45:29 >> All right, fine.
+01:45:31 I mean,
+01:45:32 >> yeah, I know you can do hot reload and
+01:45:33 go, but it's it was it was slow and we
+01:45:36 didn't have time to debug it. So, coming
+01:45:38 soon.
+01:45:39 >> Yeah, we spent a lot of time making
+01:45:40 internal tooling really good for
+01:45:42 debugging because of this.
+01:45:43 >> Yep. Congratulations on having a
+01:45:46 three-year-old codebase. We'll we'll get
+01:45:48 there eventually.
+01:45:49 >> Are we three years old?
+01:45:50 >> Two years old, maybe.
+01:45:52 >> We start working on BAML in like mid
+01:45:54 2023.
+01:45:55 >> Yeah, we've done um uh some good
+01:45:58 rewrites.
+01:46:05 Yeah, we're we're in the middle of that
+01:46:07 rewrite which will make all this way
+01:46:09 easier.
+01:46:14 Put this over on a different window
+01:46:17 again
+01:46:19 while this is running and then we'll see
+01:46:21 what this does.
+01:46:29 Yeah,
+01:46:31 >> nice. According to this, this thing is
+01:46:33 ready.
+01:46:34 >> Okay, so you can run another like bun
+01:46:37 rundev in in that thing and I think it
+01:46:39 should work.
+01:46:43 >> V repos.
+01:46:46 >> No, it's just it repos. Yeah, it's tilda
+01:46:49 repos.
+01:46:50 >> Yeah, it's
+01:46:51 >> I need to explain Unix to you, dude.
+01:46:53 They basically
+01:46:55 think where uh
+01:46:58 uh that's not that's not how deter
+01:47:00 command history bun d-bun rundev
+01:47:05 I think this will work. There might be a
+01:47:08 port conflict.
+01:47:15 >> There's a port.
+01:47:17 Okay. Uh yeah,
+01:47:21 you
+01:47:26 ah oh yeah, you have to probably go
+01:47:28 restart the one that was wrong. You did
+01:47:31 restart this one. Yeah, let's make
+01:47:32 another session.
+01:47:34 >> Um
+01:47:34 >> refactor the
+01:47:35 >> learn new things about this code.
+01:47:39 >> Uh specifically how
+01:47:42 >> MCP works.
+01:47:44 >> Great. Is that sufficient info?
+01:48:02 >> Okay.
+01:48:06 So, I give it a sec.
+01:48:08 Yeah, you can say done
+01:48:13 >> now. See what this does. and this sort
+01:48:15 of test.
+01:48:15 >> I know you got to go in a minute, but
+01:48:17 this has been I think this has been
+01:48:18 super useful and interesting. And uh I
+01:48:21 might ask you to just push all this up
+01:48:22 and I'm gonna I'm gonna keep running.
+01:48:24 >> Download title logs.
+01:48:28 Um
+01:48:35 see like this
+01:48:38 what I suspect
+01:48:39 >> I might be checking the wrong log file
+01:48:41 also.
+01:48:50 I think maybe our log consolidation
+01:48:53 might be busted and it's it's pulling in
+01:48:55 the TypeScript demon logs but not the
+01:48:57 logs of the process that spawned. Oh,
+01:49:00 there you go. Yeah, you are getting the
+01:49:01 go structured logs there.
+01:49:03 >> I am.
+01:49:04 >> Yeah. Yeah. So those those like key
+01:49:06 value pairs of logs, those are from the
+01:49:08 demon. So you actually have them in your
+01:49:09 output there.
+01:49:13 Let's try again.
+01:49:15 Uh, another request. Uh, let me know
+01:49:19 when you are ready
+01:49:21 for researching MCP.
+01:49:27 Cool.
+01:49:32 I'll just tell to try again in there.
+01:49:39 Oh, it's actually making changes.
+01:49:42 >> Yeah,
+01:49:45 that's funny. It is doing like a go
+01:49:46 build.
+01:49:49 >> This is just a test.
+01:49:54 >> Okay.
+01:50:01 Uh and then what I will do is I'll make
+01:50:04 this testing loop really fast.
+01:50:10 Do you not have a CI/CD way to like
+01:50:13 create a new session?
+01:50:15 >> There is a CLI to create a new session.
+01:50:16 Yeah, you can use like uh code layer
+01:50:19 launch.
+01:50:50 That's funny. It reads as you found
+01:50:52 something.
+01:50:57 >> That does that look right?
+01:50:59 >> I don't think that's Oh, it's working
+01:51:01 now. Okay. Okay. So, it just like didn't
+01:51:04 put the kick off. Let's here. Click on
+01:51:06 that output. Let's see if it got a
+01:51:07 title.
+01:51:08 >> Yeah, it did. It worked. Amazing.
+01:51:12 Um, cool. I would say since you got a
+01:51:14 jump and you want to pause like I would
+01:51:15 just say like update the plan with what
+01:51:17 we learned and then commit everything
+01:51:19 and push it.
+01:51:21 >> I think phase four is the last phase,
+01:51:23 right? So,
+01:51:24 >> it's just the front end side. Okay. I
+01:51:26 mean, you said you had to go in three
+01:51:27 minutes. If you're down to go over like
+01:51:28 10 minutes, let's see if we can actually
+01:51:30 get working code here
+01:51:30 >> and then we'll get this done.
+01:51:32 Yeah,
+01:51:33 >> I'll start recapping recapping some of
+01:51:35 the learnings I guess is like again is
+01:51:37 like phase ordering and being able to
+01:51:38 test like imagine if we had gone all the
+01:51:40 way to the front end and we were
+01:51:41 debugging this the scope of what could
+01:51:42 be wrong would be way bigger and so
+01:51:45 that's why I was like really wanted to
+01:51:46 test these things one by one.
+01:51:50 >> Yeah, I think we were probably just
+01:51:51 doing different levels of testing like I
+01:51:53 was just like I would just test the
+01:51:54 event stream and if the event stream is
+01:51:56 working then I'm pretty happy with it.
+01:51:58 [snorts]
+01:52:00 But I think it's
+01:52:01 >> like if the event stream wasn't working,
+01:52:03 like you weren't getting the new title
+01:52:04 in, then you wouldn't know if it was the
+01:52:07 front end wire to the back end or that
+01:52:09 the back end wasn't actually doing the
+01:52:11 work properly.
+01:52:12 >> Uh uh slash
+01:52:17 uh just where what files mention
+01:52:23 MCP.
+01:52:29 So, this won't trigger a new run through
+01:52:33 like because we told it to just inherit
+01:52:35 the parent session title. So, this won't
+01:52:37 actually
+01:52:37 >> Well, this is not the title one. I This
+01:52:39 is the Obsidian one that I'm switching
+01:52:40 context to. Sorry.
+01:52:41 >> Oh. Oh, cool. Okay.
+01:52:43 >> I just want to see if it points out an
+01:52:45 MTP file and then when it does this.
+01:52:47 >> Yeah, you're using Haiku, so it's not
+01:52:50 going to follow the instructions.
+01:52:54 >> Cool. Or just tell it read one file.
+01:52:57 >> Do the research.
+01:53:00 >> Okay,
+01:53:03 great.
+01:53:07 >> Approve.
+01:53:08 >> Oh, now it's following the instructions.
+01:53:11 >> Uh, I mean, it did before, too. It just
+01:53:12 did a GP and then it found everything.
+01:53:19 >> Haiku, you so fast.
+01:53:22 Yeah, I literally hate using anything
+01:53:25 but haiku for that reason for most tasks
+01:53:27 because it's just speed. I find speed is
+01:53:29 my actual number one alpha.
+01:53:31 >> Yeah.
+01:53:32 >> Um and then in theory it should work.
+01:53:35 Oh, I got to write this.
+01:53:38 >> Nice.
+01:53:41 >> I got to go here. Default letter
+01:53:44 Obsidian.
+01:53:46 >> Nice.
+01:53:48 All right. Now you should be able to
+01:53:49 click it.
+01:53:52 You can use O also to open files. Oh
+01:53:54  Damn, you shipped it. Let's
+01:53:58  go.
+01:53:59 >> Yeah,
+01:54:00 >> this is a good feature. Oh, I like this.
+01:54:03 >> Cool. Um,
+01:54:06 get the get the
+01:54:15 fun.
+01:54:17 I might do the code layer thing and do
+01:54:19 it the code way.
+01:54:21 Great.
+01:54:24 >> And that's what I like. I didn't need
+01:54:26 phase commits for that at all. For
+01:54:28 example, yeah, that one just worked.
+01:54:29 >> Yeah, that one was that one was simple.
+01:54:30 That one you just rip through. I mean
+01:54:32 that could have all been in one phase
+01:54:33 basically.
+01:54:34 >> That's what I mean. And I I don't even
+01:54:35 mean research in the same way. Like I I
+01:54:37 think it's just building an intuition
+01:54:38 for what things can work really well and
+01:54:40 what things
+01:54:41 >> it takes reps.
+01:54:43 >> Create create a branch and add all
+01:54:47 relevant files.
+01:54:49 Not the thoughts.
+01:55:02 Cool.
+01:55:03 There you go. You got obsidian. And now
+01:55:06 this thing is
+01:55:14 Yes. Oh, this so annoying. I said yes
+01:55:17 already.
+01:55:19 This is why I hate this stuff.
+01:55:22 Um,
+01:55:23 >> I mean, again, it just takes reps. You
+01:55:25 realize yes doesn't work, so you start
+01:55:26 typing instead. You say like, great, do
+01:55:28 the next phase.
+01:55:30 And it's takes an extra 3 seconds of
+01:55:33 your time.
+01:55:35 >> But no, I mean, this is one of the
+01:55:36 things we're working on a lot is like
+01:55:37 there's a lot of like oral tradition
+01:55:39 that goes into this stuff and like vibes
+01:55:41 and instinct that you have to develop.
+01:55:42 And we're trying to make it easier for
+01:55:44 like people who haven't like you and me
+01:55:46 who haven't spent years talking to
+01:55:48 models all day and like really have an
+01:55:50 intuition about it. How do we make the
+01:55:51 like fewer foot guns that just kind of
+01:55:54 like make it work even if you're not an
+01:55:56 expert at LLM? How do we make the
+01:55:58 planning and the implementation actually
+01:55:59 like pretty straightforward? People can
+01:56:01 get the hang of research pretty easily
+01:56:02 because research is like the the the
+01:56:04 only thing you get wrong with research
+01:56:05 is like baking in too much
+01:56:07 implementation stuff and even that for
+01:56:08 smaller stuff is fine.
+01:56:11 I think my my biggest uh my biggest
+01:56:15 gripe here is like
+01:56:17 it just I feel like sometimes it feels
+01:56:20 like uh the answer is it's my fault as a
+01:56:22 developer. But honestly, when I think
+01:56:23 about developer tooling, my biggest
+01:56:25 thing is I think the tooling should be
+01:56:26 doing as much of the work as possible.
+01:56:28 >> Yep. You got to you got to let the AI do
+01:56:31 the things that the AI is good at. You
+01:56:33 got to let the tooling do the
+01:56:34 deterministic things that like you know
+01:56:36 you're going to want to do every time.
+01:56:37 and like make sure the user is only
+01:56:39 doing the high leverage human stuff
+01:56:40 which is like thinking and design and
+01:56:43 systems architecture.
+01:56:44 >> Well, that's what I mean. For example,
+01:56:45 like I'll just give you like a tooling
+01:56:46 feature here. If you know I wrote a
+01:56:48 really short response and it's like
+01:56:49 affirmative in some way and then this
+01:56:51 thing was asking me to proceed and then
+01:56:53 like really quickly it just asks me to
+01:56:55 proceed again that you could in you
+01:56:57 could auto inject yes on my behalf.
+01:57:00 >> Yeah.
+01:57:00 >> As part of as as someone building
+01:57:02 toolink.
+01:57:03 >> Yeah. almost like uh cursor cursor tab
+01:57:06 complete but for prompting the model not
+01:57:08 for the code that it generates.
+01:57:09 >> It's not even it's not even tab complete
+01:57:10 it's just like it's just it's basically
+01:57:12 helping the model steer in the direction
+01:57:14 that I want it to especially if it's
+01:57:15 running in the background process. You
+01:57:16 probably don't want to do that if I'm
+01:57:18 here.
+01:57:19 >> Yeah.
+01:57:19 >> But if I am outside I'm running
+01:57:21 something else and like it's a great
+01:57:23 thing to go do.
+01:57:25 >> Oh, it made a PR. Nice.
+01:57:27 >> You want to pop it open and just give it
+01:57:28 a quick scan?
+01:57:33 Um,
+01:57:35 I'll leave this pull the files. Yeah,
+01:57:37 I'll I'll review this and we may pull it
+01:57:39 down and make a couple more tweaks, but
+01:57:41 >> I'm probably going to delete the This is
+01:57:42 just the built-in agents that you added
+01:57:44 just so we could make sure you were
+01:57:45 using the non-thoughts versions of the
+01:57:47 of the prompts just because that's a
+01:57:49 bunch of extra stuff to set up.
+01:57:51 >> Yep.
+01:57:59 >> Cool. This does the trick.
+01:58:02 Yeah,
+01:58:02 >> I mean, like I said, we watched the
+01:58:04 implementation phase by phase, so I'm
+01:58:05 pretty confident in this one, but we'll
+01:58:06 we'll have Kyle do a review.
+01:58:08 >> For this one, we didn't. For the
+01:58:09 Obsidian one, we just vibe the whole
+01:58:11 thing.
+01:58:13 >> We skimmed the plan, though. We changed
+01:58:14 parts of the plan.
+01:58:16 >> We haven't been looking the face by
+01:58:17 face, but
+01:58:18 >> you let me know when you merge it. Uh,
+01:58:20 I'm going to clean out these really
+01:58:21 fast.
+01:58:22 >> Yep.
+01:58:26 >> When I go run this,
+01:58:29 what is this doing? Sick, dude.
+01:58:31 >> Yeah. And this thing I think will should
+01:58:33 just work. Phase four, my hunch says
+01:58:34 will just work. Uh
+01:58:36 >> just go do it. Let's just go test it
+01:58:37 real quick.
+01:58:39 >> Yeah.
+01:58:41 Well,
+01:58:41 >> the front end part you can just leave it
+01:58:42 running like this. That that part will
+01:58:44 hot reload. You don't need to you don't
+01:58:46 need to restart it.
+01:58:48 >> Yeah. So, we'll see what this does.
+01:58:51 >> Yep.
+01:58:54 This is fun, man. I'm already getting a
+01:58:57 bunch of like DMs and Slack messages
+01:58:59 that people really like this episode.
+01:59:01 >> That's cool.
+01:59:03 Once this launches,
+01:59:07 >> let's go into here.
+01:59:24 I hate that there's no loading indicator
+01:59:25 here.
+01:59:27 >> It's coming. It's one of those tickets
+01:59:30 that I'm like, I thought we already did
+01:59:31 that three times.
+01:59:34 >> Um
+01:59:38 Oh, you're talking about loading on the
+01:59:39 title.
+01:59:40 >> Yep.
+01:59:41 Uh I got to correct the database.
+01:59:50 >> SQLite.
+01:59:51 >> Oh my god. That's the key. You deleted,
+01:59:54 right?
+01:59:54 >> Yeah, I think so.
+01:59:56 Yeah, it's got deleted, so I don't care.
+01:59:58 Go at it.
+01:59:59 >> Yeah, go try to use it. Equal. We got to
+02:00:03 fix your shell history.
+02:00:05 >> Um, I should use oxide.
+02:00:11 >> Okay.
+02:00:12 >> Uh, where is this? I gave it the CLA
+02:00:14 command. This, see, this is the other
+02:00:16 reason that I find like using new tools
+02:00:17 to be really hard because then when I do
+02:00:20 that, it's very hard for me to find uh
+02:00:22 it's very hard for me to adapt.
+02:00:24 >> Yeah.
+02:00:26 >> It's a discontinuous innovation.
+02:00:28 >> Exactly. So, this one did not trigger
+02:00:30 this.
+02:00:31 >> It did.
+02:00:32 >> Nope.
+02:00:33 >> Researching MCP. It did. It made a
+02:00:35 title, but it's not showing up in the
+02:00:38 front end.
+02:00:45 So we might be missing the fallback
+02:00:47 logic of like hey it should be showing
+02:00:48 the AI title.
+02:00:50 >> No,
+02:00:51 >> just say like the AI title got written
+02:00:52 to the database but it's not showing in
+02:00:53 the front end.
+02:00:54 >> The AI title is in the database but it's
+02:00:58 not showing in the front end.
+02:01:02 Um,
+02:01:02 >> yep. Is that a logic bug or a
+02:01:07 in the event stream or a front end bug?
+02:01:12 >> Yeah. And the other thing I'm realizing
+02:01:14 is that I we didn't update the open API
+02:01:16 schema which means like we're not
+02:01:18 actually sending down the new thing.
+02:01:20 It's
+02:01:21 >> Are you sure?
+02:01:22 >> Yes. Greater than uh default
+02:01:25 placeholder.
+02:01:28 Can we look at the diff and look at the
+02:01:29 open API schema
+02:01:32 and cursor?
+02:01:37 >> It it had in it in its spec at least.
+02:01:40 Oh, but I can't look at the freaking
+02:01:41 history against against main because
+02:01:44 this is only one commit
+02:01:47 graph.
+02:01:48 >> Uh
+02:01:52 uh open API. Where is this? This one
+02:01:56 >> yeah just search for AI just search for
+02:02:00 title or that works.
+02:02:18 How do I see the last name? There we go.
+02:02:23 This is the last one here
+02:02:24 >> from Yeah, I don't think I don't think
+02:02:27 our I think this is actually an issue
+02:02:28 with our plan.
+02:02:31 >> Oh, it's doing phase five.
+02:02:36 >> Oh, the event is being published.
+02:02:37 >> It's just doing the streaming, which
+02:02:39 means like if you close it or restart
+02:02:40 it, it's not going to stream down.
+02:02:43 >> I see. I see. I see. The front end just
+02:02:46 isn't handling that event yet. Yeah,
+02:02:48 they were doing the I think we had it do
+02:02:49 the SSSE streaming and the testing for
+02:02:51 SSE is like curl the event endpoint and
+02:02:53 make sure the event comes down.
+02:02:54 >> I see. Cool.
+02:02:56 >> Yeah, which we could still test if you
+02:02:59 wanted to.
+02:03:00 >> That's too much work. [laughter]
+02:03:02 >> That's actually why the manual
+02:03:03 verification I don't actually do most of
+02:03:05 the time.
+02:03:05 >> You would have skip this and just
+02:03:06 combine them into one phase. Yeah,
+02:03:07 that's fine.
+02:03:08 >> It's also like depending on your timing
+02:03:10 and your tolerance.
+02:03:10 >> For example, when we work when we work
+02:03:12 with BAML, um
+02:03:13 >> yeah,
+02:03:14 >> that's how we do it. We've actually done
+02:03:16 a lot of work to create these like
+02:03:18 snapshot tests.
+02:03:20 >> Oh yeah, you were showing this last
+02:03:22 week.
+02:03:22 >> Yeah. And like I actually don't actually
+02:03:24 vibe this most of the time. I just let
+02:03:26 the model go and do the thing it needs
+02:03:27 to do.
+02:03:28 >> Yeah.
+02:03:29 >> Why is this not letting me type?
+02:03:35 >> Agent terminals are read only.
+02:03:39 [laughter]
+02:03:41 >> That's an agent terminal. Um, what I let
+02:03:43 it do is I let the model run. And while
+02:03:45 it's running, I actually really quickly,
+02:03:48 what the snapshot test does is it
+02:03:49 creates like a new diff. So like I'll
+02:03:50 show you what it does. Um,
+02:03:54 uh, I I'm making a whole new repo for
+02:03:56 us. Uh, BMA language
+02:04:08 cargo test-list.
+02:04:12 What is it?
+02:04:15 L
+02:04:16 I forgot. I don't actually have a list
+02:04:18 test
+02:04:20 in cargo.
+02:04:23 And what I end up doing is I'll I'll
+02:04:24 show how this runs really fast
+02:04:30 is when this test runs, I'll run like
+02:04:32 basic types. Yep.
+02:04:38 basic
+02:04:40 basic types
+02:04:42 when I run this test from here and I
+02:04:44 let's say I edit this file to like put
+02:04:46 like a get status to
+02:04:50 and when I run this it actually produces
+02:04:52 like a really quick diff and not only
+02:04:54 does it produce a diff you'll notice
+02:04:55 that it creates a file on the disk that
+02:04:57 it can go
+02:04:58 >> snapshot
+02:05:00 >> exactly for the specific ones that
+02:05:02 failed so now what the model can do is
+02:05:03 it can actually go compare and contrast
+02:05:05 and actually like be like, "Oh, this is
+02:05:07 the part that's broken."
+02:05:08 >> And you'll notice that we actually we
+02:05:10 actually did other things. Not only do
+02:05:11 that, we actually named the phases in
+02:05:13 order.
+02:05:14 >> So like obviously phase two fails if
+02:05:16 phase one fails
+02:05:18 >> and it's easy for the model. Oh, I
+02:05:20 should fix phase one before I fix phase
+02:05:22 two. It's it makes inferencing the model
+02:05:24 way easier.
+02:05:26 >> Yeah.
+02:05:27 >> So these are small things that we have
+02:05:29 seen make a huge difference in
+02:05:31 incorrectness.
+02:05:34 >> Cool.
+02:05:35 Uh, how's our how's our implementation
+02:05:37 going?
+02:05:41 What? Yeah. Can we look at this? What is
+02:05:42 it doing? Is it actually regenerating
+02:05:43 the SDKs?
+02:05:45 >> I have no idea.
+02:05:46 >> We don't have search on here yet. It's
+02:05:48 coming. For what it's worth, Ghosty also
+02:05:51 doesn't have search.
+02:05:53 >> I
+02:05:54 >> People give Mitchell a lot of for
+02:05:55 that.
+02:05:56 >> What I will say is as a developer, I
+02:05:58 don't care.
+02:05:58 >> Oh, look. It is. Yeah, it's doing the
+02:06:00 fallback. Okay, scroll up.
+02:06:01 >> Yeah. I just want to make sure because
+02:06:03 sometimes it will
+02:06:05 >> sometimes it will not update the open
+02:06:06 API scheme. It'll just like edit both
+02:06:08 sides of the contract which is like very
+02:06:10 wrong. Like it technically will work but
+02:06:12 it's very wrong.
+02:06:14 >> Um I think this is the wrong way to go
+02:06:16 look at this.
+02:06:19 >> Sure.
+02:06:19 >> It's just easier to go read this
+02:06:25 >> uh session title
+02:06:26 >> lib demon types.
+02:06:31 Okay, that's the event type.
+02:06:34 Yeah, it didn't update the open API
+02:06:36 spec. Okay, if we had more time, I would
+02:06:39 be like, this is a great time to re
+02:06:40 steer of like backing out some of what
+02:06:42 had happened and like actually like how
+02:06:45 do you edit a plan in flight when you
+02:06:46 realize something was wrong after three
+02:06:48 phases of implementing?
+02:06:53 >> Do you want me to rerun it or?
+02:06:54 >> Yeah, let's try to restart probably
+02:06:57 because it go
+02:06:57 >> No, don't restart it. Don't restart it.
+02:06:59 >> Whatever.
+02:07:00 >> Stop restarting it.
+02:07:02 It's fine.
+02:07:03 >> Building hot reload is very very
+02:07:05 important uh for developer workflows
+02:07:08 especially agent systems that require
+02:07:09 like UI testing.
+02:07:12 >> I mean the UI part does hot reload.
+02:07:14 That's why I said don't restart it.
+02:07:16 >> But it changed go code. Did it not?
+02:07:18 >> Did it? I don't think so. with types
+02:07:20 types I go
+02:07:31 refresh this
+02:07:34 command R
+02:07:50 Yeah. Yeah. So, that's working.
+02:08:00 Yeah. Uh, it seems like the title's not
+02:08:02 I mean, we can tell the model this like
+02:08:03 the title's not being brought down. This
+02:08:05 is also the other thing is like you get
+02:08:05 to the end of phase and something's not
+02:08:07 working. Usually, if it's small, you can
+02:08:08 vibe your way out of it.
+02:08:11 Um,
+02:08:13 so a
+02:08:18 Can I can I can I tell you what to say
+02:08:20 here that's actually going to get you
+02:08:21 the result you want fastest?
+02:08:24 >> Uh, one second. Let me add this in. All
+02:08:26 right, now go.
+02:08:27 >> Um, I think you need to update open
+02:08:30 API.yamel and regenerate the types to
+02:08:33 make sure that it comes down from the
+02:08:34 demon when fetching sessions.
+02:08:49 Oh, that's going to be I don't know.
+02:08:51 That's funny.
+02:08:53 It that is not going to work, is it?
+02:09:01 I mean, yeah, I wouldn't have put that
+02:09:02 whole image in there because you just
+02:09:04 used like thousands of tokens for a
+02:09:06 thing you could have told the model. I
+02:09:08 it I think it gives a model affirmation
+02:09:10 that again it's more about speed for me.
+02:09:13 Um and I'm I found images have been a
+02:09:15 great way to communicate UI stuff.
+02:09:19 >> Cool.
+02:09:20 >> Uh let's see if it actually figures out
+02:09:22 how to regenerate the types. Okay,
+02:09:24 fantastic.
+02:09:24 >> So why why are we even doing the title
+02:09:26 logic here? Shouldn't it just send the
+02:09:27 title correctly when it fills it out?
+02:09:31 >> So what's happening is it's launching it
+02:09:33 and then it should be sending down an
+02:09:35 SSE event. I don't know if the SSSE we
+02:09:37 don't use SSE for a lot so I don't trust
+02:09:38 it but also like what I want is like
+02:09:40 even if you get the SSSE event if you
+02:09:42 refresh the page it should be able to
+02:09:45 pull it from the database and the
+02:09:47 problem is like the session object and
+02:09:48 the contract is not getting updated and
+02:09:50 so like maybe it'll update live if you
+02:09:52 stay on the page for long enough because
+02:09:54 we want title AI generated title and
+02:09:56 user title and the fallback logic lives
+02:09:58 on the front end.
+02:10:01 >> Oh is that how you do it?
+02:10:03 >> Yeah and yeah that was what's in the
+02:10:05 plan. Uh, you need to be running Docker
+02:10:06 to do the type generation.
+02:10:09 >> Oh my god.
+02:10:12 So, I have a different idea. Instead of
+02:10:13 doing the type generation, we don't
+02:10:14 actually have to do that, right? What I
+02:10:16 can't
+02:10:16 >> It's just going to It's going to go hack
+02:10:17 around it. It's going to go find a
+02:10:18 workaround.
+02:10:19 >> But can't I just make the go part just
+02:10:21 fill in the
+02:10:22 >> That's what it's doing.
+02:10:23 >> That's what it's doing.
+02:10:25 >> It's going to go find the like go store
+02:10:27 and like add the JSON tag to it.
+02:10:31 Also, you're about to get autocompacted,
+02:10:33 which means that everything's going to
+02:10:35 go to
+02:10:39 >> Well, I think that's one of the things I
+02:10:41 will challenge you on. Um, I agree.
+02:10:42 Autoco compaction is usually bad, but
+02:10:44 sometimes it's not too bad.
+02:10:46 >> Sometimes it's okay, but again, like I
+02:10:49 don't want to sit here and hope that
+02:10:50 it's going to work.
+02:10:54 >> Um,
+02:10:56 oh, I think I'm I'm talking about
+02:10:57 something different than what it's doing
+02:10:59 right now. Instead of even modifying the
+02:11:00 API spec, can't they just make the title
+02:11:02 field contain the AI generated title or
+02:11:05 the user generated title?
+02:11:08 >> Um,
+02:11:11 no, because uh yeah, you could do the
+02:11:13 oring on the back end if you wanted to.
+02:11:16 >> How about we do that?
+02:11:17 >> Let's see. Let's just see where this
+02:11:18 gets here.
+02:11:20 >> Oh, see it's trying to do the generation
+02:11:21 again. It's like already forgotten that
+02:11:23 that doesn't work because Docker's not
+02:11:25 running here. I'll I'll I'll I'll
+02:11:29 >> You're going to hit a compaction, dude.
+02:11:32 >> Open a uh instead of
+02:11:36 >> I have an idea. How about we do a fork?
+02:11:39 >> Yes. Fantastic.
+02:11:42 >> Oh, I realized I can't actually do that
+02:11:44 because
+02:11:46 I don't want to edit these files
+02:11:50 and edit a bunch of random stuff.
+02:11:52 >> No. What do you mean? It's not going to
+02:11:54 edit anything.
+02:11:56 >> Well, didn't it edit all these files?
+02:12:03 >> Like, didn't it edit this file?
+02:12:10 AI title.
+02:12:14 [sighs]
+02:12:17 AI generated title. Uh, is that not in
+02:12:20 here?
+02:12:22 It's going to be with the underscores,
+02:12:24 dude.
+02:12:27 Use the underscores.
+02:12:28 >> What do you mean?
+02:12:30 >> AI underscore generated. Yeah,
+02:12:32 >> it's not yet.
+02:12:32 >> Yeah, it hasn't added it here yet.
+02:12:36 >> I'm going to delete this.
+02:12:39 I'm going delete this.
+02:12:41 I'm going try again. I'll use your fork
+02:12:44 feature.
+02:12:50 >> Yeah. So fork that one and just give it
+02:12:51 very specific instructions instead of I
+02:12:53 think you need to update the open API.
+02:12:57 >> Um in the back end when
+02:13:01 you return the session
+02:13:03 the title should be the or of
+02:13:08 UI user title or the uh AI title.
+02:13:15 Sure.
+02:13:18 >> The summary fallback
+02:13:21 we can we can do in the front end.
+02:13:25 >> Yeah. Okay.
+02:13:30 >> I hope it doesn't read that picture
+02:13:31 again.
+02:13:32 >> It probably will.
+02:13:34 >> Yeah.
+02:13:41 >> Yeah. There you go.
+02:13:45 Like I think it's just way easier if the
+02:13:47 back end is sending out events for this
+02:13:48 rather than the front end doing it.
+02:13:51 >> Yeah. I mean I don't I don't like from
+02:13:52 an architecture perspective of having
+02:13:54 two different fallbacks in two different
+02:13:56 places. But in the interest of getting
+02:13:57 this working and like viewing something
+02:13:59 cool end to end and then like this is
+02:14:01 the idea is like make it work and then
+02:14:02 figure out your test loop and then
+02:14:04 refactor.
+02:14:07 >> Yeah, it's interesting that you do it
+02:14:10 there. I would actually do it purely in
+02:14:11 the back end for everything. Why why
+02:14:13 doing the front end or the back end?
+02:14:17 >> Because we may want to display both like
+02:14:26 what you display is I think is client
+02:14:29 logic. It's not business logic.
+02:14:31 >> I see
+02:14:34 >> there's an argument for either way. It
+02:14:35 probably doesn't matter. I think it was
+02:14:36 like it was like cool whatever works. I
+02:14:38 think even in the moment we were having
+02:14:40 this conversation, there was probably a
+02:14:41 like, yeah, it doesn't matter. Just pick
+02:14:43 one.
+02:14:47 >> There you go.
+02:14:49 >> Easy.
+02:14:51 All right. Go. Uh, you got to Now you
+02:14:53 have to restart it because you're making
+02:14:54 go line changes, though.
+02:14:55 >> Yeah. Once this is done, though.
+02:14:57 >> Yeah.
+02:15:00 Oh, the RPC handlers don't matter.
+02:15:05 Um, but then the event stream I think is
+02:15:07 not working, but everything else I think
+02:15:09 should be.
+02:15:10 >> Yeah. And this is why I was like, I want
+02:15:12 to do the event stream part last because
+02:15:13 I just want to make sure this works
+02:15:15 first.
+02:15:24 Amazing.
+02:15:29 All right, you can go restart it.
+02:15:36 Let's go. Moment of truth.
+02:15:42 And what have we learned? Let's see.
+02:15:45 >> What we learned is that if we get really
+02:15:46 close to solving something, we can get
+02:15:48 Vib to sacrifice an extra 20 minutes of
+02:15:50 his vacation.
+02:15:52 >> Yes, that's basically [laughter] the key
+02:15:54 takeaway.
+02:15:55 I do really like code. It's really hard
+02:15:58 for me to uh uh it's really hard for me
+02:16:01 to step away from code. I freaking love
+02:16:02 code of all kind. It doesn't even matter
+02:16:05 what it is. I just love coding.
+02:16:07 >> Hey, look at that.
+02:16:09 >> Well,
+02:16:10 >> it's there because now it's just pulling
+02:16:11 it from the database. So, any one of
+02:16:13 these that has the thing in the
+02:16:14 database, it's going to work.
+02:16:20 >> There you go. It popped into right here.
+02:16:22 >> Oh, it came in with the stream. Nice.
+02:16:25 >> Sick. Ship it.
+02:16:27 >> Ship it. I mean, I'm going to pull this
+02:16:28 down and clean up a couple things. But
+02:16:30 yeah, this is I'm probably going to
+02:16:31 rework it to use the open API just so
+02:16:33 the pattern matches, but
+02:16:40 there's a slash commit command if you
+02:16:42 want.
+02:16:45 It's fine.
+02:16:49 >> Let's see what this does. Ah, that's too
+02:16:50 much work
+02:16:53 >> to run the slash command. Yeah,
+02:16:56 it's I think I think you I think you're
+02:16:58 one of the people that is very adaptable
+02:17:00 in your workflow. And I think one of the
+02:17:02 things to recognize here is like it's
+02:17:03 very hard for most people to really
+02:17:05 change their workflow. Like in theory,
+02:17:07 yes, we should all be doing the optimal
+02:17:09 things, but most people don't want to
+02:17:11 anneal like most developers that have
+02:17:13 experience can't just like anneal to a
+02:17:15 new workflow [snorts] very fast.
+02:17:17 I mean, it is definitely like I mean,
+02:17:19 that's what cursor is good at is like
+02:17:21 it's a slightly faster way of doing the
+02:17:24 same thing I was already doing versus
+02:17:26 like this is very much a what like the
+02:17:28 crossing the chasm guy calls like
+02:17:29 discontinuous innovation.
+02:17:31 >> Yeah.
+02:17:32 >> Um I actually think you probably have a
+02:17:33 similar thing with BAML, right? Where
+02:17:34 it's like, okay, I don't just use a new
+02:17:36 library. I actually have to change the
+02:17:37 way I think about structuring my code.
+02:17:39 >> Yeah. Or like
+02:17:40 >> it's like valuable to make that hit, but
+02:17:42 it takes longer to get to like over the
+02:17:44 first hill there.
+02:17:45 >> Yeah. Uh exactly and you really need I
+02:17:47 think you need to anchor on the one use
+02:17:49 case that is like super applicable for
+02:17:50 it in any one use case. So like for
+02:17:52 example like in this scenario like like
+02:17:55 I said sometimes I find it super useful
+02:17:57 to just uh switch over to cursor and try
+02:17:59 out the same thing because they load my
+02:18:01 cloud code commands anyway.
+02:18:03 >> Yeah. But like one of the things that
+02:18:05 curs like uh let me tell you like part
+02:18:07 of the reason why I found that was
+02:18:09 actually because of some of this stuff
+02:18:10 like oh I don't have it in this one but
+02:18:12 I think I have it in my other one
+02:18:15 3. Part of the reason why that's
+02:18:17 interesting is like they do some stuff
+02:18:20 like this where they just rename stuff
+02:18:24 and that is just useful for me as a
+02:18:27 developer to go think about and think
+02:18:30 about what I really want out of this.
+02:18:33 So I think there's small things like
+02:18:34 that that make a huge difference.
+02:18:37 Uh and if you can get like the workflow
+02:18:39 really good for one or two specific use
+02:18:40 cases, I think it becomes a really
+02:18:42 exciting way to change habits. But like
+02:18:44 if if I have to be perfect and prompting
+02:18:46 every single time, that's really hard as
+02:18:48 a developer.
+02:18:50 On the other hand, you now have a poll
+02:18:52 request
+02:18:54 uh for new features.
+02:18:56 >> Amazing. This was a blast, dude. Thank
+02:18:59 you for uh thank you for shipping. Sick.
+02:19:01 What' you learn?
+02:19:02 >> My main thing that I learned is like we
+02:19:04 code. Uh this repo is sadly not public.
+02:19:07 >> This is our experimental testing ground
+02:19:08 where we're we're working on some new
+02:19:10 stuff.
+02:19:11 >> My main thing that I really learned was
+02:19:12 just that it's it's just uh how do I
+02:19:16 phrase it? Uh it's interesting seeing
+02:19:18 other people's coding styles.
+02:19:20 Like I think that's just always
+02:19:21 fascinating to me. Like there's small
+02:19:23 differences in the way people develop.
+02:19:25 And u I think the other thing to really
+02:19:29 see is just that the way that people
+02:19:32 communicate about code is probably very
+02:19:34 important because there's probably some
+02:19:36 bias that the models have that they take
+02:19:38 advantage of in some way.
+02:19:40 >> I like it. Um yeah, I think uh I I
+02:19:45 enjoyed having you push back on like,
+02:19:47 hey, maybe we don't need to do that much
+02:19:49 context engineering. Maybe we can just
+02:19:51 blast this through. And that reminder
+02:19:52 that like you should always be like, you
+02:19:55 know, we got to get our jobs done and
+02:19:56 like do what you think will work, but
+02:19:58 also like if you're not constantly
+02:20:00 firing like way higher or way lower in
+02:20:02 terms of how much work you do to do a
+02:20:04 feature, you won't learn like how to how
+02:20:08 to move. And it's like there's so many
+02:20:10 dimensions of working differently in the
+02:20:13 AI world in terms of like different
+02:20:15 models, different CLIs, different tools,
+02:20:17 different amounts of context
+02:20:18 engineering, different sets of prompts.
+02:20:20 And it's like I think the challenge is
+02:20:22 either like people find one thing that
+02:20:24 works and they are afraid to change
+02:20:26 anything and they get stuck there. But I
+02:20:27 I think it's really valuable to like
+02:20:30 pick a dimension and explore along it
+02:20:32 until like I don't know I rotate through
+02:20:35 like one week I'll try different tools,
+02:20:37 one week I'll try different levels of
+02:20:38 context engineering, one week I'll try
+02:20:40 different repos. Like you got to you got
+02:20:42 to like pick a dimension and then eval
+02:20:44 across that dimension for your own
+02:20:46 intuition.
+02:20:47 >> That's really Yeah, I think I do it
+02:20:48 probably a slightly different way. It
+02:20:50 sounds like you're much more scientific
+02:20:51 in the way that you experiment. I
+02:20:53 >> still it's still all vibes, but I try to
+02:20:55 be intentional about like locking most
+02:20:57 of the dimensions and focusing on one at
+02:20:59 a time.
+02:21:00 >> I think the way I always do it is I
+02:21:02 there's so many different dimensions
+02:21:03 that I actually try not to be I lock
+02:21:05 anything. I just say like I just snap to
+02:21:07 totally different workflows and my the
+02:21:08 main thing that I actually try and do
+02:21:10 now is especially when new models come
+02:21:13 out, which is very recently right now.
+02:21:14 It's very temp it's like temporal right
+02:21:16 now that it just happened. During that
+02:21:18 specific time period, I actually just
+02:21:20 like reset all expectations and
+02:21:22 completely I start like your approach of
+02:21:25 like, hey, don't let the model do that.
+02:21:27 I actually do the exact opposite when
+02:21:28 new model comes out.
+02:21:30 >> How much can the model do and what what
+02:21:32 does it still suck at?
+02:21:34 >> Exactly. Because my theory, like as
+02:21:36 someone that's building BAML
+02:21:37 specifically, is I'm always like, hey,
+02:21:39 look, what is um
+02:21:42 what do I think developers are going to
+02:21:44 build in the next two or three years?
+02:21:47 And if I ever lock that in into what I
+02:21:49 the developers can build today, we will
+02:21:51 build a feature into BAML that is
+02:21:53 pointless.
+02:21:54 >> Yeah, you have to be looking forward.
+02:21:56 >> I always got to look forward. And that's
+02:21:57 why like in even with coding agents or
+02:21:59 the easiest way for me to just reset my
+02:22:01 my brain.
+02:22:02 >> It's like like hey, nope. Let's just
+02:22:04 live try and reset this from scratch and
+02:22:06 like make no assumptions and just push
+02:22:09 the model capability as much as
+02:22:10 possible.
+02:22:11 >> I love it. Sick. Amazing. This has been
+02:22:14 a blast.
+02:22:15 >> All right, Dex. Always fun to see you.
+02:22:17 Uh the live recording will be up in
+02:22:19 about a week, but for anyone interested,
+02:22:21 go sign up and you'll get notified.
+02:22:25 >> What are we talking about next week?
+02:22:26 >> Uh evals on images, I believe.
+02:22:30 >> Multimotals.
+02:22:31 >> Yes.
+02:22:32 >> I love it.
+02:22:33 >> All right, dude. This was super fun.
+02:22:35 Thank you. Thanks everyone for watching.
+02:22:36 Catch you later.

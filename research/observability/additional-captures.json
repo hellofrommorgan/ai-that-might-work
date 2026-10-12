@@ -1,0 +1,17 @@
+[
+  {
+    "path": "research/observability/recovered-primary-02-full.md",
+    "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/gen-ai-agent-spans.md",
+    "retrieved_at": "2026-10-11T22:07:03-07:00",
+    "sha256": "018ffd339be99c7e56ddba7265dd3095ca0735ddf680d28f96036043641384f4",
+    "chars": 146974,
+    "note": "Complete cached extraction recovered; original head and tail match."
+  },
+  {
+    "path": "research/observability/primary-06-traces.md",
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "retrieved_at": "2026-10-12T00:19:55.058318-07:00",
+    "sha256": "75a17a1785a6f87a58ca6b390f490cf95b255b0ec3f2a123441a02b6530e02aa",
+    "chars": 13067
+  }
+]

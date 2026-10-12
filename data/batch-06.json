@@ -1,0 +1,1601 @@
+[
+  {
+    "id": "aitw-workshop-sf",
+    "slug": "2025-05-17-workshop-sf-twelve-factor-agents",
+    "title": "Workshop SF \u2013 Twelve Factor Agents",
+    "date": "2025-05-17",
+    "kind": "workshop",
+    "number": null,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Live workshop in San Francisco on building 12 factor agents. Interactive instruction, code-along format, and hackathon to build production-ready AI agents.",
+    "video_url": null,
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/README.md",
+        "sha256": "b61426a0de86de2db9253a3ff9a51030c13f8d08fd1f84f826b38ca905762112",
+        "bytes": 2675
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/00-hello-world/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/00-hello-world/README.md",
+        "sha256": "62427331baa1273b8e2c1128f3e5698163089e502e18dbaca472cad8fcb6c7ca",
+        "bytes": 2667
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/00-hello-world/walkthrough/00-index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/00-hello-world/walkthrough/00-index.ts",
+        "sha256": "123a20138ea2cf9f453c4a576ce46093a8b48168c08ba958639ece02508b3db5",
+        "bytes": 148
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/README.md",
+        "sha256": "e88b55587e37f3a395689041bf52ad610a7a7aba14d64b3835a8e5b2605277c4",
+        "bytes": 5177
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/src/index.ts",
+        "sha256": "123a20138ea2cf9f453c4a576ce46093a8b48168c08ba958639ece02508b3db5",
+        "bytes": 148
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-agent.baml",
+        "sha256": "3a59b689fb6f16a35fe1ecb3aa6afb707290c21d4b61b7dad7b19678881af528",
+        "bytes": 902
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/01-cli-and-agent/walkthrough/01-index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/README.md",
+        "sha256": "a49a577401edb813ca3d9f25cb22e479d7e018c25889be9fb8a1e3ba6981174b",
+        "bytes": 1476
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/baml_src/agent.baml",
+        "sha256": "3a59b689fb6f16a35fe1ecb3aa6afb707290c21d4b61b7dad7b19678881af528",
+        "bytes": 902
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/src/agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/walkthrough/02-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/walkthrough/02-agent.baml",
+        "sha256": "87e981b3babe0515fdc4b1891073fb164ef1034a6a326bc559c2c954b9749d4b",
+        "bytes": 921
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/walkthrough/02-tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/02-calculator-tools/walkthrough/02-tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/README.md",
+        "sha256": "d31d9552560b98deef490c1b946ce4de3ee2f0b58e051e0afefb24d8e9815033",
+        "bytes": 5593
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/agent.baml",
+        "sha256": "87e981b3babe0515fdc4b1891073fb164ef1034a6a326bc559c2c954b9749d4b",
+        "bytes": 921
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/src/agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/walkthrough/03-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/walkthrough/03-agent.ts",
+        "sha256": "8c9a7ff412355ec0e1ed4cce78ff384c0fc331deaab44594a57d17a86cbac281",
+        "bytes": 1562
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/walkthrough/03b-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/03-tool-loop/walkthrough/03b-agent.ts",
+        "sha256": "d867c4c9d9b1e59270205a7ffd82105fb606b85ec29ce21bd1d956a2b3036c9f",
+        "bytes": 2565
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/README.md",
+        "sha256": "b203ce78c10a5ccbf77cb3b78752584af9bb4aa578f251154c640d0a002ca491",
+        "bytes": 3599
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/agent.baml",
+        "sha256": "87e981b3babe0515fdc4b1891073fb164ef1034a6a326bc559c2c954b9749d4b",
+        "bytes": 921
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/src/agent.ts",
+        "sha256": "d867c4c9d9b1e59270205a7ffd82105fb606b85ec29ce21bd1d956a2b3036c9f",
+        "bytes": 2565
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04-agent.baml",
+        "sha256": "5efc0b82adc9f995db2919b6f043ab8b74ae13736dd47590723f0bdc2cee068b",
+        "bytes": 978
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04b-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04b-agent.baml",
+        "sha256": "8348de9ea216c9636a2d9b4465c1e4adfd215aec8d2f910a881e9bfdca30495a",
+        "bytes": 1090
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04c-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/04-baml-tests/walkthrough/04c-agent.baml",
+        "sha256": "25bc985be05cdc39d5d5f20b5b5da34672c83ad4331fab76d7442ce850be2131",
+        "bytes": 2138
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/README.md",
+        "sha256": "b70bcbb357ff2ab1bd8d85dedd9d8ef6d197b6e2a77213ae18b182eac0cc50e0",
+        "bytes": 5615
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/agent.baml",
+        "sha256": "25bc985be05cdc39d5d5f20b5b5da34672c83ad4331fab76d7442ce850be2131",
+        "bytes": 2138
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/src/agent.ts",
+        "sha256": "d867c4c9d9b1e59270205a7ffd82105fb606b85ec29ce21bd1d956a2b3036c9f",
+        "bytes": 2565
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05-agent.baml",
+        "sha256": "014277ea4b320afb294ef5d2bbc19958a49806403c84b39c6b84c182cda2240b",
+        "bytes": 2465
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05-agent.ts",
+        "sha256": "e6415c08c0506ac5569b07263f7b45a2d5b7289528a3aca6958d26d5fbab529e",
+        "bytes": 2590
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05-cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05b-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05b-agent.baml",
+        "sha256": "d2c8b8e9172da0856c31689e4219f36ed1c33411eff301bada2b61a2542e5be8",
+        "bytes": 3334
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05c-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/05-human-tools/walkthrough/05c-agent.baml",
+        "sha256": "c3cc11142b28c52afc243b41b2a7e3d05e7c32c5bf5dfc6f3b07ed4b07f3613f",
+        "bytes": 3348
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/README.md",
+        "sha256": "818104b1b25bc0e24a24252b2ac7c80cfbbe46318fde8139d5a10724c6011314",
+        "bytes": 1413
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/agent.baml",
+        "sha256": "c3cc11142b28c52afc243b41b2a7e3d05e7c32c5bf5dfc6f3b07ed4b07f3613f",
+        "bytes": 3348
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/src/agent.ts",
+        "sha256": "e6415c08c0506ac5569b07263f7b45a2d5b7289528a3aca6958d26d5fbab529e",
+        "bytes": 2590
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/walkthrough/06-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/06-customize-prompt/walkthrough/06-agent.baml",
+        "sha256": "0db9aa244283716884f10637b0c08555025880dc973a1f2bf36b66165949c6af",
+        "bytes": 3474
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/README.md",
+        "sha256": "a872dce54b775290d00307ce9d6e7042a51ac39db03faeedcc276a4edae44e09",
+        "bytes": 5603
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/agent.baml",
+        "sha256": "0db9aa244283716884f10637b0c08555025880dc973a1f2bf36b66165949c6af",
+        "bytes": 3474
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/src/agent.ts",
+        "sha256": "e6415c08c0506ac5569b07263f7b45a2d5b7289528a3aca6958d26d5fbab529e",
+        "bytes": 2590
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07-agent.ts",
+        "sha256": "8a500f5690182738632643c15b4023d436a7a4d95fc4372a8d1da760c99cd924",
+        "bytes": 2599
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07b-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07b-agent.ts",
+        "sha256": "1d0fdd71d6898be8f4359b9eebae52bc66ec337b9a286ffb17e10aa57edfe14d",
+        "bytes": 2833
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07c-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/07-context-window/walkthrough/07c-agent.baml",
+        "sha256": "f3dd823614e7170a3874b2d12317bb1a1e59d87be62745135ff610a31cf9cd98",
+        "bytes": 3010
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/README.md",
+        "sha256": "d7d5e038ccd34dfa47f0013f0a98c4989af14b9e1fa0f86e44579807ab5302e5",
+        "bytes": 1608
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/agent.baml",
+        "sha256": "f3dd823614e7170a3874b2d12317bb1a1e59d87be62745135ff610a31cf9cd98",
+        "bytes": 3010
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/src/agent.ts",
+        "sha256": "1d0fdd71d6898be8f4359b9eebae52bc66ec337b9a286ffb17e10aa57edfe14d",
+        "bytes": 2833
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/walkthrough/08-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/08-api-endpoints/walkthrough/08-server.ts",
+        "sha256": "1f68f5c9e844080758d8ad1b792af2d1da316263ba84e246622907f146c2cea6",
+        "bytes": 714
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/README.md",
+        "sha256": "01c77a0b9cf1c2008dab8d7226bd4f602851266dda13353be22602590d089866",
+        "bytes": 3683
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/agent.baml",
+        "sha256": "f3dd823614e7170a3874b2d12317bb1a1e59d87be62745135ff610a31cf9cd98",
+        "bytes": 3010
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/agent.ts",
+        "sha256": "1d0fdd71d6898be8f4359b9eebae52bc66ec337b9a286ffb17e10aa57edfe14d",
+        "bytes": 2833
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/src/server.ts",
+        "sha256": "1f68f5c9e844080758d8ad1b792af2d1da316263ba84e246622907f146c2cea6",
+        "bytes": 714
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/walkthrough/09-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/walkthrough/09-server.ts",
+        "sha256": "0a0d88953630b7842ff04a8a98f837060f02be4f657b2588438fdbd215af453f",
+        "bytes": 2056
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/walkthrough/09-state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/09-state-management/walkthrough/09-state.ts",
+        "sha256": "3e15f1aed9630fde5a0fbc9f7aa3416655422fcc1cafba75b4dc7e4812e89b60",
+        "bytes": 578
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/README.md",
+        "sha256": "775c06968dbd33f918fc1de8245e3a0d0863c5913e54b35f14c9809dd5c1441d",
+        "bytes": 6185
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/agent.baml",
+        "sha256": "f3dd823614e7170a3874b2d12317bb1a1e59d87be62745135ff610a31cf9cd98",
+        "bytes": 3010
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/agent.ts",
+        "sha256": "1d0fdd71d6898be8f4359b9eebae52bc66ec337b9a286ffb17e10aa57edfe14d",
+        "bytes": 2833
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/server.ts",
+        "sha256": "0a0d88953630b7842ff04a8a98f837060f02be4f657b2588438fdbd215af453f",
+        "bytes": 2056
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/src/state.ts",
+        "sha256": "3e15f1aed9630fde5a0fbc9f7aa3416655422fcc1cafba75b4dc7e4812e89b60",
+        "bytes": 578
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/walkthrough/10-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/walkthrough/10-agent.ts",
+        "sha256": "ed9444d4c4a83b98a6efaa94fc686954cfcd22d104532890ad118e64df8fa932",
+        "bytes": 3291
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/walkthrough/10-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/10-human-approval/walkthrough/10-server.ts",
+        "sha256": "c81c5e1972c47461dcd5330180978cf280acc364a0bca0d3b1ed0b6f998e6582",
+        "bytes": 3229
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/README.md",
+        "sha256": "4608c099648ccd390e910c5a8612f3a07fc9bc8c5032739f21ffac445f2bbbd6",
+        "bytes": 7841
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/agent.baml",
+        "sha256": "f3dd823614e7170a3874b2d12317bb1a1e59d87be62745135ff610a31cf9cd98",
+        "bytes": 3010
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/agent.ts",
+        "sha256": "ed9444d4c4a83b98a6efaa94fc686954cfcd22d104532890ad118e64df8fa932",
+        "bytes": 3291
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/cli.ts",
+        "sha256": "4536c49fbef21f46c33746e1dfb1a6c30947c8432190a97b2a06eba9e0f50191",
+        "bytes": 1556
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/server.ts",
+        "sha256": "c81c5e1972c47461dcd5330180978cf280acc364a0bca0d3b1ed0b6f998e6582",
+        "bytes": 3229
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/state.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/src/state.ts",
+        "sha256": "3e15f1aed9630fde5a0fbc9f7aa3416655422fcc1cafba75b4dc7e4812e89b60",
+        "bytes": 578
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11-cli.ts",
+        "sha256": "eddb183d93d715d92363053288f357047ac4044e6736a808e7fa09a706f63799",
+        "bytes": 3285
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11b-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11b-cli.ts",
+        "sha256": "892a7ba82d96afe30fe0337cecc43c85b444f30fe20a7ec90111dd23f8f95240",
+        "bytes": 3667
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11c-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/agents-workshop/11-humanlayer-approval/walkthrough/11c-cli.ts",
+        "sha256": "465b5b916bc01b099e466e29b52778a07e54efa2a37e119374060d082ac0310f",
+        "bytes": 3971
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/meta.md",
+        "sha256": "d8d61db31ad28fe572e808b9acaa8af148220a95c254422557801c386f0e0842",
+        "bytes": 610
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/morning/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/morning/README.md",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/morning/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/morning/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/morning/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/morning/baml_src/generators.baml",
+        "sha256": "94b79bcb6207932e6899cb18b9374d3eedfafb2cedf1c2dd94090d6a72aaac7e",
+        "bytes": 799
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/morning/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/morning/baml_src/resume.baml",
+        "sha256": "55cf4cb304ad3658ec5e0c9f03ee1bfbe621cbcd7b59fc272c03a857f09bb558",
+        "bytes": 904
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/morning/hello.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/morning/hello.py",
+        "sha256": "1b9013df24714e58e4b846167f4d4fbf388407e2df068c45a7583e8cdda7ab4d",
+        "bytes": 85
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/morning/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/morning/pyproject.toml",
+        "sha256": "062a7ba6049bc6d14e3dfa1a8b5ed2ee91699f2b8800acb40717652920d5daaa",
+        "bytes": 177
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00-hello-world/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00-hello-world/README.md",
+        "sha256": "62427331baa1273b8e2c1128f3e5698163089e502e18dbaca472cad8fcb6c7ca",
+        "bytes": 2667
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00-hello-world/walkthrough/00-index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00-hello-world/walkthrough/00-index.ts",
+        "sha256": "123a20138ea2cf9f453c4a576ce46093a8b48168c08ba958639ece02508b3db5",
+        "bytes": 148
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/README.md",
+        "sha256": "905e155a27d271d4bbe9ac761edb4ed5314cbd016c05a1801ce5b07086853d4a",
+        "bytes": 1032
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/baml_src/generators.baml",
+        "sha256": "94b79bcb6207932e6899cb18b9374d3eedfafb2cedf1c2dd94090d6a72aaac7e",
+        "bytes": 799
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/baml_src/resume.baml",
+        "sha256": "55cf4cb304ad3658ec5e0c9f03ee1bfbe621cbcd7b59fc272c03a857f09bb558",
+        "bytes": 904
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/hello.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/hello.py",
+        "sha256": "147819118a0ddd10a17bb63ba1880939863b5f510dd39ec9b191bf943b0ecb74",
+        "bytes": 94
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/00a-python-setup/final/pyproject.toml",
+        "sha256": "1943e5d7e2f4efcca611d5800334e8a9b28a625bc305245f15f81d1fad87cab9",
+        "bytes": 186
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/README.md",
+        "sha256": "f964eebe3d7925d9b4dea6a600c05a0cf69ba2410595c78e418fd7604c3f3bf4",
+        "bytes": 5222
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/agent.baml",
+        "sha256": "be97b29e5a6614e6ab30793556b26e397d38b2ddba324545aa656aa14d4c26e1",
+        "bytes": 1011
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/baml_src/resume.baml",
+        "sha256": "55cf4cb304ad3658ec5e0c9f03ee1bfbe621cbcd7b59fc272c03a857f09bb558",
+        "bytes": 904
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/index.ts",
+        "sha256": "123a20138ea2cf9f453c4a576ce46093a8b48168c08ba958639ece02508b3db5",
+        "bytes": 148
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-agent.baml",
+        "sha256": "5e1c9116b9ab83546063b121fc6725e84860fb05a9d4dee360f319999954f205",
+        "bytes": 872
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/README.md",
+        "sha256": "0c79a73e2ac1bdd434c7a9d3204793489d361ea4fc339125834c96ff659d54b3",
+        "bytes": 950
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/baml_src/agent.baml",
+        "sha256": "14b8721eee5aecb14ecbd2b6954ed52ac4ea2da494dd4d1ec8031508c1589680",
+        "bytes": 878
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/src/agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/walkthrough/01a-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/01a-cli-and-agent-localmodels/walkthrough/01a-agent.baml",
+        "sha256": "98251bd91926ffe9e73be0bb062e11752837d6cc0725e1be9b9e20a96387696c",
+        "bytes": 907
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/README.md",
+        "sha256": "9b4e7becc902d57bb8b3e60aa5d5fb0dd3135fc45f5fdc4f9e7459e65e0e77b9",
+        "bytes": 1443
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/baml_src/agent.baml",
+        "sha256": "5e1c9116b9ab83546063b121fc6725e84860fb05a9d4dee360f319999954f205",
+        "bytes": 872
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/src/agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/walkthrough/02-agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/walkthrough/02-agent.baml",
+        "sha256": "5756cda6cd69f0fad39a628b3f041b8ff79709ca299f22e6d5bba4c024eb23d7",
+        "bytes": 890
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/walkthrough/02-tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/02-calculator-tools/walkthrough/02-tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/README.md",
+        "sha256": "d31d9552560b98deef490c1b946ce4de3ee2f0b58e051e0afefb24d8e9815033",
+        "bytes": 5593
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/agent.baml",
+        "sha256": "5756cda6cd69f0fad39a628b3f041b8ff79709ca299f22e6d5bba4c024eb23d7",
+        "bytes": 890
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/generators.baml",
+        "sha256": "679d379dcb4b06fbf2dc5b7d9cd74e79acc0503ea80a695b6490a7225a1675d8",
+        "bytes": 795
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/tool_calculator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/baml_src/tool_calculator.baml",
+        "sha256": "ec1be69b4ea206abd980a7d4cd0b6987cb075371ee477cac60b07d6287aa41de",
+        "bytes": 390
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/src/agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/src/agent.ts",
+        "sha256": "eaf895874bd5f9a12ba4cc45988898e160421eda3ecb821a45de393a07d8328f",
+        "bytes": 920
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/src/cli.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/src/cli.ts",
+        "sha256": "f46a63fd7178c0cc9b4796873882ae3861ea06cfb8bb2ca3e382b0f47017efa5",
+        "bytes": 758
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/src/index.ts",
+        "sha256": "33e2b38139856d04ded15c80e82e8dabd57c0992366dbba02dad5ab528450985",
+        "bytes": 175
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/walkthrough/03-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/walkthrough/03-agent.ts",
+        "sha256": "8c9a7ff412355ec0e1ed4cce78ff384c0fc331deaab44594a57d17a86cbac281",
+        "bytes": 1562
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/walkthrough/03b-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/03-tool-loop/walkthrough/03b-agent.ts",
+        "sha256": "d867c4c9d9b1e59270205a7ffd82105fb606b85ec29ce21bd1d956a2b3036c9f",
+        "bytes": 2565
+      },
+      {
+        "path": "raw/upstream/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-17-workshop-sf-twelve-factor-agents/pre-requisites/README.md",
+        "sha256": "7aac1e0b56d16e18fc072984f702e387f5407cda2f5105ad3d155e08b84650fd",
+        "bytes": 1809
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-17-workshop-sf-twelve-factor-agents.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-017",
+    "slug": "2025-08-05-advanced-context-engineering-for-coding-agents",
+    "title": "S02E13 \u2013 Context Engineering for Coding Agents",
+    "date": "2025-08-05",
+    "kind": "episode",
+    "number": 13,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "By popular demand, AI That Works #17 will dive deep on a new kind of context engineering: managing research, specs, and planning to get the most of coding agents and coding CLIs. You've heard people bragging about spending thousands/mo on Claude Code, maxing out Amp limits, and much more. Now Dex and Vaibhav are gonna share some tips and tricks for pushing AI coding tools to their absolute limits, while still shipping well-tested, bug-free code. This isn't vibe-coding, this is something completely different.",
+    "video_url": "https://www.youtube.com/watch?v=42AzKZRNhsk",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/CLAUDE.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/CLAUDE.md",
+        "sha256": "5bb32c4ed2f6340a8d53585b0af81d78d33adf420bd1aebaede3ef117634a960",
+        "bytes": 242
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+        "sha256": "12afebba12e465072d2f5b20b95b786883dd571c93fb04d68b7338703e06d6f2",
+        "bytes": 4249
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/email.md",
+        "sha256": "791eca0c672a6c94d6a5442f86f11116208d5303cdac2ea1abc5e492121b3dd6",
+        "bytes": 2041
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/hack/spec_metadata.sh",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/hack/spec_metadata.sh",
+        "sha256": "523d4c691f93112ffdd6804d3e513ac991563a7cbaf5e43f1a67382d2f197e19",
+        "bytes": 1233
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+        "sha256": "8d22f0b2692212c242ead18a8140691b1fbf850c78dcbb9907d80375f59bf371",
+        "bytes": 4362
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/meta.md",
+        "sha256": "2465a14f0d7e220fb7eda0c6cbf951956411569a8718edf6751f4b9b701ff760",
+        "bytes": 987
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/socials.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/socials.md",
+        "sha256": "e7bb5781ec7fe951ba547020a508d80ed6453a7dc170935f2de438f02a3092c8",
+        "bytes": 2870
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/issues/issue-1252.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/issues/issue-1252.md",
+        "sha256": "1120fdce4b50a6e14c99742f4c866550e55f8dc6c36d48bd20c3f321b16d2a09",
+        "bytes": 310
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+        "sha256": "175d1580a2a917e79d34958239b0465188168eba797ae37928b2910b1af37ca4",
+        "bytes": 6178
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/fix-assert-syntax-validation-no-research.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/fix-assert-syntax-validation-no-research.md",
+        "sha256": "8bdb05cbe31cd948a0b4cd65cb8d055a1440649da249810e677dbd1f7b8c2379",
+        "bytes": 9639
+      },
+      {
+        "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/research/2025-08-05_05-15-59_baml_test_assertions.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/research/2025-08-05_05-15-59_baml_test_assertions.md",
+        "sha256": "e3d658a0bc7d7138422dbf805ac88ee9cfbfddf51c180f460cf9e0863348ac56",
+        "bytes": 5789
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-05-advanced-context-engineering-for-coding-agents.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-028",
+    "slug": "2025-10-21-agentic-rag-context-engineering",
+    "title": "Agentic RAG + Context Engineering",
+    "date": "2025-10-21",
+    "kind": "episode",
+    "number": 28,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "In this conversation, Vaibhav Gupta and Dex explore the intricacies of building an Agentic Retrieval-Augmented Generation (RAG) system. They discuss the differences between traditional RAG and Agentic RAG, emphasizing the flexibility and decision-making capabilities of the latter. The conversation includes a live demo of a coding agent, insights into the coding architecture, challenges faced during tool implementation, and the iterative process of refining the system. They also touch on the integration of web search functionalities and the evaluation of tool effectiveness, providing a comprehensive overview of the development process and the underlying principles of Agentic RAG systems. In this conversation, Vaibhav Gupta and Dex discuss the intricacies of building dynamic AI systems, focusing on tool implementation, user interface optimization, and model performance. They explore the importance of reinforcement learning in training models, the challenges of debugging AI systems, and the significance of writing code to enhance understanding and efficiency in AI development. The dialogue emphasizes the balance between different AI approaches and the necessity of real use cases in building effective solutions.",
+    "video_url": "https://youtu.be/grGSFfyejA0",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/ARCHITECTURE.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/ARCHITECTURE.md",
+        "sha256": "46ec066245d49483f167adaaef201e1932d172d6006c685d89760b4cde273ab7",
+        "bytes": 9950
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/README.md",
+        "sha256": "84cfeb7eb8163289811f143263a983b2d5210b07b657e325836aabcdf42c9a4f",
+        "bytes": 18862
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/TUI_LAYOUT.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/TUI_LAYOUT.md",
+        "sha256": "dec6f37f8bcd7cdc8057c270052dc149adaf22711d1c65a1b24997d23a16efa4",
+        "bytes": 10035
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/agent_runtime.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/agent_runtime.py",
+        "sha256": "5924c1007d5e13fd49192bc8e64077bd3ef5f08fe694eced7fd33d7af40be100",
+        "bytes": 12293
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/agent-tools.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/baml_src/agent-tools.baml",
+        "sha256": "9143082a2b1aa1d65f5b1012fc2323a1e9782c741ff706d295b813307e0ef6d4",
+        "bytes": 23444
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/baml_src/agent.baml",
+        "sha256": "112040d8ef3ba66185ea000ea5f74a55018b8980f1f687f8caef9e3516d94a18",
+        "bytes": 5278
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/baml_src/clients.baml",
+        "sha256": "65bc89bc0f9e3e6943b8afb6f56bb270e513c0b5f8e8dbc25097353156d604df",
+        "bytes": 3193
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/baml_src/generators.baml",
+        "sha256": "f1dbd28c308e6ee90b77aaac1df1f059a9f0c3b5b79246332557811913e254a2",
+        "bytes": 800
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/baml_src/resume.baml",
+        "sha256": "d00edf41b0449ac504c1dadf37c329726f75cef6f628bfc1e3048c55ac67532f",
+        "bytes": 948
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/baml_src/tools.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/baml_src/tools.md",
+        "sha256": "02d8ecfa167f1d78f3fe6c20d5a0d8b53e19f9417441d163b0dee7a8b6751914",
+        "bytes": 34048
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/email.md",
+        "sha256": "361bd00f02433282155e6dda1aeac00971962983134c747818a1c92058572e92",
+        "bytes": 3108
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/main.py",
+        "sha256": "ed572f24e87ae48d87cc8555b67cc91a1a0e753b3ed2766f41f4978b7c08c9c3",
+        "bytes": 27309
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/meta.md",
+        "sha256": "b5be88322e7685a5282852e9c61ad8950b396eda8e3def3f80d0f36cee3de65f",
+        "bytes": 1641
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/pyproject.toml",
+        "sha256": "3b00c621d66736dfe00841f3f98b258e5394fe4149e7d26b6a519094cf4f8cba",
+        "bytes": 391
+      },
+      {
+        "path": "raw/upstream/2025-10-21-agentic-rag-context-engineering/tui.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-21-agentic-rag-context-engineering/tui.py",
+        "sha256": "e54b7c7bbc54d5f939e1ba11a2c2dbf2efee13e69387788e10b3af500f2e5362",
+        "bytes": 16238
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-21-agentic-rag-context-engineering.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-040",
+    "slug": "2026-01-13-applying-12-factor-principles-to-coding-agent-sdks",
+    "title": "Applying 12-Factor Principles to Coding Agent SDKs",
+    "date": "2026-01-13",
+    "kind": "episode",
+    "number": 40,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "We've done a lot of talking in the last few months about prompting coding agents and context engineering w/ markdown files, but today we'll talk about how to squeeze even more out of agents by using agent loops as smaller elements of a deterministic workflow.\n\nIn this session we'll cover:\n\n- using the claude agent sdk to stitch together microagent workflows\n- accumulating user rules across context windows\n- json state and structured outputs with zod\n- session continuation and forking vs. direct compaction",
+    "video_url": "https://www.youtube.com/watch?v=qgAny0sEdIk",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/IMPLEMENTATION_PLAN.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/IMPLEMENTATION_PLAN.md",
+        "sha256": "cf647a901c67e9c48f77985e40e013e05798846095fb10afaca6fc36c6a6dbef",
+        "bytes": 12296
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/RALPH.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/RALPH.md",
+        "sha256": "a30795153e40ece3e758e2d6fa800773fbe10bfad40f50542e9b35be04d8c6c5",
+        "bytes": 719
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/README.md",
+        "sha256": "59b8282b99beaf130fbe6b72a423471cf7286ff25ea5f3b528c31c6dfdd4e247",
+        "bytes": 1968
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/clients.baml",
+        "sha256": "d4a96343b5890f293f7e805ffbe03ef43877fb4c1e300d5dbfc4332b8d493f09",
+        "bytes": 145
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/generators.baml",
+        "sha256": "f4206a835079ab40866572b9f6bfb57b97d3765e46cca3610035114d254500db",
+        "bytes": 122
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/planning.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/baml_src/planning.baml",
+        "sha256": "1ad24fc9fafa547edfa69257309f0716fb6f3afc710b7b8c8d96fd243abfe7a2",
+        "bytes": 639
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/email.md",
+        "sha256": "d5dfe55c6f79a00e9477ece36596d6106763f85a4785ed31440cd9def54d3efc",
+        "bytes": 2431
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/meta.md",
+        "sha256": "c1671553e351ed7f17c1fce45416a102c47b8d0fd73c546f6bbaa0a46dbbbd0b",
+        "bytes": 1022
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/assignment-workflow.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/assignment-workflow.ts",
+        "sha256": "aa301ab2f1e194ebc10eab6bba6e59270f6516d8034c0db732dab5c374e074e4",
+        "bytes": 9596
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/baml-parsing.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/baml-parsing.ts",
+        "sha256": "3afef5f26e94fd0e1a7c441b5ea7bdb99574ea48db855fb99c24b6e15b8bca06",
+        "bytes": 1826
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/chat.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/chat.ts",
+        "sha256": "be1c9c34c745dc85f9b0634b57ea19fc545b5c97a8d969f0a4cc9da53f44ed48",
+        "bytes": 1641
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/dashboard-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/dashboard-agent.ts",
+        "sha256": "52500947f71b7f272cf057f73e58dfb6c40f3f9ca6d0a84bfd2e82d7763bb0a8",
+        "bytes": 9857
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/delivery-tracking-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/delivery-tracking-agent.ts",
+        "sha256": "7b4ec1e3c5042986a1320c9815faf8d0f0fee6173283c83ec05814615111fbb0",
+        "bytes": 11689
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/demo.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/demo.ts",
+        "sha256": "6c32fc47343eea742851a342f89578ed9da0a069cb0214fd0ff1438454c189f7",
+        "bytes": 11473
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/index.ts",
+        "sha256": "5dd2630a40b1145c6f3243ae169724a35cc4725dfd1695d5d045951aadb620a6",
+        "bytes": 441
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/models/types.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/models/types.ts",
+        "sha256": "2e8d9e1ca0551500a0b53b22c84a50679a4e10f29c13e1890898905f74b0b13b",
+        "bytes": 4237
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/order-agent.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/order-agent.ts",
+        "sha256": "1730f07f87a414f8ca5a913575ad82425de16b59b49b74b78c5eb24fe779d278",
+        "bytes": 10810
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/prompts/create_plan.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/prompts/create_plan.md",
+        "sha256": "2a4b16e8050a3c96042727532f72231875efdcced14f4c76c0ba9a42524fc647",
+        "bytes": 14687
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/ralph.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/ralph.ts",
+        "sha256": "2b0e3c169541c0df9f936a36a83db24a2780015fdf62e0fcda59a8a190f98b04",
+        "bytes": 2756
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/driver-store.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/driver-store.test.ts",
+        "sha256": "07517656e2cf28bcbda0b5a223ed05e2200bbad50592391e0358eb4300f83d44",
+        "bytes": 7592
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/driver-store.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/driver-store.ts",
+        "sha256": "e55a130accf51fb3967e4b12cdec16e7f767a0e1c5f6fc8da6e1fa1cb131fdaf",
+        "bytes": 5640
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/order-store.test.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/order-store.test.ts",
+        "sha256": "b9ed27efe281e4456b3387d0cffae33f112a1a103f89ac3e4e4e0f1bd1f9c90b",
+        "bytes": 8340
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/order-store.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/store/order-store.ts",
+        "sha256": "648cb7017b3d13617941ce824c66e9e7a8c050031cc162be29022e2d51241bbf",
+        "bytes": 5804
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts",
+        "sha256": "7afc1de44b904a510a5fa12ba743589c0159cb569704bc038b49cd37f2d3ede2",
+        "bytes": 10416
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning.ts",
+        "sha256": "a76af5f800072ee45a6643463e0c492401585faf9bd1e1f34c8c7774157e95c8",
+        "bytes": 7966
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/utils.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/utils.ts",
+        "sha256": "803646dbc1bf8d7cfbe02b9bdf6ba6c7f2a4f133348f272ce2632d2b62c0d867",
+        "bytes": 3703
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+        "sha256": "9efa44f4d6992aa2732577f30ba2eb900c3282a14d21e0528e80e2ee3585f578",
+        "bytes": 82236
+      },
+      {
+        "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/whiteboards.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/whiteboards.md",
+        "sha256": "3c899cae9450147b40ed177c542021cc64568d5194aa877464b6750854d7d926",
+        "bytes": 936
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md"
+    ],
+    "page": "wiki/episodes/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-052",
+    "slug": "2026-04-07-sse-streaming",
+    "title": "SSE Streaming",
+    "date": "2026-04-07",
+    "kind": "episode",
+    "number": 52,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "This week we build a real-time site summarizer using Server-Sent Events (SSE) streaming. We crawl a website, summarize each page with an LLM using BAML's semantic streaming, and stream partial results back to the browser as they're generated. We cover batched async concurrency, FastAPI SSE endpoints, and BAML's @stream.done/@stream.not_null attributes for controlling what streams and what waits.",
+    "video_url": "https://www.youtube.com/watch?v=9MFiATinGC0",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/Claude.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/Claude.md",
+        "sha256": "53028ba90a18045a3f2725e1c04ae82f82cf582bdceb93202054243b3131bf5a",
+        "bytes": 27994
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/README.md",
+        "sha256": "2ad25d7db4de3daa4693229b99a99d3db4f2ab81a72d07361f4d8379f652efeb",
+        "bytes": 3011
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/baml_src/functions.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/baml_src/functions.baml",
+        "sha256": "7e80a4db091c98b39ff7d03c4ff6ab502460c85115f228b65b4afa5f3313a664",
+        "bytes": 832
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/baml_src/generators.baml",
+        "sha256": "d6aa9f3697b18222c6d795a58758852d89d84431e3020e4e9fd0e87b3ceef7ca",
+        "bytes": 1410
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/email.md",
+        "sha256": "1c96e1d12cc64017ee7444381f944dca26e9b6011ee6f9cc6d783b8597400586",
+        "bytes": 2794
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/main.py",
+        "sha256": "13d2f6c62e110063f4cd28cf36927d4f964e6db33f271ddd2f81fde27bb5ceca",
+        "bytes": 4589
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/meta.md",
+        "sha256": "d55a13e2f54a362d76d78d229f56767bb7fef5ca78cd58357499ca5284807525",
+        "bytes": 808
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/pyproject.toml",
+        "sha256": "49c2ca89014fc81789e2135903a20a6ad16cfc2ded4744dfde91f2be00af1764",
+        "bytes": 253
+      },
+      {
+        "path": "raw/upstream/2026-04-07-sse-streaming/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-07-sse-streaming/transcript.txt",
+        "sha256": "3c7d71100cc3aaea5d0d72c4ffd8917a7c04e187669244992e3c204d5f17f4a7",
+        "bytes": 70625
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-04-07-sse-streaming/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-04-07-sse-streaming.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-063",
+    "slug": "2026-06-23-software-factory-for-agent-tools",
+    "title": "Software Factory for Agent Tools",
+    "date": "2026-06-23",
+    "kind": "episode",
+    "number": 63,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "Everyone's obsessed with software factories, and the core of a software factory is a persistent feedback loop - in this episode Vaibhav and Dhilan will showcase a loop they built to test new BAML language features 24/7 and improve the language based on feedback from coding agents trying to implement features.",
+    "video_url": "https://www.youtube.com/watch?v=485FGIq8LKM",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-23-software-factory-for-agent-tools",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-23-software-factory-for-agent-tools/README.md",
+        "sha256": "ff8863b12d21cbd9c6702c636b16729a360c2a13082f725e50d237dbd810bcb0",
+        "bytes": 3435
+      },
+      {
+        "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-23-software-factory-for-agent-tools/email.md",
+        "sha256": "4a19fd9eb165a536328acbe1d77036f4ca80c6619ac4cfa4002b7fb9595f9890",
+        "bytes": 3813
+      },
+      {
+        "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-23-software-factory-for-agent-tools/meta.md",
+        "sha256": "bd29a8afb8cee4f2a7da4b2aa298d88c3bec0d2b1a7ebd496d86e500c52cfe64",
+        "bytes": 776
+      },
+      {
+        "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+        "sha256": "82e344f4dc1a9f06f51f86cdc276bd686d60c38b7ae3c0423190bec45d21a0bb",
+        "bytes": 61884
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-23-software-factory-for-agent-tools.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-075",
+    "slug": "2026-09-22-all-about-jev",
+    "title": "All About Jev",
+    "date": "2026-09-22",
+    "kind": "episode",
+    "number": 75,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "Jev has been making lots of waves in the AI world this week. This week on the podcast, we will dive into jev and discuss how token generation may be holding back your agent architecture and how jev compares to and complements BAML. We'll look at what type safety means across different layers of the stack, why generating text for routing and classification is an antipattern, and how to combine fast decision models with BAML-orchestrated workflows for production agent architecture.",
+    "video_url": "https://www.youtube.com/watch?v=35PSMmDDKP8",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-22-all-about-jev",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-09-22-all-about-jev/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-22-all-about-jev/README.md",
+        "sha256": "f70358da7b7ce18b1c8a39eb54aa025f247b299a15708ac2e592b142a46277be",
+        "bytes": 3493
+      },
+      {
+        "path": "raw/upstream/2026-09-22-all-about-jev/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-22-all-about-jev/email.md",
+        "sha256": "20b63211bf30aa195f6d420668481f73d2fe9003b8ab0e88e44662ad81cd9e46",
+        "bytes": 4581
+      },
+      {
+        "path": "raw/upstream/2026-09-22-all-about-jev/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-22-all-about-jev/meta.md",
+        "sha256": "e0015643f6d3496a19a0f50fd0866edbfa08c1955fd6739c9ca13ff26eef40fd",
+        "bytes": 1391
+      },
+      {
+        "path": "raw/upstream/2026-09-22-all-about-jev/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-22-all-about-jev/transcript.txt",
+        "sha256": "7e64039edd01f23ff20aeec4deb0096e3674cb42c5d342d6dfb9bc0ca0a6af5e",
+        "bytes": 52824
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-09-22-all-about-jev/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-22-all-about-jev.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  }
+]

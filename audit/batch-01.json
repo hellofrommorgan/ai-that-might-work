@@ -1,0 +1,239 @@
+[
+  {
+    "id": "aitw-002",
+    "page": "wiki/episodes/2025-04-07-reasoning-models-vs-prompts.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-04-07-reasoning-models-vs-prompts/README.md",
+      "raw/upstream/2025-04-07-reasoning-models-vs-prompts/meta.md",
+      "raw/upstream/2025-04-07-reasoning-models-vs-prompts/baml_src/chat_with_graph.baml",
+      "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/actions/chat.ts",
+      "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/lib/neo4j.ts",
+      "raw/captions/2025-04-07-reasoning-models-vs-prompts.txt",
+      "raw/upstream/2025-04-07-reasoning-models-vs-prompts/baml_src/clients.baml",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Checked metadata event date 2025-04-08 against the retained 2025-04-07 slug.",
+      "Read all 1,921 recovered caption lines; checked the o3-mini switch, guided-reasoning edits, short UI summaries, removal of NotRelevant, and empty-result correction.",
+      "Checked ChatWithGraph output alternatives, gpt-4o-mini client, and the explicit propose/criticize/improve prompt.",
+      "Checked server loop, context-message stopping guard, error and empty-result feedback, and direct generated-query execution.",
+      "Distinguished recorded demonstrations and recommendations from comparative benchmarks and speculative provider internals."
+    ],
+    "limitations": [
+      "Recovered automatic captions include technical-name recognition errors.",
+      "No model comparison or Neo4j run performed.",
+      "No controlled benchmark or pricing/scaling study captured.",
+      "Code path has no explicit read-only query guard; no claim of safe production database access."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/captions/2025-04-07-reasoning-models-vs-prompts.txt",
+      "lines": 1921,
+      "coverage": "complete",
+      "origin": "recovered"
+    }
+  },
+  {
+    "id": "aitw-012",
+    "page": "wiki/episodes/2025-07-01-ai-content-pipeline-2.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/README.md",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/meta.md",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/architecture.md",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/content_generation.baml",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/summarize.baml",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/main.py",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/video_processor.py",
+      "raw/captions/2025-07-01-ai-content-pipeline-2.txt",
+      "raw/upstream/2025-07-01-ai-content-pipeline-2/recap-and-next.md",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 2,042 recovered caption lines; checked the literal first-name templating failure and the structured-extract/second-call-polish explanation.",
+      "Checked VideoSummary, EmailStructure, GetEmailBulletPoints, and DraftEmail against captured BAML.",
+      "Checked sequential email calls, parallel platform tasks, shared-draft field updates, swallowed branch errors, and unconditional ready/completed status.",
+      "Checked separate manual PR endpoint prerequisites and private YouTube upload setting.",
+      "Checked Loops integration is documented as future, re-summarization deletes earlier drafts, and closing MCP opinion is attributed."
+    ],
+    "limitations": [
+      "Recovered automatic captions include recognition errors and live code changes.",
+      "No integration, generation, or publication run performed.",
+      "README is self-reported pipeline output, not independent quality measurement.",
+      "Future Loops integration, missing factual gate, channel-failure state, and draft deletion limits are explicit."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/captions/2025-07-01-ai-content-pipeline-2.txt",
+      "lines": 2042,
+      "coverage": "complete",
+      "origin": "recovered"
+    }
+  },
+  {
+    "id": "aitw-024",
+    "page": "wiki/episodes/2025-09-23-evals-for-classification.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-09-23-evals-for-classification/README.md",
+      "raw/upstream/2025-09-23-evals-for-classification/meta.md",
+      "raw/upstream/2025-09-23-evals-for-classification/src/classification/pipeline.py",
+      "raw/upstream/2025-09-23-evals-for-classification/src/shared/correctness.py",
+      "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "raw/upstream/2025-09-23-evals-for-classification/src/baml_src/pick_best_category.baml",
+      "raw/captions/2025-09-23-evals-for-classification.txt",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 2,275 recovered caption lines; checked the retail-classification setup, case-level dashboard, product-dependent correctness, and proposed multiple acceptable ground truths.",
+      "Checked candidate-stage output, timings, and query expansion after narrowing in ClassificationPipeline.",
+      "Checked dynamic Category prompt contracts and pinned gpt-4o-mini/gpt-4o client choices.",
+      "Checked EXACT, LENIENT_GENERAL, and LENIENT_SPECIFIC definitions and distinguished the separate exact-match test harness.",
+      "Checked exception skipping and accuracy denominator excludes cases without result records.",
+      "Distinguished live dashboard scores from independently reproduced production measurements."
+    ],
+    "limitations": [
+      "Recovered captions include recognition errors; live edits differ from final pinned prompts.",
+      "No paid API eval, vector-store build, or UI reproduction performed.",
+      "Live dashboard percentages are not reproduced benchmarks.",
+      "Hierarchy-aware evaluator is separate from exact-match harness; exceptions reduce the reported result denominator."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/captions/2025-09-23-evals-for-classification.txt",
+      "lines": 2275,
+      "coverage": "complete",
+      "origin": "recovered"
+    }
+  },
+  {
+    "id": "aitw-034",
+    "page": "wiki/episodes/2025-12-09-git-worktrees.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-12-09-git-worktrees/README.md",
+      "raw/upstream/2025-12-09-git-worktrees/meta.md",
+      "raw/upstream/2025-12-09-git-worktrees/transcript.md",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 765 transcript lines; checked shared Git object database with separate checked-out branch directories.",
+      "Checked setup of ignored files and dependencies, setup-failure cleanup claim, semantic naming, paused-task reuse, and post-merge cleanup discussion.",
+      "Checked merge-watcher and tmux demonstrations and test-enforcing hook discussion without claiming validated integration.",
+      "Checked differences between shared external planning documents and isolated parallel document candidates.",
+      "Excluded the speculative git worktree prune explanation as executable cleanup guidance."
+    ],
+    "limitations": [
+      "No reproduction of the merge watcher, multiclaude, or generated code translations.",
+      "Transcript cleanup speculation is not treated as a command reference.",
+      "Workflow accounts are personal reports, not measured throughput or correctness guarantees."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2025-12-09-git-worktrees/transcript.md",
+      "lines": 765,
+      "coverage": "complete",
+      "origin": "committed-transcript"
+    }
+  },
+  {
+    "id": "aitw-047",
+    "page": "wiki/episodes/2026-03-03-pii-redaction-and-sensitive-data-scrubbing.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/README.md",
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/meta.md",
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/email.md",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 893 transcript lines; checked distinct privacy risk classes and disagreement about network-only security boundaries.",
+      "Checked static/dynamic/generative rules, false-positive discussion, proposed post-analysis checker, and customer-defined categories.",
+      "Checked GenerativeRule and LeakRisk shapes, external OpenAI model choices, DetectRedaction and Redact prompts.",
+      "Confirmed CheckRedaction prompt is empty and fixture files contain example cases but no correctness assertions.",
+      "Checked the unavailable reversible mapping example and image/bounding-box proposal are not finished demonstrations.",
+      "Read README and email recap without treating them as proof of legal compliance or zero leakage."
+    ],
+    "limitations": [
+      "No privacy or model benchmark performed.",
+      "CheckRedaction has an empty prompt; test fixtures have no passing-result evidence.",
+      "Informal compliance/network claims are not independently validated legal or security guidance.",
+      "Reversible mapping example was unavailable; multimodal redaction remained a proposal."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "lines": 893,
+      "coverage": "complete",
+      "origin": "committed-transcript"
+    }
+  },
+  {
+    "id": "aitw-058",
+    "page": "wiki/episodes/2026-05-19-feature-flag-everything.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-05-19-feature-flag-everything/README.md",
+      "raw/upstream/2026-05-19-feature-flag-everything/meta.md",
+      "raw/upstream/2026-05-19-feature-flag-everything/transcript.txt",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 530 transcript lines; checked separation of deployment and activation, controlled cohorts, and rollback without redeployment.",
+      "Checked deterministic feedback vs product metrics, debate about activation authority, and both time and population rollout dimensions.",
+      "Checked database compatibility/dual-write limitations and abandoned experiment cleanup.",
+      "Identified side-channel experiment runtime as speculative and customer model-migration cost story as anecdotal.",
+      "Checked no runnable feature-flag implementation is listed among the captured entry sources."
+    ],
+    "limitations": [
+      "No captured runnable feature-flag integration or measured rollout result.",
+      "Customer cost story is anecdotal and inaccessible for verification.",
+      "Advanced side-channel experiment design is speculative.",
+      "Flags do not establish reversible database side effects or safe autonomous activation."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2026-05-19-feature-flag-everything/transcript.txt",
+      "lines": 530,
+      "coverage": "complete",
+      "origin": "committed-transcript"
+    }
+  },
+  {
+    "id": "aitw-070",
+    "page": "wiki/episodes/2026-08-18-syncs-and-ab-testing-200-agents.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+      "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/meta.md",
+      "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/email.md",
+      "data/transcript-recovery.json"
+    ],
+    "claims_checked": [
+      "Read all 1,009 transcript lines; checked repeated incremental coding trials are not a demonstrated customer-traffic A/B experiment.",
+      "Checked reported 200-trial setup and 87.5% preferred-representation result, with raw experiment results unavailable.",
+      "Compared recap simplification to transcript distinctions between invalid representation and duplicate time state; declined to validate conversational compounding math.",
+      "Checked Postgres/Electric/authorization path versus separate durable token-stream path and SQLite index vs filesystem payload storage.",
+      "Checked snapshot/cursor recovery description and distinction between user-visible cancellation and worker acknowledgment.",
+      "Read README and email recap; avoided treating reported latency/capacity numbers as verified measurements."
+    ],
+    "limitations": [
+      "No raw experiment dataset or authored sync implementation captured.",
+      "Reported trial rates, timings, and connection capacity are not independently reproduced.",
+      "Promotional title overstates demonstrated A/B-testing scope.",
+      "Conversational compounding estimate lacks a validating model; durable execution/exactly-once effects are not established."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "lines": 1009,
+      "coverage": "complete",
+      "origin": "committed-transcript"
+    }
+  }
+]

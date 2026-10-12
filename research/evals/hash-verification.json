@@ -1,0 +1,237 @@
+{
+  "verified": 33,
+  "failures": [],
+  "sources": [
+    {
+      "path": "research/evals/2026-10-12-01-demystifying-evals-for-ai-agents.md",
+      "expected": "60948e52d1d4219c9691d931d9e6b72b36aee2147c74d0b5e51e1a41fcce437d",
+      "actual": "60948e52d1d4219c9691d931d9e6b72b36aee2147c74d0b5e51e1a41fcce437d",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-02-2406.12045v1.md",
+      "expected": "872be88eeec01a9b7de45f8b031817b8ccd10b51eb74a11bc989eb8f3f436e60",
+      "actual": "872be88eeec01a9b7de45f8b031817b8ccd10b51eb74a11bc989eb8f3f436e60",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-03-2404.07972v2.md",
+      "expected": "10393829f084744cab2e7cbbd107e6780b316ded77e6a0460d6f6f81d9f3c533",
+      "actual": "10393829f084744cab2e7cbbd107e6780b316ded77e6a0460d6f6f81d9f3c533",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-04-infrastructure-noise.md",
+      "expected": "8d61129c2fa4b9c44c79a5215f4540ecb9de7d2eefe538977e1dc5465c78bbad",
+      "actual": "8d61129c2fa4b9c44c79a5215f4540ecb9de7d2eefe538977e1dc5465c78bbad",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-05-why-we-no-longer-evaluate-swe-bench-verified.md",
+      "expected": "a095f969123d88bc5b5c3a009f27e6896cf1dcf81186e8e721bcbd92175574df",
+      "actual": "a095f969123d88bc5b5c3a009f27e6896cf1dcf81186e8e721bcbd92175574df",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-06-judge-calibration.md",
+      "expected": "f4b4832d921c4a9081bcacc9ddcae6803014a78c6d0b20a6873c82547aef97a5",
+      "actual": "f4b4832d921c4a9081bcacc9ddcae6803014a78c6d0b20a6873c82547aef97a5",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-07-evaluation-best-practices.md",
+      "expected": "026dd78697a7723597e36744ed7790fa5f0e43b8bdaeb0ba2ae0854a84adc438",
+      "actual": "026dd78697a7723597e36744ed7790fa5f0e43b8bdaeb0ba2ae0854a84adc438",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "research/evals/2026-10-12-08-agent-evals.md",
+      "expected": "55804edbdfb1df0df3eca148783b7c832f2e4ff00e0718ca385b10489792e887",
+      "actual": "55804edbdfb1df0df3eca148783b7c832f2e4ff00e0718ca385b10489792e887",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-05-13-designing-evals/README.md",
+      "expected": "5a48969d0b523641f108b006a2ffa29557dd296bb489af268c6b6ef80dd20eb9",
+      "actual": "5a48969d0b523641f108b006a2ffa29557dd296bb489af268c6b6ef80dd20eb9",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-05-13-designing-evals/hello.py",
+      "expected": "12a74ba18d8fe7e0ead5911dcf2407f1fde2a4dd7259bacd3fac6bb5c9ebd2a4",
+      "actual": "12a74ba18d8fe7e0ead5911dcf2407f1fde2a4dd7259bacd3fac6bb5c9ebd2a4",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+      "expected": "c6fcbb5f508269212a210e656dd8e95a7c6e6b878960697bb27a275ec9a3f1b5",
+      "actual": "c6fcbb5f508269212a210e656dd8e95a7c6e6b878960697bb27a275ec9a3f1b5",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-09-23-evals-for-classification/README.md",
+      "expected": "b7635b67040a3f8f94b0f46f5155f24d773c2ad19fae5e07155e6dfed2abb717",
+      "actual": "b7635b67040a3f8f94b0f46f5155f24d773c2ad19fae5e07155e6dfed2abb717",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/correctness.py",
+      "expected": "c01d9a9bad93c8ac08be0fd49c078c5a53ee9ab7341c104508a8bc863e4936de",
+      "actual": "c01d9a9bad93c8ac08be0fd49c078c5a53ee9ab7341c104508a8bc863e4936de",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-09-23-evals-for-classification/tests/data/test_cases.py",
+      "expected": "a56f7dfdaed221c25278cec1d53b087e9fa8f3532b22cce0272310987aa252d1",
+      "actual": "a56f7dfdaed221c25278cec1d53b087e9fa8f3532b22cce0272310987aa252d1",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "expected": "8e90eaceb5edb6d911dac29c429bd8d6604bd5ce0589baa9ea5abec5eb08c918",
+      "actual": "8e90eaceb5edb6d911dac29c429bd8d6604bd5ce0589baa9ea5abec5eb08c918",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+      "expected": "ae6f267663a253038414483fdbbc4e6d1f3b7d1a98a95e343e4ceeb41447036b",
+      "actual": "ae6f267663a253038414483fdbbc4e6d1f3b7d1a98a95e343e4ceeb41447036b",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "expected": "3a72991bfeb68383b4cc39c925191a3849a5c66b460704f702be4ce8bceccb06",
+      "actual": "3a72991bfeb68383b4cc39c925191a3849a5c66b460704f702be4ce8bceccb06",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-12-02-multimodal-evals/README.md",
+      "expected": "4d83baa75b7850e44e1b96d2a2e698a078e23f81f47b1ce7253f0172c671f797",
+      "actual": "4d83baa75b7850e44e1b96d2a2e698a078e23f81f47b1ce7253f0172c671f797",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+      "expected": "bc77964c4e225a1085b7442d898de95bd0b589416bded94a7b070f8b5c13e60f",
+      "actual": "bc77964c4e225a1085b7442d898de95bd0b589416bded94a7b070f8b5c13e60f",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+      "expected": "8635b151ba752864a98dcb5288ae65afe6b2450b3ed016649fcac1cc9f4e6a6a",
+      "actual": "8635b151ba752864a98dcb5288ae65afe6b2450b3ed016649fcac1cc9f4e6a6a",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2025-12-02-multimodal-evals/src/test_evaluator.py",
+      "expected": "e6683a137c87e031f6d2289a16afd33a8e4bad70971c510c7ad40cc1b3df6cdd",
+      "actual": "e6683a137c87e031f6d2289a16afd33a8e4bad70971c510c7ad40cc1b3df6cdd",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/README.md",
+      "expected": "3a014215bee0ae87efe79de97367bf8f5c3f20cafd6fd9f0523719a55480b55a",
+      "actual": "3a014215bee0ae87efe79de97367bf8f5c3f20cafd6fd9f0523719a55480b55a",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "expected": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a",
+      "actual": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-08-04-slop-code-bench/README.md",
+      "expected": "258b310e9de69139966fe37bbc31bf06fcd3da86a22df1455be558c4705363d3",
+      "actual": "258b310e9de69139966fe37bbc31bf06fcd3da86a22df1455be558c4705363d3",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+      "expected": "89343f9226567cc9b0303be8d8b0f276335d0662ede686664954bd0f6279ecf3",
+      "actual": "89343f9226567cc9b0303be8d8b0f276335d0662ede686664954bd0f6279ecf3",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+      "expected": "f4a60e849847ffdc5af86256b3ebfa53e01c1c229c035b77b54974dae0cdfc57",
+      "actual": "f4a60e849847ffdc5af86256b3ebfa53e01c1c229c035b77b54974dae0cdfc57",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "expected": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5",
+      "actual": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/README.md",
+      "expected": "b7d1743fd6be81ac8d17bb24d8940b55768542b52f1558b17341c5c985cf64cb",
+      "actual": "b7d1743fd6be81ac8d17bb24d8940b55768542b52f1558b17341c5c985cf64cb",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "expected": "7ba41a5ac79b784a0c53e4ed6026ae13ba1f15fcd56984891510ffeba81509f6",
+      "actual": "7ba41a5ac79b784a0c53e4ed6026ae13ba1f15fcd56984891510ffeba81509f6",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "expected": "6acaa63836c2b9d1413b226c6dda3b1a5fabf3f09dbe09188a11875e768292d9",
+      "actual": "6acaa63836c2b9d1413b226c6dda3b1a5fabf3f09dbe09188a11875e768292d9",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "expected": "53419ff57deb79acb2bb55ecedf261532131fe3c5341fc29f4b829b1610eeffb",
+      "actual": "53419ff57deb79acb2bb55ecedf261532131fe3c5341fc29f4b829b1610eeffb",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/config.py",
+      "expected": "b472c80833f504e9c7b433127512a3200b713f2cdddd11cf5d52156cd88531ed",
+      "actual": "b472c80833f504e9c7b433127512a3200b713f2cdddd11cf5d52156cd88531ed",
+      "match": true,
+      "bytes_match": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py",
+      "expected": "b1011a2d1bdef68f2bf79d1f114392703b1161623acf9d7fee17adc15c7681f1",
+      "actual": "b1011a2d1bdef68f2bf79d1f114392703b1161623acf9d7fee17adc15c7681f1",
+      "match": true,
+      "bytes_match": true
+    }
+  ]
+}

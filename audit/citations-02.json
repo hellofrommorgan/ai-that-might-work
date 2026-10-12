@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/README.md",
+      "title": "2025-04-15-code-generation-small-models/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+      "captured_sha256": "d5819853fa88f27a2088691c148d3e60022436dc2b6042957cda065522bac4f6"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/README.md",
+      "title": "2025-04-15-code-generation-small-models/agent/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/README.md",
+      "captured_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/baml_src/clients.baml",
+      "title": "2025-04-15-code-generation-small-models/agent/baml_src/clients.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/clients.baml",
+      "captured_sha256": "b9e238573b0ffcc760ca6df7f1d7a4636cc88a7f86abf87acdf8a96ed533d3c1"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "title": "2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "captured_sha256": "f34e24e98ffa00172f2c0266af8cb569b4855bf520aea8ff728fcdcc1c468148"
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/baml_src/generators.baml",
+      "title": "2025-04-15-code-generation-small-models/agent/baml_src/generators.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generators.baml",
+      "captured_sha256": "ea9fd5a3d5a3bf4902059316cae6434d863adee65e16feadd9f0167e82621682"
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/baml_src/resume.baml",
+      "title": "2025-04-15-code-generation-small-models/agent/baml_src/resume.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/resume.baml",
+      "captured_sha256": "55cf4cb304ad3658ec5e0c9f03ee1bfbe621cbcd7b59fc272c03a857f09bb558"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/hello.py",
+      "title": "2025-04-15-code-generation-small-models/agent/hello.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/hello.py",
+      "captured_sha256": "93890182de7f6852c03aeb8c6814b09d2b5a8a0924ad1e801d462691e362aaa7"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/pyproject.toml",
+      "title": "2025-04-15-code-generation-small-models/agent/pyproject.toml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/pyproject.toml",
+      "captured_sha256": "433e779d35f58c8acb87cc7c213022c3c12c87902ed11a489b4190dac3aa1bee"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/test_utils.py",
+      "title": "2025-04-15-code-generation-small-models/agent/test_utils.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/test_utils.py",
+      "captured_sha256": "8df02a438d3ac2c093acc34380c29e50893bca015d4690370013047cdd742175"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/utils.py",
+      "title": "2025-04-15-code-generation-small-models/agent/utils.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/utils.py",
+      "captured_sha256": "7e9bd8fdc7af3cabbc05d4e7ec8686c41f42712bb90b62dc58b96454ce1146a9"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/meta.md",
+      "title": "2025-04-15-code-generation-small-models/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/meta.md",
+      "captured_sha256": "db0550c450fd4f2d39b22cbe76848c1a921f4e8c5898ba98a24aeeaed4b4fd79"
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/README.md",
+      "title": "2025-04-15-code-generation-small-models/project/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/README.md",
+      "captured_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/calculator.py",
+      "title": "2025-04-15-code-generation-small-models/project/calculator.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/calculator.py",
+      "captured_sha256": "da6a6033c045c44ae3a9739ddf4fe872c929c8112249a70df274a50b222f26c2"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/hello.py",
+      "title": "2025-04-15-code-generation-small-models/project/hello.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/hello.py",
+      "captured_sha256": "2900aece7c37c654c3e428b3a021471d27ed1e69964b44cd3e3c2dd3227e14f2"
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/interface.py",
+      "title": "2025-04-15-code-generation-small-models/project/interface.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/interface.py",
+      "captured_sha256": "04011984b6bb641f4b83cecc1b0d1a0889df624d486185f136d5b6f588843c9b"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/main.py",
+      "title": "2025-04-15-code-generation-small-models/project/main.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/main.py",
+      "captured_sha256": "4909a1f6c20d9c83f684a4f83b787c58bb95a794d7dd612be08d942edefaff13"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/operations.py",
+      "title": "2025-04-15-code-generation-small-models/project/operations.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/operations.py",
+      "captured_sha256": "3b40d34ab2deb4683a8fd096f1a776bb072e999fb8abe33f9692d5327b3024d5"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/project/pyproject.toml",
+      "title": "2025-04-15-code-generation-small-models/project/pyproject.toml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/project/pyproject.toml",
+      "captured_sha256": "a1e0596e33b8aaf7647e5aa7156e71148f712a51a5340a9c2ba8dda5209579a6"
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/README.md",
+      "title": "2025-07-08-context-engineering/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "captured_sha256": "3c62fb9d061b8e024bdb211df510bc67e42cc64d1301cc5069de534eed7eb81a"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/baml_src/clients.baml",
+      "title": "2025-07-08-context-engineering/baml_src/clients.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/baml_src/clients.baml",
+      "captured_sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a"
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/baml_src/generators.baml",
+      "title": "2025-07-08-context-engineering/baml_src/generators.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/baml_src/generators.baml",
+      "captured_sha256": "cb98787f3e3db8df2840c66b3080226ede60b2e9c7de63a3a4da94620098ffd4"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/baml_src/resume.baml",
+      "title": "2025-07-08-context-engineering/baml_src/resume.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/baml_src/resume.baml",
+      "captured_sha256": "d9b5811c2e6c06769c5ec72712e71f7279a119a51f0cfe5a865d1220927423f9"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/main.py",
+      "title": "2025-07-08-context-engineering/main.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/main.py",
+      "captured_sha256": "fb89e123dafb804f20c04eb80edec401b454b7133d7100a34eb2a97b45835938"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/meta.md",
+      "title": "2025-07-08-context-engineering/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/meta.md",
+      "captured_sha256": "f1beb410bca6cda55e764c831fff6e396bf9136deabc8d523fb812be5ec50ccd"
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/pyproject.toml",
+      "title": "2025-07-08-context-engineering/pyproject.toml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-07-08-context-engineering/pyproject.toml",
+      "captured_sha256": "76967c84d94913664b1d60cf91c23a69999eb0a540444b951b7ac157e90088ad"
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/README.md",
+      "title": "2025-09-30-dyanmic-schemas/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/README.md",
+      "captured_sha256": "339dca91b205193b0e85f08fd45d1cac8fa6133a167c3ecc4380163a3a61edc2"
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/backend/README.md",
+      "title": "2025-09-30-dyanmic-schemas/backend/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/backend/README.md",
+      "captured_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/backend/pyproject.toml",
+      "title": "2025-09-30-dyanmic-schemas/backend/pyproject.toml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/backend/pyproject.toml",
+      "captured_sha256": "dabcb4bc3e5e9b3177fe962eb24f19ac944d08b4e1e2547e622f3dde3286995e"
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/backend/server.py",
+      "title": "2025-09-30-dyanmic-schemas/backend/server.py",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/backend/server.py",
+      "captured_sha256": "3649f169924853a27da9c5d4132bd7c7d5e035e7df7f65070f23ba45bd445986"
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/baml_src/clients.baml",
+      "title": "2025-09-30-dyanmic-schemas/baml_src/clients.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/clients.baml",
+      "captured_sha256": "65b0d26a441b5782daed0f2b64392db1fa284ce1bfa51c37dd64e0c210ea596d"
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/baml_src/execute_baml.baml",
+      "title": "2025-09-30-dyanmic-schemas/baml_src/execute_baml.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/execute_baml.baml",
+      "captured_sha256": "5c4be3a7d553b14bfbd0b36e65b1f59f24616edfdc4fa3e23efb46cd8dea94e8"
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+      "title": "2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+      "captured_sha256": "f8d199a3dabde854c1e60f890d75c49c226ffacaff41dbe4b8cafe1366685e4d"
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/baml_src/generators.baml",
+      "title": "2025-09-30-dyanmic-schemas/baml_src/generators.baml",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/generators.baml",
+      "captured_sha256": "310d12e2d6cbbf57b08b1d5734c425281be67871e1c8ca68249bb6aef052abde"
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/email.md",
+      "title": "2025-09-30-dyanmic-schemas/email.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/email.md",
+      "captured_sha256": "be67abb9de5c775f3efa1b9b669a928fba59094f35b3b429d085a001f7b22801"
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/README.md",
+      "title": "2025-09-30-dyanmic-schemas/frontend/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/README.md",
+      "captured_sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f"
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/app/layout.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/app/layout.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/app/layout.tsx",
+      "captured_sha256": "e65025ca7842d1b3ec1fcb41768f974cfbb9c5ca85abb2fb2ace6dfa4ac4f860"
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/app/page.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/app/page.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/app/page.tsx",
+      "captured_sha256": "6d84b579fffecbf83adb0eaefd03954a32a8d95a49155b1f4ce5b3aa93f22ba4"
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ansii-string.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ansii-string.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ansii-string.tsx",
+      "captured_sha256": "3455eb0f791c9465b0184cf304deaae16855d500af021e36d3f545a607848559"
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/error-message.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/error-message.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/error-message.tsx",
+      "captured_sha256": "628a814aacb719636472842658c6153e6d8b6cbc317f2c6b06dd79872f74e8d6"
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/execution-result-section.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/execution-result-section.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/execution-result-section.tsx",
+      "captured_sha256": "9eb9b14b8591c10f2ad368fde74e5cf77a93bcf71193680e51771049bf23559a"
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/generated-baml-section.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/generated-baml-section.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/generated-baml-section.tsx",
+      "captured_sha256": "4d899aad06dec2021be1de6c4f10a6616d7921aa0683ff3ecb1ad7c3414f7a00"
+    },
+    {
+      "id": 42,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/input-section.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/input-section.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/input-section.tsx",
+      "captured_sha256": "bf385b9813183d20062460b803d345018f29add32b357e6f8cb1d6e49074ac26"
+    },
+    {
+      "id": 43,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/markdown/MarkdownRenderer.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/markdown/MarkdownRenderer.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/markdown/MarkdownRenderer.tsx",
+      "captured_sha256": "d98727ed0ccc52e58b9afdf9bb8cc034f446ce856212544114cf196071503117"
+    },
+    {
+      "id": 44,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/markdown/shiki-grammars.ts",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/markdown/shiki-grammars.ts",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/markdown/shiki-grammars.ts",
+      "captured_sha256": "90beec2cda0fe9ceee707691388216bbe56b01de60d56ff023fd3dc5ec705ddc"
+    },
+    {
+      "id": 45,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/badge.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/badge.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/badge.tsx",
+      "captured_sha256": "a265c152a689283edaab6b9dde5cbd5e65b443ae24b349165bb7a22b1271d589"
+    },
+    {
+      "id": 46,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/button.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/button.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/button.tsx",
+      "captured_sha256": "e84bff1a2b19ec302b853cce4b354a7bfcca3344459ceed1faba0f0e73be7f6f"
+    },
+    {
+      "id": 47,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/card.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/card.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/card.tsx",
+      "captured_sha256": "18889fc98cb42833b3d9e3534f891e5d05477533db42511b71ed667b59d316a0"
+    },
+    {
+      "id": 48,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/input.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/input.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/input.tsx",
+      "captured_sha256": "17da6ceadd3932f8c4269c34e29fcdad73e490bff5bcf76b6c57d47656631695"
+    },
+    {
+      "id": 49,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/separator.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/separator.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/separator.tsx",
+      "captured_sha256": "a9c10c0777c08c857c2d3e820df73c18143d5f50d08849f75bda6f489a7ad02c"
+    },
+    {
+      "id": 50,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/table.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/table.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/table.tsx",
+      "captured_sha256": "2c462894231b4484e0ce8e5a6c5556e400eb6b092da1dad6b2bfb2b708a8a5fb"
+    },
+    {
+      "id": 51,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/tabs.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/tabs.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/tabs.tsx",
+      "captured_sha256": "62186b55751672782ff96b2a62fbf331ffefab4d0995ad5dd1b1dbb8a31f0571"
+    },
+    {
+      "id": 52,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/components/ui/textarea.tsx",
+      "title": "2025-09-30-dyanmic-schemas/frontend/components/ui/textarea.tsx",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/components/ui/textarea.tsx",
+      "captured_sha256": "5256ac5ac4bde9d2b712c6ac3a30ba2cbf094b9fd295a3e4c8cce79b28deb93e"
+    },
+    {
+      "id": 53,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/lib/utils.ts",
+      "title": "2025-09-30-dyanmic-schemas/frontend/lib/utils.ts",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/lib/utils.ts",
+      "captured_sha256": "bcb29ea869b5762633e9f5be8bc6430bf0a5221d1c51fa4be28649307f80bbe1"
+    },
+    {
+      "id": 54,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/frontend/next.config.ts",
+      "title": "2025-09-30-dyanmic-schemas/frontend/next.config.ts",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/frontend/next.config.ts",
+      "captured_sha256": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc"
+    },
+    {
+      "id": 55,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-30-dyanmic-schemas/meta.md",
+      "title": "2025-09-30-dyanmic-schemas/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-09-30-dyanmic-schemas/meta.md",
+      "captured_sha256": "541785b5be0d5bbac8db01e6deb054133a11ff3e0f26425511e15efdcade0d99"
+    },
+    {
+      "id": 56,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-16-prompt-optimizer/README.md",
+      "title": "2025-12-16-prompt-optimizer/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-12-16-prompt-optimizer/README.md",
+      "captured_sha256": "d66456fb57fe8c9a232f182054d0ca0504d167153c82c5c9f1a8483e66e4fb64"
+    },
+    {
+      "id": 57,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-16-prompt-optimizer/meta.md",
+      "title": "2025-12-16-prompt-optimizer/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-12-16-prompt-optimizer/meta.md",
+      "captured_sha256": "78bd5939c0a335732b9a80170c5f1c3d43a67fe56c88342a5fd3e088e726bb81"
+    },
+    {
+      "id": 58,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-16-prompt-optimizer/transcript.md",
+      "title": "2025-12-16-prompt-optimizer/transcript.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2025-12-16-prompt-optimizer/transcript.md",
+      "captured_sha256": "3bf4cc761af42aaf4254245de181350f9e096e49f46588249b1d63ec6bcc90d6"
+    },
+    {
+      "id": 59,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/.claude/commands/backend-engineer.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/.claude/commands/backend-engineer.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/.claude/commands/backend-engineer.md",
+      "captured_sha256": "9233bd26d86ed9a26a706eb86639baadfa280760bf95aa19c9c847b8008b2005"
+    },
+    {
+      "id": 60,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/SKILL.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/SKILL.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/SKILL.md",
+      "captured_sha256": "ad1425756260e2bfc131098edd3d953da655e7fdb4d3aabf76e50f192db58d8e"
+    },
+    {
+      "id": 61,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/references/the_secret.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/references/the_secret.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/.claude/skills/secret/references/the_secret.md",
+      "captured_sha256": "9564995cd435902b63f5774f72455eb28fddb6acfca3b3c45929e0102015ed8a"
+    },
+    {
+      "id": 62,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/README.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/README.md",
+      "captured_sha256": "dd57694d13dd0195fe57f38917142bfdbffe2905978e9217e0b6dee10c568474"
+    },
+    {
+      "id": 63,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/email.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/email.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/email.md",
+      "captured_sha256": "e3f68d3027c7d528d37cd45190fcbdc07cfaa90346907c5ea7eaf41ab627a55b"
+    },
+    {
+      "id": 64,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/meta.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/meta.md",
+      "captured_sha256": "fc74ceb5f287353aa824dcf9e6283cd76f515aab11cb443ca843203caec0915f"
+    },
+    {
+      "id": 65,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/transcript.txt",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/transcript.txt",
+      "captured_sha256": "4df0d98dfd38b1956d13db294cbf80fc2a86349a164ab7fa310ae42e351511df"
+    },
+    {
+      "id": 66,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-10-claude-agent-skills-deep-dive/whiteboards.md",
+      "title": "2026-03-10-claude-agent-skills-deep-dive/whiteboards.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/whiteboards.md",
+      "captured_sha256": "7979cb2bdb19564c03704f15e0315c33ca25e95131230267be0c0a975cfdd6a2"
+    },
+    {
+      "id": 67,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-26-no-vibes-allowed-performance-engineering/meta.md",
+      "title": "2026-05-26-no-vibes-allowed-performance-engineering/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-05-26-no-vibes-allowed-performance-engineering/meta.md",
+      "captured_sha256": "a17addff77ca2c5b40d034d693aace4bc6b30173defc8e2032773823274903a6"
+    },
+    {
+      "id": 68,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-25-software-factory-design-patterns/README.md",
+      "title": "2026-08-25-software-factory-design-patterns/README.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/README.md",
+      "captured_sha256": "08e114232c6e6601da65f77b4c5e2ac4be842a20b9d826a9168641f089b594c8"
+    },
+    {
+      "id": 69,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-25-software-factory-design-patterns/email.md",
+      "title": "2026-08-25-software-factory-design-patterns/email.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/email.md",
+      "captured_sha256": "c31a95142e3284b8a8bb6d15ab7cd1eb009f3eeafa4ff80aa073c2d5eaf29846"
+    },
+    {
+      "id": 70,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-25-software-factory-design-patterns/meta.md",
+      "title": "2026-08-25-software-factory-design-patterns/meta.md",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/meta.md",
+      "captured_sha256": "1cb3ffb65845e6e2c19352584000e644892837bbc580c2ebf2890514ffdbbc5d"
+    },
+    {
+      "id": 71,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-25-software-factory-design-patterns/transcript.txt",
+      "title": "2026-08-25-software-factory-design-patterns/transcript.txt",
+      "accessed": "2026-10-11",
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt",
+      "captured_sha256": "62b7c56c78c4fe1d4585667620907ca914a04d7dbd8e85df1bc9c3d295eed01d"
+    }
+  ]
+}

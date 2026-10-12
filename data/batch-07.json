@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "aitw-006",
+    "slug": "2025-05-20-policies-to-prompts",
+    "title": "S02E02 \u2013 Policy to Prompt: Evaluating w/ the Enron Emails Dataset",
+    "date": "2025-05-20",
+    "kind": "episode",
+    "number": 2,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "One of the most common problems in AI engineering is looking at a set of policies/rules and evaluating evidence to determine if the rules were followed. In this session we'll explore turning policies into prompts and pipelines to evaluate which emails in the massive Enron email dataset violated SEC and Sarbanes-Oxley regulations.",
+    "video_url": "https://www.youtube.com/watch?v=gkekVC67iVs",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/README.md",
+        "sha256": "b2c46fd20134d9a6a6c12dd8a7580b39923ae8bd45cd0d150af13830412847df",
+        "bytes": 2474
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/baml_src/evaluate_gift_policy.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/baml_src/evaluate_gift_policy.baml",
+        "sha256": "a56ea6530866d7268295f82d2e3869be932dbdd907decb5b9510a1744d97dd5d",
+        "bytes": 7057
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/baml_src/evaluate_policy.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/baml_src/evaluate_policy.baml",
+        "sha256": "0834f19c55ad444e850abf3555a73f95fc1a2d2ec65116a78c8c92126fe4a7e7",
+        "bytes": 8303
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/baml_src/generators.baml",
+        "sha256": "16b6609c5e3cf171d5eb772495e6ac5129b566202321da91f72372bebf6f51f9",
+        "bytes": 800
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/baml_src/questions.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/baml_src/questions.baml",
+        "sha256": "022d5e121e0981308534b8505a0fb4030f12bd45d4de2457a75ee39e6a1b9334",
+        "bytes": 1593
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/datasets.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/datasets.py",
+        "sha256": "d804e768deb36907d1e7f19dfd33c482cfca83e6ea5f263f02469e6760ddff9a",
+        "bytes": 3105
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/meta.md",
+        "sha256": "d3ef3337baf5282ec50e3637b2189163ca24ca6e740f8027aaf3d1375963e562",
+        "bytes": 830
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/pipeline.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/pipeline.py",
+        "sha256": "b7773ae8a192015d9ca246945504b341d4cc9c1d29ea333f49a049f14b8f32bd",
+        "bytes": 3248
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/pyproject.toml",
+        "sha256": "95ce0f062fec4656358f174dd03cdbc44463b329485385f66656329fd04772ad",
+        "bytes": 338
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/questions.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/questions.py",
+        "sha256": "c130353cb1c492023262f77e22d5acbcd851737bdb547563fd8f0dac7d373169",
+        "bytes": 2472
+      },
+      {
+        "path": "raw/upstream/2025-05-20-policies-to-prompts/test_pipeline.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-20-policies-to-prompts/test_pipeline.py",
+        "sha256": "ee4b24f67d813998f3e7bca39fc37477f8d1c1ebb165a0cabd9faa99b34797e0",
+        "bytes": 643
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-20-policies-to-prompts.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-018",
+    "slug": "2025-08-12-manus-context-engineering",
+    "title": "S02E14 \u2013 Decoding Context Engineering Lessons from Manus",
+    "date": "2025-08-12",
+    "kind": "episode",
+    "number": 14,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "A few weeks ago, the Manus team published an excellent paper on context engineering. It covered KV Cache, Hot-swapping tools with custom samplers, and a ton of other cool techniques. On this week's episode, we'll dive deep on the manus Article and put some of the advice into practice, exploring how a deep understanding of models and inference can help you to get the most out of today's LLMs.",
+    "video_url": "https://youtu.be/OaUOHEHtlOU",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-12-manus-context-engineering",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-08-12-manus-context-engineering/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-12-manus-context-engineering/README.md",
+        "sha256": "f7097ed46088e0166d252deb733a587a1af7ce0901be9f02323e0784529922d4",
+        "bytes": 3777
+      },
+      {
+        "path": "raw/upstream/2025-08-12-manus-context-engineering/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-12-manus-context-engineering/email.md",
+        "sha256": "bfe4a84c4af8fe7e26089e5d509f6c33c30213d1a988d78d4d4a2f127f59c97e",
+        "bytes": 2124
+      },
+      {
+        "path": "raw/upstream/2025-08-12-manus-context-engineering/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-12-manus-context-engineering/meta.md",
+        "sha256": "ebcb06b834ea490d34358b1f2868d9ce4999a987f86d4a8f6bbd271cc9b68cc8",
+        "bytes": 830
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-12-manus-context-engineering.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-029",
+    "slug": "2025-10-28-ralph-wiggum-coding-agent-power-tools",
+    "title": "Ralph Wiggum under the hood: Coding Agent Power Tools",
+    "date": "2025-10-28",
+    "kind": "episode",
+    "number": 29,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "We've talked a lot about how to use context engineering to get more out of coding agents. In this episode,\nwe dive deep on the Ralph Wiggum technique and why this different approach can reshape your coding workflow.\nWe explore how Ralph handles greenfield work, refactors, and spec generation\u2014surprise: it's all about\nhigher-quality context engineering.",
+    "video_url": "https://www.youtube.com/watch?v=fOPvAPdqgPo",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/README.md",
+        "sha256": "3498586d68fa1417ca1707b3f8b0888ff56641ce7759ad04bd2466ff64a2f025",
+        "bytes": 2228
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/email.md",
+        "sha256": "393ab1d73d1aec87175fb406fec23e1474a95059dfe666173e6cf866b23ef7ef",
+        "bytes": 2617
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/meta.md",
+        "sha256": "e82bf3735150def1c0f9e2e47c08cce3d7766dd68de607fd9588610dd066f379",
+        "bytes": 831
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/IMPLEMENTATION_PLAN.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/IMPLEMENTATION_PLAN.md",
+        "sha256": "652640800a2e37ef2229a24b32c0dbe1848ddc445c3b797f3b73e9b8dc5fac08",
+        "bytes": 95285
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/PROMPT.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/PROMPT.md",
+        "sha256": "f2eb553744111a05606124f2f6a1a738bc72809113a987bae1fd45b16222023a",
+        "bytes": 767
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/README.md",
+        "sha256": "0786f91c675bcd2b13ab8f896a3e23ea16be21ccf7bbc9a657ba7337f1f11730",
+        "bytes": 11743
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/docs/BUILDING.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/docs/BUILDING.md",
+        "sha256": "9fe8c0f10159c14910df16adeec2e89c324b44a0de81f46d930b8fc5253ad033",
+        "bytes": 9468
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/docs/getting-started.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/docs/getting-started.md",
+        "sha256": "d0bfc0d259c2d7864b37d102387a30dafb3ba7fb7d972e4eae2ecd70062aa428",
+        "bytes": 11503
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/docs/reference.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/docs/reference.md",
+        "sha256": "96507fdd1a81c4ce6c35a170a9b734b9e8e2ff3308e0057159e2733bb35d5d11",
+        "bytes": 34223
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/genspecs.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/genspecs.md",
+        "sha256": "899562acf0f0aa61530ec50434476edc4f1c0fcd95f0dc81106f5dad8454e7c7",
+        "bytes": 187
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/genspecs.sh",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/genspecs.sh",
+        "sha256": "187170e33ec269187f9ec582218d18fcfcc706a9c56a2509e42f80beb3447f4b",
+        "bytes": 148
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/hack/download_docs.sh",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/hack/download_docs.sh",
+        "sha256": "222a6c290fa2b2da07ed17d8926996caff36ddbe2721bbab144f1a043afbcaff",
+        "bytes": 396
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/hack/urls.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/hack/urls.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/loop.sh",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/loop.sh",
+        "sha256": "59d8183411f2b96c4cdb4d75edc895935f488e0a64b47f506486655b76e768a6",
+        "bytes": 275
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/meta.md",
+        "sha256": "e353848717dd742720e16522af77d98a950eb1cf723ac59ab08940634e88f54e",
+        "bytes": 928
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/specs/llms.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/specs/llms.txt",
+        "sha256": "6b4afe3f82c5f6db31b58b54266415d0b3a2603e1d884fb622389ac54f383526",
+        "bytes": 13856
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/specs/minibaml.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/specs/minibaml.md",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "bytes": 1
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test.baml",
+        "sha256": "fde178bf8e0e035b83913b12bb9e0f190ad5eda01d6453e4a1ec23093b4de323",
+        "bytes": 928
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/clients.baml",
+        "sha256": "a30bd0b26891c532a03feb2ad42df210997832da39a828f83c4cfda1c4062335",
+        "bytes": 335
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/functions.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/functions.baml",
+        "sha256": "38c79d3cda3e69e93df6a4bcae0c834e9eb85184f49fc5c32a3766ec3023c151",
+        "bytes": 377
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/models/person.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/models/person.baml",
+        "sha256": "d1131b26ca03b0265d70df89d2a0087b7d39293cb0da2d9c2bc4504c84d4e559",
+        "bytes": 211
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/models/status.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_baml_src/models/status.baml",
+        "sha256": "0eb263577c95169388c9b803b0008208ff018efc275602db9dd118a13103b4cb",
+        "bytes": 139
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_dynamic.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_dynamic.baml",
+        "sha256": "7a97a36fc4666ea8c1ab66f83083086879719a0163d96a9452dfc4ae54bf810b",
+        "bytes": 167
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_strategies.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/test_strategies.baml",
+        "sha256": "6f16a4ae71b9a4b303bee47aab28a36ac74744f5c318aae1b559bb19dfd1acfc",
+        "bytes": 974
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/other-prompts/REFACTORING_PROMPT.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/other-prompts/REFACTORING_PROMPT.md",
+        "sha256": "80362b8182aba35bf9ed64f1d5c0f3c864b9644752670c1789ef640d610e972b",
+        "bytes": 476
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/other-prompts/REVERSE_ENGINEER_SPECIFICATIONS.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/other-prompts/REVERSE_ENGINEER_SPECIFICATIONS.md",
+        "sha256": "8dc826b7e62f448408ec4baf655b2a176326c4ef6417b31eb4bfdedc237cb161",
+        "bytes": 934
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/IMPLEMENTATION_PLAN.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/IMPLEMENTATION_PLAN.md",
+        "sha256": "2e856aac97fb69667f2e5011d92e43775a2b5337798715e4e32608bf238fe5e8",
+        "bytes": 42673
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/PROMPT.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/PROMPT.md",
+        "sha256": "fdd2d45ba3157e3b1267296a5d44b4ae1a3da9d19b7ff95aefee4653584f5edc",
+        "bytes": 398
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/README.md",
+        "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f",
+        "bytes": 1450
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/loop.sh",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/loop.sh",
+        "sha256": "eb9694de57a74bcdab7f69f81a2e9fcdf9d40c66846a414a90f5f81cf24e7ad4",
+        "bytes": 298
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/next.config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/next.config.ts",
+        "sha256": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
+        "bytes": 133
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028172009_init/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028172009_init/migration.sql",
+        "sha256": "bc0aea1cdabf0ba7418f067b2157f4f9997852cd3d7d9c15a7fd8d92cda92f02",
+        "bytes": 3447
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028183248_add_due_date_to_todos/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028183248_add_due_date_to_todos/migration.sql",
+        "sha256": "f013a68c3e71a969bddbe04b41fe0fbcacde48b19eb4419fcfdc843d9c55e5ff",
+        "bytes": 64
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028183716_add_priority_to_todos/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028183716_add_priority_to_todos/migration.sql",
+        "sha256": "831ec91c923502df090d964c9e7dc51bdf16208ae4a3a43c8f33e2f8feed499b",
+        "bytes": 1138
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028190218_add_notifications/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028190218_add_notifications/migration.sql",
+        "sha256": "49ac7d20f4da42e0aa01c3b950a22399b25550ecb60702388aac8d5486b93be3",
+        "bytes": 1082
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028191557_add_recurring_todos/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028191557_add_recurring_todos/migration.sql",
+        "sha256": "bb9dafa416131ea11d491e8016b5d4d25d7031502a1a810e6e4aaf6b7c76c691",
+        "bytes": 1516
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028192204_add_attachments/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028192204_add_attachments/migration.sql",
+        "sha256": "1dbab3f5a251e6c2da141ff42765fe5d8e2221df7671f8655354c53d14e34601",
+        "bytes": 727
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028193702_add_templates/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028193702_add_templates/migration.sql",
+        "sha256": "d1bac3a412752ba19e886088ca0235d471cd06a78b29420d871aefae49204deb",
+        "bytes": 578
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028194458_add_email_notification_preferences/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028194458_add_email_notification_preferences/migration.sql",
+        "sha256": "4e4a98193d98e64e8b2b15c97fb5466661c12494ac15476637120aa0ff212fce",
+        "bytes": 658
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028195051_add_email_digests/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028195051_add_email_digests/migration.sql",
+        "sha256": "44c157b9483f01316bd2290c9f2d5f9c503885e9c62dbd522ed59b45d5c4551b",
+        "bytes": 1607
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028200059_add_digest_customization/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028200059_add_digest_customization/migration.sql",
+        "sha256": "698567c3ed89eac5b7ea1fe0a785bb818aa959750d5df2911a0909f4d58d67f6",
+        "bytes": 1164
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028201814_add_activity_log/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028201814_add_activity_log/migration.sql",
+        "sha256": "805101494cbaa92c03d15412c91fee61ca2f3de9029961d4b006badacb82ae41",
+        "bytes": 1009
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028203200_add_custom_recurrence_patterns/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251028203200_add_custom_recurrence_patterns/migration.sql",
+        "sha256": "0fac04f850b3120edd7e6c1cf1e64eb1ba1b4e628994307df7bcc15cad4f26a3",
+        "bytes": 2986
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251029150838_add_todo_dependencies/migration.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/20251029150838_add_todo_dependencies/migration.sql",
+        "sha256": "b038b7ab5466f2460a6c228efd76aa4b4aa88d1c7d2defc1ba84897788a4fb5a",
+        "bytes": 811
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/migration_lock.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma/migrations/migration_lock.toml",
+        "sha256": "3389dbaf2a3cf4b413275867ac6f550b27f79efe85ee9c12082cdd8c5b8239c4",
+        "bytes": 124
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma.config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/prisma.config.ts",
+        "sha256": "6764dbf8ebc56da437a4297781cae5a65b87d75fca611db9e11d449450b1dc37",
+        "bytes": 268
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/specs/overview.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/specs/overview.md",
+        "sha256": "165cce30c52250f153c8d67736e4944d36582a363dd43c6c7a31222b9827acb2",
+        "bytes": 679
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/comments.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/comments.ts",
+        "sha256": "c1d772429e889a64bd69c69f014fb8cd93f26da5aaa9b7d912f099a9d2fc9165",
+        "bytes": 8091
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/lists.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/lists.ts",
+        "sha256": "89446b87ef1849577031773c3894c729dbc0cb0b63c628e7be345ee67874ff54",
+        "bytes": 10137
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/templates.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/templates.ts",
+        "sha256": "177f4149fd08c52187c10e0a7a83a341d5067e382e011ad402e048784fd865fa",
+        "bytes": 7017
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/todos.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/actions/todos.ts",
+        "sha256": "cc58591e4f05ac8ed747152349d2ccbbc1cecd8212c55e5493c51c01bd1449f1",
+        "bytes": 38611
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/activity-logs/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/activity-logs/route.ts",
+        "sha256": "52ba12410c08114a2ca925e9ef034192e14f57019ffde883aaafe791c44b99fe",
+        "bytes": 1250
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/attachments/[id]/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/attachments/[id]/route.ts",
+        "sha256": "b5e34f623228d5f02e133366d6d20f1d5d1f3fef646147a60f1fb93ef502baad",
+        "bytes": 2985
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/attachments/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/attachments/route.ts",
+        "sha256": "9254893116ac646aa18fcb25b2032ee8655c4e9da5530f4b61929990fd1e26a2",
+        "bytes": 3109
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/login/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/login/route.ts",
+        "sha256": "de47437a32fcd27dc9e0bd51cfc292b420eecf18c827f310dce677f791ae15d0",
+        "bytes": 1059
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/logout/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/logout/route.ts",
+        "sha256": "6f8d226a45ec9cf83b2ae823aa126a2a22a8899c4d028067225758843fd46806",
+        "bytes": 440
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/session/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/session/route.ts",
+        "sha256": "734cfbb8411629fc2210d1a64f26993df403bd6fc95492f55246a6cc87295a85",
+        "bytes": 645
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/verify/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/auth/verify/route.ts",
+        "sha256": "8eece730e79cca849e20c82cf710b009c906a02ba1e9a8a0b7c95835b741f9c6",
+        "bytes": 932
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/cron/send-digests/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/cron/send-digests/route.ts",
+        "sha256": "670e61caa66d94cac08c3fa46d04cd4346a898fc1b261516b816f87b6177291d",
+        "bytes": 4760
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/lists/[id]/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/lists/[id]/route.ts",
+        "sha256": "3e5360cf9875ab5b930bb6f327aec60200483d10f1157843d0fe9b671c142277",
+        "bytes": 2947
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/lists/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/lists/route.ts",
+        "sha256": "c669270f0056904b140fb65ec18a9da50d847cb8917f096f4673050e27f6733c",
+        "bytes": 1812
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/notifications/[id]/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/notifications/[id]/route.ts",
+        "sha256": "7e4761e002ec7193ebb7d7f4a0a0dd54e9acba1d4ee2bda324e730a5f310a8a1",
+        "bytes": 1015
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/notifications/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/notifications/route.ts",
+        "sha256": "3a0f24e9a2a175440833f721d4b16d64867465a93cc175bb2ddeca423df83a97",
+        "bytes": 1524
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/notifications/unread-count/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/notifications/unread-count/route.ts",
+        "sha256": "355d58778555336149d1b5ecbb67259b1aafd632789409317a5de6bd536f0549",
+        "bytes": 820
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/settings/notification-preferences/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/settings/notification-preferences/route.ts",
+        "sha256": "2997dc413f3d9cbb49c8a2dc3d7f5d43cceddacdaa46c6498877bc50d8644d11",
+        "bytes": 2819
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/todos/[id]/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/todos/[id]/route.ts",
+        "sha256": "4abc6a6c0c352c81bd4fea2446513401f3c6ea1d83185c636163692864b73baa",
+        "bytes": 3811
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/todos/route.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/api/todos/route.ts",
+        "sha256": "d233d0e2db9543301baeffb133a6286d66970e8beeed0d7fe27a90b2b66c63e7",
+        "bytes": 2520
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/layout.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/layout.tsx",
+        "sha256": "e65025ca7842d1b3ec1fcb41768f974cfbb9c5ca85abb2fb2ace6dfa4ac4f860",
+        "bytes": 689
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/login/page.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/login/page.tsx",
+        "sha256": "df27982f03ec1ededfa98759dc2d78ad5dfffa4cf8ceeab97b918569186d017d",
+        "bytes": 1108
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/page.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/page.tsx",
+        "sha256": "41a7e8565f6306b215020da7a13c77a5813000a086063ca389e580281db2840c",
+        "bytes": 5302
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/verify/page.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/app/verify/page.tsx",
+        "sha256": "4c3a6fc46a9c2a4ac379b6d1c55e62338caeee9c059fd6298371b5670b4a2fe7",
+        "bytes": 4361
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/activity-logs/ActivityLogList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/activity-logs/ActivityLogList.tsx",
+        "sha256": "71367c8d791f23876cbe8556252d99b10b07087e5c87b2c7f7b93a558f3c463d",
+        "bytes": 5404
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/attachments/AttachmentList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/attachments/AttachmentList.tsx",
+        "sha256": "5f89956357f9256be150bc63c45194b0a21184d137f3e7d583c1249a76c33d11",
+        "bytes": 4742
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/attachments/FileUpload.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/attachments/FileUpload.tsx",
+        "sha256": "7ca02eae724b7f4f59f6b2434801740138b6e35c2959417424dc6b2b845dfd42",
+        "bytes": 2383
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/auth/LoginForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/auth/LoginForm.tsx",
+        "sha256": "f465ae1fbc7d2411847f63b41cfc8cdbb4d1e31b576fac9b6c5e1e1f0f8cc285",
+        "bytes": 3107
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/auth/LogoutButton.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/auth/LogoutButton.tsx",
+        "sha256": "929e41a198a7b2de6272da600a6508a8effb56f27621f6570f678f5037d3c1fd",
+        "bytes": 657
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/common/KeyboardShortcutsHelp.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/common/KeyboardShortcutsHelp.tsx",
+        "sha256": "a756d1565e5e337bbac52a846c0fdd1f429335a660b59e9ac60ca2af64b282d2",
+        "bytes": 5251
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/dependencies/DependencyList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/dependencies/DependencyList.tsx",
+        "sha256": "b5b6ebe3fd6f3361a805a73d39afdd7d268ab3a116654f9245bb06bead74f22b",
+        "bytes": 6858
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/dependencies/DependencySelector.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/dependencies/DependencySelector.tsx",
+        "sha256": "14dbe597ba5f0d7b0556753b9f67cbe8857bcc96540f4f68020092054b45e1a8",
+        "bytes": 3245
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/graph/GraphView.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/graph/GraphView.tsx",
+        "sha256": "17a5cbcda0761c17b6de2b609d4626adcf25d7b0566e51a4a33e786d878d8222",
+        "bytes": 12239
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/graph/GraphViewWrapper.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/graph/GraphViewWrapper.tsx",
+        "sha256": "1b366de8e237f96700589c33dc6943cd48d662d7fe0345e8005ae87ff372af31",
+        "bytes": 384
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/graph/TodoNode.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/graph/TodoNode.tsx",
+        "sha256": "761b487e4e4fe3212cffb7bb99dcd175a85487aed14e5398d9698d72c4c178bf",
+        "bytes": 4097
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListForm.tsx",
+        "sha256": "f2eb8e97a17d4839a057eb8d0ad01916065a28abe5e239233d8c95a49185c9fb",
+        "bytes": 3039
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListItem.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListItem.tsx",
+        "sha256": "875216eeee31458d67a8784560ed29fc6e53d7cf7fb74061e088333cbf9338ef",
+        "bytes": 5913
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListManagement.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListManagement.tsx",
+        "sha256": "ffb07ca226f77b80a7ea6a0e472410fd181e6840ee58cc8b68b1f049545eef9e",
+        "bytes": 4061
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListSelector.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ListSelector.tsx",
+        "sha256": "1ec1e2027f0af19bf784908ca4e02f83e7d06b331db11418664772427bb8fd17",
+        "bytes": 1892
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ShareListForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/ShareListForm.tsx",
+        "sha256": "10a8b88ca600336bddd347fe4b5fa6fb86bd7c859d4d7e0ba74cb5696c679957",
+        "bytes": 3052
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/SharedUsersList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/lists/SharedUsersList.tsx",
+        "sha256": "b06005a951fdbaa97abef29cfc4b1d5a733e19e278de342f5ca01c6923011e3e",
+        "bytes": 3399
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/notifications/NotificationBell.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/notifications/NotificationBell.tsx",
+        "sha256": "161e764b07f27cedbaf8947ad4d11ebe7f8b53b4210c2d23d4a198c9e436649f",
+        "bytes": 4199
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/notifications/NotificationList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/notifications/NotificationList.tsx",
+        "sha256": "25c570a12af0d066145665bfa05d3ec7f377b917f029b18e06fbffa5ecfac1d5",
+        "bytes": 6190
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/settings/NotificationPreferences.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/settings/NotificationPreferences.tsx",
+        "sha256": "3acd54cfda475422b0696028674bf3f160d70ec7f81f60075301dcf4a62ac35d",
+        "bytes": 7406
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateForm.tsx",
+        "sha256": "f47e230221abf1b0371c53d65630fb26e9d480179ebc5e21722bcbe233d35e11",
+        "bytes": 15763
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateItem.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateItem.tsx",
+        "sha256": "8e51c442d8416c16086a7387599c0367721b4c72dcde00debe6b42d6128b908f",
+        "bytes": 4803
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateManagement.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateManagement.tsx",
+        "sha256": "556c61948e84158ddf7066cb4f232029397734ea55509c28f1a5fc5d105ebff9",
+        "bytes": 3817
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateSelector.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/templates/TemplateSelector.tsx",
+        "sha256": "a6abd555412b2018575363510df85daac6a861645a08174a77f1f705d415c393",
+        "bytes": 2120
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/BatchActionBar.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/BatchActionBar.tsx",
+        "sha256": "ec54d3163322909fc3ffcc28af15e08e219425dd725616e9739f354a5e8b5e86",
+        "bytes": 7242
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/CommentThread.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/CommentThread.tsx",
+        "sha256": "7802d9cb51c562424720b657a34a3bfb539754c729a97ac315d76913e04d3ccb",
+        "bytes": 7931
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/KanbanBoard.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/KanbanBoard.tsx",
+        "sha256": "5f29c4047774c87b51e8dfdd87771db613587158d945a44956198f264fbbf011",
+        "bytes": 18299
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/KanbanCard.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/KanbanCard.tsx",
+        "sha256": "f489da2a04944fe701ea6ab6f81d2ff4c117c3fcd5f6abb3c91b684389118b20",
+        "bytes": 9641
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/ReactionBar.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/ReactionBar.tsx",
+        "sha256": "706d68e0bd9ec6ef4f9f762da0f968559da2c32e5a0064224613c24d12f582fc",
+        "bytes": 6882
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/RecurrenceSelector.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/RecurrenceSelector.tsx",
+        "sha256": "1b6bf4649964fb235fa794dcabb01facb80eb76a435d2fb13874884bd1ab99a4",
+        "bytes": 8651
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/TodoForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/TodoForm.tsx",
+        "sha256": "8e9a8ad87a979daf25cb3a7400e230d1077424e578d562b62931eeb161dd6534",
+        "bytes": 18617
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/TodoItem.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/TodoItem.tsx",
+        "sha256": "4b32a3026b54e0ea79766bdf965fbc4d23bb24d3b744be0f36584388d6c2b0fa",
+        "bytes": 12358
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/TodoList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/components/todos/TodoList.tsx",
+        "sha256": "0480b8d5cf2ac112b137748aa60870cf08eabd1615e53d8870374ff284bad3b2",
+        "bytes": 16893
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/activity-log-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/activity-log-server.ts",
+        "sha256": "7fde17bce83c61daab83aa6cf9e09150bd05110754766556b3fa40bb61b08b93",
+        "bytes": 3578
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/attachments-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/attachments-server.ts",
+        "sha256": "cc8ddff083d05355aed2911a87ac97dfd9503a2302a21e36d76bcf72082105ba",
+        "bytes": 3881
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/auth-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/auth-server.ts",
+        "sha256": "38963ea2d06a2d87cf49da6fcd84474f5833244ce9c3e319a6a5111fb7f7798e",
+        "bytes": 2526
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/auth.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/auth.ts",
+        "sha256": "c81c0f1bea5cb6e65e9fc3d72d7bb34a678d9d1ad086eab53c8b51ce1894659f",
+        "bytes": 622
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/comments-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/comments-server.ts",
+        "sha256": "6ddcc0557966f14e97a1025f59764a7a906fb34ac4a254594e9f3a93ee73f326",
+        "bytes": 3866
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/config.ts",
+        "sha256": "75cc12bfd3c7d9de8d3151ab09dadce44159fd23f52dd0156a69ff3c5f4fddf2",
+        "bytes": 1262
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/digest-notifications-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/digest-notifications-server.ts",
+        "sha256": "5a46719c7b72b9f5aeb8b9440d4ebc96accde32fd27fb0e0a48b1acb28f5675d",
+        "bytes": 3158
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/email-digests.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/email-digests.ts",
+        "sha256": "23324db8e40c6b6c536397935442880eb911ab5c421a56bd52be60fc961bd068",
+        "bytes": 8769
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/email-notifications.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/email-notifications.ts",
+        "sha256": "3f5ec361bbd2e8c8071ab2160928aaf6df145cf8c670f061a63ff03fd020a9c6",
+        "bytes": 22820
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/email.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/email.ts",
+        "sha256": "194c3023acecdfb1d3901e8f6e2c243b2dff541452a676efbb0f0109988e29ce",
+        "bytes": 6528
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/hooks/useKeyboardShortcuts.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/hooks/useKeyboardShortcuts.ts",
+        "sha256": "e4295c77cadec8cc1917a20e13d63a418a1e81b6f39f04324cc19d304e064f1f",
+        "bytes": 3597
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/lists-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/lists-server.ts",
+        "sha256": "6a719700f4dfc4acb27d92f62cc0e51cb7934c7c4e716dea42f05ebbd015dcc6",
+        "bytes": 5662
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/notification-preferences-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/notification-preferences-server.ts",
+        "sha256": "8baf5d263516a59360137ee46ec1ff07f561afdd0767d649a61340d11d8093a9",
+        "bytes": 4127
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/notifications-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/notifications-server.ts",
+        "sha256": "294f07aa2238ddb7b49e06979c67618ce8de970fa739945412a8a51ae46968ba",
+        "bytes": 4268
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/prisma.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/prisma.ts",
+        "sha256": "3ae6b099c06fb4221ac9f3eeb1ffc1ff902a8e147894d8e9618e31cbf0cf3433",
+        "bytes": 409
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/recurrence-custom.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/recurrence-custom.ts",
+        "sha256": "3d877ad99052b3552b090792f09604a708f73768cecdccbf7a5079a7e2e862ef",
+        "bytes": 3413
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/recurrence.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/recurrence.ts",
+        "sha256": "ed98e38dc5013994cd42b6a4d4181b1aaa3c604bb0250fa76d7d7c08dc229ae9",
+        "bytes": 8468
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/todos-server.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/todos-server.ts",
+        "sha256": "dbf8922074a9a8138290aebf1aef5aaf0d8693707f167c833073393face2a4e7",
+        "bytes": 3492
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/todos.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/todos.ts",
+        "sha256": "268db277580c534a8d325d1db2b8e856af3e632b6c2d2d0873fb5e15808dd31d",
+        "bytes": 4765
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/attachments.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/attachments.ts",
+        "sha256": "266d71d0e180a35575cf69bba870e17b4ccc61818759a39154f2a23a298eea00",
+        "bytes": 189
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/auth.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/auth.ts",
+        "sha256": "a32f3803314e6a87ffd8f44104eb7c61fa56331ddb131da82d4fc67a8d71bb48",
+        "bytes": 315
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/comments.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/comments.ts",
+        "sha256": "8b760cf880f63f8d2fe0ad1487fe02d2d1ccc088aa46484bfbe82798e6fb6c20",
+        "bytes": 894
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/lists.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/lists.ts",
+        "sha256": "08d437dbe8012a062b9126c74719b3133390d847d883f7d14a1d1d7b62ff1974",
+        "bytes": 630
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/notifications.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/notifications.ts",
+        "sha256": "ec8e0b3de09a243d46d244c6a5be42bf8f4e68ca18b2ab3b7f9f6454f6d45d37",
+        "bytes": 443
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/todos.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/lib/types/todos.ts",
+        "sha256": "b3149fb1a17e84f60faa9f1cab3e7d67049ae0ea467dc59f25c4ecee332df093",
+        "bytes": 521
+      },
+      {
+        "path": "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/middleware.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/src/middleware.ts",
+        "sha256": "cb5208ddf05ac9d1da1c14ad7fa83a58c3ad75feae477e2c2fc9e17a53069505",
+        "bytes": 675
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-28-ralph-wiggum-coding-agent-power-tools.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-041",
+    "slug": "2026-01-20-email-is-all-you-need",
+    "title": "Email is All You Need",
+    "date": "2026-01-20",
+    "kind": "episode",
+    "number": 41,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "Email is about as adversarial as inputs get: malformed HTML, inconsistent templates, human writing, forwarded junk, zero standards. And yet entire business workflows depend on it.\n\nThis week we're digging into what it takes to build a real email workflow engine where LLMs aren't demos, but are part of production infrastructure.\n\nWe'll cover:\n\n- Handling long-tail edge cases and weird inbox behavior\n- Validating and correcting extractions before they break downstream systems\n- Maintaining accuracy across thousands of formats and senders",
+    "video_url": "https://www.youtube.com/watch?v=zpfXzk-3Yxw",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-01-20-email-is-all-you-need/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/README.md",
+        "sha256": "b958a621cde191cd9f50b58299865ec155a6de8351165263816dcb7689629105",
+        "bytes": 986
+      },
+      {
+        "path": "raw/upstream/2026-01-20-email-is-all-you-need/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/email.md",
+        "sha256": "3b8624c8a2dbde77b777dd6ec0199f5a1b2ebe8fffabe8fa2b0aea673db8e240",
+        "bytes": 2458
+      },
+      {
+        "path": "raw/upstream/2026-01-20-email-is-all-you-need/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/meta.md",
+        "sha256": "265c709887622e0fd485e06b2fb82044093ff99501273fd265eae9a08a1ba34d",
+        "bytes": 988
+      },
+      {
+        "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/transcript.txt",
+        "sha256": "2c02a7c09d5fff6f2e10bef06287788e730c603e49890b2ec702a005046793ff",
+        "bytes": 72954
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-01-20-email-is-all-you-need.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "extra-2026-04-11-unconf-sf",
+    "slug": "2026-04-11-unconf-sf",
+    "title": "Unconf Sf",
+    "date": "2026-04-11",
+    "kind": "supplement",
+    "number": null,
+    "status": "published",
+    "evidence_level": "metadata-only",
+    "description": "",
+    "video_url": null,
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/baml_src/clients.baml",
+        "sha256": "ac6519a3c1d421ed401a2069fe13857e0aacb262f20da55db45d01433e037b17",
+        "bytes": 304
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/baml_src/clip_finder.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/baml_src/clip_finder.baml",
+        "sha256": "c0937af5da29c870cfaf824b6e735fc2aacb7dc7409d0dbeeeecad89bd7c47f2",
+        "bytes": 4919
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/baml_src/description_generator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/baml_src/description_generator.baml",
+        "sha256": "6fd11451979d75a79a0847d7633ce5f8760af0b020f22bbeb03d4871090b5f75",
+        "bytes": 1826
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/baml_src/generators.baml",
+        "sha256": "dc05b2883982664ac03c3a5a979363dd752abfd387841bb1c02ab9efc3c8e97f",
+        "bytes": 127
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/baml_src/talk_segmenter.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/baml_src/talk_segmenter.baml",
+        "sha256": "3f619d953486107e429a7c2da1f938b2a224118c82ac9f873844c526a0b938ad",
+        "bytes": 5398
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/baml_src/xpost_generator.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/baml_src/xpost_generator.baml",
+        "sha256": "3c9ade6465e350dfa081b097d0b11b831b657ba1ecf073d081370e5b4662ad81",
+        "bytes": 2852
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/ankit_kill_code_reviews.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/ankit_kill_code_reviews.md",
+        "sha256": "db429ebaf2089c524a1840204cd00a0c3bd0a8d27515cae33f472a7f2918c77e",
+        "bytes": 291
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/antonio_rust_race_condition.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/antonio_rust_race_condition.md",
+        "sha256": "5df232ad208d7d99fda229ad014ad851f232357b5a30d1369213e5f486f04b05",
+        "bytes": 363
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/dylan_recruiting.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/dylan_recruiting.md",
+        "sha256": "8b5599bb8645833db37bd9f3b2789acd54e286dfe7c141bce7acd593fed7e72d",
+        "bytes": 346
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/pearson_peer_to_peer.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/pearson_peer_to_peer.md",
+        "sha256": "bb4da360d55c73f5f9e1d2572d369642eaaab288f84a5fc6cf0535bcb71b80b2",
+        "bytes": 362
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/rachel_relocation.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/rachel_relocation.md",
+        "sha256": "c3c11a8b13d9ec39a813cf6c22c800f36fd9be60f37309ab4dcd9d27468fe502",
+        "bytes": 335
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/simon_open_vs_closed.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/simon_open_vs_closed.md",
+        "sha256": "2adbd234e6fdea149016a5148090c22bd8368ce71ce50109879c9430f924c7d8",
+        "bytes": 350
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/vaibhav_fighting_slop.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/vaibhav_fighting_slop.md",
+        "sha256": "59adf5b1ac1ecee1a7f0cf6a25dacb6b3e7abcea11ce3fe40a1ffaa774f812bb",
+        "bytes": 346
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/output/xposts/vaibhav_testing_framework.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/output/xposts/vaibhav_testing_framework.md",
+        "sha256": "43821b3950a4684a51f70a27f1c4fab2bccdb22ed3a1ea03432957f126e17ffa",
+        "bytes": 302
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/pyproject.toml",
+        "sha256": "f0bb1b9772020ad837215e71453b846b8e8ffc22a14116d1859aa429d316c0bd",
+        "bytes": 306
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/clip_finder/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/clip_finder/__init__.py",
+        "sha256": "726d318776b2d84569ed384d1fdd107b9f78698287f7361dd2967d35f2e4f1e6",
+        "bytes": 87
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/clip_finder/find.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/clip_finder/find.py",
+        "sha256": "b78aff685b6763ffbee6d5a52a5be6dda2aa6117a22bbe245513596e02438522",
+        "bytes": 7773
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/description_generator/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/description_generator/__init__.py",
+        "sha256": "11450514be488fbee453b8a921b981fb6943d78af13eb1092c9313442ddab85c",
+        "bytes": 91
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/description_generator/generate.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/description_generator/generate.py",
+        "sha256": "2bd533dd490a98e5a7c46613fd9d30404aa012a90fe767b230801d2c4b86569c",
+        "bytes": 6832
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/generate_xposts.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/generate_xposts.py",
+        "sha256": "b7585a7500b7c6d90370dda93d463b21222a19847a66f4b4ccbdbf3849475dbf",
+        "bytes": 5635
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/__init__.py",
+        "sha256": "ca4a6e6d973b90f04f3da40a7b74d9a08fee7e831c565d16e4b1049a41ea7bff",
+        "bytes": 1268
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/baml_segmenter.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/baml_segmenter.py",
+        "sha256": "99df1581709129a12c47044f1e1221493f2cf20105d679eb37f09e545b36678d",
+        "bytes": 991
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/enrich.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/enrich.py",
+        "sha256": "45dd2e85ffac78f314b6c644d7c02ac9b0ecf95e64633ff8b610f2219a10c98a",
+        "bytes": 2695
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/protocols.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/protocols.py",
+        "sha256": "5bfcc3d79cf884fe0d83fd791f243df9bdd0a565cd8540f8cd087e19ddb9a469",
+        "bytes": 596
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/segment.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/segment.py",
+        "sha256": "3b103b6b9353ec602c5719d163acb2b7312a5302d21b58b5b5c5883dd7ad24cc",
+        "bytes": 2150
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/segment_writer.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/segment_writer.py",
+        "sha256": "4c1c7e4bb9b15f71e4a77d7110d8d0aa592ed37cc3d4382a3e48a46ab1475ec2",
+        "bytes": 1799
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/speaker_extractor.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/speaker_extractor.py",
+        "sha256": "e075b98a5ae13d8cbfccd9e6bfbb7584aac63668ec5217cba77828c9181c288c",
+        "bytes": 1027
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/timestamp.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/timestamp.py",
+        "sha256": "9166b1c0c03f08722916ec2e2056e46cba7bd11f7d2ff14e07a704fc3077292c",
+        "bytes": 5007
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/timestamp_mapper.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/timestamp_mapper.py",
+        "sha256": "01eda5a645d56be8bd336fd48584448bf820b2c0f24aaeac2374f262bbb05618",
+        "bytes": 1998
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/transcript_splitter.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/transcript_splitter.py",
+        "sha256": "ac232816e6d6d1348b10cb4e7dade80a02dedad51f2670d87016c2d2a808d380",
+        "bytes": 2553
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/__init__.py",
+        "sha256": "04202cc8673fdffb688980a7a2337a8cba24e8a666aa717737d268c5408ff692",
+        "bytes": 1523
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/audio_chunker.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/audio_chunker.py",
+        "sha256": "5ad4c7d7e15c297f2e04039185b2b0e1bc98b2c9f526063f51573c8ca32e538b",
+        "bytes": 1837
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/audio_extractor.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/audio_extractor.py",
+        "sha256": "5f9df7d2b885657e69d20ea26bb88b8b50fe19e6882f1d1591b1949a7085a169",
+        "bytes": 1053
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/protocols.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/protocols.py",
+        "sha256": "5febba643b7f0ed5fe3611d49e0198889da70add6ffe3c911d0949ee2cdb4c4e",
+        "bytes": 396
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/transcribe.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/transcribe.py",
+        "sha256": "f2ef4672886c15a86aaaf9caa2c17f1b7f88efe7587d062b7bf31ba7bd87362b",
+        "bytes": 2314
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/transcript_writer.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/transcript_writer.py",
+        "sha256": "fef4803dcbe1e548efe98950c87596e0da24d2381e085727c17794714134cb42",
+        "bytes": 1392
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/whisper_service.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/whisper_service.py",
+        "sha256": "f052ec54a46e7c607c1140420831e096c502e33544bf75f433183ff4b1061a88",
+        "bytes": 1071
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/xpost_generator/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/xpost_generator/__init__.py",
+        "sha256": "9ea5f4a7733b4b425c4152ff938a0d62962bbe00e49872f2d7d3b1621aa6c4f8",
+        "bytes": 95
+      },
+      {
+        "path": "raw/upstream/2026-04-11-unconf-sf/src/xpost_generator/core.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/xpost_generator/core.py",
+        "sha256": "bca0e46d6cd439c6a50d0dd50ece1c2d1ab58def085e4362f0d29f03f237644c",
+        "bytes": 2766
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2026-04-11-unconf-sf.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-064",
+    "slug": "2026-07-07-agent-observability",
+    "title": "agent observability",
+    "date": "2026-07-07",
+    "kind": "episode",
+    "number": 64,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "In this episode, we will dive into AI agent observability and answer a question every production engineer eventually faces: how do you diagnose why an autonomous agent went off the rails three days ago?\n\nWhen you are dealing with non-deterministic tools, old-school debugging habits like inserting `print(\"here\")` statements fails to scale. We will break down the essentials of modern agent tracking, from implementing structured logging for complex tool calls to establishing robust tracing that allows you to replay and reconstruct an agent's exact decision tree.",
+    "video_url": "https://www.youtube.com/watch?v=_WLVv1C6-VM",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-07-07-agent-observability/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability/README.md",
+        "sha256": "1c6803822afac84d05d8cf7a81185d4fee192a90326a3e52a9db591803bfc0c4",
+        "bytes": 4118
+      },
+      {
+        "path": "raw/upstream/2026-07-07-agent-observability/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability/email.md",
+        "sha256": "88ab1fff738e4984d5f53a175b03c3b04d3d774e55ac0494ea2e4982e8350286",
+        "bytes": 4252
+      },
+      {
+        "path": "raw/upstream/2026-07-07-agent-observability/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability/meta.md",
+        "sha256": "b778d2a052bf5e918de0039de5236c0b6a906ee6fcd3441ae2dfbed6dba596fa",
+        "bytes": 1003
+      },
+      {
+        "path": "raw/upstream/2026-07-07-agent-observability/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-07-agent-observability/transcript.txt",
+        "sha256": "732e1eb401c9837be842406e1b324cf24229d3e637d8b1ead46733367455cf88",
+        "bytes": 69503
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-07-07-agent-observability/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-07-07-agent-observability.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-076",
+    "slug": "2026-09-29-gtm-engineering",
+    "title": "GTM Engineering and AI at Rippling",
+    "date": "2026-09-29",
+    "kind": "episode",
+    "number": 76,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "In this episode, we break down GTM Engineering, the practice of applying software engineering principles, custom data pipelines, and AI agents to go-to-market ops. We will be joined by John Kutay at Rippling to see how they do this in practice",
+    "video_url": "https://www.youtube.com/watch?v=bGMiRmXbRUs",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-29-gtm-engineering",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-09-29-gtm-engineering/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-29-gtm-engineering/README.md",
+        "sha256": "03b4e6d7b10296f6b665f278a76e7bdb72a40ae229a08dbe99a5a1975c628710",
+        "bytes": 3789
+      },
+      {
+        "path": "raw/upstream/2026-09-29-gtm-engineering/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-29-gtm-engineering/email.md",
+        "sha256": "303375d6cc760387a0f9125751ff2305053c9545cdceea169da9c1db5371bf61",
+        "bytes": 4226
+      },
+      {
+        "path": "raw/upstream/2026-09-29-gtm-engineering/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-29-gtm-engineering/meta.md",
+        "sha256": "4aeff482bc6b1d222b3415829393acd429710d5eeec221e2309c3f46386e6a80",
+        "bytes": 1175
+      },
+      {
+        "path": "raw/upstream/2026-09-29-gtm-engineering/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-29-gtm-engineering/transcript.txt",
+        "sha256": "c05f6f5aeff523a5bb7f1f43b70bcf2d100b660af34a1675ede05b8afcace62c",
+        "bytes": 45105
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-09-29-gtm-engineering/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-29-gtm-engineering.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  }
+]

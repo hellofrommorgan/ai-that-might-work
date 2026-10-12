@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-10-12",
+  "result": "PASS",
+  "scope": "Integration result after all worker handoffs. Historical failures in worker-time audit records are not current integration failures.",
+  "coverage": {
+    "corpus_records": 83,
+    "numbered_episodes": 79,
+    "workshops": 3,
+    "supplements": 1,
+    "reviewed_records": 83,
+    "captured_transcripts": 75,
+    "upcoming": 2,
+    "no_recording": 6,
+    "wiki_pages": 99,
+    "concept_pages": 10,
+    "design_guides": 6,
+    "typed_relationships": 537
+  },
+  "verification": {
+    "build_and_verifier": "bun run check, exit 0, zero errors",
+    "design_citations": "All six guides pass strict quote-evidence checks with per-topic ledgers",
+    "research_hashes": "90 research capture hashes verified without mismatch",
+    "concept_audit": "All ten reviewed concepts and 57 typed concept relationships",
+    "browser": "40 checks passed in isolated Google Chrome 156.0.8078.12 at 1440x1000 and 360x800",
+    "browser_errors": 0,
+    "browser_tested_atlas_sha256": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f",
+    "release_review": "audit/release-review.json, no private-push blockers"
+  },
+  "limits": [
+    "All corpus records are accounted for, not all recordings fully available. Captured captions include fragments and duration gaps.",
+    "No upstream agent implementation or benchmark was independently executed. Recommendations are reference designs, not certified production systems.",
+    "Public deployment is unconfigured. Redistribution rights and an authentication policy need review before publishing captured source text.",
+    "Browser validation uses a host-local Playwright installation; main build and structural verification are portable."
+  ]
+}

@@ -1,0 +1,419 @@
+[
+  {
+    "id": "aitw-005",
+    "slug": "2025-05-13-designing-evals",
+    "title": "S02E01 \u2013 Designing Evals",
+    "date": "2025-05-13",
+    "kind": "episode",
+    "number": 1,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Minimalist and high-performance testing/evals for LLM applications. Stay tuned for our season 2 kickoff topic on testing and evaluation strategies.",
+    "video_url": "https://youtu.be/-N6MajRfqYw",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/README.md",
+        "sha256": "5a48969d0b523641f108b006a2ffa29557dd296bb489af268c6b6ef80dd20eb9",
+        "bytes": 2382
+      },
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/generators.baml",
+        "sha256": "2c333284dc1909e4330ff1bfd30ccd16e2ffb4305cf4c012503a76dbe885f837",
+        "bytes": 799
+      },
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+        "sha256": "c6fcbb5f508269212a210e656dd8e95a7c6e6b878960697bb27a275ec9a3f1b5",
+        "bytes": 2025
+      },
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/hello.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py",
+        "sha256": "12a74ba18d8fe7e0ead5911dcf2407f1fde2a4dd7259bacd3fac6bb5c9ebd2a4",
+        "bytes": 918
+      },
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/meta.md",
+        "sha256": "6138ce5e3cc8369f7308a62786eec743ce73847dda6fa34a2a8c6ebdec354913",
+        "bytes": 565
+      },
+      {
+        "path": "raw/upstream/2025-05-13-designing-evals/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/pyproject.toml",
+        "sha256": "f1512742d40d3bc858f36b99cfa9ba325811c901fe5d3ccc865bd2b510531653",
+        "bytes": 241
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-13-designing-evals.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-016",
+    "slug": "2025-07-29-eval-many-models-same-prompt",
+    "title": "S02E12 \u2013 Evaluating Prompts Across Models",
+    "date": "2025-07-29",
+    "kind": "episode",
+    "number": 12,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "AI That Works #16 will be a super-practical deep dive into real-world examples and techniques for evaluating a single prompt against multiple models. While this is a commonly heralded use case for Evals, e.g. 'how do we know if the new model is better' / 'how do we know if the new model breaks anything', there's not a ton of practical examples out there for real-world use cases.",
+    "video_url": "https://www.youtube.com/watch?v=OawyQOrlubM",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/README.md",
+        "sha256": "ae6f267663a253038414483fdbbc4e6d1f3b7d1a98a95e343e4ceeb41447036b",
+        "bytes": 2799
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/clients.baml",
+        "sha256": "365ba40ab735713c81fb253ef2f1609b321966855b9e217ada642b159fab97cd",
+        "bytes": 1842
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/content_generation.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/content_generation.baml",
+        "sha256": "8904044fd9358297190cf2b0a8a2032d7bcce99e1a60fea0410b6a9f0e1a158d",
+        "bytes": 17430
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/email_test.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/email_test.baml",
+        "sha256": "0a4438bf9007b66c32be1e2d83f18804363a061c7a41b74595a88e63e6750021",
+        "bytes": 139310
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/generators.baml",
+        "sha256": "42c74f9dfebd2d53f13116497a5cb68b7426cc665519316046bb7e66da0920a5",
+        "bytes": 1389
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/models.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/models.baml",
+        "sha256": "ae3bfda3bfe4fb42f9b10b290c72d7c67ec76f56b6b22ab3cbdaecd2f84cc556",
+        "bytes": 302
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/summarize.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/summarize.baml",
+        "sha256": "0866d7db0358ead216a4459532754936599a6ff01f1d5e7e4e0c2ed76473d53f",
+        "bytes": 1624
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/baml_src/summarize_test.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/baml_src/summarize_test.baml",
+        "sha256": "fd72c0e9813cbc3884ace64b114d99bef870b0c3842445a52da7d3c64636543c",
+        "bytes": 129162
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/index.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/index.ts",
+        "sha256": "c479db5ea26965387423ca438bb977d0b4788d5901efcef52f69871e4c1048c5",
+        "bytes": 28
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/main.py",
+        "sha256": "28b7efafe730ebeeac5f24ed7136622f58235a12c855b9d28bc798ef6575c892",
+        "bytes": 1272
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/meta.md",
+        "sha256": "9190d871dce197e92b41aed274775700790295711d75293aa8aef2ca8c3c464b",
+        "bytes": 837
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/pyproject.toml",
+        "sha256": "067e27d917c2f8bb5191b7c6cd3175a64b7e10624e3e6b88ce46b3b1f029c26f",
+        "bytes": 287
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+        "sha256": "3a72991bfeb68383b4cc39c925191a3849a5c66b460704f702be4ce8bceccb06",
+        "bytes": 15893
+      },
+      {
+        "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/test_loader.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/test_loader.py",
+        "sha256": "c420e70c637cd867702e1151f46b8720349f98d9a2c589876b6b8005f866331f",
+        "bytes": 451
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-29-eval-many-models-same-prompt.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-027",
+    "slug": "2025-10-14-no-vibes-allowed",
+    "title": "No Vibes Allowed - Live Coding with AI Agents",
+    "date": "2025-10-14",
+    "kind": "episode",
+    "number": 27,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Vaibhav Gupta and Dex demonstrate the power of AI-assisted coding by implementing a complex timeout feature for BAML (a programming language for AI applications) in a live coding session. Starting from a GitHub issue that had been open since March, they showcase a systematic workflow: specification refinement, codebase research, implementation planning, and phased execution. Using Claude and specialized coding agents, they navigate a 400,000+ line codebase, implementing timeout configurations for HTTP clients including connection timeouts, request timeouts, idle timeouts, and time-to-first-token for streaming responses. The session highlights key practices like context engineering, frequent plan validation, breaking complex features into testable phases, and the importance of reading AI-generated code. In under 3 hours of live coding, they achieve what would typically take 1-2 days of engineering time, successfully implementing parsing, validation, error handling, and Python integration tests.",
+    "video_url": "https://youtu.be/zNZs19fIDHk",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-10-14-no-vibes-allowed/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed/README.md",
+        "sha256": "948209fa63c443a6e46b881104000729e459c2f4e502e876143d36fbd93d8a66",
+        "bytes": 5617
+      },
+      {
+        "path": "raw/upstream/2025-10-14-no-vibes-allowed/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed/email.md",
+        "sha256": "4dd648261c397eca816a7d344134083a7040ccaf4d15d0c08577a9d420a16512",
+        "bytes": 3468
+      },
+      {
+        "path": "raw/upstream/2025-10-14-no-vibes-allowed/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-14-no-vibes-allowed/meta.md",
+        "sha256": "163e159808c9a56d1ca6f60a9b8d55def3dde2cd8da1c0d8f21cae55fa053660",
+        "bytes": 1415
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-14-no-vibes-allowed.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-039",
+    "slug": "2026-01-06-latency",
+    "title": "Understanding Latency in AI Applications",
+    "date": "2026-01-06",
+    "kind": "episode",
+    "number": 39,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "A deep dive into performance engineering for AI applications. We explore all the bottlenecks\nin agent systems - from prompt caching and token optimization to semantic streaming and UI design.\nLearn how to make your agents feel faster through strategic latency reduction and smart UX choices.",
+    "video_url": "https://www.youtube.com/watch?v=wadVIkJnjQE",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-01-06-latency/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/README.md",
+        "sha256": "75ed997bcdd4af91a7650b184296671b414c2834a1b45dd7962670498b453297",
+        "bytes": 2975
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/baml_src/agent.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/agent.baml",
+        "sha256": "847ece445c6e24649e45ea25eac3ec636cecb0ad5d0fd5de6c0e5e1926a17903",
+        "bytes": 2338
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/clients.baml",
+        "sha256": "87709d410cb5d5ea3135ecf9c25847544d87c0e30bce6c7e095e6d7e0a1d2577",
+        "bytes": 3238
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/generators.baml",
+        "sha256": "7592c393f063dd2cdbc34e7adcbc63578565d72541b4ca69f208b0a997dbbcd4",
+        "bytes": 800
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/baml_src/resume.baml",
+        "sha256": "d00edf41b0449ac504c1dadf37c329726f75cef6f628bfc1e3048c55ac67532f",
+        "bytes": 948
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/email.md",
+        "sha256": "4ecf6b08b4b790c402e6e16fc0a0459d6a51868f91dce7cc59e20a0022f12324",
+        "bytes": 2141
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/main.py",
+        "sha256": "9a629b65761c366b8788c3f24109c34082b0a028f1b40598fa3f14e3e7e2f2bb",
+        "bytes": 8537
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/meta.md",
+        "sha256": "d4d033833c590e77ec8b3585017af98beb2689b68af9b652e75a5c1f2b8c9e8b",
+        "bytes": 721
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/pyproject.toml",
+        "sha256": "d7078f4acc7c75a2d394b4f6964658c58c56bd1f79dc69fd4ce676290a182802",
+        "bytes": 272
+      },
+      {
+        "path": "raw/upstream/2026-01-06-latency/transcript.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-06-latency/transcript.md",
+        "sha256": "2f6b274d2f189aaca1ff9349de220dc6f302ddf2cede2eaa563999fee11ae679",
+        "bytes": 78753
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-01-06-latency/transcript.md"
+    ],
+    "page": "wiki/episodes/2026-01-06-latency.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-051",
+    "slug": "2026-03-31-no-vibes-march",
+    "title": "No Vibes Allowed March Edition",
+    "date": "2026-03-31",
+    "kind": "episode",
+    "number": 51,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "This week on the podcast is our March episode of our no vibes allowed series! Join us to watch how we implement everything we discuss on a weekly basis in our company's product. Real code, real trade-offs, and real production systems",
+    "video_url": "https://www.youtube.com/watch?v=0rMG-3iiilc",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-03-31-no-vibes-march/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/README.md",
+        "sha256": "e8cc5ce075a15da9dda56013b72e9b57eac76054d1029424c19accde4ec66eec",
+        "bytes": 2742
+      },
+      {
+        "path": "raw/upstream/2026-03-31-no-vibes-march/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/email.md",
+        "sha256": "ae8f89e1f980a99a415deedf1a559a8dc2c22d6c38f55eaff07e7dcad2bf9357",
+        "bytes": 2922
+      },
+      {
+        "path": "raw/upstream/2026-03-31-no-vibes-march/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/meta.md",
+        "sha256": "1fb7f4d56c19e11f7b49796b32ef17e50fb7349b75257a423659a3ac780c3258",
+        "bytes": 676
+      },
+      {
+        "path": "raw/upstream/2026-03-31-no-vibes-march/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-31-no-vibes-march/transcript.txt",
+        "sha256": "21bdb82e562c8ec8aad49cfa76b0d70466711fed8bcb9df94e6ca0551e4ce67f",
+        "bytes": 153187
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-03-31-no-vibes-march/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-31-no-vibes-march.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-062",
+    "slug": "2026-06-16-product-specs-with-ai",
+    "title": "Product Specs with AI",
+    "date": "2026-06-16",
+    "kind": "episode",
+    "number": 62,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "We've talked a lot about design discussions for planning work with AI and getting leverage before writing the code, but this process has a common pitfall: it combines product decisions (how does it work, what is the user experience) with technical decisions (how do we build it, what patterns do we follow).\n\nThis complecting of concerns can cause important questions to be missed. On today's AI that works we'll dig into techniques to split out product vs. technical questions to enable less-technical folks to participate in product specification that is grounded in codebase research, and ensure technical depth is achieved without getting distracted by product questions.",
+    "video_url": "https://www.youtube.com/watch?v=0LPBw3NO3Jc",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-06-16-product-specs-with-ai/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/README.md",
+        "sha256": "54d08ef6c900a7a0accdaa0207ccdacfcbb7a497896faef75848e90470798ff6",
+        "bytes": 4937
+      },
+      {
+        "path": "raw/upstream/2026-06-16-product-specs-with-ai/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/email.md",
+        "sha256": "cb90402f7702aa372a859ba986e97635b37217ee997c007281f4e8d8852a3f68",
+        "bytes": 5462
+      },
+      {
+        "path": "raw/upstream/2026-06-16-product-specs-with-ai/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/meta.md",
+        "sha256": "92feaa143372afde7a35d8d4d6bf5da314d64c6d5e17d277d33f379c55152050",
+        "bytes": 1109
+      },
+      {
+        "path": "raw/upstream/2026-06-16-product-specs-with-ai/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-16-product-specs-with-ai/transcript.txt",
+        "sha256": "cd4d816960328190f38b4b2d77c7a8aca928d35bd5adc43cb4b30e767f4ca505",
+        "bytes": 63077
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-06-16-product-specs-with-ai/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-16-product-specs-with-ai.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-074",
+    "slug": "2026-09-15-performance-engineering",
+    "title": "performance engineering",
+    "date": "2026-09-15",
+    "kind": "episode",
+    "number": 74,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "When milliseconds are too slow, you have to engineer for nanoseconds. This week, we're unpacking N5-level optimization for AI workloads and what it takes to shave off ultimate low-level latency. We discuss the engineering techniques required to strip away overhead, optimize memory throughput, and push inference infrastructure to absolute hardware limits.",
+    "video_url": "https://www.youtube.com/watch?v=WHLXRZi8Mus",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-09-15-performance-engineering/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/README.md",
+        "sha256": "bdaacd3e1980d23c6840c42dd5c76f49cdd89685165021cb15459f41394d5b62",
+        "bytes": 3610
+      },
+      {
+        "path": "raw/upstream/2026-09-15-performance-engineering/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/email.md",
+        "sha256": "62b972a4e9b839e3b14b564c1e3d75bba093dec5417a64937ce766cae77b8fb1",
+        "bytes": 4801
+      },
+      {
+        "path": "raw/upstream/2026-09-15-performance-engineering/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/meta.md",
+        "sha256": "ed4d475b840e5fbed90a344cd78bde9ceeec65ef215ef667fb8489fc976f933b",
+        "bytes": 1314
+      },
+      {
+        "path": "raw/upstream/2026-09-15-performance-engineering/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-15-performance-engineering/transcript.txt",
+        "sha256": "d31ec73fedfb6f5a0d05e14d146c9bd39098221fe89a06b76ca56db59bcb936a",
+        "bytes": 80013
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-09-15-performance-engineering/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-15-performance-engineering.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  }
+]

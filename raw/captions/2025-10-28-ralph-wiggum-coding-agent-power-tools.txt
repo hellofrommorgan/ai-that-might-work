@@ -1,0 +1,2072 @@
+00:00:00 is really really really fascinating in
+00:00:03 the form of
+00:00:05 almost like taking coding agents to the
+00:00:07 nth degree is how I when I first saw
+00:00:09 this concept is how I framed it in my
+00:00:11 mind is what happens when um when you
+00:00:17 just let a coding agent go wild and I
+00:00:19 think most people's perspective is
+00:00:23 nothing much or nothing nothing useful
+00:00:26 and I was convinced that that may be
+00:00:28 wrong Um, and I think that is really the
+00:00:32 topic of today's conversation for
+00:00:33 everyone interested. I'm BBOP. I work on
+00:00:35 BAML, which is a programming language
+00:00:36 for building AI stuff. And my co-host,
+00:00:40 uh, I'm Dex. I work on code layer, which
+00:00:43 is an IDE for getting more out of coding
+00:00:45 agents.
+00:00:47 >> If you guys find this kind of stuff fun,
+00:00:49 this is the link where we post events
+00:00:51 usually up ahead of time, and usually
+00:00:52 they have the right link to the live
+00:00:54 stream. Uh, [laughter] but I think with
+00:00:57 that, we should really get started. I
+00:00:59 think we have a really special guest
+00:01:00 joining today.
+00:01:02 >> I did just send him the link. Um I told
+00:01:04 him I would do a quick intro before we
+00:01:07 got him on stage anyways. So if you want
+00:01:09 to coordinate with him on X or wherever
+00:01:13 um and make sure he can get in, I can
+00:01:15 start running through kind of what we're
+00:01:16 going to talk about today.
+00:01:17 >> Do it. Let's get people.
+00:01:18 >> Amazing. Okay, so I'm actually going to
+00:01:21 start with a demo because that seems to
+00:01:22 be pretty fun. Um, I am going to pop
+00:01:26 over to my terminal and I have a very
+00:01:29 silly little Next.js app. So, if I go to
+00:01:31 local S 3000, this is the complete
+00:01:34 generic Nex.js starter app. Um, and I
+00:01:38 have a couple things in here that I'm
+00:01:39 going to go over with you, but I just
+00:01:41 want to before I kick this off, I just
+00:01:43 want to um kind of create some
+00:01:45 specifications for an app that we want
+00:01:47 to make. So, uh, Vibob, do you have any
+00:01:50 suggestions for an app you'd like to see
+00:01:52 us build today?
+00:01:54 >> I think we could do something really
+00:01:56 complex, but let's do something really
+00:01:57 simple so people can we can talk about
+00:01:58 the concepts more. Let's make a simple
+00:02:00 to like a task manager, like a to-do
+00:02:02 list. Very, very basic example, but we
+00:02:04 can take it to the end degree and make
+00:02:06 it as complicated as we need to.
+00:02:10 >> All right, I'm going to do login with
+00:02:11 email and magic link. Um, so what users
+00:02:14 can add to-dos,
+00:02:17 they can group to-dos into lists. They
+00:02:21 can share a list of to-dos with other
+00:02:25 users.
+00:02:27 They can add comments and emoji
+00:02:31 reactions to to-dos.
+00:02:34 Um, they can mark
+00:02:39 to-dos as to
+00:02:43 >> doing, done, cancelled.
+00:02:47 >> Yeah.
+00:02:47 >> And maybe I want to see a conbon board
+00:02:49 while I'm at it.
+00:02:50 They can view all their to-dos for a
+00:02:55 list in a conbon board or view all
+00:02:59 to-dos
+00:03:01 across all lists in a single board.
+00:03:04 Great.
+00:03:04 >> Cool.
+00:03:05 >> Uh I'm going to kick this
+00:03:08 >> simple concept and like took it to the
+00:03:10 nth degree because that is more than a
+00:03:11 basic to-do app.
+00:03:13 >> Yep. Um, so, uh, what we're going to do
+00:03:16 is we're gonna NVM deactivate and then
+00:03:18 we're going to run this this loop. Um,
+00:03:20 I'm not going to tell you what this is
+00:03:21 doing because I'm going to pop over to
+00:03:23 kind of the, um, let me just make sure
+00:03:26 we got our whiteboard up. This is not
+00:03:29 it. Okay, this is the whiteboard we'll
+00:03:32 be using. I sent you the link. Um, we're
+00:03:34 going to learn a technique today called
+00:03:35 Ralph Wigum, which was written um by
+00:03:37 Jeff Huntley as part of um, a bunch of
+00:03:39 research he was doing with coding agents
+00:03:41 this year. Um the basic idea here is you
+00:03:45 run a coding a in a loop forever. Uh and
+00:03:49 you just give it the same prompt over
+00:03:50 and over and over again. We'll go into
+00:03:52 what that prompt is. Um and you can look
+00:03:55 at this and you can say, "Oh, this is
+00:03:56 like a very dumb way to use a coding
+00:03:59 agent." Uh and Je
+00:04:00 >> is a very dumb way to use a text.
+00:04:03 >> There he is. What's up, man?
+00:04:05 >> I remember dropping in to San Franand
+00:04:07 around about July saying just showing
+00:04:10 you this thing. It's like this has to be
+00:04:11 the dumbest thing.
+00:04:13 >> Yeah.
+00:04:13 >> Um just to basically research, explore
+00:04:16 the limits of what is possible.
+00:04:19 >> Um
+00:04:19 >> yeah,
+00:04:20 >> but it turns out it is
+00:04:24 >> you can make it a little bit better.
+00:04:26 There are limitations to it. Um
+00:04:30 >> yeah, there's so much.
+00:04:31 >> I think the main thing that it did for
+00:04:33 me when you first uh when I first read
+00:04:35 this concept and talked about it with
+00:04:36 both of you was really just changed the
+00:04:37 paradigm of how I thought about it. So,
+00:04:38 we talk about context injuring a lot on
+00:04:40 the show. And I think one of the things
+00:04:44 that I find myself having to do every
+00:04:46 single time and very often is challenge
+00:04:48 myself into remembering what can a model
+00:04:51 do. Sometimes
+00:04:52 >> I'm always I'm always like I get kind of
+00:04:54 like um skill capped based on my last
+00:04:57 assumption of what the model is doing.
+00:04:59 >> And what some of the best AI engineers I
+00:05:01 know are the ones that actually like
+00:05:03 constantly challenge their own worldview
+00:05:04 of what is happening. And I think that
+00:05:06 why I like
+00:05:08 Why this topic specifically I think was
+00:05:10 really useful is because I think it was
+00:05:12 the first time when it um challenged my
+00:05:14 worldview of what a model can do and it
+00:05:16 reframed the perspective of like hey
+00:05:19 like there was a time when to build
+00:05:21 roller coaster tycoon you had to do bit
+00:05:23 magic and make all the stuff work and
+00:05:26 like today you can do it way faster and
+00:05:28 context engineering is a very very
+00:05:30 useful skill set and even today you
+00:05:32 still optimize your code but you don't
+00:05:33 optimize at the level of bit magic
+00:05:35 usually you optimize at the level of
+00:05:36 like networking different things have
+00:05:39 become bottlenecks and you want you want
+00:05:40 to make sure that you constantly evolve
+00:05:43 and Ralph Wigum as a concept of running
+00:05:45 that while loop and letting it just like
+00:05:47 produce an app
+00:05:49 I think does that same I don't think
+00:05:52 it's there yet like you were saying Jeff
+00:05:53 but I think it is
+00:05:54 >> it's not all there yet it's not all yet
+00:05:56 but but it it warps your brain a little
+00:05:58 bit um it's it's got all the I like to
+00:06:02 use the term harnesses and models so any
+00:06:05 agentic tooling out there like cursor,
+00:06:08 wind surf, all these other tools out
+00:06:10 there, open code, their harnesses, they
+00:06:12 do pretty much nothing. They do pretty
+00:06:15 much nothing. It's all the model and how
+00:06:18 you use the model.
+00:06:20 And
+00:06:21 >> so I've got a before we get into this,
+00:06:23 Jeff, uh give everyone a quick
+00:06:24 background. Who are you? Uh what have
+00:06:26 you worked on?
+00:06:27 >> Why do you think uh you're awesome? And
+00:06:30 and let's let's quickly before you jump
+00:06:33 like tell us who you are, what you've
+00:06:34 been working on and also like let's work
+00:06:36 backwards like talk about cursed and
+00:06:38 your experience and how you learned that
+00:06:40 and then we'll pop back to the code. I
+00:06:42 have a bunch of other examples of other
+00:06:44 things you can use Ralph for that we'll
+00:06:46 get into actual like code that we'll
+00:06:47 ship as part of this episode. But yeah,
+00:06:49 give us the intro. How did you find this
+00:06:50 and what did you use it to build?
+00:06:52 Yeah. So um uh my personal journey with
+00:06:56 AI starts ran about December almost a
+00:06:59 year ago now. Um I did a very crude
+00:07:03 running uh running an agent in a loop
+00:07:07 but I was myself attended and then
+00:07:10 through myself having to babysit this I
+00:07:13 was able to identify like some
+00:07:15 abstractions and then I learned a little
+00:07:16 bit more about what inferencing is in
+00:07:19 that sense and like context engineer in
+00:07:21 the early days even before those terms
+00:07:23 weren't even defined and I just kept
+00:07:25 playing um and I realized if I had long
+00:07:28 run one long running chat I was getting
+00:07:31 worse and worse outcomes. But if I
+00:07:33 clicked new chat and then I and I was
+00:07:35 able to encodify that up. So I was a
+00:07:38 tech lead over at Campber doing AI dev
+00:07:40 tooling. Um moved over this when I saw
+00:07:44 you uh Dex. So I was over at SourceCraft
+00:07:46 was one of the engineers building AMP.
+00:07:49 >> Um and where I am now is not public
+00:07:53 knowledge. Um
+00:07:56 typical good things.
+00:07:58 >> Yeah. Um, so,
+00:08:01 um, for me it was always
+00:08:02 >> You did something very specific that I I
+00:08:05 personally thought was very impressive.
+00:08:06 One of your first earliest like mad
+00:08:09 crazy AI projects, cursing.
+00:08:12 >> Yeah. So, that that was like
+00:08:15 it was kind of kind of there's so many
+00:08:18 people just saying, "Hey, uh, it's not
+00:08:21 good enough yet. I'm only going to be
+00:08:22 interested when it makes a programming
+00:08:24 language." And I didn't have to pay for
+00:08:26 tokens.
+00:08:27 I didn't have to pay for tokens. I'm
+00:08:29 like, bet.
+00:08:30 >> And that's the goal, right? Is like
+00:08:32 everybody who's building with AI is
+00:08:34 like, yeah, you don't want to just spend
+00:08:35 tokens and throw them into the black
+00:08:37 hole. But the more
+00:08:39 meaning the more you can spend
+00:08:41 meaningful tokens on things that
+00:08:43 actually make progress, even if it's
+00:08:46 incremental or small progress, you want
+00:08:48 to spend as many tokens as possible.
+00:08:50 This is what we always pitch. It's a
+00:08:51 little bit of a meme, but it's like at
+00:08:52 the end of the day, that should be your
+00:08:53 goal is like how can you spend as many
+00:08:55 tokens on meaningful work with as little
+00:08:58 human input and effort as possible,
+00:09:00 right?
+00:09:01 >> Exactly. Um I I've heard stories of
+00:09:04 companies capping uh productivity like
+00:09:07 like a max dollar spend of like $500 a
+00:09:10 month per employee type stuff. And then
+00:09:12 none of that stuff makes sense. Um you
+00:09:15 you don't want to cap uh uh people like
+00:09:19 they're when they're productive um and
+00:09:22 you do want to ensure that you you are
+00:09:25 getting incremental output. So Kirst was
+00:09:28 kind of proving that hey look it you
+00:09:31 could make a new programming language.
+00:09:33 Now, it's it's pretty much the dumbest
+00:09:35 way to do it because it'd be re much
+00:09:38 easier to clone the Golang source code
+00:09:41 and just use reax and just like relex.
+00:09:45 It
+00:09:46 >> would have been change all the keywords
+00:09:47 and leave all the source code the same.
+00:09:49 >> Just change the keywords. There's a
+00:09:50 keyword swap, right? So, it was a for me
+00:09:53 playing around with the idea of like
+00:09:55 what languages work best for LLMs.
+00:09:59 So I started in C and I was able to see
+00:10:02 that it was uh it was able to do a prep
+00:10:06 pasa pretty well. Uh it was going quite
+00:10:09 it was making progress but it was going
+00:10:11 backwards because there was not what I
+00:10:13 described as like back pressure on the
+00:10:15 generation. So some sort of type system
+00:10:18 etc or like it lms can drive GDB
+00:10:23 and you it's able to troubleshoot
+00:10:25 itself. you add print f debug logging
+00:10:27 but it was just going backwards. So
+00:10:30 cursed originally was in C. Um then I
+00:10:34 took it over to
+00:10:35 >> curs the cursed compiler itself that
+00:10:38 like generates like
+00:10:39 >> yeah cursed compiler itself originally
+00:10:40 it's actually three compilers in the
+00:10:42 history there on GitHub.
+00:10:44 >> First first was in C.
+00:10:47 >> Go ahead.
+00:10:48 >> Um it was in C then it went to Rust then
+00:10:51 it went to Zigg.
+00:10:54 >> Let's get into it. I want to ask I want
+00:10:55 to ask a couple quick questions when you
+00:10:57 were doing this. So let's to catch
+00:10:59 everyone else up. What is the goal of
+00:11:01 curs? So one, we wanted to make a new
+00:11:02 programming language with the goal of
+00:11:04 pushing current models to their limits
+00:11:06 and see what is possible. And I think um
+00:11:09 I can say it best, making a programming
+00:11:10 language is hard. Um I've been
+00:11:12 doing a bit you build a real programming
+00:11:15 language not as a joke.
+00:11:17 >> Um and like it is really hard. And
+00:11:19 you're right, AI models do struggle with
+00:11:21 this. And this is why I was a really big
+00:11:24 skeptic on AI coding in general for a
+00:11:25 while because like I was like there's
+00:11:27 just certain classes of problems where
+00:11:28 they don't work well in but obviously I
+00:11:31 feel differently now. Um so I want to
+00:11:35 like tell the goal of it. So cursed lang
+00:11:37 you write a cursed file. What happens
+00:11:40 from like a whiteboard? What happens
+00:11:42 next? So you write a cursed file. The
+00:11:43 compiler is supposed to do blah fill in
+00:11:46 blah.
+00:11:47 >> Yeah sure. Um it's essentially uh it has
+00:11:52 LLVM back end um okay and it also has
+00:11:55 interpreted mode. There's a couple bugs
+00:11:58 um that I need to resolve uh to get over
+00:12:01 line. Um this thing has been the biggest
+00:12:03 test of faith for me. We'll get into
+00:12:06 that a little bit later. Um, but the
+00:12:08 ultimate goal for me was really to test
+00:12:10 the boundaries
+00:12:12 of what is possible for research and
+00:12:14 understanding how to drive an LLM really
+00:12:16 hard. For example,
+00:12:19 um there's a there's a f there's a this
+00:12:22 uh LLM
+00:12:24 um people say, well, it's not in the
+00:12:25 training data set. It can't be done.
+00:12:28 I was out there to prove that wrong.
+00:12:31 Like the fact that it can make a
+00:12:33 compiler
+00:12:35 >> not that interesting, right? There's a
+00:12:37 huge tone of knowledge. It's it fact
+00:12:40 that it can make a compiler is not that
+00:12:42 interesting to me. What is interesting
+00:12:44 is how the heck did it generate all of
+00:12:48 the actual programs in the language when
+00:12:51 it's not in the training data set.
+00:12:54 >> So I've got I think that's a really
+00:12:56 interesting thing. We should double
+00:12:57 click on that. So the question I have
+00:12:59 for you is I think one of the decisions
+00:13:00 that you made for cursing in the very
+00:13:02 very big uh first uh is that you're not
+00:13:05 going to reinvent all the syntax. You're
+00:13:07 going to say I want to copy the syntax
+00:13:09 of go effectively and I'll change the
+00:13:12 keywords to mean something totally
+00:13:13 different where it doesn't really matter
+00:13:16 to the model and then what I will do is
+00:13:18 then I will convert that to an LVM back
+00:13:20 end. Do you leverage any of the existing
+00:13:22 Go pipelines to do any of that work or
+00:13:24 do you go straight from curs to LVM?
+00:13:27 curse straight to LLVM.
+00:13:29 >> Okay, perfect. So, that's part one. I
+00:13:31 think just so people can understand what
+00:13:33 that is. What is LVM? A lot of people
+00:13:34 may not know. I'll just give a quick
+00:13:36 primer. LVM is the premise of like uh
+00:13:39 for those of you that don't know how to
+00:13:40 describe this in a really good concrete
+00:13:42 way.
+00:13:44 When you want to write uh
+00:13:48 at some point your code has to convert
+00:13:49 to a lot of bits and machinery that a
+00:13:52 machine operates. You don't want to run
+00:13:53 all the assembly instructions yourself.
+00:13:55 LVM is just
+00:13:56 >> you don't want to roll
+00:13:58 >> you don't want to roll for x86 you don't
+00:14:00 want to roll for ARM you don't want to
+00:14:01 run roll for different CPU architectures
+00:14:04 you just want to like a common format
+00:14:06 that you can target and that handles uh
+00:14:10 the lowering
+00:14:11 >> yeah and it also does a lot of the
+00:14:12 optimization stuff so you get to take
+00:14:14 advantage of all the optimizations and
+00:14:15 everything on there a lot of existing
+00:14:17 systems used uh LVM uh for a lot of it
+00:14:21 if you've ever used client that uses LVM
+00:14:23 I'm pretty sure JavaScript also does
+00:14:25 that but I might be wrong.
+00:14:27 >> Oh sorry that's not what I meant.
+00:14:29 >> Remember right it was an Apple invent
+00:14:31 clang came from Apple.
+00:14:33 >> Yeah.
+00:14:35 >> So this entire objective C ecosystem
+00:14:37 swift um pretty much everything targets
+00:14:40 clang. Clang so targeting LLVM is
+00:14:43 normally the compiler's nerdy
+00:14:47 destination they want to get to.
+00:14:49 >> Yes. So the the the the point here, I
+00:14:52 guess, is the idea that like this is
+00:14:54 this is not vibe coding your Nex.js
+00:14:57 website. This is incredibly complex
+00:15:00 systems coding that is probably not as
+00:15:03 well represented in the training set.
+00:15:06 And I think what was really interesting
+00:15:07 to me about this is like Jeeoff, do you
+00:15:09 want to walk through kind of like how
+00:15:11 you've set things up? show us kind of
+00:15:12 like early version of prompt.mmdday,
+00:15:15 early versions of the specifications
+00:15:17 like what are the inputs to Ralph that
+00:15:20 that that allowed you to output a bunch
+00:15:23 of code and also like you know hundreds
+00:15:26 of markdown files, right? That's the
+00:15:27 joke that everyone talks about now is
+00:15:28 like Claude just dumping out tons of all
+00:15:30 uppercade markdown files.
+00:15:33 >> Yeah. So it started with a simple
+00:15:35 prompt. The simple prompt is, hey, I
+00:15:37 want to make a compiler. Um, but all the
+00:15:40 lexical keywords are Gen Z.
+00:15:44 So, yeet, vibe, slay, highkey, low key,
+00:15:47 that's it. And, um, you see in tools
+00:15:51 there's a planning mode.
+00:15:53 Um, these planning modes are basically
+00:15:55 nothing. There's basically an additional
+00:15:57 prompt that uh says do not implement. So
+00:16:02 if you want to do planning, all you got
+00:16:04 to do is choose a model that's good for
+00:16:06 planning. So GPT5 is pretty good for
+00:16:09 planning. Gemini is pretty good for
+00:16:11 planning. I think I either used
+00:16:14 Sonnet or Gemini 25 in the early days
+00:16:17 and I specifically prompted do not
+00:16:19 implement your goal is to have a
+00:16:21 conversation. So the context window is
+00:16:24 best just being seen from a consumer
+00:16:28 point of view as an array that's
+00:16:31 continually appended to with messages.
+00:16:34 So I'm having a large conversation
+00:16:37 about hey I want to build a compiler.
+00:16:40 What could a compiler need? And I'm like
+00:16:42 steering it left and right etc. And I'm
+00:16:44 not never giving it permission to
+00:16:46 implement.
+00:16:47 I'm just loading up this array with all
+00:16:50 this context.
+00:16:52 I have a discussion about different
+00:16:53 types of pasa designs. I I I talk about
+00:16:56 LVM. I going to use this language. So
+00:17:00 I'm loading up this just continually
+00:17:02 appending to this array. My both myself
+00:17:04 and also the outcomes of actually using
+00:17:08 the LLM itself. Um the result of asking
+00:17:12 a question appends to that array.
+00:17:15 Once I'm satisi satisfied, I tell it to
+00:17:17 create out a markdown markdown file
+00:17:20 called specs.md. I give it one prompt uh
+00:17:24 and that prompt is hey can you uh write
+00:17:28 out to a folder specs slash
+00:17:31 um one file per topic like for lexical
+00:17:35 one is a file grammar is a file
+00:17:38 uh yada yada yada yada and I got all
+00:17:40 these files and that's that's the
+00:17:43 baseline
+00:17:45 now
+00:17:47 um this part is this is the part that's
+00:17:49 really really important
+00:17:52 uh one one line bad co one bad line of
+00:17:56 code is one line bad line of code
+00:18:00 but like uh a bad spec will like one bad
+00:18:06 line of spec can result in tens of
+00:18:09 thousands or 50 thousands or hundreds of
+00:18:11 thousands
+00:18:13 worth of bad code output. So when I
+00:18:16 first kicked this off, if you roll back
+00:18:18 the GitHub history to the bit the GitHub
+00:18:20 history to the beginning of time, you'll
+00:18:22 come across things like uh I had two two
+00:18:26 of the keywords for the programming
+00:18:28 language. They had a jeweled meaning cuz
+00:18:31 I the specs were wrong. So So when I
+00:18:34 kicked it off in the loop unattended,
+00:18:37 guess what it got most of the way and
+00:18:39 then it tore itself down like it was
+00:18:41 brilliant but dumb. It these things
+00:18:43 can't think. So this is um I'm just
+00:18:46 going to quickly kind of show for
+00:18:47 example some of the files that are in
+00:18:49 the specifications which is like this is
+00:18:51 actually like the grammar of the
+00:18:53 language with a bunch of examples right?
+00:18:56 >> Yeah.
+00:18:57 >> Yeah.
+00:18:57 >> And I have a question here. How much of
+00:18:59 this stuff did you read? You were
+00:19:01 running this in a pure while loop. So
+00:19:02 almost no interruptions on your end.
+00:19:06 If I was paying for tokens, I would have
+00:19:08 put a lot more care in this. And because
+00:19:10 this was meant to be like a Dogecoin or
+00:19:12 programming languages,
+00:19:14 [laughter] um, I just kicked it off,
+00:19:17 um, and just put it on YouTube and like
+00:19:20 Twitch and just walked away. And I just
+00:19:22 watched it build and tear down build the
+00:19:25 Roman Empire and tear down the Ro Roman
+00:19:27 Empire. I think it reimplemented the
+00:19:29 Lexa
+00:19:30 uh, [laughter] probably at least 10
+00:19:33 times.
+00:19:35 Um, and before I just cuz I'm just
+00:19:38 looking at it. Like if you look at the
+00:19:40 output of your from your harness, you
+00:19:44 can start to notice patterns and
+00:19:46 behaviors and you start asking the why
+00:19:48 is that happening? It's like, oh, I've
+00:19:50 seen it. Why is it going in a loop?
+00:19:53 Kill the the while true loop and then
+00:19:56 eventually like, oh, you idiot.
+00:19:59 So, it's really important to your point,
+00:20:01 Dex,
+00:20:03 >> is if you if you're doing this serious,
+00:20:07 >> spend your time reading the specs
+00:20:11 >> before you kick off anything.
+00:20:13 >> Yeah,
+00:20:13 >> this is the uh
+00:20:15 >> Oh, go ahead. One really interesting I
+00:20:17 wanted to call out was actually just the
+00:20:20 the concept here of uh that I think is
+00:20:25 really undervalued when you actually
+00:20:26 work with a coding agent versus working
+00:20:28 with a human. You said you rewrote this
+00:20:30 thing like five times.
+00:20:32 >> Yep.
+00:20:33 >> When you rewrote this thing like five
+00:20:35 times, it's fascinating because like
+00:20:37 what you can do is with a no with a
+00:20:40 person, you can't just tell someone to
+00:20:41 go delete the code and rewrite it again.
+00:20:42 There's like feelings involved. This is
+00:20:44 a motivator [laughter] feelings.
+00:20:46 >> It's it feels different to tell a person
+00:20:48 to say, "Hey, rewrite all your code
+00:20:50 versus telling an agent, I don't like
+00:20:52 that. Restart from zero."
+00:20:54 >> In some ways, that's actually a thing
+00:20:56 that people should be leveraging more
+00:20:57 and more,
+00:20:58 >> not absolutely thinking about the old
+00:21:00 way of writing code because everything
+00:21:01 in coding is almost always incremental.
+00:21:04 >> And usually the biggest tax is like,
+00:21:06 "Hey, we don't want to rip it out and
+00:21:07 redo everything again." It's way way
+00:21:10 faster in many scenarios to actually
+00:21:12 just rip it out. You you said you redid
+00:21:14 it again from like you said see rust and
+00:21:17 sick.
+00:21:18 >> Yep.
+00:21:19 >> You could have never done that in the
+00:21:21 old world where like you need a human to
+00:21:23 go do that. You'd get so much like um
+00:21:27 like like just like stuff you have to
+00:21:30 deal with that's just like ah
+00:21:31 >> now we have to go. Turns out
+00:21:33 >> I have emotional connection with the
+00:21:35 specs
+00:21:36 >> number. When I was technically back over
+00:21:39 at Camber, I remember an engineering
+00:21:41 director
+00:21:42 >> saying, "Jeff, why did you implement it
+00:21:44 in Rust? Rust is not an approved
+00:21:46 language here."
+00:21:48 >> And I was just sitting there on the Zoom
+00:21:50 call. I just deleted the source code.
+00:21:53 Just just delete the source code. Just
+00:21:54 like, "Yep, all right. See you in 8
+00:21:57 hours." So, I put on like Jag and this
+00:22:00 is before I was just sitting down
+00:22:02 watching like old episodes of Jag and I
+00:22:04 and I was just pressing continue
+00:22:07 continue. It's like here it goes. It's a
+00:22:09 Golang now and it's like 40,000 lines of
+00:22:12 code in 8 hours and [laughter] it's like
+00:22:14 with full TUI this full TUI. It's the
+00:22:16 the equivalence of like the equivalence
+00:22:19 of uh Goose Goose with LCP and all this
+00:22:23 stuff just
+00:22:26 >> I want to start watching TV.
+00:22:29 >> I want to start diving a little bit
+00:22:30 deeper into some of these concepts. So
+00:22:32 you said one of the things that you were
+00:22:33 talking about earlier was like which
+00:22:34 programming language works better for
+00:22:35 AI. Let's talk about that because you
+00:22:37 said you tried three for a very
+00:22:39 complicated problem. We have chosen Rust
+00:22:42 for building a programming language and
+00:22:44 I have feelings about AI vibe coding
+00:22:46 Rust. Um, and I have feelings about AI
+00:22:49 coding C++. I have feelings about AI
+00:22:51 putting TypeScript, Python. I want to
+00:22:53 hear your perspective. What did you
+00:22:55 learn um
+00:22:57 about each of the three implementations
+00:22:59 that I think helped you understand
+00:23:01 better what the model was doing and what
+00:23:04 the model is not capable of doing?
+00:23:06 So I'd like to uh I see the I visualize
+00:23:10 software development as bit of a wheel
+00:23:13 in the sense that the top half of the
+00:23:14 wheel is the generation phase and then
+00:23:18 that's the top half of the wheel and
+00:23:20 then eventually that wheel as it turns
+00:23:21 is going to hit the road and the road is
+00:23:24 basically where you need a bit of
+00:23:25 friction to be able to move the car
+00:23:27 forward and I call that back pressure.
+00:23:30 So with C there were there's no
+00:23:33 friction. There's no back pressure like
+00:23:35 it's an untyped language
+00:23:38 etc. And there's no back pressure.
+00:23:43 >> Back pressure. I just want to drill in.
+00:23:44 That's that's things like the model
+00:23:46 being able to run a unit test suite and
+00:23:49 understand if things are working. the
+00:23:50 model being able I mean part of the
+00:23:52 reason I think that makes programming
+00:23:53 languages such a good like example use
+00:23:57 case for unattended coding agents is
+00:23:59 precisely because you can create this
+00:24:01 loop of like it's not a website where
+00:24:03 the model has to take a picture of it
+00:24:05 with playright and then decide if it
+00:24:06 looks good or not. It's like write the
+00:24:08 source file. If the compiler can compile
+00:24:10 it and the source does what we think it
+00:24:12 should do then it works. And so the
+00:24:14 model can give itself its own feedback
+00:24:16 without having to like have opinions
+00:24:18 just by reading or reviewing the code
+00:24:19 itself.
+00:24:21 >> Is that like kind of what how how would
+00:24:23 you expand on that in terms of how you
+00:24:25 define and think about back pressure?
+00:24:28 >> So let me pull this up.
+00:24:32 >> Um we're into an area here where this is
+00:24:35 not really vibe coding. It's more like
+00:24:37 vibe engineering.
+00:24:40 Um so um this is del you're deliberately
+00:24:45 putting your engineering hat on. So you
+00:24:47 take your your specs which is like your
+00:24:50 PD what you want to generate that's the
+00:24:51 top half of the wheel. You got your
+00:24:53 technical uh pattern library on how like
+00:24:56 logging what else have you and that's
+00:24:58 like typically language agnostic
+00:25:02 typically agnostic. Um, and then you got
+00:25:05 the bottom part, the bottom half, and
+00:25:07 that's that's where it's your job uh to
+00:25:10 put your engineering hat on, run your
+00:25:12 unit tests, run the build, program
+00:25:14 anything in there like a security
+00:25:17 scanning software um that you would
+00:25:19 normally do. But the key thing is the
+00:25:22 wheel needs to spin fast and the the
+00:25:26 bottom half of like the cargo test
+00:25:28 clippy that I've got shown here, it
+00:25:30 needs to be enough back pressure to stop
+00:25:33 the wheel from turning if the code
+00:25:35 generation step was bad. if it if it's
+00:25:38 any form of hallucination in the output.
+00:25:41 Um, and I realized that if I look at it
+00:25:44 from the right way and like I'm just
+00:25:46 sitting down watching TV,
+00:25:49 um, and I'm just doing these things
+00:25:51 manually, I could do a while true loop.
+00:25:53 I could probably just do a bash loop.
+00:25:55 And that's how it came to be. Um,
+00:25:57 there's a question in, uh, in the, uh,
+00:26:01 in chat and I'll address it, Dave. Yes.
+00:26:05 Uh, no one as far as I'm aware of has
+00:26:07 actually successfully did it, but I I
+00:26:10 started reimplementing OS step in three
+00:26:12 easy pieces using Ralph and it got
+00:26:16 sufficiently along the way enough where
+00:26:19 I was able to boot a VM uh so a virtual
+00:26:21 box machine. was able to read the text
+00:26:24 console out. From there, I was able to
+00:26:27 basically engineer the bottom half of
+00:26:29 the loop and I got got all got all the
+00:26:32 way like in uh past bootloadader and we
+00:26:36 start getting into like
+00:26:38 next couple chapters of OS step. Um
+00:26:41 these LLMs know what a compiler is
+00:26:45 better than I did at the time and they
+00:26:47 know what an operating system is at a
+00:26:49 implemented level better than I do. So
+00:26:51 you can you can lean upon that but you
+00:26:53 still need to have your brain on to your
+00:26:56 question Bab of like different
+00:26:57 languages.
+00:26:59 It's the speed of the wheel
+00:27:02 that matters like how fast it turns.
+00:27:05 [snorts] So if we we look at Rust, Rust
+00:27:08 is a strongly typed language
+00:27:11 and the good thing about a strongly
+00:27:13 typed language is it will reject any bad
+00:27:17 like generation. It's very particular.
+00:27:19 That's it's things like Haskell is the
+00:27:22 same like strongly typed language is
+00:27:23 really good. Um because that provides
+00:27:29 soundness in the language by default.
+00:27:32 If the language doesn't have that
+00:27:34 soundness, you need to do more
+00:27:36 engineering like you you have to wire
+00:27:38 that stuff in. Like if you on Python,
+00:27:41 you would have to configure your like
+00:27:43 your uh your your pyite like your your
+00:27:48 actual type checkers. Um same with
+00:27:52 TypeScript on the compiler yada yada
+00:27:54 yada you get the idea. Um so but Rust's
+00:27:59 compiler is slow.
+00:28:02 Uh the Rust compile compilation speed
+00:28:04 can be really really slow. So there's a
+00:28:06 tradeoff.
+00:28:08 um
+00:28:10 you want the generation speed to be
+00:28:13 sufficiently slowed down but you still
+00:28:16 want the generation speed to be fast.
+00:28:19 So if you've got a single loop running
+00:28:23 then the speed of the generation the
+00:28:26 inferencing step and the speed of the
+00:28:27 compilation is essentially your velocity
+00:28:30 and output unless you concurrency it
+00:28:33 have some form of concurrency.
+00:28:35 now.
+00:28:36 >> So,
+00:28:36 >> um, I've done C, I've done Python, I've
+00:28:41 done Elixir, I've done Zigg,
+00:28:45 I've donenet,
+00:28:48 um, I've done Java, I've played with
+00:28:51 them all like almost got into like a
+00:28:53 like a tier list
+00:28:56 >> of what languages LM are good at
+00:28:57 writing.
+00:28:58 >> Yeah. Um, so and
+00:29:02 >> finish your point and then I wanna I
+00:29:03 want to jump back into code and like
+00:29:05 whiteboarding and kind of talk a little
+00:29:07 bit more under the hood about, you know,
+00:29:09 how do context windows work and why is
+00:29:12 like Ralph such a good strategy based on
+00:29:15 the concepts of context engineering.
+00:29:17 Does that sound good? Bye Bob. You good?
+00:29:19 >> Sounds good. Um, I would like to say
+00:29:23 it's how you drive the LLM, which will
+00:29:26 segue into context engineering
+00:29:28 >> that matters.
+00:29:30 >> Um, all the sample applications in Kurs
+00:29:34 Kirst is about 15 million lines of code
+00:29:37 folks.
+00:29:39 Okay. um and all the sample applications
+00:29:45 and all the things in there that they
+00:29:47 were generated by the LLM and the LLM
+00:29:51 was not trained on that data. It was
+00:29:53 through the context engineering I was
+00:29:55 able to create the right loop where it
+00:29:59 was able to generate program for
+00:30:01 something it hadn't been programmed on.
+00:30:04 >> So you can do some really
+00:30:05 >> make one um go ahead.
+00:30:08 Yeah, you can do some really uh you can
+00:30:10 do some really unhinged things. Um you
+00:30:14 can either
+00:30:16 work on its inbuilt training data set,
+00:30:19 but if it lacks the training data set,
+00:30:21 it's how you do the context engine that
+00:30:22 matters.
+00:30:24 >> So let's take a let's take a deeper dive
+00:30:26 into that really fast. But before we go
+00:30:28 into that, you mentioned a couple things
+00:30:29 about the tra the loop being the most
+00:30:30 important part. I think it's really when
+00:30:33 I think about it, I think it's about
+00:30:34 trade-offs that you want to make in your
+00:30:35 engineering cycle. So, let's talk about
+00:30:38 the different trade-offs we might want
+00:30:39 to make. One is about speed.
+00:30:40 >> Guys, guys, guys, guys, guys, let's
+00:30:42 let's get practical. Sorry, I'm gonna
+00:30:44 I'm gonna I'm gonna hijack this
+00:30:45 conversation. We can keep talking about
+00:30:47 theory, but let's do a little bit of
+00:30:48 practice and we can work that use that
+00:30:50 as a as a platform to do the theory on.
+00:30:52 >> Let's show the platform. Let's show the
+00:30:54 prompt. MD that you have. I think that's
+00:30:56 actually
+00:30:56 >> Exactly. We're going to show the prompt
+00:30:57 and then I'm going to I'm going to
+00:30:58 whiteboard out kind of how we how we
+00:30:59 like to talk about this. Um, so we have
+00:31:02 prompt MD. Um, it's a very simple
+00:31:05 prompt. This is very similar to the one
+00:31:07 that I think was the initial one that
+00:31:09 Jeff published with the Ralph paper.
+00:31:10 Jeff, you can read this prompt and romp.
+00:31:12 You can you can roast this prompt, but
+00:31:14 >> it's essentially very very short. It's
+00:31:17 read the specs, read the code and
+00:31:20 source, read the implementation plan,
+00:31:22 and implement the single highest
+00:31:24 priority feature using up to 50 sub
+00:31:26 agents. Now, I'm using Claude with the
+00:31:27 default, so it'll only do like five max.
+00:31:29 I haven't changed the Envar that lets
+00:31:31 you have more sub agents, but I left
+00:31:32 this in as a nod to curs. uh ensure all
+00:31:36 the tests and linting passes, then
+00:31:37 update implementation plan with your
+00:31:39 progress, and then commit. And so we can
+00:31:42 see this has been working. We have a few
+00:31:44 commits going on. Phase one, phase two.
+00:31:47 Um I'm going to show you what we're
+00:31:49 actually running under the hood as well.
+00:31:51 Um and I'm actually going to make a
+00:31:53 quick tweak to this. So this is our this
+00:31:54 is our our loop. Um, I'm actually going
+00:31:57 to run this headless, but basically what
+00:31:58 we're doing is I'm running it with
+00:32:00 Claude instead of AMP, but we're running
+00:32:01 Claude with dangerously skip permissions
+00:32:03 and stream the JSON, and we're piping
+00:32:05 into this little visualizer. When you
+00:32:06 run Claude in headless mode, um, you
+00:32:09 basically get this like JSON output. Um,
+00:32:14 and so it's going to stream out all this
+00:32:15 stuff. We wrote a small little
+00:32:17 visualizer that basically makes this a
+00:32:19 little bit nicer to look at. Um, but
+00:32:22 it's the same. It's just pars. It's all
+00:32:23 it's doing is parsing that JSON. So,
+00:32:26 we're catting that prompt over and over
+00:32:28 again. I'm going to show you when I
+00:32:29 started this um it basically
+00:32:33 um had no implementation plan file. So,
+00:32:35 it just created this based on the specs
+00:32:38 and it's been going through and creating
+00:32:39 all the CRUD operations. It's created
+00:32:41 the allegedly like the database schema.
+00:32:44 I believe it shows like um Prisma and
+00:32:47 Postgress as the but I I gave it no
+00:32:49 guidance on how to do this stuff. Um,
+00:32:51 and it's just taking notes and keeping
+00:32:53 its own like list of tasks in the plan.
+00:32:58 >> Um, and we can go and have a look and
+00:33:00 see how it's doing. I actually I saw
+00:33:02 that in the M.LE
+00:33:04 it had created uh Gmail keys. Um, which
+00:33:09 I've actually I added one more piece.
+00:33:11 This is an idea of like when might you
+00:33:13 want to actually steer this is I wanted
+00:33:15 it to use resend because I don't want to
+00:33:16 give it my Gmail keys live on the
+00:33:18 stream. So, I just added a new feature
+00:33:20 and an example should have uh should
+00:33:22 have a resend API key. So, it has it
+00:33:24 hasn't picked this up yet. Um, but I I
+00:33:28 want to get into kind of like what's the
+00:33:30 structure of this prompt and like why is
+00:33:32 this like, you know, uh Malik and Code
+00:33:35 and compiling and all this stuff. Um,
+00:33:38 Jeff, you're a Kubernetes guy, right?
+00:33:41 >> Yeah. Um, so one of the things that we
+00:33:44 like to think about in terms of like
+00:33:45 when I think about Ralph is as in terms
+00:33:48 of control loops, right? Yep. And so
+00:33:50 every component in a lot of like
+00:33:52 complicated systems that are able to run
+00:33:54 autonomously is they have a very focused
+00:33:57 what we call control loop where you have
+00:33:59 the desired state of the world, you have
+00:34:01 the current state of the world and then
+00:34:02 you take one action to progress the
+00:34:05 current state towards the desired state
+00:34:07 and then you read it again. And you kind
+00:34:09 of do this in a loop forever. And if all
+00:34:11 the components have the right like
+00:34:13 federated responsibilities, then this
+00:34:15 becomes a really nice model like mental
+00:34:17 model for thinking about your code. Yes.
+00:34:21 >> Yep.
+00:34:22 >> Yeah. Yeah. So, but that's one of the
+00:34:24 harder things is because everything is
+00:34:26 so undeterministic. That's why I use the
+00:34:29 image of Ralph in the oven. um that loop
+00:34:34 is either underbaked,
+00:34:36 perfectly baked or overbaked with later
+00:34:38 tendencies or things you never
+00:34:40 specified,
+00:34:41 >> right? If these two things are equal,
+00:34:44 well, the models want to be helpful. And
+00:34:46 so even if they're equal, the model will
+00:34:48 find something to do because you've
+00:34:50 invoked you've invoked the cloud CLI.
+00:34:51 It's like, well, it's it's default. It's
+00:34:54 heavily trained to do something, right?
+00:34:57 And so then it will come up with more
+00:34:59 actions and it usually defaults to
+00:35:02 changing the desired state of the world
+00:35:03 to justify its continued existence and
+00:35:06 working. Right?
+00:35:07 >> A concrete example is when I was running
+00:35:09 a loop, it decided to add some types to
+00:35:12 the programming language. I never
+00:35:13 specified some types, but you do a 100
+00:35:16 loops and it says it's done, it's done,
+00:35:17 it's done. on the 105th time and five
+00:35:21 times complaining it's done
+00:35:24 it hallucinates and says well a
+00:35:26 programming language should use some
+00:35:28 types and next thing you know that the
+00:35:31 way I was driving it was just completely
+00:35:33 brainless it would decided to add some
+00:35:36 sub some types to the implementation
+00:35:38 plan
+00:35:40 >> I love it
+00:35:40 >> and it's off to the races so it's like
+00:35:42 baked underbaked baked or baked with
+00:35:44 latent tendencies all these kind of
+00:35:46 properties and behaviors are
+00:35:48 controllable
+00:35:49 but um that's a little bit more abstract
+00:35:53 than we can get here. Now,
+00:35:56 >> so coming coming to the context window
+00:35:58 side of this, essentially like we have a
+00:36:01 the most common way to work with AI
+00:36:03 models is you have all your system stuff
+00:36:05 and then you have your user message. And
+00:36:07 the idea is that this will usually get
+00:36:09 you to about you know depending on how
+00:36:12 many MCPS you have somewhere between
+00:36:14 five and 60% of your context window. But
+00:36:17 let's assume you're being responsible.
+00:36:18 This gets you to like somewhere between
+00:36:20 five and 15% of your context window
+00:36:22 used. I'd like to see that you got about
+00:36:24 176k. Ignore the million etc. It's still
+00:36:28 all it's still like 200.
+00:36:30 >> So you take 200, you minus 16 for your
+00:36:33 harness prompt to minus 16 for your LLM
+00:36:37 system prompt. Just the rough numbers.
+00:36:40 >> Yeah.
+00:36:40 >> And then all of a sudden you got about
+00:36:42 176 usable. You add your MCPs in and
+00:36:45 that comes out of 176. So now all of a
+00:36:47 sudden you're like you've had 50k of
+00:36:50 MCPs, you're now down to like 100 120k
+00:36:54 usable.
+00:36:56 >> Well, and also if you fill like if let's
+00:36:58 say you don't have a lot of MCPS, if you
+00:37:00 like the most high performance range I
+00:37:03 found for the models is like before you
+00:37:05 hit this 30 to 40% mark and anything
+00:37:08 past there. So, if this is all full of
+00:37:10  MCPs, then you're actually doing
+00:37:13 all of your work in the like what I call
+00:37:16 the dumb zone
+00:37:18 >> where there's so much context in terms
+00:37:20 of like here's all the things you can do
+00:37:22 that it becomes much harder to actually
+00:37:24 get it to do something valuable.
+00:37:27 >> This is conceptually universal
+00:37:29 regardless which LLM that you choose or
+00:37:31 which model you choose. This is a
+00:37:33 fundamental thing. The less you use, the
+00:37:36 better it h it gets. I when I was back
+00:37:38 in February, I was noticing
+00:37:41 uh like kind of a a degrading like a
+00:37:45 degrade the more that I used it.
+00:37:47 >> Yep.
+00:37:48 >> Um and then that was just through like
+00:37:50 kind of like jazz banding kind of with
+00:37:52 the LLM like pure observation and lots
+00:37:55 of time playing with it.
+00:37:57 >> Um nothing scientific but
+00:38:00 >> I'll toss a slightly more controversial
+00:38:02 opinion. I think that was very very true
+00:38:04 a long time ago. I think it's becoming
+00:38:06 less true um with every new release that
+00:38:10 they put out personally because they
+00:38:11 have more they have more training data
+00:38:13 for longer context data like it's so
+00:38:15 definitely true that longer context
+00:38:16 training data is very hard to collect
+00:38:18 but now with all these coding agents
+00:38:19 running a muk they have really long
+00:38:22 continuous sequences of training data
+00:38:24 >> that that I think are making the models
+00:38:26 better. Yes, they are getting better,
+00:38:29 but I've said this every at least twice
+00:38:31 a week since April, maybe even earlier,
+00:38:34 is like they are getting better, but no
+00:38:37 one will disagree even when the models
+00:38:38 support 10 million context token windows
+00:38:41 like and actually they can do something
+00:38:42 with it. No one will deny that you get
+00:38:45 better results if you use less because
+00:38:47 the attention is spread over less noise,
+00:38:50 right?
+00:38:50 >> And don't mix the concerns. Don't mix
+00:38:52 the concerns. Don't don't just like have
+00:38:54 a the way most people use cursor is they
+00:38:58 take that window there, they continually
+00:38:59 append to it and it's like sweet, it's
+00:39:02 all working now. I'm going to make the
+00:39:03 website pink. Oh, now I'm going to do
+00:39:05 some data SQL migrations and all those
+00:39:09 unrelated things are appended in there.
+00:39:11 And
+00:39:13 >> to be clear, folks, when you
+00:39:15 >> this array that gets appended, it gets
+00:39:18 appended and sent back each time. It's
+00:39:20 stateless. like you just send it back.
+00:39:23 You send it back.
+00:39:25 >> Um, so when you have unrelated things,
+00:39:28 >> it makes
+00:39:30 >> no sense. So I'm going to find a
+00:39:32 picture.
+00:39:32 >> That was one of the the key things was I
+00:39:35 realized if I useless drove the context
+00:39:38 window with and had one item per task,
+00:39:43 good outcomes.
+00:39:45 >> Yeah. And this is kind of the idea is
+00:39:46 every time you're sending the entire
+00:39:48 thing to the LLM, the only thing that
+00:39:51 determines whether it is going to pick
+00:39:53 the right next step or the wrong next
+00:39:56 step is what was already in the context
+00:39:59 window. And coding agents are
+00:40:02 interesting because you don't actually
+00:40:03 write every word of what's in the
+00:40:05 context window. You have to kind of
+00:40:06 guide it to I mean you could paste in
+00:40:08 the contents of all the files that
+00:40:10 matter. But the idea is it's slightly
+00:40:11 easier to be like, read these four files
+00:40:14 and then go do one thing. And then when
+00:40:16 the one thing is done, then you're
+00:40:17 sending the whole conversation of like,
+00:40:19 cool, they said read these files and
+00:40:20 then they said do this thing and now
+00:40:21 they're saying do this thing. And
+00:40:22 there's just like more for the agent to
+00:40:24 think through and decide which part of
+00:40:27 this conversation is relevant to the
+00:40:30 next edit call or the next write call or
+00:40:33 the next search call. Yes.
+00:40:37 Um, all right. I want to model this a
+00:40:39 little bit differently and then I'm
+00:40:40 going to go through a couple different
+00:40:42 use cases that I love using Ralph for.
+00:40:44 Um, and I'd love to hear your thoughts,
+00:40:46 Jeff, on which of these you've had
+00:40:47 success.
+00:40:47 >> Yeah. Let's go to let's actually go to
+00:40:50 the next part of Ralph. So, we're told
+00:40:51 it to create the specifications.
+00:40:53 >> Well, so,
+00:40:54 >> uh, the next
+00:40:55 >> really really quick, I just kind of want
+00:40:56 to like model how like how Ralph works
+00:40:58 in terms of a context window. Sure.
+00:41:00 >> Is so we have our desired state of the
+00:41:02 world, which is, you know, read the
+00:41:04 specs.
+00:41:06 Um,
+00:41:08 right. Read the specs, then read the
+00:41:10 source code. That's the current state of
+00:41:12 the world. And then our implementation
+00:41:14 plan is kind of like the rolling action
+00:41:16 plan. And by because we only tell it to
+00:41:19 do one thing, we end up with we end up
+00:41:23 with using like you're more likely to
+00:41:26 stay in the smart zone of the context
+00:41:28 window versus the dumb zone.
+00:41:30 >> Correct?
+00:41:31 >> And then you bomb out. You say just do
+00:41:33 one thing and then exit. And so rather
+00:41:35 than telling, hey Codeex, keep working
+00:41:37 and don't stop working and make sure
+00:41:39 don't stop working after nine tasks and
+00:41:40 don't stop working after 10 and trying
+00:41:42 to prompt it to be able to remember to
+00:41:44 keep working. You just say, hey, you
+00:41:46 have a really easy job. Stay in the
+00:41:48 smart zone, pop one thing off of the
+00:41:50 implementation plan list and go do that
+00:41:52 and then you're done. And then actually
+00:41:55 you can
+00:41:56 >> horrendously inefficient.
+00:41:58 >> You see the top of the line where it's
+00:42:00 decide a decided state of the world, the
+00:42:02 user message and the harness, etc. Yeah,
+00:42:04 >> what you're doing is you're you're
+00:42:06 actually malicking uh and burning a lot
+00:42:09 of tokens so it can just do that one
+00:42:11 thing. It's it's highly inefficient and
+00:42:14 that because I wasn't paying for tokens,
+00:42:16 I didn't care. Um but the idea was if I
+00:42:19 could deterministically allocate the
+00:42:21 array,
+00:42:22 >> yes,
+00:42:23 >> or the context window
+00:42:26 then and I tell it to to do one thing, I
+00:42:29 didn't care if uh like to the costs. But
+00:42:33 the idea was allocate one thing to the
+00:42:35 array to the context window and do one
+00:42:38 thing and just burn lots of tokens. Um I
+00:42:42 could have forked or clone context
+00:42:43 windows and got snazzy and stuff, but
+00:42:46 really what I'm doing is just malicking
+00:42:48 the the array the same time every loop.
+00:42:51 >> So what's interesting here is like what
+00:42:53 we have here is desired current and then
+00:42:55 implementation plan. And so what that
+00:42:57 might let you do is actually cache if
+00:42:59 you if you if you tune it just right,
+00:43:01 you may actually be able to cache this.
+00:43:02 Now I know the claude system message
+00:43:04 actually like changes based on the get
+00:43:07 dirty state, but like you could
+00:43:09 potentially set this up so that you're
+00:43:12 constantly forking off of this set and
+00:43:14 so you're only updating the current
+00:43:16 state of the worldly implementation
+00:43:17 plan. This is where context engineering
+00:43:19 comes in. I intentionally made a mistake
+00:43:21 in this prompt because when I at@mention
+00:43:24 this it means it gets pulled in as part
+00:43:26 of the user message which means there's
+00:43:28 no way we're going to be able to cache
+00:43:29 any of that because it's going to read
+00:43:31 the implementation plan as part of the
+00:43:32 user message and so none of the rest of
+00:43:34 this can be cached
+00:43:36 >> anyways that's it's totally a tangent
+00:43:38 but that does that match your
+00:43:39 understanding?
+00:43:40 >> Yep.
+00:43:42 Um
+00:43:43 >> um
+00:43:44 >> what we've done what we got drawn out
+00:43:46 here is we told it go immediately to the
+00:43:48 implementation plan
+00:43:50 >> um but we haven't told how the
+00:43:52 implementation plan came to be.
+00:43:54 >> So the second train of thought there was
+00:43:58 >> okay I've got my specs
+00:44:01 I've generated them in the context
+00:44:03 window of research planning and then I
+00:44:04 gave it permission to write markdown
+00:44:06 then I've thrown away that array.
+00:44:08 The next step is I would run lots of
+00:44:13 loops.
+00:44:14 Um, I was using Gemini for its large
+00:44:17 context window when I first started,
+00:44:19 probably around about Juneish.
+00:44:22 >> And maybe it was Marchish, Junish,
+00:44:25 Marchish. And um, essentially what I
+00:44:29 said was
+00:44:30 uh,
+00:44:31 >> so you would be giving it
+00:44:34 >> Sorry.
+00:44:38 Yeah,
+00:44:39 >> study the specs to understand what needs
+00:44:41 to be implemented.
+00:44:43 Then uh what I want you to do is look at
+00:44:46 the source code directory and set the
+00:44:49 two. Tell me what's not implemented.
+00:44:52 That's the high level theory.
+00:44:55 >> Yeah,
+00:44:55 >> set the two and
+00:44:58 run that many times. Lots of times. Lots
+00:45:01 lots of times. and then tell it to write
+00:45:03 an implementation plan.
+00:45:06 >> So when you run it lots of times like
+00:45:09 are you running it in a single context
+00:45:11 window and it's going and doing all the
+00:45:12 reading or is it like is there what's
+00:45:14 the exhaust from each run of this loop?
+00:45:16 >> I try to blow the context window up in
+00:45:18 this stage.
+00:45:20 >> You try to have as much context as
+00:45:22 possible. load as much a big the big so
+00:45:25 this is back when Gemini was
+00:45:27 >> so you're literally doing a million and
+00:45:29 then Claude was like tiny like Claude
+00:45:34 was tiny um but the idea was
+00:45:38 >> get it to execute RIP GP lots of times
+00:45:41 and get like get like no fs no fs
+00:45:44 because
+00:45:44 >> when it's searching the source code
+00:45:46 versus specifications what it's doing is
+00:45:48 it's executing a tool and that tool is
+00:45:51 rip grip and rip RIP powers the source
+00:45:53 code intelligence for all the coding
+00:45:55 harnesses out there. Like Ripcript runs
+00:45:58 the world, but the input to the function
+00:46:01 of what it searches for the search query
+00:46:03 into RipG is nondeterministic.
+00:46:07 It's generative
+00:46:08 >> generative based on what it's seen so
+00:46:11 far.
+00:46:12 >> It's generative input to a to a
+00:46:14 deterministic
+00:46:15 uh tool. So I ran it lots of times.
+00:46:18 >> So you did this all in one context
+00:46:20 window over and over and over again. Let
+00:46:21 it do something
+00:46:22 >> over and over and over again.
+00:46:24 >> Run and over. And then at the very end,
+00:46:25 you say, "Write the implementation
+00:46:26 plan."
+00:46:27 >> Pretty much like I'd either do it by
+00:46:30 hand or I'd run it in a bash loop and
+00:46:33 blow the stack.
+00:46:35 >> Okay.
+00:46:35 >> From a very tangible perspective, when
+00:46:37 should someone do this? Like this Ralph
+00:46:40 Wiggum technique of where you run this
+00:46:41 in a while loop, you let it rip.
+00:46:50 pull up some of the examples that we
+00:46:52 have and I'd love to get Jeff your
+00:46:54 thoughts on this. Um, and then we'll
+00:46:56 come back at the
+00:46:56 >> Did you repeat yourself? Starling
+00:46:57 dropped out
+00:46:58 >> next.js server.
+00:47:00 >> Uh, we're going to look at some other
+00:47:02 examples.
+00:47:04 >> Yeah. Of what of what what Ralph can do
+00:47:07 not not just for the not not just for
+00:47:11 building a new programming language from
+00:47:12 scratch, but um
+00:47:14 >> there's forward modes, there's research
+00:47:17 modes, and there's reverse modes. So
+00:47:19 this is what I have here as a reverse
+00:47:21 mode. So this is our your job is to
+00:47:23 build the specifications for we have a
+00:47:26 process that's written in Golang and we
+00:47:27 want to rewrite it in Typescript and so
+00:47:30 I've written kind of the same style of
+00:47:32 prompt to build out specifications
+00:47:36 from so it's like read the code
+00:47:39 familiarize yourself with what's in the
+00:47:40 specs but now this is the desired state
+00:47:42 of the world and this is the current
+00:47:44 state of the world because our output is
+00:47:46 specifications.
+00:47:47 Does that sound right?
+00:47:49 >> Yep. So, I've ran Ralph in reverse
+00:47:53 >> and I've cloned things that I went I
+00:47:57 heard that like commercial open source
+00:48:01 companies like crazy stuff crazy crazy
+00:48:05 stuff just ran it in full reverse and
+00:48:08 then
+00:48:10 um due to a pecuriality in Australian
+00:48:13 copyright law because it was kind of
+00:48:16 like no effort involved. It was computer
+00:48:18 doing it. It's actually legal.
+00:48:21 So you could take a proprietary code
+00:48:23 base,
+00:48:24 >> take it up to your white label
+00:48:26 specifications,
+00:48:28 >> throw away the tainted IP and then Ralph
+00:48:30 run Ralph forwards.
+00:48:33 >> So let me u let me try and reframe this
+00:48:35 question really fast. For example, we
+00:48:37 run everything BAML's run purely in
+00:48:39 Rust. Let's say I decided tomorrow that
+00:48:42 I want to migrate our 300,000 lines of
+00:48:44 Rust code as a compiler to Zig.
+00:48:49 >> Bro, did you did you know what I was
+00:48:50 doing on this episode? This is literally
+00:48:52 my one of my examples.
+00:48:55 >> That's so funny. But um I not know that.
+00:48:58 But I have a question. Give me your
+00:48:59 overunder on how well you think that
+00:49:00 would work in terms of the most
+00:49:02 important part being opaque reliability
+00:49:05 to a user. How how much would you trust
+00:49:08 it? Because the hardest part about the
+00:49:10 system is like
+00:49:13 >> the testing coverage is very hard at the
+00:49:15 end of a real code base. So in this
+00:49:17 scenario, I bet we could get a prototype
+00:49:19 that gets pretty close. But how how
+00:49:21 close to current parody would we
+00:49:23 actually get?
+00:49:25 The way I look at Ralph is kind of like
+00:49:27 a a principal software engineer who
+00:49:30 wants to
+00:49:32 uh get something done
+00:49:35 without having to like sit down for
+00:49:38 endless meetings. Like the specs is your
+00:49:41 kind of the PRD, the working code
+00:49:43 prototype. Um, you can use it to get
+00:49:48 essentially an army of interns to just
+00:49:50 get a concept in your idea out really
+00:49:53 fast.
+00:49:55 Um, conceptual prototype without like
+00:49:59 enough if you have an idea that you
+00:50:01 could scaffold a team around you pretty
+00:50:02 much instantly,
+00:50:04 right? And there's no nothing precious
+00:50:06 about the source code. So that's that's
+00:50:08 the level of maturity that I I think at
+00:50:11 now. I've had successes in essentially
+00:50:15 oneshotting things. It it it you got to
+00:50:18 really think about the unit the concrete
+00:50:21 unit of domain. So I like when I was
+00:50:24 over at source graph I there was a
+00:50:27 really good um mermaid library in Golang
+00:50:33 and it had really good property based
+00:50:36 tests
+00:50:38 and because of those really good
+00:50:39 property based tests I was able to go oh
+00:50:43 I can use those property based tests as
+00:50:46 input data to drive the new generation
+00:50:49 to reject if the new generation is bad.
+00:50:51 So it was like take this Golang like
+00:50:54 mermaid diagram drawer and make it in
+00:50:57 Typescript and then we're able to just
+00:51:00 essentially transpile and use the old
+00:51:02 test data to drive the loop or the new
+00:51:05 one
+00:51:06 >> and you didn't even have to imple you
+00:51:08 didn't even need to have to implement
+00:51:10 the testing feedback back pressure loop.
+00:51:13 You just had to have it designed. You
+00:51:15 had to know what the properties you
+00:51:16 wanted to test. This is the engineering
+00:51:19 engineering not coding.
+00:51:21 >> The the people who are really really
+00:51:23 good at this like agentic engineering
+00:51:26 they'll spend three days designing the
+00:51:29 back pressure harness. They won't even
+00:51:30 implement it. They'll just design the
+00:51:32 answer to the question how will the
+00:51:34 model know that it's working and then
+00:51:37 they'll spend three days on that and
+00:51:38 then they'll just hand it to the model
+00:51:39 and let it cook for 48 hours and they'll
+00:51:42 come back to 50,000 lines of working
+00:51:44 code.
+00:51:45 So I have a question about this because
+00:51:46 I think this premise that you're saying
+00:51:49 is very similar to why the Rust language
+00:51:51 exists. Like Rust exists like why does
+00:51:53 code in Rust mostly just work? I mean
+00:51:55 part of it's just syntax. My personal
+00:51:57 opinion is that because like testing is
+00:51:58 one of the few things that is built into
+00:52:00 Rust as a part of the core language not
+00:52:02 as a part of like an afterthought. Like
+00:52:04 in Python you have to import piest to do
+00:52:06 it. In Typescript to import Jest like
+00:52:08 test is just a syntax.
+00:52:10 >> For someone that has never seen Rust
+00:52:12 code I'll just show you guys really fast
+00:52:13 what I mean. And I have a the reason I'm
+00:52:15 asking this is because I actually do
+00:52:16 have a question about this
+00:52:19 which is um like
+00:52:21 >> I describe this as the soundness of the
+00:52:23 language
+00:52:24 >> like right over here like I don't know
+00:52:26 about that but like I think R is
+00:52:28 beautiful but I know many people that
+00:52:29 probably would like disagree like you
+00:52:31 basically mark a test as a test thing
+00:52:32 and now you can one you get really nice
+00:52:34 hooks to run this and this is like a CLI
+00:52:35 command run
+00:52:41 you can just write test anywhere in the
+00:52:43 file it doesn't need a file any just
+00:52:46 become a test. So if I for example let's
+00:52:49 say this is sorry this is very
+00:52:51 complicated code. I'll just let's say I
+00:52:53 wanted to write a test for this
+00:52:54 function. I could literally just write
+00:52:56 really quickly cfg test. Boom. I now
+00:52:59 have a test for this function.
+00:53:02 Uh and this will test this function for
+00:53:04 me and do something with it if I wanted
+00:53:05 to. And the fact that I can just write a
+00:53:08 test really quickly means that whenever
+00:53:09 I write Rust code, I will basically
+00:53:12 never um how do I how do I describe it?
+00:53:15 I'll basically never ever break my code
+00:53:17 because the minute I get a bug, I just
+00:53:19 add this test into here and now my code
+00:53:20 is just magically tested from here on
+00:53:22 out.
+00:53:23 >> And the fact that the language does this
+00:53:25 makes that the loop is really good. But
+00:53:28 what the question I have for you guys is
+00:53:30 what I run into is even if I write the
+00:53:33 test in theory this Ralph Wiggum
+00:53:35 technique should work with any coding
+00:53:36 agent. It it shouldn't really require
+00:53:38 the Ralph Wigum technique. I should be
+00:53:39 able to do this in cloud code in codeex
+00:53:42 and in any scenario. What is the alpha
+00:53:45 that I'm getting specifically with the
+00:53:47 Ralph Wigum technique and what is what
+00:53:49 help me distill that into like a one-s
+00:53:51 sentence um difference between just
+00:53:54 running Claude code from both of you
+00:53:56 independently. I'd love to hear that
+00:53:59 >> the
+00:54:01 it's distilled down to I realize the
+00:54:03 LLMs understand what a compiler is
+00:54:05 better than most university students or
+00:54:10 people who are many years past like out
+00:54:13 of university unless that's their
+00:54:15 professional job. So you can lean upon
+00:54:19 that training data set and it can make
+00:54:22 decisions
+00:54:23 statistically make decisions of what the
+00:54:26 next logical order of things that should
+00:54:29 implement. So if we're not talking about
+00:54:31 compilers quickly, I've had it run
+00:54:34 through an implementation plan for
+00:54:38 um an implementation plan and it's done
+00:54:41 logging first. Like it's got 20 items to
+00:54:44 do. does logging first and then I tell
+00:54:46 it it should have telemetry and it does
+00:54:48 the telemetry next and then it's uh uh
+00:54:51 tenant awareness because I'm doing
+00:54:53 multi-tenant applications. So next thing
+00:54:55 you know it creates the uh the tenant uh
+00:54:59 middleware and none of this the the key
+00:55:03 and it it does that and then from that
+00:55:04 point forward it it builds continually
+00:55:06 on it because it's statistically making
+00:55:09 better decisions what to what to
+00:55:10 implement than most engineers do or like
+00:55:14 even best matching what I would do. It's
+00:55:17 it's about the probably the simplest way
+00:55:19 of looking at this is we got into our
+00:55:22 profession because we loved controlling
+00:55:25 computers. It is so good to like the
+00:55:28 control aspect. I get to control the
+00:55:30 computer.
+00:55:32 The people who really get it Dex and
+00:55:34 I'll hand over to you is I feel they've
+00:55:37 surrendered the control but not their
+00:55:39 thinking.
+00:55:41 They've they've they they've they've
+00:55:43 they've learned to understand that
+00:55:45 statistically it can create and decide
+00:55:48 what the next step is
+00:55:51 as good as what you would do at times.
+00:55:54 And at times it's most of the time it's
+00:55:58 scary how good it's able to make the the
+00:56:00 next step or decision.
+00:56:01 >> But is that different than just letting
+00:56:04 it rip in cloud code? That's I think
+00:56:06 that's what I'm trying to like from a
+00:56:08 practical standpoint. I think most
+00:56:09 people that are watching and listening
+00:56:11 what they do is they use cloud code,
+00:56:12 they use codec, they use cursor
+00:56:15 uh and like what you guys are doing is
+00:56:17 slightly different technique. You're
+00:56:18 literally running a prompt and it's
+00:56:20 still running through cloud code but
+00:56:21 there's a slightly different harness
+00:56:22 that you're using to run cloud code is
+00:56:24 the way that I describe it.
+00:56:26 >> So what is that advantage?
+00:56:28 >> So let me yeah let me let me give my
+00:56:30 take here. Um because Jeff made some
+00:56:32 good points about like hey there's a lot
+00:56:33 in the training data set that if you
+00:56:35 just kind of like let it figure itself
+00:56:37 out you will get good answers to I think
+00:56:40 for me the challenge with and I think of
+00:56:42 like model inner harness outer harness
+00:56:45 right so you have the inner harness
+00:56:46 which is something like claude code or
+00:56:48 codeex or the CLI and then you have
+00:56:50 things like that I would describe as
+00:56:52 your outer harness and I've used two
+00:56:55 different outer harnesses quite often
+00:56:57 one of them is the research plan
+00:56:59 implement workflow that works really
+00:57:00 well for brownfield code bases and lets
+00:57:02 you get like a vertical slice of
+00:57:04 relevant context in a really old
+00:57:06 codebase so you can make a valid
+00:57:08 implementation plan and the review of a
+00:57:09 human in the loop like that's our outer
+00:57:11 harness. The other outer harness is this
+00:57:13 thing like the biggest problem with
+00:57:14 these coding agents that requires the
+00:57:17 human to be in the loop is like people
+00:57:18 say oh cloud code it'll work for a
+00:57:20 minute and then I'll have to come give
+00:57:21 it the next thing and the next thing and
+00:57:22 the next and even if I prompted we saw
+00:57:24 some someone from the AI the works
+00:57:26 community was giving a talk um at the
+00:57:28 unconference and he basically showed us
+00:57:29 his prompt and it was like do not stop
+00:57:31 after one step do not stop after two
+00:57:33 steps do not he literally his whole
+00:57:35 prompt was literally just like trying to
+00:57:36 convince the model to keep working but
+00:57:38 the problem is
+00:57:39 >> it doesn't work the models get anxiety
+00:57:41 model, it will terminate early.
+00:57:44 >> Yeah. And so there's two there's two
+00:57:45 pieces of this like one of them is like
+00:57:47 how do you get a model to work for
+00:57:48 longer than uh it wants to is you
+00:57:52 actually have it only you tell it to
+00:57:53 work for only a short time and you do
+00:57:56 that over and over again. And then the
+00:57:58 other side is like how do you do context
+00:58:00 engineering? How do you guarantee as
+00:58:03 much work as possible? As you say Jay
+00:58:05 like Jeff like the more context you use
+00:58:08 the worse results you'll get. How do you
+00:58:11 make sure that you're doing most of the
+00:58:13 work in the smart zone as we call it?
+00:58:15 And so how like this allows you if you
+00:58:18 can set your specs and allocate them
+00:58:19 properly of like exactly how much budget
+00:58:22 you know I mean you were the first
+00:58:23 person to explain this to me Jeff was
+00:58:25 like okay you want to budget about 7% of
+00:58:27 your context window for specs 7% for
+00:58:29 finding the state of the world you know
+00:58:31 3% for actually reading the cont the
+00:58:33 implementation plan and then you budget
+00:58:35 your you know 10 to 15% for your like
+00:58:37 base message and MCPS and all this crap
+00:58:40 y and that way you know that like
+00:58:42 because it's not just writing the files
+00:58:44 it's like 10% 20% of your context window
+00:58:48 if that's all you have right if this is
+00:58:49 10% for doing the work you need to be
+00:58:52 able to do the number of edits you need
+00:58:54 you need to be able to run the test you
+00:58:56 need to be able to fix the test you need
+00:58:57 to be able to update the plan with your
+00:58:59 status and you need to be able to commit
+00:59:01 like two file edits is enough that like
+00:59:04 you're going to fill up 10% of your
+00:59:06 context window with everything else and
+00:59:08 so this is the other part is like long
+00:59:10 horizon by just constantly looping it
+00:59:12 through and restarting but also better
+00:59:14 results because you're designing it to
+00:59:16 only do the smallest possible chunk of
+00:59:18 work at a time.
+00:59:20 >> Yeah, the bash loop is the most abstract
+00:59:22 thing. I was doing this all by hand in
+00:59:26 cursor back
+00:59:28 like
+00:59:30 >> check off the box
+00:59:32 >> just absolutely driving it like
+00:59:35 >> text
+00:59:37 >> just so people get an idea of what we're
+00:59:38 talking about the command line tool of
+00:59:40 like the what do you just cat it so
+00:59:42 people know what we mean by the bash
+00:59:43 loop
+00:59:45 >> yeah we'll have another look
+00:59:46 >> so it's actually
+00:59:49 >> there's no silver bullet here
+00:59:52 >> there's no silver bullet here. It's it's
+00:59:55 how you think and approach the problem
+00:59:58 domain. It's not a tool. It's not a
+01:00:00 workflow.
+01:00:02 Um you could
+01:00:05 the bash loop was
+01:00:08 nice because I started to see common
+01:00:10 failure domains
+01:00:13 and then I was able to update the bash
+01:00:15 loop to do a git reset hard or like
+01:00:18 reset the agent or all these other
+01:00:20 things. It allowed me to start thinking
+01:00:22 abstractly.
+01:00:23 >> So the biggest difference in the hot
+01:00:26 seat
+01:00:27 >> I'm going to try and summarize what I
+01:00:28 took away as the takeaway from this
+01:00:30 perspective. If you go back whenever you
+01:00:32 show that text.
+01:00:33 >> Yeah.
+01:00:34 >> The biggest difference between running
+01:00:35 quad code or codeex or something else
+01:00:37 here versus running the walkwigum loop
+01:00:40 from what I see is this ability to go
+01:00:43 ahead and when I pull this up is this
+01:00:46 ability to say that for extremely
+01:00:49 extremely hard tasks what I need to
+01:00:52 worry about at all times is the model
+01:00:55 will not continue them. And I think I
+01:00:57 have personally experienced that and a
+01:00:58 lot of people have experienced that.
+01:00:59 What I do is because I'm usually working
+01:01:02 with Claude or Codeex, it hasn't really
+01:01:05 been a problem because I just let it
+01:01:07 come. But it's definitely a problem that
+01:01:08 if I go to bed and I definitely want
+01:01:10 Claw to keep continuing reaching to some
+01:01:12 good horizon by the end of the by the
+01:01:15 end, then I definitely need to provide
+01:01:17 that in some better mechanism.
+01:01:21 So in that scenario, what I can do is I
+01:01:24 can either prop it and tell the model to
+01:01:27 keep going until it's actually done and
+01:01:28 hope that it does that or I can force it
+01:01:31 to go do this. And the only way I can
+01:01:33 really force it to do this is basically
+01:01:35 continuously run the process.
+01:01:37 >> Like I deterministic again, Claude.
+01:01:39 >> Yeah.
+01:01:40 >> Like basically add determinism to
+01:01:42 running forever.
+01:01:43 >> Like for and what I
+01:01:45 >> now when I run into this, can you go
+01:01:47 back?
+01:01:48 >> Uh yeah. Yeah. And then I'll I have a
+01:01:51 picture. Yeah.
+01:01:52 >> Yeah. And then when you run into this,
+01:01:54 the fundamental tradeoff that you end up
+01:01:57 here is some tasks do indeed need long
+01:02:00 context horizon. And in those tasks,
+01:02:02 this loop will not work well because if
+01:02:05 you need a long context horizon like
+01:02:07 you're you've design the system and I'm
+01:02:10 not saying there's you can't modify this
+01:02:11 loop to make it run better for those
+01:02:13 tasks. But as stated here, this task
+01:02:16 will probably suffer because the
+01:02:17 implementation plan just may not contain
+01:02:20 enough details. And
+01:02:21 >> this is when I'd see it
+01:02:22 >> to be able to do something.
+01:02:24 >> When I see it like hill climbing towards
+01:02:26 a destination, it's just not getting
+01:02:28 there. Like it's keep resetting hard too
+01:02:30 many times.
+01:02:31 >> Um this is where you know I do haven't
+01:02:34 got here yet. I would throw away the
+01:02:36 implementation plan continually because
+01:02:38 it was so easy to regenerate the
+01:02:40 implement and you start again.
+01:02:42 Then you just kick it off and you go
+01:02:44 down to the pub and drink a beer.
+01:02:46 >> Exactly. So, it's not saying that it
+01:02:48 doesn't work. It's just that you
+01:02:49 interrupt it. You interact with it in a
+01:02:51 different way.
+01:02:51 >> Oh, absolutely. This is
+01:02:53 >> like It's not like
+01:02:54 >> It's kind of like a If you're a really
+01:02:57 good M2, like a manager 2, that's kind
+01:02:59 of what you do. You're not really going
+01:03:01 to go and interrupt. You don't want
+01:03:02 stand up bigs from your teams, but you
+01:03:04 do need a way to stop a team from going
+01:03:06 down the totally wrong direction if
+01:03:07 they've been at it for a while.
+01:03:09 >> I would. And I think this is kind of the
+01:03:12 The reason I had it streaming, V, is so
+01:03:16 I I could just rewind to a point in time
+01:03:19 and skip through and I was monitoring it
+01:03:22 as if I was an engineering manager
+01:03:23 getting my daily status updates or my
+01:03:27 Jurro board. Like it was a second
+01:03:29 monitor that was available on my phone.
+01:03:32 I was using YouTube to stream to my
+01:03:34 phone with VCR record. And I was going
+01:03:37 through reviewing all that work and the
+01:03:39 amount of times it's failed
+01:03:41 >> and it's failed because of uh the idiot
+01:03:44 in front of the computer, me, I gave it
+01:03:46 the wrong input data, the wrong
+01:03:48 implementation plan, the wrong specs or
+01:03:51 I underspecified what the objective is
+01:03:55 and it gets that behavior exactly you
+01:03:57 described.
+01:03:58 >> We've got one really important question
+01:04:00 that keeps coming up. How does it stop?
+01:04:02 >> Uh and I know we talked about this
+01:04:04 briefly. The answer is it stops in
+01:04:06 general. You've deterministically said
+01:04:08 it should not stop. It stops when you
+01:04:10 hit control C. That is it.
+01:04:13 >> This is why you do a commit after every
+01:04:16 loop when you get a success a successful
+01:04:18 compilation. So
+01:04:20 >> it's like model training, right? It's
+01:04:21 like you overtrain the model and then
+01:04:23 you re you roll back to the actual good
+01:04:25 version, right?
+01:04:27 >> Yeah. The other part that we didn't get
+01:04:30 into was uh
+01:04:33 a perspective of how when in that loop
+01:04:36 is h how you drove the context window,
+01:04:40 how you drive the context window. I
+01:04:43 realized you could register
+01:04:46 uh new context windows
+01:04:50 in as tools in an existing context
+01:04:54 window. We call them sub aents. now. And
+01:04:59 what that meant was I could spawn a
+01:05:03 green thread like a new process green
+01:05:06 thread and anything that was a minty
+01:05:09 allocation like cargo test and maybe
+01:05:12 that that maybe that uses 200k of
+01:05:15 tokens. I don't want 200k of tokens
+01:05:18 appended to the main inferencing loop. I
+01:05:23 want garbage collection. I went green
+01:05:26 threads with garbage collection. I went
+01:05:27 from mal malicking manually with C
+01:05:30 memory with C all the way into the JVM
+01:05:32 era. I wanted automatic garbage
+01:05:35 collection. That's the way I was looking
+01:05:37 at it. I wanted I was running a
+01:05:40 operating system process as a single
+01:05:42 process. Everyone's talking about agent
+01:05:45 agent like microservices type stuff. Um
+01:05:50 I I don't think it's a thing right now.
+01:05:53 But what what I was focusing on is
+01:05:55 keeping it simple. And the idea was how
+01:05:57 do I keep one process running forever?
+01:06:01 That loop running forever. How do I keep
+01:06:03 it running forever? And the key was
+01:06:06 don't allocate to it. And the way to not
+01:06:09 allocate to it is to spawn a green
+01:06:11 thread,
+01:06:12 >> JVM
+01:06:14 like vinking and garbage collect. So the
+01:06:17 idea is all you care about is the Unix
+01:06:20 return code on cargo test
+01:06:22 >> will and
+01:06:24 >> we're running a little bit long today.
+01:06:26 >> You summarize back to make decisions.
+01:06:29 >> I'm going to show one more thing on the
+01:06:31 how does it exit and then I'm going to
+01:06:32 hand it to you viob.
+01:06:33 >> Yeah,
+01:06:34 >> we did this
+01:06:35 >> uh we did this in a hackathon and we
+01:06:37 used it to port a bunch of repos from
+01:06:39 Python to Typescript and things like
+01:06:40 this. Uh, one of the agents figured out
+01:06:43 it was running in an infinite loop and
+01:06:46 it figured out how to send a kill signal
+01:06:48 to its own process and stop itself. It
+01:06:51 like freaked out an existential crisis
+01:06:53 and like offed itself. But that's that's
+01:06:56 one option of how it finishes is if if
+01:06:58 the prompt is in a certain way, it will
+01:07:00 figure that out.
+01:07:02 >> Um, I have a couple things. We started a
+01:07:04 demo at the beginning of this call where
+01:07:05 we were like, we ran the raw loop for
+01:07:07 the to-do loop. Let's see it. We built a
+01:07:08 to-do app. Do you can you share a quick
+01:07:11 description of what the initial to-do
+01:07:13 app was speced out to be
+01:07:15 >> and then I want to show off what we have
+01:07:17 now and we'll start with purely the
+01:07:20 demo.
+01:07:21 So yeah, so here's the spec. You know,
+01:07:23 to-dos application login with email and
+01:07:26 magic link. Users can add to-dos. They
+01:07:27 can group to-dos into lists. Um they can
+01:07:30 share a list of to-dos with other users.
+01:07:31 They can add comments and emoji
+01:07:32 reactions. They can mark. And then I
+01:07:34 added in the middle of this I added a
+01:07:36 one new instruction. So let's go let's
+01:07:38 go have a look at it. Um
+01:07:40 >> and it's an X.js app. So we just go look
+01:07:42 at it. Cool. Magic links.
+01:07:45 >> Yep.
+01:07:45 >> Human layer.dev. We'll send a link
+01:07:48 there. I'm going to shut resend API key
+01:07:51 manually while you
+01:07:52 >> I set that in the environment.
+01:07:54 >> Agent did not do that. Yes.
+01:07:55 >> No. Yeah, I didn't want to wait for it
+01:07:57 to do that.
+01:07:58 >> Totally valid.
+01:08:00 >> Um
+01:08:02 let's see. Post offline.
+01:08:03 >> Let's see what the app did.
+01:08:05 >> So, I'm trying
+01:08:06 >> while we're running this demo. people
+01:08:08 definitely uh we'll take questions now
+01:08:10 for the next five or 10 minutes if
+01:08:11 people have them and then we'll go um
+01:08:13 we'll try and like just like I said show
+01:08:15 the real code of what ended up
+01:08:17 concluding at the end of this content
+01:08:20 >> cuz like while we were talking a lot
+01:08:21 about this I think the best thing about
+01:08:23 this episode is we actually don't
+01:08:25 there's not much to code and show like
+01:08:27 we really just run a while loop with a
+01:08:29 very simple prompt in cloud code and let
+01:08:30 it rip and I think a lot of this why we
+01:08:33 talk so much about theory is because
+01:08:34 like
+01:08:36 >> honestly that's what's useful in like
+01:08:38 understanding why this stuff works
+01:08:39 because we'll run this code and we'll
+01:08:41 see what happens.
+01:08:42 >> So, I didn't get the email yet. Um, so
+01:08:45 I'm just going to grab happened to log
+01:08:47 out the magic link.
+01:08:49 Yeah. So this is what exactly why we
+01:08:51 spend so much time in theory because
+01:08:53 it's not I see so many pro people going
+01:08:57 look at my perfect prompt the like buy
+01:09:01 my course of the perfect prompt or the
+01:09:03 perfect sub aent persona and all the
+01:09:06 rest like it it it it's all about like
+01:09:10 engineering is first principles thinking
+01:09:13 here um and I'm looking for someone to
+01:09:18 come up with something better than a
+01:09:19 while true bash loop. Whatever comes
+01:09:22 next is going to be really great. Like
+01:09:24 how do you solve the halting problem?
+01:09:25 Like how do you like
+01:09:28 decide when it's going to terminate?
+01:09:30 I've seen self- termination. Dex has
+01:09:32 seen self- termination. I've seen
+01:09:34 underbaking. I've seen perfectly baked
+01:09:37 and you just do get reset. This is where
+01:09:39 you put your judgment in. And I've seen
+01:09:41 overbaked when it's it's added features
+01:09:43 because I was silly and I didn't look at
+01:09:46 the specifications or was hallucinated
+01:09:48 and just on the implementation plan
+01:09:50 decide to add something more.
+01:09:52 >> Yeah. Like running like
+01:09:55 >> think about it yourself as like an
+01:09:56 engineer. If someone gives you a
+01:09:58 checklist of all the features you want
+01:09:59 running and then they're all checked off
+01:10:01 and they're like they just give it to
+01:10:02 you of like build stuff, you will build
+01:10:05 stuff because that is what
+01:10:06 >> it just builds stuff. It it's it's kind
+01:10:09 of like the Fantasia mop,
+01:10:12 >> like the scary uh pdoom
+01:10:16 a fantasia mop when I was first coming
+01:10:19 across it cuz I realized
+01:10:20 >> it just keeps working.
+01:10:21 >> This is enough.
+01:10:22 >> It just keeps working. This is enough to
+01:10:24 to get software I don't know 70% done,
+01:10:27 80% done. like the prototype that
+01:10:29 normally got off like all this
+01:10:31 offshoring that people normally did for
+01:10:34 6 months or two years and they they
+01:10:36 dropped 100 grand for like a a little
+01:10:39 pock like I just don't see the place in
+01:10:42 the market for it anymore because a
+01:10:44 competent engineer can just run the loop
+01:10:48 and and they get the results back in in
+01:10:50 in a couple days.
+01:10:52 >> I I will tell you one counter-argument
+01:10:54 for why I disagree with that though.
+01:10:56 Honestly, when I want to when I hire
+01:10:58 someone or when I when I ask some
+01:11:00 software to solve my problem, I often
+01:11:02 most of the time just want the problem
+01:11:04 solved for me. And even if I could do it
+01:11:06 myself, it's just not as interesting as
+01:11:09 just having the problem be solved for
+01:11:10 me.
+01:11:11 >> Yeah.
+01:11:12 >> And I think so like even if even if it's
+01:11:15 possible for me to go technically write
+01:11:16 the code to go do it, it's still highly
+01:11:18 useful for me to hire someone else that
+01:11:20 can just go take care of that problem
+01:11:21 and spend their time thinking about it.
+01:11:23 Because like for example right now
+01:11:25 Dexter is working on communicating with
+01:11:26 the model to make this work. Could I be
+01:11:28 [laughter] doing that 100%. Like I could
+01:11:30 go do that but it's definitely useful
+01:11:33 for someone else to be doing that and me
+01:11:34 not spending my time on there. So like
+01:11:36 when people talk about these incredibly
+01:11:37 small teams doing everything. I think
+01:11:40 one person can definitely do more than
+01:11:42 they used to be able to do. But
+01:11:45 definitely five people all doing more
+01:11:47 than what one person individually used
+01:11:49 to do will do more than what five people
+01:11:50 used to do before as well. And some
+01:11:53 problems, you're right, don't need five
+01:11:55 people of work. But some problem, most
+01:11:57 problems that are interesting, I think
+01:11:58 do need usually at least two people's
+01:12:00 worth of work.
+01:12:02 >> There's building upon that, there's
+01:12:04 there's failure domains, liability, and
+01:12:06 warranty domains of business. Like I I I
+01:12:10 cloned um uh San Fran um uh PKI startup
+01:12:16 um just just run Ralph in reverse to
+01:12:20 specifications and ran it forward.
+01:12:22 see if it could
+01:12:23 >> Did you pull their docs?
+01:12:25 >> I put so some of the source code wasn't
+01:12:28 available cuz it's enterprise.
+01:12:30 >> Sure.
+01:12:30 >> So I used their public facing
+01:12:32 documentation as additional context to
+01:12:34 reverse engineer to get the
+01:12:36 specifications cuz the a lot of the
+01:12:38 source code wasn't available and it was
+01:12:40 able to generate it really well. But
+01:12:42 let's be clear, we're talking about PKI
+01:12:45 here, folks. Like that's a perfect
+01:12:48 example. Like just because you can do it
+01:12:50 doesn't mean you're going to do it. but
+01:12:51 you're not going to run your business on
+01:12:52 it. Um, you it's nice knowing that
+01:12:57 there's a a company that I can pay money
+01:13:00 to and they're specialized specialist in
+01:13:02 this domain.
+01:13:06 Uh Dave, your question running in
+01:13:08 reverse is literally you take an
+01:13:11 existing piece of intellectual property,
+01:13:14 whether that be proprietary software or
+01:13:17 proprietary documentation
+01:13:20 and you essentially do a clean room. You
+01:13:23 take it up to specific, you take the
+01:13:25 proprietary code, you create uh
+01:13:27 specifications
+01:13:29 >> in autonomous way
+01:13:31 >> and then you throw away the tainted
+01:13:33 intellectual property.
+01:13:34 >> Um, you need to speak with lawyers
+01:13:37 because it could be argued under US law
+01:13:41 that it's not a true clean room.
+01:13:45 >> Um, I've
+01:13:47 >> had some discussions and then you still
+01:13:50 drive forwards to implement it.
+01:13:53 Both of you have tried this for quite a
+01:13:55 few different programs. And before we
+01:13:57 close this out, I have a couple
+01:13:58 questions that I want to ask you guys.
+01:14:00 >> One, how many of your programs got to
+01:14:02 past 80% correctness? Like are actually
+01:14:04 good and like reliable when you did this
+01:14:06 loop?
+01:14:08 >> I think it's almost always you can get
+01:14:10 to 90 or 95%. There's almost always a
+01:14:13 little bit of steering and polishing.
+01:14:15 Yeah. Jeff, what do you think?
+01:14:17 Uh it I I
+01:14:20 think software outsourcing is cooked.
+01:14:24 Um like
+01:14:26 >> you can get into the high 70s 80s. Like
+01:14:30 there's going to be holes.
+01:14:32 Um you don't trust the output. When it
+01:14:36 says it's done, it's not really done.
+01:14:37 Like reviewing code is one of the
+01:14:40 hardest things now. um because the
+01:14:43 velocity is so fast, it's it comes at
+01:14:46 you faster than you can mentally adjust
+01:14:48 and then you put a team factor into it.
+01:14:51 It's really weird, folks. But
+01:14:55 um if I needed to generatively figure
+01:14:59 out the shape of it, like why wouldn't
+01:15:02 you not take a spec and then implement
+01:15:04 it in Zigg and then implement it in Rust
+01:15:06 and implement it in Python and then like
+01:15:09 go down to the pub, go for lunch, come
+01:15:11 back and go, this is what it could kind
+01:15:14 of look like. like really lean into the
+01:15:15 generative aspects
+01:15:18 um which allows you to capitalize on
+01:15:20 things that would
+01:15:23 there used to be a higher level
+01:15:24 emotional connection to me with code.
+01:15:26 >> It it doesn't exist anymore. Code is
+01:15:29 disposable to me now. Ideas are not.
+01:15:32 >> And the other thing is
+01:15:35 um
+01:15:37 it just feels like code's more
+01:15:39 disposable now. It's more throwaway.
+01:15:40 It's more like it's more about
+01:15:43 um it's idea to execution immediately.
+01:15:47 Idea execution, execution, execution,
+01:15:49 execution. It's all about the idea. And
+01:15:52 that's what's changed. Like it's just
+01:15:54 this huge dopamine hit of getting
+01:15:55 outcomes. It's crazy. But it's nowhere I
+01:15:59 wouldn't call it engineering.
+01:16:00 Engineering has li professional
+01:16:02 liability to it. If you build a bridge
+01:16:04 and the build bridge collapses, then you
+01:16:06 should lose your license, should be
+01:16:08 sued. Um kind of out of time, but I
+01:16:11 think software engineering should have
+01:16:13 professional liability to it. Um just
+01:16:15 because AI generated it does not mean
+01:16:19 >> that I mean
+01:16:20 >> that like your brain you need to take
+01:16:23 accountability for it.
+01:16:25 >> The model will generate 70% done really
+01:16:28 fast, really well in a generative way.
+01:16:31 >> You can't hang up a shelf and then blame
+01:16:34 the drill. Like it's your job to make
+01:16:36 sure it's safe.
+01:16:38 is um cool. I think with that we should
+01:16:41 uh I think this episode has been really
+01:16:42 fun. Uh I think that's if Have we got
+01:16:44 the website working? Otherwise, we'll
+01:16:46 post it later if it works.
+01:16:48 >> I'll push all the code when it's done.
+01:16:50 It's it's still churning. I think an
+01:16:52 hour to bake is not enough time for a
+01:16:54 app with that many features. And I was
+01:16:56 using Opus. I think we used it would
+01:16:58 have gone a little bit faster. I want to
+01:16:59 share one more thing that I really love.
+01:17:01 Uh thank you so much, Jeff. Uh I'm going
+01:17:03 to share my screen one more time. It's a
+01:17:05 little give give us all a little pat on
+01:17:07 the back here. Um, let's have a look and
+01:17:10 we'll we'll end on this one. Uh,
+01:17:14 this is the most interesting show on
+01:17:16 YouTube. Thank you, Jeff, for joining us
+01:17:19 and making it even more interesting than
+01:17:22 it is in in general. This was a blast.
+01:17:25 Uh, [laughter]
+01:17:26 >> until we next catch up in San Fran.
+01:17:30 >> Um, we'll get there. And then funny
+01:17:32 enough, uh Dash and I for the first time
+01:17:34 are actually a room apart uh while we're
+01:17:37 doing this thing. We just sadly didn't
+01:17:38 have a webcam set up to go do it on the
+01:17:40 same computer. Um but for everyone else
+01:17:42 that's tuning in, uh this AI that works.
+01:17:44 We try and show real working pipelines.
+01:17:45 Um we will push the code and all the
+01:17:47 markdown files and everything that
+01:17:48 Dexter is doing here in the repo. So
+01:17:50 you'll get it as per usual. Uh next
+01:17:52 week's episode is going to go back to
+01:17:54 some interesting context endurance stuff
+01:17:56 and how to build a stick pipelines. I
+01:17:58 think that'll be interesting and fun.
+01:17:59 Uh, come join, sign up, and then we'll
+01:18:02 see you guys soon.
+01:18:03 >> Bye everyone.
+01:18:04 >> Thanks everybody.

@@ -1,0 +1,85 @@
+{
+  "id": "aitw-066",
+  "page": "wiki/episodes/2026-07-21-no-vibes-july.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-07-21-no-vibes-july/transcript.txt",
+    "raw/upstream/2026-07-21-no-vibes-july/README.md",
+    "raw/upstream/2026-07-21-no-vibes-july/email.md",
+    "raw/upstream/2026-07-21-no-vibes-july/meta.md",
+    "wiki/episodes/2026-01-27-no-vibes-allowed.md",
+    "wiki/concepts/memory-systems.md",
+    "wiki/concepts/structured-output.md",
+    "wiki/concepts/human-approval.md",
+    "wiki/concepts/workflow-state.md"
+  ],
+  "transcript_review": {
+    "path": "raw/upstream/2026-07-21-no-vibes-july/transcript.txt",
+    "total_lines": 352,
+    "read_ranges": [[1, 120], [121, 240], [241, 352]],
+    "complete": true
+  },
+  "claims_checked": [
+    {
+      "claim": "Episode identity and event date are aitw-066 and July 21, 2026.",
+      "evidence": "data/manifest.json aitw-066 record; meta.md lines 2-3 and 13-22.",
+      "result": "supported"
+    },
+    {
+      "claim": "Context shards are proposed volume-based memory informed by repeated team instructions; the environment-variable story illustrates a one-off rule being overgeneralized.",
+      "evidence": "transcript.txt lines 13-35, 64-86; README.md lines 25-26.",
+      "result": "supported as live design and attributed anecdote, not accuracy evidence"
+    },
+    {
+      "claim": "Proposed session statements contain a fact and citations with person identifier, exact message and conversation summary, without requiring the entire tool trace.",
+      "evidence": "transcript.txt lines 181-204.",
+      "result": "supported as proposed data contract; no implementation claimed"
+    },
+    {
+      "claim": "The first slice combines nightly extraction, admin release, one canonical team library, personal enablement and daemon injection; conditional activation belongs to later work.",
+      "evidence": "transcript.txt lines 80-91, 119-144.",
+      "result": "supported as the discussed milestone, not a shipped workflow"
+    },
+    {
+      "claim": "Snoozing for 30 days, Slack interaction, corrective feedback and multiple triggers are design options.",
+      "evidence": "transcript.txt lines 49-62 and 218-240.",
+      "result": "supported as proposals; unresolved tension between snoozing and never suggesting again is not converted into a definitive policy"
+    },
+    {
+      "claim": "The existing design-discussion hook does nothing when open questions remain and injects a next-phase reminder when none remain.",
+      "evidence": "transcript.txt lines 268-280; contradicted by README.md line 28 and email.md line 13, which reverse the condition.",
+      "result": "supported as Dex's explicit branch description; authored-note contradiction preserved; no hook code executed"
+    },
+    {
+      "claim": "Real-generation review can supply later regression tests; supporting-loop spending is discussed as a hypothetical budget.",
+      "evidence": "transcript.txt lines 121-125 and 251-262.",
+      "result": "supported as proposed development practice and illustrative trade-off, not measured cost or evaluation performance"
+    },
+    {
+      "claim": "The memory system is not live at the episode's conclusion, and deployment is excluded from the initial milestone.",
+      "evidence": "transcript.txt lines 144, 317 and 342-349.",
+      "result": "supported; no shipping or implementation-completion claim"
+    },
+    {
+      "claim": "Team sharing raises a concern about reviewing personal-session material without resolving permissions.",
+      "evidence": "transcript.txt lines 70-75; complete transcript lines 1-352 reviewed.",
+      "result": "supported as a raised but unresolved design concern"
+    },
+    {
+      "claim": "Canonical concept/design relationships classify discussed mechanisms and the applicability section gives editorial advice.",
+      "evidence": "SCHEMA.md lines 9-15; transcript.txt lines 80-91, 121-144, 181-240 and 268-288.",
+      "result": "editorial classifications and recommendations explicitly distinguished from deployment evidence"
+    }
+  ],
+  "limitations": [
+    "Complete committed transcript reviewed in bounded contiguous chunks. It contains transcription errors and mostly combined speaker turns under Dex's handle.",
+    "Captured episode files contain no shard implementation or separate whiteboard artifacts. No code, live service or model-dependent workflow was executed.",
+    "Existing HumanLayer hook behavior and memory anecdotes are speaker reports, not independent runtime measurements.",
+    "README and email reverse the design-discussion hook condition. The page follows the transcript and explicitly records the discrepancy.",
+    "No extraction benchmark, recurrence threshold, comprehensive permission model, memory decay policy, cost measurement or successful rollout is established.",
+    "No video frames or current provider/product behavior were verified. Subsequent-episode promotional claims in the email are not used as evidence."
+  ],
+  "review_status": "reviewed"
+}

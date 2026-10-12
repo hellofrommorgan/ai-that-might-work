@@ -1,0 +1,104 @@
+{
+  "id": "aitw-035",
+  "page": "wiki/episodes/2025-12-02-multimodal-evals.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-12-02-multimodal-evals.md",
+    "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+    "raw/upstream/2025-12-02-multimodal-evals/README.md",
+    "raw/upstream/2025-12-02-multimodal-evals/meta.md",
+    "raw/upstream/2025-12-02-multimodal-evals/baml_src/receipts.baml",
+    "raw/upstream/2025-12-02-multimodal-evals/baml_src/clients.baml",
+    "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+    "raw/upstream/2025-12-02-multimodal-evals/src/test_evaluator.py"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Receipt domain invariants are six deterministic checks, not semantic extraction accuracy.",
+      "evidence": "Transcript lines 248-298, 310-322; receipt_evaluator.py lines 150-418, 438-446.",
+      "result": "Supported; discount-as-item failure and danger of flipping negatives retained."
+    },
+    {
+      "claim": "CORD has no labels and observed pass rate establishes perfect correctness.",
+      "evidence": "Transcript lines 310-315, 1005-1058.",
+      "result": "Not supported. Metadata exists but Gregory does not integrate it; 97 in grand-total discussion and human-review proposal are not measured semantic correctness."
+    },
+    {
+      "claim": "Speaker model comparisons and 350 receipts are reproduced results.",
+      "evidence": "Transcript lines 251-255, 548-560, 827-833, 847-877, 1063-1072.",
+      "result": "Qualified as Gregory reports; Gemini 3 failures and possible setup mistake retained. No independent ranking, timing or pass rate."
+    },
+    {
+      "claim": "Runtime evaluation and visualization use persisted structured outputs.",
+      "evidence": "Transcript lines 621-663; receipt_evaluator.py lines 26-59, 572-684.",
+      "result": "Supported design; serialization also accesses absent schema fields, so working persistence is not proven for regenerated clients."
+    },
+    {
+      "claim": "Captured BAML schema matches Python and requested prompt fields.",
+      "evidence": "receipts.baml lines 1-17, 41-58; receipt_evaluator.py lines 160-179, 221-242, 289-322, 340-378, 605-651.",
+      "result": "Not supported. Four optional fields commented out; currency requested but undeclared. Schema-code mismatch retained."
+    },
+    {
+      "claim": "Python retries extraction failures or feeds validation errors back up to three times.",
+      "evidence": "receipt_evaluator.py lines 419-489; clients.baml lines 68-78, 160-168; transcript lines 853-868, 1043-1058.",
+      "result": "Corrected layered distinction. Python skips retry after failed extraction, retries evaluation failure once without feedback; selected BAML client declares separate exponential retry. Three feedback attempts plus human escalation is a product proposal."
+    },
+    {
+      "claim": "Test script demonstrates validated asynchronous extraction.",
+      "evidence": "test_evaluator.py lines 49-71; receipt_evaluator.py lines 419-424.",
+      "result": "Not supported. Synchronous script obtains unawaited coroutine before reading result attributes; no script run claimed."
+    },
+    {
+      "claim": "Pass rates include only actually executed checks and per-check summaries always cover later receipts.",
+      "evidence": "receipt_evaluator.py lines 245-253, 542-570.",
+      "result": "Qualified skipped subtotal counted as pass and first-receipt dependence can omit evaluation statistics."
+    },
+    {
+      "claim": "Preprocessing performs grayscale conversion or increases contrast by default.",
+      "evidence": "receipt_evaluator.py lines 93-148.",
+      "result": "Not supported. Grayscale conversion commented out; contrast default one."
+    },
+    {
+      "claim": "Documented Gemini environment variable matches selected client.",
+      "evidence": "README.md lines 30-39; clients.baml lines 68-78.",
+      "result": "Mismatch recorded: README GEMINI_API_KEY versus client GOOGLE_API_KEY."
+    }
+  ],
+  "limitations": [
+    "Committed transcript read completely through 01:01:33.659; transcription errors remain.",
+    "Full evaluator, test script, receipts schema, client settings, README and metadata inspected; dashboard code, dataset loader and saved model results not read or claimed verified.",
+    "No receipt images or video visually inspected; narrated demos and speaker metrics remain attributed.",
+    "No dependency install, BAML generation, model calls, test execution or dataset download in this review.",
+    "Source remains internally inconsistent; no runtime or production certification.",
+    "Shared generated index, graph, coverage, build and log remain parent-owned."
+  ],
+  "metadata_read_scope": "Selected corpus id only in data/manifest.json and data/transcript-recovery.json",
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+    "lines": 1168,
+    "ranges": [
+      [
+        1,
+        280
+      ],
+      [
+        281,
+        560
+      ],
+      [
+        561,
+        840
+      ],
+      [
+        841,
+        1168
+      ]
+    ]
+  }
+}

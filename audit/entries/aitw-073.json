@@ -1,0 +1,79 @@
+{
+  "id": "aitw-073",
+  "page": "wiki/episodes/2026-09-08-hands-on-software-factories.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-09-08-hands-on-software-factories/README.md",
+    "raw/upstream/2026-09-08-hands-on-software-factories/meta.md",
+    "raw/upstream/2026-09-08-hands-on-software-factories/transcript.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The episode is aitw-073, titled Software Factories: Hands on with Real Builders, with a September 8, 2026 event date.",
+      "evidence": "meta.md lines 2-3, 13, 21-22; manifest entry aitw-073.",
+      "result": "Supported by captured identity metadata."
+    },
+    {
+      "claim": "Tyler Brown and Cole Murray discuss software factories with Dex and Vaibhav; Brown describes Bloom Text and working with his co-founder.",
+      "evidence": "README.md lines 1-3; transcript.txt lines 68-69, 118-125, 135-146.",
+      "result": "Supported as episode introductions and Brown's account; no independent product or team audit."
+    },
+    {
+      "claim": "Murray maintains Open Inspect, a background-agent system installable in an organization's own infrastructure.",
+      "evidence": "transcript.txt lines 68-69, 360-369; README.md line 3.",
+      "result": "Supported as described in the episode; no current product capability claim."
+    },
+    {
+      "claim": "Brown says stronger models require more checks and that his team shifted to declarative end-state planning with planning and human understanding as bottlenecks.",
+      "evidence": "transcript.txt lines 168-177.",
+      "result": "Supported as Brown's process account and opinion, not a benchmark result."
+    },
+    {
+      "claim": "Brown describes ad hoc planning, substantially automated execution, human review of each feature or pull request, and weekly improvements based on postmortem GitHub issues.",
+      "evidence": "transcript.txt lines 202-213; closing recap lines 684-689; README.md line 25.",
+      "result": "Supported for the described feature workflow. Not generalized to every small change or every organization."
+    },
+    {
+      "claim": "Brown's orchestrator manages several sessions, uses customer notes and support conversations, coordinates Linear issues, and obtains debugging context from Sentry and PostHog.",
+      "evidence": "transcript.txt lines 275-291, 322-344; README.md line 26.",
+      "result": "Supported by the narrated workflow. Transcript spelling post hoc is resolved by the captured README's PostHog name. No screen contents or root-cause correctness independently verified."
+    },
+    {
+      "claim": "The orchestrator surfaces plans and prototypes for human review rather than removing the human decision step.",
+      "evidence": "transcript.txt lines 340-350.",
+      "result": "Supported by Brown's explicit account of plan and prototype review."
+    },
+    {
+      "claim": "Murray finds the runnable development environment harder than session orchestration and describes dependencies, repository complexity, prebuilt environments, and authentication bypasses for testing.",
+      "evidence": "transcript.txt lines 405-416, 424-477; README.md lines 27-28.",
+      "result": "Supported as Murray's practitioner assessment. Development authentication substitutes are not presented as production instructions."
+    },
+    {
+      "claim": "Murray recommends small bug fixes for product managers, process improvements after rough early pull requests, and larger scope as trust increases; prototypes are not presumed production-ready.",
+      "evidence": "transcript.txt lines 579-586, 621-630; README.md line 29.",
+      "result": "Supported as a recommendation from Murray, not measured proof of nontechnical contributor performance."
+    },
+    {
+      "claim": "Verification and review vary with task and regulatory context; Brown wants agents to use verifiers and treats code review as work that cannot be verified.",
+      "evidence": "transcript.txt lines 232-237, 251-254, 645-648.",
+      "result": "Supported. The closing review trade-off qualifies any universal reading of Brown's feature-review statement."
+    },
+    {
+      "claim": "The page's testing-first workflow, nonproduction-only authentication substitutes, and bounded contributor scope are editorial recommendations.",
+      "evidence": "Editorial applicability section explicitly labels recommendations; its basis is transcript.txt lines 458-477, 579-586, 599-630, 635-648.",
+      "result": "Clearly separated from episode findings. Nonproduction confinement is an editorial safety recommendation, not an asserted quotation or demonstrated configuration."
+    }
+  ],
+  "limitations": [
+    "The complete committed transcript was read in nonoverlapping chunks of lines 1-250, 251-500, and 501-701; README.md and meta.md were read fully.",
+    "Practitioner statements are evidence of what speakers reported, not independent verification of business results, deployment scale, productivity, or implementation behavior.",
+    "Revenue is described inconsistently in the closing recap compared with Brown's own account; the page omits numerical outcome claims.",
+    "No code, agent system, shared-screen image, runtime environment, or benchmark was exercised or inspected for this page.",
+    "The transcript contains transcription errors. PostHog spelling is corroborated by the captured README; no exact spoken quotations are used.",
+    "The page is a historical transcript-based synthesis, not a current Open Inspect capability guide or a production authentication procedure.",
+    "Only the owned episode page and audit record were changed in the repository; scratch reading notes were appended outside the repository. No manifest, index, graph, build outputs, commits, pushes, or deployments were changed."
+  ],
+  "review_status": "reviewed"
+}

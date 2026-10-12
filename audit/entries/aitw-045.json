@@ -1,0 +1,100 @@
+{
+  "id": "aitw-045",
+  "page": "wiki/episodes/2026-02-17-automating-aitw.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "wiki/episodes/2026-02-17-automating-aitw.md",
+    "raw/upstream/2026-02-17-automating-aitw/README.md",
+    "raw/upstream/2026-02-17-automating-aitw/baml_src/clip.baml",
+    "raw/upstream/2026-02-17-automating-aitw/baml_src/deslop.baml",
+    "raw/upstream/2026-02-17-automating-aitw/meta.md",
+    "raw/upstream/2026-02-17-automating-aitw/src/clip_extractor/cli.py",
+    "raw/upstream/2026-02-17-automating-aitw/src/email_generator/core.py",
+    "raw/upstream/2026-02-17-automating-aitw/src/luma/luma_client.py",
+    "raw/upstream/2026-02-17-automating-aitw/src/riverside/riverside_agent.py",
+    "raw/upstream/2026-02-17-automating-aitw/transcript.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity, date and rebuilt-pipeline revisit.",
+      "evidence": "meta.md lines 2-15; transcript lines 59-71.",
+      "result": "supported"
+    },
+    {
+      "claim": "Ten-minute preparation and earlier three-to-four-hour weekly work are participant estimates for different stages, not a measured end-to-end reduction.",
+      "evidence": "transcript lines 284-306; README line 16 compresses those scopes.",
+      "result": "supported with scope distinction retained"
+    },
+    {
+      "claim": "Claude Code orchestrates CLIs; image feedback, browser-only Riverside scheduling and API-based Luma are distinct mechanisms.",
+      "evidence": "transcript lines 319-326, 390-520, 531-590, 642-701; luma_client.py lines 412-547; riverside_agent.py lines 79-86, 223-502, 746-778.",
+      "result": "supported as recorded demonstration and static implementation"
+    },
+    {
+      "claim": "Email and public-post review remain human boundaries; suggested clips remain discretionary for the editor.",
+      "evidence": "transcript lines 253-279, 621-637, 821-832, 1232-1248.",
+      "result": "supported"
+    },
+    {
+      "claim": "Clip CLI reuses structured email takeaways and runs two extractors concurrently, writing two JSON files; exact excerpts are prompt requirements, not verified by code.",
+      "evidence": "clip_extractor/cli.py lines 38-61, 101-156; clip.baml lines 54-79, 131-154; transcript lines 750-832.",
+      "result": "supported by static code and prompts; no accuracy claim"
+    },
+    {
+      "claim": "Four-stage email generation separates extraction, composition, critique and rewriting; extra structure review and human review remain.",
+      "evidence": "email_generator/core.py lines 28-42; deslop.baml lines 9-56; transcript lines 867-996, 1131-1248.",
+      "result": "supported; human observations of revised prose are not a factual-verification benchmark"
+    },
+    {
+      "claim": "Wrong Riverside time, swallowed date/time errors, diagnostic screenshots and transcript cutoff limit the success account.",
+      "evidence": "transcript lines 531-555 and 1260-1263; riverside_agent.py lines 79-86, 641-778.",
+      "result": "supported; failure and cutoff retained"
+    },
+    {
+      "claim": "Typed relationships classify supported mechanisms and the applicability section is editorial advice.",
+      "evidence": "SCHEMA.md lines 9-15; transcript lines 66-68, 253-279, 750-832, 1247-1258.",
+      "result": "supported classification; recommendations not attributed as demonstrations"
+    }
+  ],
+  "limitations": [
+    "Full committed transcript read; it starts after preliminary setup and ends mid-sentence. Transcription mistakes remain source limitations.",
+    "No automation code, model call, browser workflow, email sending or live API operation executed during this re-review. Code claims are static inspection, not independent runtime verification.",
+    "Timing, editing effort and robustness are participant reports, not controlled measurements. The README numerical compression is not adopted.",
+    "Recorded demo includes incorrect Riverside time, manual thumbnail/stream activation, poor subtitle/image iterations and email breakpoint/invocation difficulties.",
+    "No video frames, source screenshots or contemporary service behavior checked."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2026-02-17-automating-aitw/transcript.txt",
+    "lines": 1263,
+    "ranges": [
+      [
+        1,
+        160
+      ],
+      [
+        161,
+        380
+      ],
+      [
+        381,
+        600
+      ],
+      [
+        601,
+        820
+      ],
+      [
+        821,
+        1040
+      ],
+      [
+        1041,
+        1263
+      ]
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "reviewed_at": "2026-10-12",
+  "reviewer_model": "tether/gpt-6.1-sol",
+  "scope": "Bounded independent read-only review. Same model family; no cross-model-family review claimed.",
+  "verdict": "READY_FOR_PRIVATE_PUSH",
+  "blockers": [],
+  "reviewer_checks": [
+    "Built and verified an isolated scratch copy. 83 reviewed records, 99 pages, 537 typed relationships, zero verifier errors.",
+    "Compared current atlas and UI asset hashes to the 40-check real-browser report.",
+    "Exercised eight HTML and link injection probes against the actual renderer configuration.",
+    "Inspected source paths, source-tree symlinks, runtime dependencies, workflow portability and private-repo scope.",
+    "Reviewed all design and concept audit summaries, sampled original artifacts, and inspected the decision trail."
+  ],
+  "advisories": [
+    {
+      "issue": "Durable-guide transcript availability caveat was stale.",
+      "resolution": "Parent clarified that recovered captions inform the separately audited archive pages, but this guide reviewed the earlier episodes through notes and code."
+    },
+    {
+      "issue": "Worker-time audit failures remain in historical design records.",
+      "resolution": "Historical records remain unchanged. audit/final-integration.json records the current aggregate result."
+    }
+  ],
+  "limits": [
+    "Linux CI was inspected, not executed by the reviewer.",
+    "Reviewer checked existing browser evidence and asset hashes rather than rerunning the browser.",
+    "Credential pattern scanning is not a proof of absence of arbitrary sensitive material.",
+    "Public deployment is outside this verdict. Source-use and site access policy remain unresolved."
+  ]
+}

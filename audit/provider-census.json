@@ -1,0 +1,10 @@
+{
+  "original_delegation": "deleg_68b65ecb",
+  "workers": 20,
+  "workers_failed": 20,
+  "shared_error": "HTTP 400: failed to parse request",
+  "terminal_timestamp_in_logs": "2026-10-11 21:28:56",
+  "observed_evidence": "/Users/morgan/.hermes/cache/delegation/live/deleg_68b65ecb/task-0.log through task-19.log",
+  "inference": "The failure is shared across the original fan-out, not specific to any episode slice. The root cause is unconfirmed.",
+  "response": "Do not repeat the whole fan-out until the provider failure is understood. Smaller replacements remain active. No research completion or remote content push is claimed."
+}

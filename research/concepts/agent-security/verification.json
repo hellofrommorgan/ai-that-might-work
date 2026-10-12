@@ -1,0 +1,25 @@
+{
+  "id": "agent-security",
+  "page": "/Users/morgan/Developer/ai-that-might-work/wiki/concepts/agent-security.md",
+  "body_words": 475,
+  "published_episode_ids": [
+    "aitw-047",
+    "aitw-049"
+  ],
+  "source_count": 5,
+  "read_file_count": 5,
+  "wikilinks": [
+    "aitw-047",
+    "aitw-049",
+    "human-approval",
+    "structured-output",
+    "tool-boundaries"
+  ],
+  "claim_check_count": 9,
+  "citation_verification": {
+    "exit_code": 0,
+    "stdout": "info: stats: 31 prose sentence(s), 30 with declared provenance (97%) \u2014 30 cited, 0 marked [unverified] (a sentence may be both); 5 distinct source(s) cited, 5 in ledger (5 with evidence quotes)\ncitations OK"
+  },
+  "artifact_sha256": "66878a6364b100c9316714f3520fbab1d0e48f4c3782842aedbb463fc933b31d",
+  "checks_passed": true
+}

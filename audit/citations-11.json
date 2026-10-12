@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-17-entity-extraction/README.md",
+      "title": "aitw-010 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Separate Extraction from Resolution",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-17-entity-extraction/baml_src/resume.baml",
+      "title": "aitw-010 resume.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function ExtractResume(resume: string) -> Resume {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-17-entity-extraction/hello.py",
+      "title": "aitw-010 hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if any(alias in content for alias in aliases):",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-17-entity-extraction/meta.md",
+      "title": "aitw-010 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"S02E06 – Entity Resolution: Extraction, Deduping, and Enriching\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://youtu.be/niR896pQWOQ",
+      "title": "aitw-010 2025-06-17-entity-extraction.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "because I do not want in the case of a",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-09-generative-uis/README.md",
+      "title": "aitw-022 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Stop Streaming Broken JSON",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-09-generative-uis/meta.md",
+      "title": "aitw-022 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"Generative UIs and Structured Streaming\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-09-generative-uis/my-app/baml_src/recipe.baml",
+      "title": "aitw-022 recipe.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "ingredients (Ingredient @stream.done)[]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-09-generative-uis/my-app/baml_src/resume.baml",
+      "title": "aitw-022 resume.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function ExtractResume(resume: string) -> Resume {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-09-generative-uis/my-app/src/app/action.ts",
+      "title": "aitw-022 action.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const stream = b.stream.GenerateRecipe(recipe)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-09-generative-uis/my-app/src/app/page.tsx",
+      "title": "aitw-022 page.tsx",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const { data, error, streamData } = useGenerateRecipe()",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://www.youtube.com/watch?v=RX8D5oJrV9k",
+      "title": "aitw-022 2025-09-09-generative-uis.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Streaming really doesn't optimize",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer/README.md",
+      "title": "aitw-033 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Live coding with CodeLayer, using Research / Plan / Implement to ship new features to CodeLayer itself.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer/meta.md",
+      "title": "aitw-033 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"No Vibes Allowed: Using CodeLayer to Build CodeLayer\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://www.youtube.com/watch?v=fF3GssyaTcc",
+      "title": "aitw-033 2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.txt",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/README.md",
+      "title": "aitw-045 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Automating doesn't have to be all or nothing.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/baml_src/clip.baml",
+      "title": "aitw-045 clip.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "The clips should not overlap - pick different moments from the transcript",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/baml_src/deslop.baml",
+      "title": "aitw-045 deslop.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- Preserve the original meaning and core claims",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/meta.md",
+      "title": "aitw-045 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"AI Content Pipeline Revisited\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/src/clip_extractor/cli.py",
+      "title": "aitw-045 cli.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "clips, action_clips = await asyncio.gather(",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/src/email_generator/core.py",
+      "title": "aitw-045 core.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "draft = await b.ComposeEmail(structure=structure)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/src/luma/luma_client.py",
+      "title": "aitw-045 luma_client.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "start_local = datetime(\n            event_date.year, event_date.month, event_date.day, 10, 15, 0, tzinfo=pst\n        )",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/src/riverside/riverside_agent.py",
+      "title": "aitw-045 riverside_agent.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "except Exception as e:\n            print(f\"Could not set time: {e}\")\n\n        return self._submit_session()",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-17-automating-aitw/transcript.txt",
+      "title": "aitw-045 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "No, it's all done. It doesn't use the API at all. It's all done with the browser agent.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-05-openai-tells-you-not-to-build-your-own-harness/README.md",
+      "title": "aitw-056 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Post-training gives labs a real but narrow edge.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-05-openai-tells-you-not-to-build-your-own-harness/email.md",
+      "title": "aitw-056 email.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Maybe 0.01% per call.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-05-openai-tells-you-not-to-build-your-own-harness/meta.md",
+      "title": "aitw-056 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"OpenAI tells you not to build your own harness\"",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-05-openai-tells-you-not-to-build-your-own-harness/transcript.txt",
+      "title": "aitw-056 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "My theory, again, this is my theory.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/README.md",
+      "title": "aitw-068 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Fable beat Sonnet on strict pass rate by about 2 percentage points",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/email.md",
+      "title": "aitw-068 email.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Sonnet 5 and Fable both tied at 33%.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/meta.md",
+      "title": "aitw-068 meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"SlopCodeBench\"\ndescription: |",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/transcript.txt",
+      "title": "aitw-068 transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "We only did one run. Like this is not statistically significant.",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

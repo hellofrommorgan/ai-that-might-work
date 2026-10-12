@@ -1,0 +1,185 @@
+{
+  "id": "aitw-011",
+  "page": "wiki/episodes/2025-06-24-ai-content-pipeline.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-06-24-ai-content-pipeline.md",
+    "raw/upstream/2025-06-24-ai-content-pipeline/specs/README.md",
+    "raw/upstream/2025-06-24-ai-content-pipeline/backend/job_processor.py",
+    "raw/upstream/2025-06-24-ai-content-pipeline/backend/video_processor.py",
+    "raw/upstream/2025-06-24-ai-content-pipeline/backend/main.py",
+    "raw/upstream/2025-06-24-ai-content-pipeline/backend/schema.sql",
+    "raw/upstream/2025-06-24-ai-content-pipeline/meta.md",
+    "raw/captions/2025-06-24-ai-content-pipeline.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Historical June 24 episode demonstrates recording import and multi-channel draft review, not a verified production deployment.",
+      "evidence": "meta.md lines 2-19; captions lines 101-201.",
+      "result": "Synopsis narrowed to demo evidence, with failures retained."
+    },
+    {
+      "claim": "V0 excludes automatic publishing and scheduling and permits human draft review/editing.",
+      "evidence": "specs/README.md lines 3, 9-17 and 98-106.",
+      "result": "Supported specification boundary; no approval-service or publish guarantee inferred."
+    },
+    {
+      "claim": "Speakers describe command-oriented backend writes, frontend rendering, and shared Python/TypeScript data contract.",
+      "evidence": "Captions lines 279-451 and 851-905.",
+      "result": "Supported architectural explanation, not universal behavior of every route."
+    },
+    {
+      "claim": "Non-null streamed fields do not prove completion; explicit status distinguishes streaming from done.",
+      "evidence": "Captions lines 601-650; main.py lines 155-180.",
+      "result": "Supported discussion and code stage updates."
+    },
+    {
+      "claim": "Completed summaries feed parallel channel generation updating a shared draft.",
+      "evidence": "main.py lines 197-308.",
+      "result": "Supported authored control flow; title generation occurs before that channel fan-out."
+    },
+    {
+      "claim": "Human edits create versions and refinement placeholders copy other channel content.",
+      "evidence": "main.py lines 368-398 and 451-499.",
+      "result": "Supported source mechanism, not tested persistence or concurrency guarantee."
+    },
+    {
+      "claim": "Logged model input/output becomes a prompt test without rerunning the complete workflow.",
+      "evidence": "Captions lines 1251-1317 and 1401-1450.",
+      "result": "Supported demo with retained citation [43] and actual recording URL."
+    },
+    {
+      "claim": "Prompt/model/schema/timestamp iterations produce suspect uniform chapter times and no implemented deterministic chunking pipeline.",
+      "evidence": "Captions lines 1451-1707 and 2391-2441.",
+      "result": "Supported; qualitative impressions are not measured quality gains."
+    },
+    {
+      "claim": "Specification says unlisted upload but authored uploader explicitly requests private.",
+      "evidence": "specs/README.md lines 3 and 13; video_processor.py lines 242-282.",
+      "result": "Confirmed source disagreement; runtime upload not reproduced."
+    },
+    {
+      "claim": "RLS allow-all policies do not supply the specification per-user isolation target.",
+      "evidence": "schema.sql lines 48-57; specs/README.md line 116.",
+      "result": "Confirmed source disagreement; deployed policy state unverified."
+    },
+    {
+      "claim": "Per-channel exceptions are caught, gather tolerates failures, and final video status still becomes completed.",
+      "evidence": "main.py lines 218-308.",
+      "result": "Supported code risk; recommendation requires independent output gates."
+    },
+    {
+      "claim": "In-memory JobProcessor queue and FastAPI background tasks do not establish restart-safe execution.",
+      "evidence": "job_processor.py lines 31-69 and 83-145; main.py lines 47-105.",
+      "result": "Supported editorial contrast with durable-agents, not a crash test."
+    },
+    {
+      "claim": "Resummarization deletes existing drafts.",
+      "evidence": "main.py lines 168-180.",
+      "result": "Confirmed source limitation, not destructive behavior exercised in this review."
+    },
+    {
+      "claim": "Live demo includes missing transcript argument, wrong asynchronous call, and unrendered time data.",
+      "evidence": "Captions lines 1251-1331, 1370-1400, 1992-2005.",
+      "result": "Added explicit limit rather than treating demo as uninterrupted success."
+    },
+    {
+      "claim": "Recovered recording captions end mid-conversation.",
+      "evidence": "Captions lines 2651-2677 ending 01:29:26.",
+      "result": "Confirmed available transcript fully read; no closing content invented."
+    },
+    {
+      "claim": "Advice about logs, typed stream state, channel gates, approval, persistence and isolation is editorial.",
+      "evidence": "Page Implementation lessons/Editorial applicability; reviewed specification and authored code.",
+      "result": "Typed relationship identifiers and evidence retained; no measured deployment guarantees claimed."
+    }
+  ],
+  "limitations": [
+    "Complete recovered automatic captions read, ending mid-conversation at 01:29:26; names and technical terms may be misrecognized. Video frames and UI screens were not visually inspected.",
+    "All six cited authored files inspected in full. main.py was read as lines 1-270, 271-540, and 541-798.",
+    "No service, model prompt tests, Zoom/YouTube authentication, upload, database write, RLS test, crash/restart test, or quality comparison executed.",
+    "Live demo failures and qualitative prompt judgments do not prove overall completion, quality gains, channel coverage or runtime privacy/isolation.",
+    "V0 specification differs from authored uploader and SQL security policies; deployed configuration not checked. Job state is in-memory and import execution uses FastAPI background tasks.",
+    "Caption discussion proposes future chunking and other improvements; source code at pinned snapshot is distinguished from live proposals.",
+    "Shared index/graph/coverage/log regeneration is outside this worker ownership."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-06-24-ai-content-pipeline.txt",
+    "lines": 2677,
+    "ranges": [
+      [
+        1,
+        450
+      ],
+      [
+        451,
+        900
+      ],
+      [
+        901,
+        1350
+      ],
+      [
+        1351,
+        1800
+      ],
+      [
+        1801,
+        2250
+      ],
+      [
+        2251,
+        2677
+      ]
+    ],
+    "findings": [
+      {
+        "range": [
+          1,
+          450
+        ],
+        "finding": "Schedule, content-pipeline motivation, recording import and draft demo; slow manual work and early architecture/data-contract explanation."
+      },
+      {
+        "range": [
+          451,
+          900
+        ],
+        "finding": "Backend routes and exceptions; download/upload/summary fan-out explanation, explicit stream statuses, draft feedback/versioning and shared generated types."
+      },
+      {
+        "range": [
+          901,
+          1350
+        ],
+        "finding": "Email transcript change and few-shot scope/bias advice; resummarization full replay, variable summary output, argument bugs and observability setup."
+      },
+      {
+        "range": [
+          1351,
+          1800
+        ],
+        "finding": "Incorrect await fix, logged-call test replay; summary prompt/model/schema/time iteration, suspected hallucinated chapter times, proposed chunking and long-test-file split."
+      },
+      {
+        "range": [
+          1801,
+          2250
+        ],
+        "finding": "Framework/control discussion, email integration still incomplete, unrendered time data; Vercel/BAML discussion and partial-stream type/codegen caveat."
+      },
+      {
+        "range": [
+          2251,
+          2677
+        ],
+        "finding": "Output-format opinions; JSONB schema/versioning; explicit acknowledgment chunking unimplemented; email example/title/snippet iteration and future video context; two-step email proposal and clipped closing."
+      }
+    ]
+  }
+}

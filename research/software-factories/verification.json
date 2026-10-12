@@ -1,0 +1,21 @@
+{
+  "targeted": {
+    "command": "python3 research/software-factories/verify-guide.py",
+    "exit_code": 0,
+    "report": {
+      "result": "PASS",
+      "body_words": 1252,
+      "body_and_sources_words": 1392,
+      "cited_sources": 13,
+      "verified_research_captures": 5,
+      "full_transcripts": 8,
+      "relationships": 13,
+      "errors": []
+    }
+  },
+  "citation_evidence": {
+    "command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/software-factories/ledger.json verify wiki/designs/software-factories.md --evidence",
+    "exit_code": 0,
+    "output": "info: stats: 111 prose sentence(s), 23 with declared provenance (21%) \u2014 23 cited, 0 marked [unverified] (a sentence may be both); 13 distinct source(s) cited, 13 in ledger (13 with evidence quotes)\ncitations OK"
+  }
+}

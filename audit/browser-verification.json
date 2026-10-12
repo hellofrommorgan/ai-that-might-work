@@ -1,0 +1,799 @@
+{
+  "baseURL": "http://127.0.0.1:4173/",
+  "command": "node scripts/verify-browser.mjs",
+  "startedAt": "2026-10-12T08:44:25.637Z",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "156.0.8078.12",
+    "headless": true,
+    "isolatedProfile": true,
+    "transport": "Playwright launch pipe"
+  },
+  "atlas": {
+    "pages": 99,
+    "edges": 537,
+    "archive": 83,
+    "sha256": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f"
+  },
+  "checks": [
+    {
+      "viewport": "desktop",
+      "name": "Initial map renders its real graph and counts",
+      "passed": true,
+      "nodes": 26,
+      "edges": 159,
+      "dimensions": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "offenders": []
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Map station pointer and keyboard selection",
+      "passed": true,
+      "active": {
+        "node": "mcp",
+        "focusVisible": true,
+        "stroke": "rgb(0, 104, 160)"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "New inspector selection and relationship evidence are visible after inspector scrolling",
+      "passed": true,
+      "before": 600,
+      "station": {
+        "scrollTop": 0,
+        "title": "Durable agents",
+        "titleY": 92,
+        "panelY": 24
+      },
+      "relationship": {
+        "scrollTop": 0,
+        "evidenceY": 423.5,
+        "evidenceBottom": 628.625,
+        "panelY": 24
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Map zoom in, out, and reset",
+      "passed": true,
+      "initial": "0 0 800 612",
+      "zoomed": "80 61.19999999999999 640 489.6"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Every relationship type filters map edges",
+      "passed": true,
+      "counts": {
+        "discusses": 25,
+        "supports": 43,
+        "challenges": 3,
+        "supersedes": 0,
+        "implements": 15,
+        "depends-on": 47,
+        "contrasts-with": 12
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Actual graph line pointer selection shows typed evidence",
+      "passed": true,
+      "selectedIndex": 329,
+      "evidence": "Editorial classification of concerns about repeated agent changes and long-term maintainability [28]."
+    },
+    {
+      "viewport": "desktop",
+      "name": "Inspector relationship button shows evidence and survives reload",
+      "passed": true,
+      "index": 5,
+      "deepLink": "#/map/autonomous-agents?edge=5"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Station list selection retains presentation and relationship filter",
+      "passed": true,
+      "count": 21,
+      "destination": "#/map/software-factories?rel=supports&display=list"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Archive renders exactly every one of the 83 catalog entries",
+      "passed": true,
+      "count": 83,
+      "summary": "83 records · complete catalog",
+      "uniqueIDs": 83,
+      "ids": [
+        "aitw-079",
+        "aitw-078",
+        "aitw-077",
+        "aitw-076",
+        "aitw-075",
+        "aitw-074",
+        "aitw-073",
+        "aitw-072",
+        "aitw-071",
+        "aitw-070",
+        "aitw-069",
+        "aitw-068",
+        "aitw-067",
+        "aitw-066",
+        "aitw-065",
+        "aitw-064",
+        "aitw-063",
+        "aitw-062",
+        "aitw-061",
+        "aitw-060",
+        "aitw-059",
+        "aitw-058",
+        "aitw-057",
+        "aitw-056",
+        "aitw-055",
+        "aitw-054",
+        "aitw-053",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-052",
+        "aitw-051",
+        "aitw-050",
+        "aitw-049",
+        "aitw-048",
+        "aitw-047",
+        "aitw-046",
+        "aitw-045",
+        "aitw-044",
+        "aitw-043",
+        "aitw-042",
+        "aitw-041",
+        "aitw-040",
+        "aitw-039",
+        "aitw-038",
+        "aitw-037",
+        "aitw-036",
+        "aitw-034",
+        "aitw-035",
+        "aitw-033",
+        "aitw-032",
+        "aitw-031",
+        "aitw-030",
+        "aitw-029",
+        "aitw-028",
+        "aitw-027",
+        "aitw-unconference-sf",
+        "aitw-026",
+        "aitw-025",
+        "aitw-024",
+        "aitw-023",
+        "aitw-022",
+        "aitw-021",
+        "aitw-020",
+        "aitw-019",
+        "aitw-018",
+        "aitw-017",
+        "aitw-016",
+        "aitw-015",
+        "aitw-014",
+        "aitw-013",
+        "aitw-012",
+        "aitw-011",
+        "aitw-010",
+        "aitw-009",
+        "aitw-008",
+        "aitw-007",
+        "aitw-006",
+        "aitw-workshop-sf",
+        "aitw-005",
+        "aitw-workshop-nyc",
+        "aitw-004",
+        "aitw-003",
+        "aitw-002",
+        "aitw-001"
+      ],
+      "dimensions": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "offenders": []
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Archive collection, status, evidence, and topic filters match source records",
+      "passed": true,
+      "results": [
+        {
+          "filter": "type",
+          "value": "episode",
+          "count": 79
+        },
+        {
+          "filter": "type",
+          "value": "workshop",
+          "count": 3
+        },
+        {
+          "filter": "type",
+          "value": "supplement",
+          "count": 1
+        },
+        {
+          "filter": "type",
+          "value": "design",
+          "count": 6
+        },
+        {
+          "filter": "type",
+          "value": "concept",
+          "count": 10
+        },
+        {
+          "filter": "status",
+          "value": "historical",
+          "count": 77
+        },
+        {
+          "filter": "status",
+          "value": "upcoming",
+          "count": 2
+        },
+        {
+          "filter": "status",
+          "value": "evidence-gap",
+          "count": 4
+        },
+        {
+          "filter": "evidence",
+          "value": "transcript",
+          "count": 75
+        },
+        {
+          "filter": "evidence",
+          "value": "notes",
+          "count": 3
+        },
+        {
+          "filter": "evidence",
+          "value": "metadata-only",
+          "count": 5
+        },
+        {
+          "filter": "topic",
+          "value": "autonomous-agents",
+          "count": 29
+        },
+        {
+          "filter": "topic",
+          "value": "software-factories",
+          "count": 24
+        },
+        {
+          "filter": "topic",
+          "value": "mcp",
+          "count": 10
+        },
+        {
+          "filter": "topic",
+          "value": "durable-agents",
+          "count": 9
+        },
+        {
+          "filter": "topic",
+          "value": "observability",
+          "count": 31
+        },
+        {
+          "filter": "topic",
+          "value": "evals",
+          "count": 40
+        }
+      ],
+      "combined": 1,
+      "resetCount": 83
+    },
+    {
+      "viewport": "desktop",
+      "name": "Chronology ordering and filtered deep-link reload",
+      "passed": true,
+      "oldestFirst": "aitw-001",
+      "titleFirst": "aitw-057",
+      "reloadCount": 3
+    },
+    {
+      "viewport": "desktop",
+      "name": "Text search indexes rendered body text and escapes arbitrary queries",
+      "passed": true,
+      "query": "cumulative budgets",
+      "matchingIDs": [
+        "autonomous-agents"
+      ],
+      "escapedQuery": true,
+      "escapeClears": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "Reader wikilinks, backlinks, captured source, and reload",
+      "passed": true,
+      "sourceHref": "./source/research/autonomous-agents/01-running_agents-2026-10-11.md",
+      "wikilink": "#/page/autonomous-agents",
+      "backlink": "#/page/aitw-002"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Captured binary source downloads through its actual link",
+      "passed": true,
+      "filename": "pick_best_category.baml",
+      "bytes": 980,
+      "sha256": "1a5a8c786b34b31549381dff97a0e8af04b2ed90eb1e10b06bbd5a9d7c0e13f6"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Browser back and forward restores reader and archive navigation",
+      "passed": true,
+      "destination": "#/page/aitw-079",
+      "backArchiveCount": 83
+    },
+    {
+      "viewport": "desktop",
+      "name": "Unknown page has recovery and malformed identifier does not crash",
+      "passed": true,
+      "recoveryCount": 83,
+      "malformedHandled": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "Keyboard filter focus remains visible after render",
+      "passed": true,
+      "active": {
+        "id": "filter-status",
+        "focusVisible": true,
+        "outline": "solid",
+        "width": "3px"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Skip link focuses main without changing the current reader",
+      "passed": true,
+      "active": "main-content",
+      "title": "MCP design guide"
+    },
+    {
+      "viewport": "desktop",
+      "name": "All 99 reader pages render without document overflow or invalid internal targets",
+      "passed": true,
+      "rendered": 99,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflowPages": [],
+      "invalidInternalLinks": []
+    },
+    {
+      "viewport": "mobile",
+      "name": "Initial map renders its real graph and counts",
+      "passed": true,
+      "nodes": 26,
+      "edges": 159,
+      "dimensions": {
+        "viewportWidth": 360,
+        "documentWidth": 360,
+        "bodyWidth": 360,
+        "offenders": []
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Map station pointer and keyboard selection",
+      "passed": true,
+      "active": {
+        "node": "mcp",
+        "focusVisible": true,
+        "stroke": "rgb(0, 104, 160)"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Map zoom in, out, and reset",
+      "passed": true,
+      "initial": "0 0 800 612",
+      "zoomed": "80 61.19999999999999 640 489.6"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Every relationship type filters map edges",
+      "passed": true,
+      "counts": {
+        "discusses": 25,
+        "supports": 43,
+        "challenges": 3,
+        "supersedes": 0,
+        "implements": 15,
+        "depends-on": 47,
+        "contrasts-with": 12
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Actual graph line pointer selection shows typed evidence",
+      "passed": true,
+      "selectedIndex": 329,
+      "evidence": "Editorial classification of concerns about repeated agent changes and long-term maintainability [28]."
+    },
+    {
+      "viewport": "mobile",
+      "name": "Inspector relationship button shows evidence and survives reload",
+      "passed": true,
+      "index": 5,
+      "deepLink": "#/map/autonomous-agents?edge=5"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Station list selection retains presentation and relationship filter",
+      "passed": true,
+      "count": 21,
+      "destination": "#/map/software-factories?rel=supports&display=list"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Archive renders exactly every one of the 83 catalog entries",
+      "passed": true,
+      "count": 83,
+      "summary": "83 records · complete catalog",
+      "uniqueIDs": 83,
+      "ids": [
+        "aitw-079",
+        "aitw-078",
+        "aitw-077",
+        "aitw-076",
+        "aitw-075",
+        "aitw-074",
+        "aitw-073",
+        "aitw-072",
+        "aitw-071",
+        "aitw-070",
+        "aitw-069",
+        "aitw-068",
+        "aitw-067",
+        "aitw-066",
+        "aitw-065",
+        "aitw-064",
+        "aitw-063",
+        "aitw-062",
+        "aitw-061",
+        "aitw-060",
+        "aitw-059",
+        "aitw-058",
+        "aitw-057",
+        "aitw-056",
+        "aitw-055",
+        "aitw-054",
+        "aitw-053",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-052",
+        "aitw-051",
+        "aitw-050",
+        "aitw-049",
+        "aitw-048",
+        "aitw-047",
+        "aitw-046",
+        "aitw-045",
+        "aitw-044",
+        "aitw-043",
+        "aitw-042",
+        "aitw-041",
+        "aitw-040",
+        "aitw-039",
+        "aitw-038",
+        "aitw-037",
+        "aitw-036",
+        "aitw-034",
+        "aitw-035",
+        "aitw-033",
+        "aitw-032",
+        "aitw-031",
+        "aitw-030",
+        "aitw-029",
+        "aitw-028",
+        "aitw-027",
+        "aitw-unconference-sf",
+        "aitw-026",
+        "aitw-025",
+        "aitw-024",
+        "aitw-023",
+        "aitw-022",
+        "aitw-021",
+        "aitw-020",
+        "aitw-019",
+        "aitw-018",
+        "aitw-017",
+        "aitw-016",
+        "aitw-015",
+        "aitw-014",
+        "aitw-013",
+        "aitw-012",
+        "aitw-011",
+        "aitw-010",
+        "aitw-009",
+        "aitw-008",
+        "aitw-007",
+        "aitw-006",
+        "aitw-workshop-sf",
+        "aitw-005",
+        "aitw-workshop-nyc",
+        "aitw-004",
+        "aitw-003",
+        "aitw-002",
+        "aitw-001"
+      ],
+      "dimensions": {
+        "viewportWidth": 360,
+        "documentWidth": 360,
+        "bodyWidth": 360,
+        "offenders": []
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Archive collection, status, evidence, and topic filters match source records",
+      "passed": true,
+      "results": [
+        {
+          "filter": "type",
+          "value": "episode",
+          "count": 79
+        },
+        {
+          "filter": "type",
+          "value": "workshop",
+          "count": 3
+        },
+        {
+          "filter": "type",
+          "value": "supplement",
+          "count": 1
+        },
+        {
+          "filter": "type",
+          "value": "design",
+          "count": 6
+        },
+        {
+          "filter": "type",
+          "value": "concept",
+          "count": 10
+        },
+        {
+          "filter": "status",
+          "value": "historical",
+          "count": 77
+        },
+        {
+          "filter": "status",
+          "value": "upcoming",
+          "count": 2
+        },
+        {
+          "filter": "status",
+          "value": "evidence-gap",
+          "count": 4
+        },
+        {
+          "filter": "evidence",
+          "value": "transcript",
+          "count": 75
+        },
+        {
+          "filter": "evidence",
+          "value": "notes",
+          "count": 3
+        },
+        {
+          "filter": "evidence",
+          "value": "metadata-only",
+          "count": 5
+        },
+        {
+          "filter": "topic",
+          "value": "autonomous-agents",
+          "count": 29
+        },
+        {
+          "filter": "topic",
+          "value": "software-factories",
+          "count": 24
+        },
+        {
+          "filter": "topic",
+          "value": "mcp",
+          "count": 10
+        },
+        {
+          "filter": "topic",
+          "value": "durable-agents",
+          "count": 9
+        },
+        {
+          "filter": "topic",
+          "value": "observability",
+          "count": 31
+        },
+        {
+          "filter": "topic",
+          "value": "evals",
+          "count": 40
+        }
+      ],
+      "combined": 1,
+      "resetCount": 83
+    },
+    {
+      "viewport": "mobile",
+      "name": "Chronology ordering and filtered deep-link reload",
+      "passed": true,
+      "oldestFirst": "aitw-001",
+      "titleFirst": "aitw-057",
+      "reloadCount": 3
+    },
+    {
+      "viewport": "mobile",
+      "name": "Text search indexes rendered body text and escapes arbitrary queries",
+      "passed": true,
+      "query": "cumulative budgets",
+      "matchingIDs": [
+        "autonomous-agents"
+      ],
+      "escapedQuery": true,
+      "escapeClears": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "Reader wikilinks, backlinks, captured source, and reload",
+      "passed": true,
+      "sourceHref": "./source/research/autonomous-agents/01-running_agents-2026-10-11.md",
+      "wikilink": "#/page/autonomous-agents",
+      "backlink": "#/page/aitw-002"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Captured binary source downloads through its actual link",
+      "passed": true,
+      "filename": "pick_best_category.baml",
+      "bytes": 980,
+      "sha256": "1a5a8c786b34b31549381dff97a0e8af04b2ed90eb1e10b06bbd5a9d7c0e13f6"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Browser back and forward restores reader and archive navigation",
+      "passed": true,
+      "destination": "#/page/aitw-079",
+      "backArchiveCount": 83
+    },
+    {
+      "viewport": "mobile",
+      "name": "Mobile map scrolls inside its frame without document overflow",
+      "passed": true,
+      "before": {
+        "left": 0,
+        "width": 326,
+        "total": 640
+      },
+      "after": {
+        "left": 314,
+        "width": 326,
+        "total": 640
+      },
+      "dimensions": {
+        "viewportWidth": 360,
+        "documentWidth": 360,
+        "bodyWidth": 360,
+        "offenders": []
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Unknown page has recovery and malformed identifier does not crash",
+      "passed": true,
+      "recoveryCount": 83,
+      "malformedHandled": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "Keyboard filter focus remains visible after render",
+      "passed": true,
+      "active": {
+        "id": "filter-status",
+        "focusVisible": true,
+        "outline": "solid",
+        "width": "3px"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Skip link focuses main without changing the current reader",
+      "passed": true,
+      "active": "main-content",
+      "title": "MCP design guide"
+    },
+    {
+      "viewport": "mobile",
+      "name": "All 99 reader pages render without document overflow or invalid internal targets",
+      "passed": true,
+      "rendered": 99,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflowPages": [],
+      "invalidInternalLinks": []
+    },
+    {
+      "viewport": "shared",
+      "name": "All unique captured-source URLs return successfully",
+      "passed": true,
+      "total": 493,
+      "successful": 493,
+      "failures": [],
+      "emptyCaptures": [
+        "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md",
+        "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts"
+      ]
+    },
+    {
+      "viewport": "shared",
+      "name": "Built assets did not change during browser verification",
+      "passed": true,
+      "initialHashes": {
+        "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f",
+        "app.js": "07520595c66c92a74a5740e293e3121fe46584e58cdfcaec0e0d2c3aae688399",
+        "style.css": "25913de7819435d18d996b5a40d9131b27e04aa597d11e07af667cd4a3027912"
+      },
+      "finalHashes": {
+        "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f",
+        "app.js": "07520595c66c92a74a5740e293e3121fe46584e58cdfcaec0e0d2c3aae688399",
+        "style.css": "25913de7819435d18d996b5a40d9131b27e04aa597d11e07af667cd4a3027912"
+      }
+    }
+  ],
+  "defects": [],
+  "screenshots": [
+    "audit/screenshots/desktop-home.png",
+    "audit/screenshots/desktop-map.png",
+    "audit/screenshots/desktop-inspector-hidden-selection.png",
+    "audit/screenshots/desktop-inspector-hidden-edge-evidence.png",
+    "audit/screenshots/desktop-edge-evidence.png",
+    "audit/screenshots/desktop-archive.png",
+    "audit/screenshots/desktop-reader.png",
+    "audit/screenshots/desktop-unknown-page.png",
+    "audit/screenshots/mobile-home.png",
+    "audit/screenshots/mobile-map.png",
+    "audit/screenshots/mobile-edge-evidence.png",
+    "audit/screenshots/mobile-archive.png",
+    "audit/screenshots/mobile-reader.png",
+    "audit/screenshots/mobile-map-scrolled.png",
+    "audit/screenshots/mobile-unknown-page.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "notes": [
+    "Draft text and incomplete evidence are not treated as UI defects.",
+    "External original-source websites are not crawled. Captured local source files are checked.",
+    "Native select popup ArrowDown behavior is unavailable in headless Chrome on this macOS host. Select changes use Playwright selectOption, with actual Tab focus verified before and after.",
+    "Mobile horizontal map clipping is intentional. Real horizontal wheel input is verified inside the map frame."
+  ],
+  "assetHashes": {
+    "app.js": "07520595c66c92a74a5740e293e3121fe46584e58cdfcaec0e0d2c3aae688399",
+    "style.css": "25913de7819435d18d996b5a40d9131b27e04aa597d11e07af667cd4a3027912"
+  },
+  "browserClosed": true,
+  "finishedAt": "2026-10-12T08:45:06.536Z",
+  "summary": {
+    "passed": 40,
+    "failed": 0,
+    "defects": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "httpErrors": 0
+  }
+}

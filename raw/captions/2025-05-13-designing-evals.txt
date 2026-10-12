@@ -1,0 +1,2402 @@
+00:00:01 All right. Awesome.
+00:00:03 Yeah. So, evals, like I think eval feel
+00:00:06 like this magic button. I think everyone
+00:00:07 feels like, hey, my AI pipelines don't
+00:00:09 work, but if I somehow solve evals, they
+00:00:12 will start to work. Well, and I'll say
+00:00:15 some people haven't even gotten there
+00:00:17 yet. And like I think there's this like
+00:00:19 especially when you're new to building
+00:00:21 AI pipelines or you're new to a certain
+00:00:24 technique or model which is pretty much
+00:00:26 everyone all the time like no one is an
+00:00:28 expert on every model and there's new
+00:00:30 stuff shipping every every week every
+00:00:32 month and I think it can be paralyzing
+00:00:35 and it can kind of like kneecap the
+00:00:37 productivity of your team when everybody
+00:00:40 is trying different things in different
+00:00:42 ways and without a way to understand hey
+00:00:46 this approach works better than that
+00:00:47 approach without a way to evaluate the
+00:00:49 performance of whatever like problem
+00:00:52 you're your new approach on on the
+00:00:54 problem you're trying to solve. It's
+00:00:56 it's kind of becomes impossible to make
+00:00:58 progress and like by Bob said like it
+00:01:00 becomes this magic bullet where it's
+00:01:02 like okay if we just had a number from 0
+00:01:05 to 100 that said here's how good we are
+00:01:08 in this approach versus this approach
+00:01:10 versus this approach. Hey we changed
+00:01:12 this thing and we got better here but we
+00:01:14 got worse here. um it kind of can be
+00:01:17 very grounding and helps you bring a lot
+00:01:19 more than engineering back into your
+00:01:21 process. Does that sound right? I think
+00:01:23 so. But I think um I think that's the
+00:01:26 feeling at least and the thing that I
+00:01:28 have mostly captured. So I think the
+00:01:31 first time I really started thinking
+00:01:32 about machine learning eval uh came from
+00:01:35 when I was working on hollow ones. Um,
+00:01:37 and that was the first time where I had
+00:01:39 a completely stochastic system, uh,
+00:01:42 where you really can't there's no ground
+00:01:44 truth because capturing ground. So, for
+00:01:46 context, for everyone else that doesn't
+00:01:48 know, hollens is an AR headset and part
+00:01:50 of the AR headset job is to build a 3D
+00:01:53 representation of the world that it sees
+00:01:54 through the cameras it
+00:01:56 has. And in order to do that perfectly,
+00:02:00 the only way you can build eval is to
+00:02:01 build a simulation that perfectly
+00:02:03 simulates the camera hardware, which you
+00:02:05 cannot do. like you cannot actually
+00:02:07 mimic how light is captured by the
+00:02:09 camera sensors perfectly. So the next
+00:02:11 best thing we can do is capture
+00:02:12 something that is pretty close to
+00:02:15 correct and for that you're going to use
+00:02:17 another sensor and that sensor itself
+00:02:19 will have some errors. So we built this
+00:02:22 pipeline out that had some ground truth
+00:02:24 and we tried to use that ground truth
+00:02:26 and tried to align it but then we ran
+00:02:28 into problems like windows and mirrors
+00:02:30 which basically don't get captured by
+00:02:32 any sensor very well. Um, and then we
+00:02:35 had to like those existed in our data
+00:02:37 set. Like I'm in this conference room
+00:02:39 right now. I'm surrounded by windows.
+00:02:41 That's a real data set and we want we
+00:02:43 wanted the hall lens to work in there.
+00:02:45 So we had to approximate what it meant
+00:02:48 to have some sort of a score. And like
+00:02:51 let's say the the hall lens misses one
+00:02:53 square meter of an area and capturing a
+00:02:57 wall. Is that good? Is that bad? Like
+00:03:00 how do you evaluate is one square meter
+00:03:02 versus 1.2 two square meters any worse
+00:03:04 or better and that's so it almost
+00:03:06 becomes like a question of like where do
+00:03:08 we spend our time and like what matters
+00:03:10 to the actual kind of and output of how
+00:03:13 how good is our system as seen from like
+00:03:15 what outcome is it trying to drive
+00:03:17 exactly so that's one part of it and the
+00:03:19 other part is can you even measure
+00:03:20 correctness like how do you know if the
+00:03:23 one square meter you missed was actually
+00:03:25 a real hole or a hole that the other
+00:03:28 sensor also missed like is it a hallucin
+00:03:31 Funny enough, we used to call them
+00:03:32 hallucinations as well. Um, they're like
+00:03:35 hallucinated fragments and like how bad
+00:03:37 are hallucinated 3D assets that the
+00:03:40 Hollands picked up that didn't exist in
+00:03:42 the real world? And measuring that was
+00:03:44 incredibly hard. We actually had a
+00:03:46 full-time person. We actually had like
+00:03:48 one and a half full-time people whose
+00:03:50 full-time job it was for over two years
+00:03:54 to at best approximate some sort of
+00:03:57 metric. And we had no real metric in the
+00:03:58 end. It was it was just a pseudo
+00:04:00 approximation of the real system. And we
+00:04:03 did this for all sorts of things. We did
+00:04:04 this for handtracking when we built
+00:04:06 handtracking. We did this for
+00:04:08 eyetracking when we did
+00:04:11 eyetracking. And that's when I first
+00:04:13 realized like there is no EVOS truth.
+00:04:15 There is no golden data set ever for
+00:04:18 most real
+00:04:20 problems. Um that's funny. Uh Adisha. Um
+00:04:24 uh and then it really comes to a matter
+00:04:27 of how do you balance engineering time
+00:04:30 that you have to do to build a system
+00:04:32 that can at best
+00:04:34 approximate the actual thing the proxy
+00:04:36 for what you're trying to build for.
+00:04:38 Does that align with what uh what you've
+00:04:40 seen too as Dex in the now the LLM
+00:04:42 world?
+00:04:44 Yeah. And I I I see it as kind of like a
+00:04:47 gradual process too. Like I know I know
+00:04:49 we're going to start like we're going to
+00:04:50 get into this but like every project
+00:04:53 starts with nothing. Like if there was
+00:04:55 already an eval a really good eval for
+00:04:57 the problem you're solving then it's
+00:04:59 almost certain that someone else is
+00:05:01 already kind of on well on the way to
+00:05:03 solving that problem. And the hard
+00:05:05 problems to be solved in AI tend to be
+00:05:07 the ones where no eval set exists or no
+00:05:09 eval set exists that is appropriate for
+00:05:11 the way that you're approaching it or
+00:05:13 the way you want to evaluate your
+00:05:14 solution. And so I think the tricky part
+00:05:17 is like a lot of teams get sucked into
+00:05:20 cool, we're gonna spend six months
+00:05:21 building our eval set and then we're
+00:05:23 just gonna push it out and go. And I
+00:05:25 think what's a lot more interesting is
+00:05:27 this kind of more agile incremental
+00:05:29 engineering approach of how do we start
+00:05:32 with nothing? How do
+00:05:34 we make it pretty good to start and how
+00:05:36 do we keep updating it and evolving the
+00:05:38 way we evaluate our software over time?
+00:05:41 Yeah, exactly. And Dex and I put
+00:05:44 together some topics that we want to
+00:05:46 talk about today. Uh Dex, do you want to
+00:05:48 copy and paste them into the chat really
+00:05:50 fast?
+00:05:52 Um I will do you one better. I will push
+00:05:56 up um the readme which has the topics in
+00:06:00 it. Even better. Okay. Uh and while
+00:06:02 you're at it, do you want to and I'll
+00:06:03 link that. You just want to screen share
+00:06:04 really fast then in that case. Uh sure.
+00:06:07 Cool.
+00:06:10 So when we first think about evals, I
+00:06:13 think it's more of a journey rather than
+00:06:14 an answer right now. And any company
+00:06:16 that starts off saying that we're going
+00:06:18 to build evals automatically. It's just
+00:06:20 going to solve everything is going to be
+00:06:22 stuck because you could spend you could
+00:06:24 spend your entire company's lifetime
+00:06:26 building
+00:06:27 evals.
+00:06:29 Um, so what I want to I think what we
+00:06:31 want to talk about is how do we go from
+00:06:33 no evals to some evals to really good
+00:06:37 evals in an incremental way for any
+00:06:39 problem that you have today rather than
+00:06:42 just like what exactly is a great eval.
+00:06:44 And by the way, we're recording all of
+00:06:45 these so we'll post it on YouTube soon
+00:06:48 and you'll have access to all of
+00:06:52 them. So uh yes, sorry, give me give me
+00:06:55 just one second here.
+00:06:58 Yeah. Um, and today's conversation is
+00:07:01 going to be really, really interactive.
+00:07:02 So, if people have problems that they
+00:07:04 specifically want to pose that we should
+00:07:06 talk about, definitely feel free to just
+00:07:07 like chime in and ask, uh, you can post
+00:07:09 it in the chat and we're happy to
+00:07:11 discuss those as well. Um, the number
+00:07:14 one sneak peek that I'll give everyone
+00:07:16 before uh, we get too into it is please
+00:07:19 stop using numbers to evaluate your
+00:07:21 systems. Do not ask an LLM on a scale of
+00:07:24 1 to 10, how good is the answer. stop
+00:07:26 asking it confidence scores. Um
+00:07:30 because and and I'll give you intuition
+00:07:33 how to how to think about this problem
+00:07:34 and why that matters. How many of you
+00:07:35 actually like ask confidence scores just
+00:07:38 like humans? Mike. Um how how many of
+00:07:41 you use confidence scores today? Can you
+00:07:42 like type in the chat or uh really
+00:07:45 quickly?
+00:07:46 Okay. Come on all of you please shame
+00:07:49 yourselves. I allow you to shame
+00:07:50 yourselves. It's okay. It's we're an
+00:07:52 open place right now. You should have
+00:07:54 you should have asked them first and
+00:07:55 then told them that it was bad. No, no,
+00:07:58 I think it's, you know, it's part of it.
+00:07:59 You gota you got to acknowledge what
+00:08:01 five steps of grief. You just got to
+00:08:03 acknowledge it first. And once we've
+00:08:05 accepted it, um then we can talk about
+00:08:08 it. Um Okay, cool. Um Okay, cool. Uh I'm
+00:08:13 just going to merge this in right now.
+00:08:14 There's some Okay, work in progress
+00:08:17 code. Uh some of this may change
+00:08:18 throughout the episode folks, but uh
+00:08:22 let's pull up the evals workshop. Okay,
+00:08:25 cool. So yeah, here's what we want to
+00:08:26 talk about today.
+00:08:28 So much the main topics are really going
+00:08:31 to go about why eval are really good and
+00:08:33 what you can do if you have an answer
+00:08:35 key. And I think that's hopefully should
+00:08:37 be pretty obvious.
+00:08:42 Okay, Dex, sorry. I'm gonna make you
+00:08:43 call. Sorry. Yeah, I'll get unmuting
+00:08:44 folks, too. Okay, there you go. you're
+00:08:47 um you're made a co-host and like why we
+00:08:50 can what we can do if we actually have
+00:08:51 an answer key. Um and that should be
+00:08:53 really obvious, but the most important
+00:08:55 thing remember we talk about this all
+00:08:56 the time on these episodes. The number
+00:08:58 one thing you need to build a really
+00:08:59 good AI pipeline is a really fast
+00:09:00 iteration loop. Evals are your way to
+00:09:03 iterate fast. Uh not initially but
+00:09:06 eventually. If you have a team of 40
+00:09:08 people contributing to your codebase,
+00:09:10 you need evals just like you need unit
+00:09:12 test because that's what prevents CI/CD
+00:09:14 from breaking. And you need to do that
+00:09:17 not because developers are bad, but
+00:09:19 because we're all lazy and we all do
+00:09:21 push code sometimes and CI/CD does a
+00:09:23 really good job of checking for
+00:09:24 mistakes,
+00:09:25 right? So that's that workflow of like
+00:09:27 make a change, run the eval, see if it's
+00:09:29 better or worse, and then like don't
+00:09:32 push code that makes the eval worse.
+00:09:34 Yeah. And like how do you measure if
+00:09:36 it's worse or not is a totally separate
+00:09:38 question. But in proxy that's really
+00:09:40 what we want to go do. And you want an
+00:09:41 easy way to go do that. Visualizing
+00:09:44 results. We'll talk about that in a
+00:09:46 second as well. I'm going to flag that's
+00:09:47 a good question. Can you add that in
+00:09:48 your local notes tab? Yeah. Yep. Yeah, I
+00:09:50 was about to do that. I love that. Okay.
+00:09:53 Um Oh, you're screen sharing. Okay. Let
+00:09:55 me screen share my tab because then we
+00:09:57 can
+00:09:59 um the next question I want to talk
+00:10:01 about is how do you actually build an
+00:10:03 answer key? because at least for me most
+00:10:05 things I work on have no answer key on
+00:10:07 the on the very beginning and those are
+00:10:09 also the most interesting things that we
+00:10:12 could have. Um so we'll talk about how
+00:10:14 to build an answer key from
+00:10:16 nothing. Hint the answer is you know how
+00:10:19 there's vibe
+00:10:20 coding. You should be vibe evaling in
+00:10:23 the beginning and vibe coding
+00:10:25 but you should be vibe evaling in the
+00:10:28 beginning if you haven't used a lot of
+00:10:29 LLM. you should 100% be vibe evaling and
+00:10:32 we'll talk about why in a second as
+00:10:34 well.
+00:10:36 The the other
+00:10:38 thing the other thing that I think is
+00:10:40 really worth noting is a lot of people
+00:10:42 look at emails as
+00:10:43 holistic but structured data versus
+00:10:46 unstructured data is a huge difference
+00:10:48 in the way that we do emails and I think
+00:10:51 like Dex and I have talked about this a
+00:10:52 lot. Uh so like Dex, do you want to
+00:10:54 share some thoughts? Yeah. So I mean
+00:10:57 like you have all these different So I I
+00:11:01 feel like where we got off the track a
+00:11:03 little bit like as an industry with eval
+00:11:06 was doing all this work to understand
+00:11:11 unstructured data and how good it was
+00:11:14 because then you get all these things
+00:11:15 like sentiment categories and is the
+00:11:18 model outputting text that's rude like
+00:11:19 you have all these like kind of like
+00:11:20 baked in eval becoming a little bit like
+00:11:24 industry standard as far as like okay
+00:11:26 the first thing you can do is just pull
+00:11:28 this thing off and make sure your model
+00:11:29 is not recommending that people go you
+00:11:32 know do something dangerous I won't go
+00:11:34 into details but um um things like that
+00:11:37 and so that's like and so it's like okay
+00:11:39 we need evals in the sense of like we
+00:11:42 need one LLM to read all this
+00:11:43 unstructured data and
+00:11:46 then decide whether it's yes or no on a
+00:11:50 bunch of these like binary classifiers
+00:11:52 or like multiple category classifiers
+00:11:55 um versus like a problem that I work
+00:11:57 with a lot is like extracting structured
+00:11:59 data from images and being able to say
+00:12:03 like hey here's uh a hundred pictures of
+00:12:07 a
+00:12:08 passport like can we reliably pull the
+00:12:11 data out of that passport and for that
+00:12:13 our answer key is very structured it's
+00:12:15 literally a list of JSON fields versus
+00:12:18 like you know can we get a one to 100
+00:12:21 score either you know hey we have a
+00:12:24 100red outputs from the model, which of
+00:12:26 how what percentage of them like pass
+00:12:28 all our, you know, style guidelines as
+00:12:30 far as how we want our chatbot to behave
+00:12:32 or something? Does that little rambly,
+00:12:34 but does that make sense? That nailed
+00:12:36 it. That's um and then really it's like
+00:12:39 this and then there's a blend of the two
+00:12:40 as well where I have some structured
+00:12:43 data and I can eval that with like
+00:12:45 programmatically and some of it has to
+00:12:47 be eval because I'm getting a summary.
+00:12:49 But even summaries, people are like,
+00:12:51 "Oh, I can only know if it's a good
+00:12:52 summary or not if I use an LLM." But
+00:12:55 that's not actually true. Let's look at
+00:12:57 the idea of like summarizing something.
+00:12:59 I can know how many sentences things
+00:13:00 have. I can know how many what the word
+00:13:02 count of the summary is. I can and I I
+00:13:05 can know how many how long it is. Um,
+00:13:08 and then I can even know something like
+00:13:10 does it mention specific key words that
+00:13:12 it really should mention the summary.
+00:13:14 Like if I ask for a summary about like
+00:13:17 um uh if I ask for let's say a summary
+00:13:20 about like like a Wikipedia
+00:13:22 article, it should probably mention some
+00:13:24 of the key figures in the Wikipedia
+00:13:26 article up front and I should probably
+00:13:28 know what those key figures are ahead of
+00:13:30 time and some of them. Yeah, I feel like
+00:13:32 we need to we need to hit the
+00:13:33 whiteboard. People are Pashant is asking
+00:13:36 what's an answer key. Um yes, I think
+00:13:39 let's let's define some of this stuff.
+00:13:41 Um I will drop you the link real quick.
+00:13:44 Thank you. Um or do you want to do you
+00:13:46 want to share and uh just tell me the
+00:13:48 link in my DMs?
+00:13:52 Yeah. Um so and and I think sorry for to
+00:13:56 catch everyone else. An answer key is
+00:13:57 something like a rubric. Like in the
+00:13:58 case of like a classification problem,
+00:14:00 an answer key could be something as like
+00:14:03 uh here's the correct classes for all
+00:14:05 these categories. In the case of like a
+00:14:07 resume problem, the answer key could be
+00:14:10 something more like um here's the fields
+00:14:12 that I wanted to extract. In the case of
+00:14:14 a chatbot, it could be the sentiment
+00:14:16 that a user should be feeling at any
+00:14:18 given point in the chatbot
+00:14:21 itself. It really depends on the kind of
+00:14:23 problem you have, but the idea is that
+00:14:25 your answer key is as close to an
+00:14:27 approximation about the correctness
+00:14:30 uh that you
+00:14:33 have. And like it could be sentiment and
+00:14:37 yeah, so I'll copy and paste a couple
+00:14:39 more thing. It could be sentiment. It
+00:14:40 could be like intent
+00:14:43 capturing. So like we capture the intent
+00:14:46 that the user asks us about correctly
+00:14:48 and exact. Okay. So that's something
+00:14:49 like someone comes in and says I want to
+00:14:51 buy a new phone and we want to validate
+00:14:54 that that becomes you know browse
+00:14:57 products.
+00:15:00 Exactly. Right. And it might even
+00:15:02 include browse products subcategory
+00:15:04 field a subcategory phone as another
+00:15:07 thing,
+00:15:09 right?
+00:15:11 Like we might want all of that. And that
+00:15:12 might be like we might want and the
+00:15:15 accuracy of our system that we want
+00:15:17 might be, hey, you know what? For our
+00:15:18 system, we're we're pretty happy if it
+00:15:20 got to the browse products phone. were
+00:15:22 very happy if it got to the product's
+00:15:24 phone page, but it's like, oh, it's it's
+00:15:28 our choice about how strict we want to
+00:15:30 go make
+00:15:32 this. And I think the key part about
+00:15:35 having an answer key here is like if if
+00:15:38 we go deep deeper into like this I want
+00:15:40 to buy a phone thing that Dex wrote out
+00:15:42 is like at this point many of us know
+00:15:44 that we're going to have like a
+00:15:45 multi-step pipeline. We're going to have
+00:15:47 like some sort of intent detection. Um
+00:15:49 after we have intent detection
+00:15:52 uh yeah after we have intent detection
+00:15:54 we might route to like a different part
+00:15:57 uh different things based on what the
+00:15:58 user is trying to do and we can build
+00:16:01 evals for different parts of the system.
+00:16:04 So even though this whole thing is the
+00:16:06 chatbot, we could build eval just to say
+00:16:09 that did we pick the right arrow down
+00:16:12 here? Is the intent selection good
+00:16:15 without even really arguing about like
+00:16:17 whether the subbox in here operated
+00:16:19 correctly. It doesn't have to be binary.
+00:16:22 That's the whole point that I was
+00:16:23 making. It's your choice. Obviously, if
+00:16:25 it's binary, it's going to be more easy
+00:16:27 to
+00:16:29 evaluate. But if it's not binary and
+00:16:31 some problems just cannot be binary like
+00:16:34 in the case of summarizing an uh
+00:16:36 summarizing a Wikipedia article, it's
+00:16:38 virtually impossible to make that a
+00:16:40 binary
+00:16:41 classification. But what it can be is a
+00:16:44 great approximation for what we think is
+00:16:46 the
+00:16:47 truth. And I think that sounds a little
+00:16:49 vague. So I want to I want to talk about
+00:16:51 how to go do that really quickly.
+00:16:56 So okay, see what I'm doing here? Yeah,
+00:16:59 does this make sense? Like this is like
+00:17:01 how you would basically write this in
+00:17:04 Python. Um and obviously you don't want
+00:17:06 to handw write a unit test for all
+00:17:07 these. This looks a lot like um like a
+00:17:09 table table test basically where you
+00:17:12 basically for a big set of inputs and
+00:17:15 outputs you would just make assertions
+00:17:17 about them. And like you could do this
+00:17:19 in JSON or you could do it in CSV, but
+00:17:22 like you have your input and then you
+00:17:24 have your expected output. Exactly.
+00:17:27 And like this is not fun. This is not
+00:17:31 fun to go right. Yeah. And you can do
+00:17:32 this anywhere. Like uh the reason that
+00:17:34 like Dexter is probably saying that he
+00:17:36 he's writing this in Python directly is
+00:17:38 because the more sophisticated your
+00:17:39 agent get like as of today like BAML
+00:17:40 doesn't allow you to compose functions.
+00:17:42 So you just can't write certain types of
+00:17:44 expectations really well. Yeah. But one
+00:17:47 of the most important things is this
+00:17:48 word that Dexter says which is a table
+00:17:50 test. And Dexter said this because he's
+00:17:52 worked in these kinds of systems for a
+00:17:54 while now. But I want to articulate to
+00:17:55 everyone what that
+00:17:57 means. So when I'm doing a table test,
+00:18:00 and this is something to think about as
+00:18:02 you build more complicated emails. A
+00:18:04 table test for concept is to say that
+00:18:06 hey output has multiple fields in it. It
+00:18:08 has an input, it has an intent and a
+00:18:10 subclass. Just because it doesn't match
+00:18:12 this perfectly doesn't mean it failed. I
+00:18:14 really want a table that says out did
+00:18:16 output.intent match what I want and did
+00:18:18 output.ass match what I want. It's a
+00:18:21 table test and I can run both of them in
+00:18:23 parallel without running only one. And
+00:18:27 that is incredibly useful when building
+00:18:30 LLM outputs. And I want to show a real
+00:18:35 um I'm
+00:18:38 just I'm pseudo coding over here. Ad
+00:18:40 just talking about summarizer. So I want
+00:18:42 to share like a couple different
+00:18:43 examples of ideas here. So this is how
+00:18:45 we could build an intent classifier test
+00:18:47 case. And you could actually imagine
+00:18:50 even further, what if this was a
+00:18:52 chatbot, but I had like a probe, and we
+00:18:56 talked about probes a few times that I
+00:18:58 passed into my
+00:18:59 system that was able to introspect
+00:19:02 specific nodes in here, and then I could
+00:19:04 be like
+00:19:06 probe. And actually analyze the intent
+00:19:08 into my chatbot and actually know
+00:19:10 exactly what happened. Oh, I see. So
+00:19:12 you're instrumenting through the steps,
+00:19:14 but you're actually running you're
+00:19:16 actually running you can and you could
+00:19:17 also make assertions about the output
+00:19:19 but it's actually like you know that if
+00:19:21 the what comes what gets bubbled out of
+00:19:23 the probe is correct then then that's
+00:19:26 cor then then then the output you don't
+00:19:28 care like of the non-deterministic if
+00:19:30 the output itself is like plain text
+00:19:32 then it's really hard to evaluate if
+00:19:34 that's it's harder to evaluate if that's
+00:19:35 correct or not but you can guarantee
+00:19:37 that the internals of the method
+00:19:39 actually were executed properly. Exactly
+00:19:42 right. So like right over here we talked
+00:19:44 about like this chatbot concept where
+00:19:46 the output is going to be a message
+00:19:47 that's shown to an end user but we know
+00:19:49 our chatbot consists of many different
+00:19:51 substeps. So right over here one of the
+00:19:54 substeps could be intent analysis. So we
+00:19:57 called we actually output out of our
+00:20:00 system the probe that tells us what the
+00:20:03 intent is and any other subcategories or
+00:20:05 steps that we find very
+00:20:06 useful and then we would actually return
+00:20:09 that to
+00:20:11 us. Does does that kind of make sense
+00:20:13 Dexter? It does. Are you are you
+00:20:16 drawing? I'm not seeing your stuff
+00:20:17 updating. Okay. Yeah. Um about a couple
+00:20:21 more. But people seem to be really
+00:20:22 curious about how do you do things for
+00:20:24 summarizers and then also how do we do
+00:20:26 things for a couple other scenarios. So
+00:20:28 while we do this um I'm going to send
+00:20:30 over a YouTube video uh to show and I
+00:20:33 think this is probably the best example
+00:20:35 that I can have. Can I screenshot
+00:20:36 Dexter? Yeah. Um okay.
+00:20:41 Yeah, you can steal it. Go for it.
+00:20:47 Okay. Uh one second. I'm going to do one
+00:20:50 more thing.
+00:20:57 Okay. So, now let's talk about a couple
+00:20:59 more things that I want to talk. People
+00:21:00 talked about summarization. So, I'm
+00:21:01 going to get to that in a second, but I
+00:21:03 want to talk about like other kinds of
+00:21:04 things. So, uh we've worked with a
+00:21:07 couple finance companies for quite some
+00:21:09 time now. And I think a lot of people
+00:21:12 don't realize how to think about
+00:21:15 eval. So, I'm not going to mute the
+00:21:17 video and I'll just talk through it. Uh,
+00:21:19 if my internet would catch up, I'm at
+00:21:21 140p. Um, I'm at 1080p. So, what the
+00:21:25 Here we go. What the goal of this video
+00:21:27 is is we're going to extract data out of
+00:21:29 financial records, all kinds of
+00:21:31 financial records. Um, and normally I'll
+00:21:33 run this code live, but it's just easier
+00:21:35 because I don't want to share I don't
+00:21:36 have the actual PDFs on me right now.
+00:21:37 So, it's just easier to go run this. And
+00:21:40 we all know how to go build this sort of
+00:21:42 thing. This basically becomes like a
+00:21:43 data model that has a a class with all
+00:21:46 these fields attached to it. And then we
+00:21:48 also add a category near each one to
+00:21:50 know what category it is. So in this
+00:21:51 case we have cash, mutual fund, um, and
+00:21:54 ETFs as a category. And we can see that
+00:21:56 the data pulls out. We all know LM can
+00:21:58 go do this. It's an extraction problem
+00:21:59 out of images. It's not too hard. We can
+00:22:02 go write this out. But now we get into
+00:22:04 the more interesting part, which is how
+00:22:07 could we build an eval system for this?
+00:22:09 Well, one way is one of us could
+00:22:12 actually handw write the golden JSON for
+00:22:14 this automatically.
+00:22:16 Um, and if you do haven't done anything
+00:22:18 like this before, you should handw write
+00:22:20 the golden data set for your JSON
+00:22:22 automatically. And the reason that you
+00:22:23 should do that is not because there's no
+00:22:27 easier way, but because the first time
+00:22:29 you handw write a golden data set, you
+00:22:32 are actually going to find
+00:22:33 inconsistencies in your data model that
+00:22:35 make it look wrong. It's going to make
+00:22:37 you think about the problem in a way
+00:22:39 that very few things ever will. And
+00:22:42 that's that's kind of key to all of this
+00:22:43 eval stuff is like define if you don't
+00:22:45 know what your inputs look like and what
+00:22:47 your the structure of your outputs look
+00:22:49 like it becomes really hard to build
+00:22:51 your test data set. Exactly. Jonathan
+00:22:54 said it need to build the intuition and
+00:22:56 that's kind of the whole point about
+00:22:58 like when we were actually going to when
+00:23:01 when we built BAML the whole point of
+00:23:03 hitting play in the playground was to
+00:23:04 help you build that intuition. That's
+00:23:06 why I say five evals are the best
+00:23:08 because if you have no eval, the best
+00:23:09 thing you can do is look at the output.
+00:23:11 That is literally the best thing you can
+00:23:12 go do. As the model outputs something
+00:23:14 reasonable, you know, you're probably on
+00:23:15 the right track. But as you grow, you
+00:23:18 can't vibe eval because we're all busy
+00:23:20 people and we don't want to vibe
+00:23:22 forever. So want to build something
+00:23:24 better. So we're going to build
+00:23:25 systematic ways to go do this. So So for
+00:23:28 this, you can imagine building a golden
+00:23:29 data set of all of these exact financial
+00:23:31 transactions. And in my golden data set,
+00:23:34 I may be okay if asset name doesn't
+00:23:36 match perfectly. I'm okay with that. I
+00:23:40 want the symbol to be perfect. I want
+00:23:43 quantity to be perfect. I want current
+00:23:45 price to be perfect. And I want cost
+00:23:47 bases and market value to be perfect. So
+00:23:49 you can see how I can even have a blend
+00:23:51 of correctness on my golden data set
+00:23:53 where I want I want a warning if the
+00:23:55 asset name doesn't uh fire and I want to
+00:23:58 visualize that in some way but I want
+00:24:00 everything else to be completely
+00:24:02 correct and I think we could all go
+00:24:05 write that JSON but now we can do
+00:24:07 something
+00:24:08 else which is in this specific data
+00:24:12 model we actually have some validations
+00:24:14 that are built into place and we can do
+00:24:17 runtime evals that means eval on
+00:24:19 production data naturally over time. So
+00:24:22 what would one of those look like? Does
+00:24:24 anyone have an idea? Actually, I'm going
+00:24:25 to pose this before I spoil it. Does
+00:24:27 anyone have an idea of given this data
+00:24:29 model, what do they see as a possible
+00:24:32 runtime
+00:24:34 eval? You can unmute to talk or you can
+00:24:37 just like type in chat.
+00:24:43 I assume we're not including like the
+00:24:45 type of the dollar value should be a
+00:24:47 number and not a string, right? Like
+00:24:49 let's go beyond that. We get that. So
+00:24:51 Matt has a really good idea. Column sums
+00:24:54 data from an API is another great one.
+00:24:57 Um you could make sure that the cost
+00:25:00 basis times the price equals the market
+00:25:02 value or I don't know there's some
+00:25:03 there's some like row-wise computation
+00:25:05 there that's supposed to that that's
+00:25:07 supposed to add up, right? I don't do I
+00:25:08 don't do finance. Exactly. And like this
+00:25:10 is exactly what the mouse is going to
+00:25:11 show. It's like quantity current price
+00:25:13 should equal market value. We know that
+00:25:16 that is a mathematical truth in our data
+00:25:18 model. And guess what? We can actually
+00:25:20 go build that
+00:25:21 out. Like we can actually just go do
+00:25:23 that. That's a really really fast
+00:25:25 operation that we can go do. It's pure
+00:25:26 programmatic. And we can just look at
+00:25:28 the delta.
+00:25:30 Uh right. And BAML supports this, right?
+00:25:33 Are we going to go into that or are we
+00:25:34 gonna That's like that's like runtime
+00:25:36 evals, right? That's that's kind of
+00:25:38 that's a separate thing how you do it
+00:25:39 like we can talk about in a second. Like
+00:25:41 yes, you can do this in BMAL, but that's
+00:25:42 not the point here. I think the point
+00:25:43 here is look at your data model and
+00:25:45 think about what you can go do with your
+00:25:49 data models to see if you have some
+00:25:50 constraints you can build in. And this
+00:25:52 isn't just a one-way thing you can build
+00:25:53 in. You can actually build
+00:25:56 in multiple sums given this data model.
+00:25:58 I could say that hey, all my cash value
+00:26:01 should equal this cash
+00:26:03 value. All my mutual fund value should
+00:26:06 equal this mutual fund value. I can even
+00:26:08 have summings built in, not just
+00:26:10 multiplications per row, but AC a sum
+00:26:12 across columns as well, which can help
+00:26:14 me build even more assurance that the
+00:26:17 data is correct. And I'll give you an
+00:26:19 example about what happens when this
+00:26:20 data goes wrong. So, we have another
+00:26:24 document here. I hope you can see and
+00:26:27 I'm going to fast forward to the point
+00:26:28 where it's like done processing. And and
+00:26:30 while you're doing that just like very
+00:26:32 clearly this is this is interesting
+00:26:33 because it it it draws a line between I
+00:26:35 mean we looked a little bit at some of
+00:26:36 the testing stuff but basically these
+00:26:38 are all deterministic evals. This is not
+00:26:41 a model outputting whether something is
+00:26:43 yes or no. This is you do the math in
+00:26:46 runtime code and decide whether the
+00:26:48 extraction is correct or not. Exactly.
+00:26:51 So here you can see exactly what the
+00:26:53 model did. The model took out this stock
+00:26:54 form and pulled out a bunch bunch of
+00:26:56 data about it. And check out what it did
+00:26:58 here. It said that the price of Nvidia
+00:27:00 Corp was
+00:27:02 113.063. And look at this price right
+00:27:04 over here.
+00:27:06 Oh no. Right. And you can see why the
+00:27:10 model did this. It didn't do it for any
+00:27:11 other number, but it did do it for
+00:27:13 Nvidia. Um, and it looks like what ended
+00:27:16 up happening is the model did this and
+00:27:18 later realized that that was dumb and
+00:27:19 chose not to do it ever again, but it
+00:27:22 didn't. Um, and normally this could be a
+00:27:25 huge issue if the model did something
+00:27:27 like this. Imagine you're transacting
+00:27:28 across millions of entries uh and
+00:27:31 millions of stocks. You could easily
+00:27:32 have this could be a major like major
+00:27:35 issue on an accounting balance sheet.
+00:27:37 But we can do the same math again. We
+00:27:39 turn that on. You can see how fast it is
+00:27:40 because we're not actually using an LLM.
+00:27:42 We're purely modeling it
+00:27:44 out. And now we actually are running
+00:27:48 this out and now we found that it's off
+00:27:50 by 27 cents. And that makes sense
+00:27:51 because 0.003 * 90 is 27 cents. We found
+00:27:55 the discrepancy. And the idea here is
+00:27:59 often a technique that we use in machine
+00:28:00 learning is that one thing might be
+00:28:02 wrong. But it's statistically very
+00:28:05 unlikely that you get the right you get
+00:28:06 the wrong quantity, the wrong current
+00:28:08 price, and the market value adds up
+00:28:10 correctly. It's very unlikely for that
+00:28:13 to
+00:28:14 happen. So we we're using law of
+00:28:16 probabilities. And then even more
+00:28:18 unlikely is that all the market values
+00:28:20 added up together will equal to the
+00:28:22 total market value up here.
+00:28:24 So we're just building probabilistic
+00:28:26 systems and obviously mistakes can still
+00:28:28 happen, things can still go wrong, but
+00:28:31 it's it's we're just building a system
+00:28:33 of
+00:28:34 unlikely. Uh and that's all we can do.
+00:28:37 Just like with humans, it's a
+00:28:38 probabilistic system and if we multiply
+00:28:40 enough probabilities together, they get
+00:28:42 really really
+00:28:43 small. So now that we have this mistake,
+00:28:45 what can we do about it? Well, the
+00:28:47 beautiful thing about building a system
+00:28:49 like this is we have a couple of
+00:28:50 options.
+00:28:52 One, what we can do is we can say we can
+00:28:55 just have a human come in and go update
+00:28:58 this. Two, we can just record that it's
+00:29:00 an error. Three, we can go run this over
+00:29:03 and over again until we get the right
+00:29:05 answer. Or four, what we could do is we
+00:29:07 could have another LM say, "Hey, Nvidia
+00:29:09 Corp was off by 27 cents. Give it just
+00:29:12 the data for Nvidia Corp and ask it to
+00:29:14 extract only Nvidia
+00:29:16 Corp." And now the LM is much more
+00:29:20 likely to get it correct. because you're
+00:29:21 giving it information about the
+00:29:23 inconsistency. You don't even have to
+00:29:24 say what is inconsistent. You can just
+00:29:27 say when I do quantity times current
+00:29:29 price uh equals market value, I get a
+00:29:31 delta of 27 cents. And now the model can
+00:29:33 all autocorrect. So now you've go you
+00:29:36 can go solve this
+00:29:38 problem.
+00:29:40 So I'm going to I'm going to pause here
+00:29:42 about numbers. It sounds like people get
+00:29:44 the point about numbers and pashant is
+00:29:45 asking uh I think the best question
+00:29:48 which is how do we do this for string
+00:29:52 evals and I think does anyone have an
+00:29:56 idea of what I'm going to go
+00:30:03 say reax close um I think it's more
+00:30:09 about two aspects of it one is In the
+00:30:13 very beginning, you should build a
+00:30:15 diffing system that allows you to see
+00:30:17 the diff between the previous run and
+00:30:18 the and the most recent run. Oh yeah,
+00:30:22 we've done this when we were like
+00:30:23 migrating APIs for super systematic
+00:30:26 stuff of like, hey, we're going to move
+00:30:27 a 100 endpoints to a new system. Like,
+00:30:30 show me the diff between all the old
+00:30:32 endpoints and all the new endpoints.
+00:30:34 Exactly. And a lot of people ask like,
+00:30:36 damn, does that mean I have to build
+00:30:37 custom UIs to go do all the stuff or
+00:30:39 like can I just use something off the
+00:30:40 shelf? And I've gone through this battle
+00:30:43 a lot uh in a lot of different orgs and
+00:30:45 we've made totally different decisions.
+00:30:47 Uh we made different decisions on Face
+00:30:48 ID, we made different decisions in
+00:30:50 Hollands, we made different decisions at
+00:30:52 D Shaw and with all the people that we
+00:30:54 worked with, I've seen people make
+00:30:55 different choices.
+00:30:57 The answer that I have seen
+00:31:00 um the uh the answer that I have seen
+00:31:04 all the time is actually
+00:31:07 that bespoke UIs end up powering your
+00:31:11 team a lot more than you think and
+00:31:13 because of things like v0ero it's not
+00:31:15 that hard to build. I was going to say
+00:31:17 in the last year the calculus has
+00:31:19 shifted a lot between should we build
+00:31:22 something in house to like kind of just
+00:31:24 visualize some data real quick versus
+00:31:26 like do we need to go get a tool or an
+00:31:28 open source project and deploy it off
+00:31:30 the shelf like if I were every time I
+00:31:33 build evos for any data set this is my
+00:31:35 workflow whether no matter what it is I
+00:31:37 have a JSON object that I'm rendering I
+00:31:39 know the type of that JSON object all
+00:31:40 the time um and then every single time
+00:31:43 actually for every single use case I
+00:31:45 actually build a unique bespoke renderer
+00:31:47 for that JSON object. I'm like like diff
+00:31:49 these two things for me. And like
+00:31:51 sometimes I want I want the diff to be
+00:31:53 exact, sometimes I want to be
+00:31:54 approximate, I just like vzero my way
+00:31:55 through it. It takes about an hour, but
+00:31:58 if the system I'm working on is really
+00:32:00 sensitive and I'm looking to like 100
+00:32:02 plus input output pairs, it is worth
+00:32:05 building. If I'm looking at like 10, I
+00:32:07 just look at it manually and just look
+00:32:09 at and just like compare the files
+00:32:10 myself. So the number one go ahead.
+00:32:14 Sorry. No, I mean that kind of
+00:32:15 attraction was something I think um I've
+00:32:17 heard I forget who was saying it but
+00:32:19 basically like someone who talked to a
+00:32:20 ton of founders doing evals for
+00:32:22 production enterprise stuff was
+00:32:23 basically like almost nobody is stressed
+00:32:26 out about building the test harness for
+00:32:29 eval whether it's the thing that runs
+00:32:31 the test whether it's the thing that
+00:32:32 evaluates the results what whether it's
+00:32:35 the thing that visualizes the results
+00:32:37 everybody agrees that the hardest thing
+00:32:39 is getting the golden data set and
+00:32:41 getting the actual answer key correct
+00:32:45 Yeah. Uh, one thing I wish were better
+00:32:47 for support was for things beyond React.
+00:32:49 Yeah, I really wish there was. Um, I
+00:32:51 mean, we we've been looking into how to
+00:32:52 build different UIs automatically for
+00:32:54 different data models for you, but it
+00:32:56 turns out to be a very challenging
+00:32:57 problem. We're just going to wait and
+00:32:59 sit and look a little bit longer before
+00:33:00 we like I see something some patterns
+00:33:02 more so emerge. But I do think there's
+00:33:04 another question here. Um, why why is
+00:33:06 the LM doing math in the neural network?
+00:33:08 Shouldn't it be using a math tool call?
+00:33:10 Oh, this isn't actually doing math for
+00:33:12 for by the way, what this data set is
+00:33:14 doing is like it's just saying like,
+00:33:16 hey, I have this data model and this
+00:33:18 data model, if I can pull the whole
+00:33:19 sheet up somewhere, this actually has
+00:33:21 market value, price, quantity, and
+00:33:23 everything in here. And I'm just like
+00:33:24 pulling out all the data from like a
+00:33:26 data I have. So, this blue column is
+00:33:29 basically not computed by an LM. This
+00:33:32 blue column is added after the
+00:33:34 extraction happens by deterministic
+00:33:36 code. Exactly. It's literally just a
+00:33:37 React thing that I said where the value
+00:33:39 of this column is equal to the
+00:33:40 multiplication of these two things. So,
+00:33:42 I'm not actually doing this in in the
+00:33:43 LM. If if you're doing this in the LM,
+00:33:45 you're wrong. Don't do that. Uh don't m
+00:33:48 just like multiply the numbers. You
+00:33:50 don't need an LM to wait for the math to
+00:33:51 do the
+00:33:52 math.
+00:33:55 Um so, I want to talk about u what yeah,
+00:33:58 I want to talk about something more
+00:34:00 specific. So, I'm going to pull up an
+00:34:03 example that I think is going to help
+00:34:04 make everything more concrete.
+00:34:06 Um, so for example, my my mother is a
+00:34:10 teacher. Um, and part of what she does
+00:34:13 is she makes lesson plans and you could
+00:34:15 imagine that we can go to an LLM and ask
+00:34:17 it to make a lesson plan for us. And
+00:34:20 that could be good. So, let's go take a
+00:34:22 look at how I'm just going to write a
+00:34:24 basic prompt that makes a lesson plan.
+00:34:26 And I hope the lesson plan example is
+00:34:27 good enough because it's very textually
+00:34:29 heavy. And we can talk about how one
+00:34:32 could make that better. Does that sound
+00:34:33 good to everyone in terms of like a
+00:34:35 problem that sounds uh relevant?
+00:34:39 So the so the inputs and the outputs to
+00:34:41 that system would be like a couple
+00:34:43 sentences about the lesson plan and then
+00:34:45 the output would be kind of a you know
+00:34:47 two-page structured document of like hey
+00:34:49 here's how to structure it and here's
+00:34:50 all the steps and here's the worksheets
+00:34:52 and stuff like that. I don't know. Let's
+00:34:54 just see what it does given a All right.
+00:34:56 Yeah. Let's see what we get. Something
+00:34:57 something like that though, right? Like
+00:34:58 the the interface is okay. So it's going
+00:35:02 to do something. Yeah. You put in a
+00:35:03 topic and then it generates the lesson
+00:35:04 plan. Yeah, it'll do something. And like
+00:35:06 I think the first question we all have
+00:35:08 is how the heck do we measure that?
+00:35:11 Um, and like this is probably good
+00:35:14 enough. Um, so I'm just going to copy
+00:35:16 this and I'm going to open cursor and am
+00:35:18 I sharing cursor?
+00:35:21 There's a there's a BAML source in the
+00:35:24 directory for this episode if you want
+00:35:27 to use that.
+00:35:29 Am I sure?
+00:35:32 Uh oh, we're still seeing your browser.
+00:35:36 Which I will share my whole screen, I
+00:35:39 guess. Okay. Yeah.
+00:35:43 And then let's go to designing evals and
+00:35:44 then I'm going to put this and put like
+00:35:46 lesson plan in
+00:35:49 here. So now we have a lesson plan. Um
+00:35:52 and I think the first thing to think
+00:35:54 about how to do emails is remember
+00:35:58 ignore the fact that it's generated by
+00:35:59 an LLM. It doesn't matter. The only
+00:36:01 thing I really have to eval here is
+00:36:03 given some topic, I will produce this
+00:36:06 lesson plan data model. The fact that an
+00:36:08 a single LM call produces it, the fact
+00:36:10 that a whole composition of workflows
+00:36:13 produces it, the fact that I sent it
+00:36:14 over to some like mechanical Turk that
+00:36:17 filled it out for me doesn't
+00:36:19 matter. All that matters is given some
+00:36:22 string, I'll produce this data model. So
+00:36:26 now I know what I'm building. when I
+00:36:28 write an email, I don't I actually kind
+00:36:30 of ignore the fact that this lesson plan
+00:36:31 works. So like what and this is that
+00:36:33 idea of like semi-structured data where
+00:36:35 you're outputting JSON but the fields in
+00:36:37 the JSON are strings which are hard to
+00:36:39 evaluate deterministically. Yeah, like
+00:36:41 right over here, right? Like like I
+00:36:43 don't even know what it did but it's
+00:36:45 like it's outputting something and like
+00:36:46 I don't know maybe this is good. So one
+00:36:48 of the things that I can do is like time
+00:36:49 allocation. Instead of this being a
+00:36:51 string, let's just make this like um
+00:36:55 int and like alias this to uh time
+00:36:58 allocation
+00:36:59 mins. So the first thing I can do is I
+00:37:02 can put um I can change one of my fields
+00:37:04 to be a
+00:37:06 number. So now I have a number this like
+00:37:08 45 minutes. Now what I might want to do
+00:37:10 when I actually do my lesson plan is and
+00:37:12 I think this is the part where people
+00:37:13 get
+00:37:15 stuck. Evaluate lesson
+00:37:17 plan. Oops. uh client. Okay,
+00:37:23 cool. Instead of viewing this as an
+00:37:26 instead of viewing this as a method, all
+00:37:28 I really need to do here is I need to
+00:37:29 say given a topic string lesson plan,
+00:37:32 I'm going to produce some evaluation
+00:37:33 result for it.
+00:37:36 What's the result? Is that going to be a
+00:37:37 structured object or is that going to be
+00:37:39 a string or what? That's the whole
+00:37:40 point. I could do a string as an
+00:37:42 evaluation for my lesson plan and then
+00:37:45 what I could do as a human is I could go
+00:37:47 analyze it myself. you go read the
+00:37:49 string. I could literally I could read
+00:37:50 the string. I could literally be like uh
+00:37:52 be like evaluate the lesson plan for
+00:37:54 third uh for third grade students blah
+00:37:56 blah blah and it'll just output
+00:37:57 something and I could and this is
+00:37:59 basically like a standard this is like
+00:38:01 LLM is judge, right? Like you could this
+00:38:03 doesn't even have to be an you could
+00:38:04 this could be a dynamic thing you do at
+00:38:07 runtime inside your pipelines if you
+00:38:09 wanted to, right? and you just save it
+00:38:10 somewhere and every single time a user
+00:38:12 reports it as bad, you flag that
+00:38:14 database entry for the lesson plan with
+00:38:17 its evaluation that you don't show the
+00:38:19 user Yeah. to someone on your team and
+00:38:22 they look at it and you go and now
+00:38:23 you've kind of built an answer set of
+00:38:25 like of some sort of evaluation set on
+00:38:28 there like this topic or this lesson
+00:38:29 plan was good, this topic or this lesson
+00:38:31 plan was bad and now you've built some
+00:38:32 sort of proxy for it and you might even
+00:38:34 find like the string to be helpful in
+00:38:36 deciding
+00:38:37 that. Now there's another thing we can
+00:38:39 do. We can actually uh yeah so rating
+00:38:42 systems are bad. Please do not use
+00:38:44 numbers. Anyone that use numbers is
+00:38:46 wrong. So we can actually write an
+00:38:49 evaluation from this. Now what makes a
+00:38:51 good lesson plan? Like we can say
+00:38:54 pacing the how good is the pacing and
+00:38:57 the pacing can be can be slow, medium,
+00:39:02 fast. And maybe I care about how fast
+00:39:04 the system is. And I I just want to know
+00:39:08 is the topic too fa fast. Maybe I want
+00:39:11 to know like what kind of biasy bias
+00:39:13 towards uh
+00:39:15 biases uh string array any biases in the
+00:39:18 lesson plan that I might want to know.
+00:39:19 Like maybe there are topics that we
+00:39:21 shouldn't be covering or examples that
+00:39:23 we shouldn't be covering and I want to
+00:39:24 flag them. They could be examples of any
+00:39:27 kind. Uh and I can even like add
+00:39:30 something else here. anybody that could
+00:39:32 be problematic that could uh make a
+00:39:36 student feel uncomfortable and I could
+00:39:39 assert that in the lesson plan
+00:39:40 evaluation this thing is empty like I
+00:39:43 always want biases to be empty and very
+00:39:46 very validate that I could talk about
+00:39:48 like yeah the the one that really stood
+00:39:50 out to me was like a lot of these need
+00:39:52 like six different materials like
+00:39:54 construction paper and glue and scissors
+00:39:56 and stuff like that and like you could
+00:39:58 evaluate like price of materials or
+00:40:00 something like or like scope of mater
+00:40:06 and then so sorry as we build this if we
+00:40:08 if we run these things is the idea to
+00:40:11 kind of build our eval system and then
+00:40:13 tweak our core prompt and then like see
+00:40:17 how our score changes exactly and it
+00:40:19 actually becomes really easy to even
+00:40:21 write this now we have like deaf lesson
+00:40:24 plan test
+00:40:27 harness and like it can be a topic which
+00:40:30 is a stir
+00:40:34 Right. Sorry, I can't type very
+00:40:38 fast. From client import. Basically,
+00:40:41 what we're taking away from this is like
+00:40:42 there's there's nothing too fancy going
+00:40:44 on here. This is all just prompting the
+00:40:48 LM in structured ways to get it to talk
+00:40:51 about what's going on. Exactly. And now
+00:40:53 I can build I can build
+00:40:55 assert. I can build like the
+00:40:57 pacing is not equal to
+00:41:01 fast right. I can assert that biases
+00:41:06 do
+00:41:08 len is zero. I can say the cost is less
+00:41:11 than like $5. Maybe I'm okay with
+00:41:14 student spending $5 on a lesson plan or
+00:41:16 something. Um and then I can even say
+00:41:18 like like I can even require like I can
+00:41:21 say like is
+00:41:23 quality equals
+00:41:25 input is that
+00:41:28 good? I can even like print um print uh
+00:41:33 and at the very end I can even have a
+00:41:35 last part of my eval just have a human
+00:41:36 go look at it. So you can see how I can
+00:41:39 build up my systems automatically and
+00:41:41 like decide where my criteria is. Like
+00:41:44 hey I work in a slightly poor school
+00:41:46 district so I want to make sure that
+00:41:47 costs are never going to be a problem.
+00:41:49 In fact I want all my lessons plans to
+00:41:51 be free and I want to build a system
+00:41:53 that optimizes for free. And it might
+00:41:56 even be like one of the things in the
+00:41:58 topics are like
+00:42:00 constraints which are a string that I
+00:42:02 pass in that should be passed in to my
+00:42:04 lesson
+00:42:05 plan. And this could be a boolean or
+00:42:08 something else. This could even be a
+00:42:09 data model of some kind that produces
+00:42:12 some string on its own which is like I I
+00:42:15 what type of school district are you
+00:42:17 working
+00:42:18 for? Is there we can evog
+00:42:23 uh if this is something being run live
+00:42:25 can we evoglo? Yes. So the e-log and
+00:42:27 live data is something I always talk
+00:42:29 about. So like this is an example that I
+00:42:31 use pretty often that many of you would
+00:42:33 probably have seen by now. Oops.
+00:42:37 Sorry, what is
+00:42:39 wrong? Um, sorry. I'm gonna run my Give
+00:42:42 me one second. I'm gonna move this so
+00:42:44 you don't see my API
+00:42:49 key. Okay, there we
+00:42:51 go. Give me one second. So, like in this
+00:42:54 case, imagine I'm processing millions of
+00:42:56 Cambodia visas. And obviously, we can do
+00:42:58 things in eval here. One of the things I
+00:43:00 can do in Eval is literally build the
+00:43:02 exact JSON that they should pull out.
+00:43:04 And I'm very sensitive to certain things
+00:43:06 like I want to make sure that it
+00:43:08 correctly checks these check boxes off.
+00:43:10 Maybe I don't care if it I want to make
+00:43:12 sure it gets a personal information
+00:43:13 perfectly correct. I may not care
+00:43:15 perfectly about the address or
+00:43:16 everything else because I can use
+00:43:17 corroborating information to find that
+00:43:19 information. Yeah. Sorry, real quick.
+00:43:22 And maybe to guide this a little bit, uh
+00:43:23 I'm really curious to know like let's
+00:43:25 say you've processed a hundred of these
+00:43:27 visa forms and you've pulled out the
+00:43:29 schema and you have your golden data
+00:43:30 set. Like how can you make a statement
+00:43:33 about like I am now confident that we
+00:43:35 are 98% accurate in extracting data from
+00:43:38 forms like this like how can you how can
+00:43:41 you kind of take the past results and be
+00:43:44 able to say you know reliably like we
+00:43:47 expect our future performance to be 98%
+00:43:50 or 91% or whatever it is. Yeah, that's
+00:43:52 usually where people struggle and and
+00:43:54 the answer is you can't actually make
+00:43:56 that statement perfectly. You're missing
+00:43:58 a step in order to make that statement.
+00:44:00 You make the golden data set once and
+00:44:02 now you're like our pipeline works on a
+00:44:04 golden data set at this percentage of
+00:44:06 accuracy and meets our criteria to ship,
+00:44:08 right? How do you know if you've over
+00:44:09 bid to that data set though, right? So
+00:44:11 what you do then is you actually have to
+00:44:13 spot check your production data at some
+00:44:16 cadence and continue adding to your
+00:44:18 golden data set at some cadence. That I
+00:44:22 I know you're I interrupted you in the
+00:44:24 middle of talking about this thing, but
+00:44:25 it could be useful um after to pull in
+00:44:27 and like what does the architecture of
+00:44:29 that pipeline look like? like where what
+00:44:30 where in the where in where in the
+00:44:32 process are you storing stuff and like
+00:44:33 how do how do you how do you build that?
+00:44:36 So I mean this is just one way to do it
+00:44:37 but you don't actually have to just to
+00:44:38 be very clear. Um what you really need
+00:44:41 to capture when you go down this road is
+00:44:43 did I did I capture everything? Oh yeah,
+00:44:45 let me change
+00:44:47 this. What you really want to do when
+00:44:49 you go down this road? How do I change
+00:44:51 this 30? You're you're talking about
+00:44:52 just like capture every every input
+00:44:55 output pair. Literally have to capture
+00:44:56 every input output pair and there's no
+00:44:58 shortcut around this at all. And more
+00:45:00 specifically, what you really want to go
+00:45:02 do is give it a second is when this data
+00:45:05 comes back in or out, what you really
+00:45:07 want to say is like how well is my is
+00:45:09 blog post function doing and you just
+00:45:12 have to spot check and look at is blog
+00:45:14 post. And there's no good shortcut for
+00:45:16 this. You have to build up your eval set
+00:45:20 continuously over time and you have to
+00:45:21 say like for this HTML page, is this
+00:45:25 actually the right title on the blog
+00:45:27 post? And like you can imagine a title
+00:45:29 for a blog post is like I don't freaking
+00:45:32 know like maybe um is this the right
+00:45:34 title? Is this a blog post? Is this not
+00:45:36 a blog post? And for context just to
+00:45:38 show everyone what this was running on
+00:45:39 is I made a small little demo that I
+00:45:41 wanted to go do which was when I go
+00:45:43 extract data from like a let's say I
+00:45:46 have a bunch of blogs. I want to go see
+00:45:48 for every single blog on a entire site
+00:45:51 what is it a what's the value ratio? Is
+00:45:53 it balance? Is is it an ad or is it
+00:45:56 educational content? How deep of
+00:45:58 educational content is it? Then like
+00:45:59 what insights does it have? So it's
+00:46:02 probably very easy for me to like
+00:46:04 actually build a golden data set around
+00:46:06 primary
+00:46:07 intent. That is really easy. Key
+00:46:10 insights is going to be much harder for
+00:46:12 me to go do. But what I can say is
+00:46:16 Nex.js should be mentioned in key
+00:46:18 insights
+00:46:19 somewhere. So I can just reax for that
+00:46:22 for this specific blog post, not for
+00:46:25 everything, but for this one. And
+00:46:26 that'll take me time. The other thing I
+00:46:28 can do is I can rerun this same exact
+00:46:31 data model on my next prompt and just
+00:46:34 see what it output out next
+00:46:36 time and just look at the diff between
+00:46:38 these two
+00:46:42 structures. Yes, exactly. Yes. For now,
+00:46:46 like and it's not it's not even living
+00:46:48 in your code. I think that's the most
+00:46:49 important part.
+00:46:51 It's not even living in your code. It's
+00:46:52 living in a hybrid of your code and your
+00:46:55 data. And that is the part that most
+00:46:57 people miss. Evals are not purely living
+00:47:00 in your code because eval are purely a
+00:47:02 diffing
+00:47:03 mechanism. You have to be able to sorry,
+00:47:06 what does living in your data mean? So
+00:47:08 like in order for me to actually eval
+00:47:10 this correctly, what I need to be able
+00:47:11 to do is I have run this like two weeks
+00:47:13 ago last time I last time I was building
+00:47:15 this prompt. Then a new engineer comes
+00:47:18 on and let's assume the models have
+00:47:20 stayed constant the whole time. Nothing
+00:47:21 has changed about the model in some way
+00:47:23 and a new engineer has come and started
+00:47:26 updating this prompt in some way. What
+00:47:29 they really want to know is the last
+00:47:31 time I ran this I got this output. The
+00:47:34 next time I ran this I got this output.
+00:47:37 And so that's like on your PR you could
+00:47:40 get a like output from some eval system
+00:47:42 that basically says like cool here's a
+00:47:44 here's a link to a page about how all
+00:47:46 the outputs have changed between the
+00:47:48 first one and the second one and someone
+00:47:49 can literally go skim those and eyeball
+00:47:51 those and say like oh that that's a huge
+00:47:53 block of red let's go see if I broke
+00:47:55 some edge case that we know we want to
+00:47:57 make sure still works exactly and you
+00:47:59 can even build a uh you can even build
+00:48:01 like a rule set around that is like hey
+00:48:03 my diff for my eval should be small so
+00:48:06 you measure the lines of diff in your
+00:48:08 eval. So like even even though it's a
+00:48:10 text thing, you can build a diffing a
+00:48:13 diffing score of how big of a diff you
+00:48:16 have. And the and the fact of the matter
+00:48:18 is because these are proistic systems,
+00:48:20 you really have to go look at
+00:48:23 this. Uh what is that question uh that
+00:48:27 someone had? I see I can I can imagine
+00:48:30 seeing a huge wave of error messages
+00:48:32 being mentioned by the LLM being a good
+00:48:35 flag for people having issues. I don't
+00:48:37 understand that question John if you
+00:48:39 could articulate that'd be helpful and
+00:48:40 exact I think Jonathan nailed it. very
+00:48:43 similar to screenshot UIs like there's
+00:48:46 like front end I whenever you work on
+00:48:48 front end code for the first time you're
+00:48:50 like why does no one write unit test and
+00:48:51 you write unit test and you quickly
+00:48:52 realize if I write unit test it slows
+00:48:54 down my shipping by like a bajillion
+00:48:56 orders of magnitude
+00:48:58 um and eval systems are really similar
+00:49:01 because the way you would write a unit
+00:49:03 test is not useful for most of it in
+00:49:06 this case I don't need to say I have no
+00:49:09 desire to say exactly what the key
+00:49:11 insight is there's so many different
+00:49:12 ways to say these same
+00:49:14 topics. It's totally
+00:49:16 useless. But I do want to say one of the
+00:49:18 key insights should include the words
+00:49:20 React and
+00:49:21 Next.js. So like I can go build a a
+00:49:25 stronger eval over time. And what I
+00:49:28 really need to make sure is no matter
+00:49:29 what happens, no matter what the prompt
+00:49:30 is, it always answers React and Next.js
+00:49:34 in all scenarios. And I have a good
+00:49:36 system. My primary intents can be
+00:49:38 hardcoded.
+00:49:41 um for now. Yes. Uh so is everyone
+00:49:44 making their own internal full stack
+00:49:46 eval
+00:49:47 applications? I wouldn't really say
+00:49:49 they're full stack eval applications. I
+00:49:51 would just view it as
+00:49:52 like when you write like code. Uh when
+00:49:56 you write code like this, like you don't
+00:49:58 expect anyone else to write your React
+00:49:59 components for you. Your React
+00:50:01 components are very special to your own
+00:50:03 websites. Your functions are very
+00:50:05 special to your own system. You might
+00:50:07 use really core infrastructure, but you
+00:50:09 typically will
+00:50:10 use systems and things you don't care
+00:50:13 about. You will offload like some we
+00:50:15 don't all care about that chat widget
+00:50:16 that pops up on our website and we're
+00:50:18 okay offloading that to someone else
+00:50:20 because we as a social paradigm have
+00:50:22 built that sort of paradigm out there.
+00:50:24 So even some eval like hey maybe someone
+00:50:26 has built a really good sentiment
+00:50:28 analysis email eval for like e-commerce
+00:50:31 chat
+00:50:32 bots. That's okay. We can leverage that
+00:50:34 just like we could build we could use
+00:50:36 that little chat UI
+00:50:38 widget, but we probably won't build our
+00:50:40 entire website off of widgets that we
+00:50:42 don't
+00:50:44 own. And that's that's really what we
+00:50:46 recommend, which is learn how to write
+00:50:48 the
+00:50:49 eval. And then as you write the evals,
+00:50:52 it becomes really really easy to kind of
+00:50:55 build small little test harnesses like
+00:50:57 this one. And then you just run that on
+00:50:59 a bunch of data sets and you dump out
+00:51:01 files and you build small visualizers to
+00:51:03 go do this. And I would never like
+00:51:06 Dexter was saying like this is a game
+00:51:08 that has changed now. Before you would
+00:51:10 have to compromise on worse dashboards,
+00:51:12 worse system, but now if you're an
+00:51:14 engineer working on a part of a
+00:51:16 pipeline, just build it. And it's like
+00:51:18 you can building an Nex.js object that
+00:51:20 renders a type that is well defined
+00:51:22 because you have a type here that you
+00:51:24 can just render. You want to render a
+00:51:26 lesson plan object, go do that. You want
+00:51:28 to build like uh you want to build you
+00:51:31 want to render this right? We got you
+00:51:32 can we got seven minutes. You want to
+00:51:34 show us how you vibe code a eval
+00:51:36 visualizer? Yeah. Like let's make let's
+00:51:38 make 10 test cases on third grade math
+00:51:40 topics and like let's vibe eval. Let's
+00:51:43 do it. Let me go run this really fast in
+00:51:44 that case. Yeah, we got seven minutes
+00:51:47 but I think um as usual we'll probably
+00:51:49 go over um let me just ping and see if
+00:51:51 we have any other questions. Um yes. So
+00:51:53 is everyone making their own internal
+00:51:54 full stack eval applications? Sounds
+00:51:57 like maybe some people you probably
+00:52:00 should maybe um and Andy had a good
+00:52:03 question is like is it the same model
+00:52:04 call that is generating the eval or a
+00:52:06 second agent? Um and I get this question
+00:52:09 a lot as well. While you're doing that,
+00:52:10 I'll just kind of like think through
+00:52:12 this out loud and then I want to get
+00:52:13 your answer, which is basically that
+00:52:14 idea of
+00:52:16 um
+00:52:20 like if you ask one model to do a thing
+00:52:24 and then you ask another model to
+00:52:26 evaluate the thing, maybe you get some
+00:52:28 value from cross-pollination. I see this
+00:52:30 a lot in like consensus pipelines as
+00:52:32 well, where you say like, okay, here's
+00:52:33 the question. let me fork it off to four
+00:52:36 of the best models and then let me have
+00:52:38 a fifth model basically review all the
+00:52:40 answers of those four models and then
+00:52:42 decide which one is better. Right? I
+00:52:44 think DSPI calls this like a consensus
+00:52:46 or a judge plan or something like this.
+00:52:49 Um,
+00:52:51 and the question I always have is like,
+00:52:53 well, if the model couldn't get it right
+00:52:55 the first time, is the same model going
+00:52:57 to be able to get it right the second
+00:52:59 time? And or like, if the second model
+00:53:01 is smarter than the first model, why
+00:53:03 don't you just ask the second model like
+00:53:05 in the first place? And I think um there
+00:53:08 is a little bit to be said for I think
+00:53:09 there's a couple papers on like if you
+00:53:11 ask llama 70B the same question 50 times
+00:53:16 you get almost as good performance as
+00:53:18 llama 405b or something like you there
+00:53:20 is value into doing these things over
+00:53:22 and over again and then like
+00:53:23 synthesizing the results.
+00:53:25 Um let's see.
+00:53:29 I think u I think that like should use
+00:53:32 the same model for everything. Like no
+00:53:34 just like your agent should not be the
+00:53:36 same model everywhere. Like instead of
+00:53:37 viewing this whole thing as like a
+00:53:39 separate people I think it's the same
+00:53:43 mistake that people do when they build
+00:53:44 like entire AI pipelines. They're like
+00:53:45 my agent is one thing but your agent is
+00:53:48 decomposed of many many boxes. in my
+00:53:50 chat agent. The thing that builds the
+00:53:53 intent analysis could be a really really
+00:53:55 simple GPT40 mini model. Maybe even a
+00:53:58 llama 8B. Who knows? But the thing that
+00:54:00 generates a SQL query, maybe that can be
+00:54:03 a 70B model. And the thing that does a
+00:54:05 cipher query against my entire like data
+00:54:08 warehouse, we're going to use 03. The
+00:54:11 fact that I'm using different models for
+00:54:12 them is more of a necessity for how
+00:54:14 ambiguous and hard the problem is.
+00:54:17 And now what you can do over here
+00:54:20 instead is you can just do the same
+00:54:21 thing here. Our eval system could use a
+00:54:23 different model here. Like in this case
+00:54:25 I'm using the same one. I don't think it
+00:54:26 really matters, but I will switch to
+00:54:27 open eye really fast. Um actually I
+00:54:30 don't care. Let's use Sonic. It doesn't
+00:54:31 really matter. Um and we'll go run this.
+00:54:34 And now I I built this in. So the first
+00:54:36 thing I'm going to go do and this is
+00:54:37 what gets ends up being really hard
+00:54:39 about eval systems is a lot of times
+00:54:42 people assume that eval systems are easy
+00:54:45 but they end up being really hard
+00:54:47 because I do not want like if one of
+00:54:50 these asserts fails I get no information
+00:54:52 about the other asserts and that's
+00:54:54 actually where things end up being
+00:54:55 really hard to go read and write and
+00:54:57 also if I forget to save the data before
+00:54:59 I actually run this that's another thing
+00:55:01 that ends up being hard so selfishly I
+00:55:04 was actually hoping to show this off
+00:55:05 later in about like three weeks because
+00:55:07 we had a new thing that was going to
+00:55:08 make this way way way better. But I'll
+00:55:10 go write the code. Let's see it.
+00:55:13 Um uh test
+00:55:17 one. So now we have two tests that we're
+00:55:20 going to run. And then we'll just run
+00:55:21 like I think like pi
+00:55:22 test import.
+00:55:26 You probably have to UV add it.
+00:55:29 Um
+00:55:30 yep. Nice. It's probably this. I have no
+00:55:34 idea.
+00:55:36 UV add pi
+00:55:38 test and then one second. I got to put
+00:55:41 my API key. Am I still sharing the
+00:55:44 window? I'm not. Right.
+00:55:48 Uh we don't see the terminal. We just
+00:55:50 see the cursor. And yeah, John, that's a
+00:55:53 great comment. Evals are a great use
+00:55:54 case for switching out a models on which
+00:55:56 model delivers the best value for cost.
+00:55:58 Exactly. Yeah. And that comes back to a
+00:56:00 thing we come to all the time, which is
+00:56:02 like make it work. I mean in design and
+00:56:04 like product engineer we call it like
+00:56:05 make it run, make it right, make it fast
+00:56:08 and like in LM world it's like fast and
+00:56:10 cheap I guess. Um, but it's it's like,
+00:56:14 yeah, get the thing working and then if
+00:56:16 you have a good eval set, you can say,
+00:56:18 "Cool, we're going to try to rebuild
+00:56:19 this pipeline with 40 mini and just make
+00:56:21 the prompt really good instead of using
+00:56:23 03." And you'll know exactly how much
+00:56:26 better 03 was than 40 mini. And you'll
+00:56:28 know exactly how you're doing at
+00:56:30 changing your prompts to make, you know,
+00:56:32 040 mini almost as good as
+00:56:35 03. Why is this failing? Well, we'll
+00:56:38 find out. I forgot to run dash s. Let me
+00:56:40 run that again.
+00:56:43 Also, I think you're having like async
+00:56:45 io thing. I don't know. Let's see. Uh,
+00:56:48 I'm not I'm not running async. I
+00:56:50 probably should. Okay. Uh, and I'm
+00:56:52 running. So, the first thing I'm doing,
+00:56:53 I'm really just going to run this
+00:56:55 because I just wrote some test cases.
+00:56:56 I'm going to go run it. Test index zero,
+00:56:58 test index one, and then it's going to,
+00:57:00 and you can actually see what it did.
+00:57:02 pulled out the lesson plan
+00:57:05 and then it's going to take the lesson
+00:57:06 plan and pull this out and said pacing
+00:57:08 was medium biases physical activity like
+00:57:10 hopscotch might be challenging. That's
+00:57:11 true. Like maybe physical activities are
+00:57:13 actually bad. Group dance activities
+00:57:14 might and then competition is bad. Um
+00:57:18 and then now there's another one that
+00:57:20 says a pizza uh pizza activity. And what
+00:57:23 does this do? And this failed because I
+00:57:25 forgot to make a
+00:57:26 directory. Uh new folder evals.
+00:57:31 Okay. And then what I'll do is
+00:57:37 run
+00:57:40 date
+00:57:43 equals. And you can see what the most
+00:57:45 annoying part about this is, which is
+00:57:46 why I wanted to show the cleaner code,
+00:57:48 but that's
+00:57:49 okay. Um, there we go. Okay, that looks
+00:57:52 pretty good.
+00:57:55 Well, no. Just like what I mean is like
+00:57:56 you can see how there's so much work
+00:57:58 that I have to do just to get the data
+00:58:00 out of the system. Like when I'm
+00:58:02 building an LM pipeline, this is
+00:58:03 actually one of the most annoying parts.
+00:58:05 So like what what I'm really excited
+00:58:07 about is being able to run BML CLI tests
+00:58:09 and automatically be able to have the
+00:58:10 diffing and everything done for you
+00:58:11 automatically and just have JSON stuff
+00:58:13 save. Oh, like is it going to dump out
+00:58:15 all the input output pairs to like some
+00:58:17 temporary storage space or something?
+00:58:19 Yeah, exactly. like BAML CLI test and
+00:58:21 like be able to even even better just do
+00:58:23 something like this
+00:58:25 D-pro dash like compare equals prod till
+00:58:31 the two and you can just get the last
+00:58:32 two entries in prod and compare against
+00:58:34 them. Oh, sick. That's like the git
+00:58:36 syntax or whatever. Yeah, just use
+00:58:39 syntax to kind of invent that for us.
+00:58:40 Um, and I have to make a new directory.
+00:58:46 Just my two cents. I use BL CLI test a
+00:58:48 lot and it's really really good. Gives
+00:58:50 me feedback very rapidly, but then you
+00:58:52 can't do the diff right now. So I end up
+00:58:54 writing manual Python code to do the
+00:58:55 diffs. Yep. That's kind of why. And you
+00:58:57 can kind of see what I'm doing with the
+00:58:59 diff here. Uh and really what I do with
+00:59:01 the diff is once I have this generated,
+00:59:03 this will generate in a couple
+00:59:05 seconds. Um and it'll write everything
+00:59:09 down. Um and the other benefit once you
+00:59:12 do that is you can get caching and
+00:59:13 everything for free. So you can like
+00:59:15 modify your eval prompt without having
+00:59:16 to modify this prompt. Uh which is kind
+00:59:18 of nice. But like we can just see what's
+00:59:20 happening and like this looks pretty
+00:59:21 good. So now what I would
+00:59:24 do is now this is good and this actually
+00:59:27 failed. That's fine. I don't really care
+00:59:28 because I saved all the data. Um and now
+00:59:31 what I would do
+00:59:34 is for every run I just build a UI that
+00:59:37 actually does this for me. So let me
+00:59:38 make an MPM folder.
+00:59:44 No
+00:59:48 tsj cdts. If we have time, I have a I
+00:59:51 have a funky example cooking over here
+00:59:53 as well that we can look at. Okay, but
+00:59:56 this is structurally super super
+00:59:57 interesting and helpful. Wait, why did
+00:59:59 this Oh, I'm dumb. This is another thing
+01:00:02 that happens when you do
+01:00:04 this. Um, you realize that you save data
+01:00:07 into the wrong folder. I need one date
+01:00:10 folder for my entire run, not multiple.
+01:00:14 Oh yeah, you got to make it one
+01:00:17 time. Okay.
+01:00:20 Okay, cool. And this is what I end up
+01:00:23 doing now. So I'll show you guys my
+01:00:24 exact
+01:00:25 workflow. I go here. I say I will
+01:00:31 run some tests each time. Um and all my
+01:00:38 tests will be in that folder
+01:00:43 structure for each
+01:00:47 run.
+01:00:49 Run_ate
+01:00:51 slash at
+01:00:54 data test
+01:00:59 idx.json. Oh I hate this. Stop.
+01:01:02 Stop.
+01:01:03 Stop. Okay. Sorry, maybe I'll cut that
+01:01:06 out. Um, and then and then you want to
+01:01:08 actually paste in the data format,
+01:01:10 right? Here's an example of actually
+01:01:16 what I really like to do more than that
+01:01:18 is actually
+01:01:20 um what I'll often do and this this I
+01:01:22 find works even better. Yeah. Um of the
+01:01:28 type I'm saving in the JSON. Look, it
+01:01:32 wouldn't be an episode of AI that works
+01:01:34 if I Bob didn't sneak in a uh BAML is
+01:01:37 more token efficient than JSON quip. I
+01:01:40 haven't said that yet.
+01:01:43 You implied it.
+01:01:46 Well, I guess this is putting in the
+01:01:47 types rather than the data themselves,
+01:01:49 which is probably much more interesting
+01:01:50 for building UIs. Exactly. Exactly.
+01:01:53 Because like that the model, if I give
+01:01:55 it this shape, it won't actually know.
+01:01:57 But if I give it lesson plan
+01:02:00 string and then what's the next one
+01:02:05 evaluation and the thing is like I just
+01:02:07 paste the stuff in there and it kind of
+01:02:08 just it'll figure something out. It
+01:02:09 doesn't really matter. Is lesson plan a
+01:02:11 string? I thought it was the Yes, the
+01:02:13 lesson plan type. This is why it's great
+01:02:15 to have someone else there. Um I want to
+01:02:18 render a
+01:02:19 diff of Oh shoot. I forgot to say one
+01:02:24 more thing. Dang it.
+01:02:27 I want to and while this runs I'll rerun
+01:02:29 this. I want to render a diff
+01:02:31 of diff evaluations per topic
+01:02:35 over
+01:02:37 multiple multiple runs to
+01:02:41 show the diff between lesson plans.
+01:02:47 then
+01:02:48 also show the
+01:02:51 um plans
+01:02:54 um and their
+01:02:57 evaluations. Cool. I'll let this run.
+01:03:00 While I do this, I'm going to fix my my
+01:03:02 my sin that I wrote over here, which is
+01:03:04 I forgot to dump out the topic.
+01:03:07 And this is what I mean by it's very
+01:03:09 easy when you go write these systems
+01:03:11 out to actually like accidentally do
+01:03:14 something that you didn't mean to and
+01:03:15 like just forget to go do something. And
+01:03:17 like imagine you spent
+01:03:18 like two $5,000 running this and you
+01:03:21 just forgot to record the topic. You're
+01:03:22 basically doomed. You just have there
+01:03:25 there's no shortcut. And this is why I
+01:03:27 this is so hard to do because it's not
+01:03:30 like even me going into this. I know I
+01:03:32 need to save the topic and I forgot
+01:03:34 until the very end.
+01:03:36 So like
+01:03:38 uh where did it
+01:03:41 go?
+01:03:43 Yes. I will run this
+01:03:45 again. Um and now it'll go do something
+01:03:48 for me and it'll probably be somewhat
+01:03:49 reasonable
+01:03:51 um when it does this. And now the good
+01:03:53 part by the way is like if you want you
+01:03:54 can just code gen these types in
+01:03:56 TypeScript pretty easily for BAML 2. So
+01:03:57 let's just go do that. Why not? Um I
+01:04:01 will do that as soon as it's done.
+01:04:05 Uh, nice. Now we have this.
+01:04:08 Okay. Um, and then this will go do some
+01:04:12 stuff for me. The problem is you end up
+01:04:13 waiting. But this is way better than
+01:04:15 trying to figure out some other system
+01:04:16 that isn't going to be perfect. Uh,
+01:04:18 because I can get this to be very
+01:04:20 correct. Can use eval history to
+01:04:22 backfill topic? You can, but then you're
+01:04:24 basically just data cleaning and data
+01:04:25 cleaning sucks. It's honestly just
+01:04:26 faster to rerun it.
+01:04:29 But now you can actually see what it
+01:04:31 did. It's kind of cool. It actually
+01:04:32 built the system out for me. lets me
+01:04:33 compare and just lets me pull that out.
+01:04:36 Um, and it'll actually show me the diff.
+01:04:38 And you can see how fast I did
+01:04:40 this, right? It's not that hard as at
+01:04:44 all. Um, I just use cursor. It doesn't
+01:04:46 really matter. The reason I use v0ero is
+01:04:48 because I don't have to spin up a whole
+01:04:49 node project. Then I can just see if
+01:04:50 it's if it's actually what I want up
+01:04:52 front. And once it is, then I then I
+01:04:54 download it. Then I move over onto
+01:04:56 cursor. Um, if that makes sense,
+01:04:59 pashant.
+01:05:02 So, but like you can see how fast this
+01:05:04 is. It's like great. And I can actually
+01:05:06 see the difference. It's like cool. And
+01:05:07 it's actually showing me what I
+01:05:09 have. And like now I have an email
+01:05:12 suite. This is sick. And I'm like, "Oh,
+01:05:14 now give me a clickth through button up
+01:05:15 here." So I can just click and just
+01:05:16 compare, compare, compare, and I'm done.
+01:05:18 And then also load this from disk. And
+01:05:20 now I built an eval system in under five
+01:05:22 minutes. I can iterate on my lesson plan
+01:05:24 really, really
+01:05:25 fast. This is how I think people should
+01:05:28 build
+01:05:29 eval. And if you're not doing this,
+01:05:32 you're hurting yourself and your company
+01:05:34 and your likelihood of success of
+01:05:36 building a successful pipeline. So like
+01:05:39 the whole goal is go from like
+01:05:42 So yeah, I would say like let's like can
+01:05:44 we put together a checklist in like the
+01:05:47 read me here or something of just like
+01:05:49 what's the steps, what should I do first
+01:05:51 and like what are the what what are all
+01:05:53 my boxes to check to know that I'm kind
+01:05:55 of like on the right path to make this
+01:05:56 happen. Yeah, that's a great that's a
+01:05:58 great thing. So I think step number one
+01:06:00 that everyone should be doing vibe
+01:06:02 evals. That's it. Just vi. What does
+01:06:04 that what So what does that mean to you?
+01:06:07 To me what that means is you're going in
+01:06:10 the playground and just hitting play
+01:06:12 constantly and you're actually looking
+01:06:13 at the data. That's part one. Okay. Step
+01:06:18 number two. As soon as you've got your
+01:06:20 five eval down like that means you're
+01:06:22 actually reading your prompt, you're
+01:06:23 writing test cases and you're actually
+01:06:25 hitting play. And just care think about
+01:06:27 what test cases actually make sense. And
+01:06:28 even the act of thinking about test
+01:06:31 cases is going to help you be better at
+01:06:34 your system because you're going to
+01:06:35 think about where people can fail. I
+01:06:36 remember when the minute I started
+01:06:38 talking about eval people like oh uh
+01:06:41 there I forgot the messages on here but
+01:06:42 in the thread people were directly
+01:06:44 saying that there's so many different
+01:06:46 ways to measure the lesson plan and
+01:06:48 they're like you could think about a few
+01:06:50 I forgot the I I don't section people
+01:06:52 instantly had ways to judge the plan. do
+01:06:55 that for your own prompts. Like just
+01:06:57 write a few.
+01:07:00 Two, capture the intermediate steps of
+01:07:03 your entire pipeline and try and eval
+01:07:06 the steps that are most easy to eval.
+01:07:10 Don't try and pipeline. Yeah, this comes
+01:07:12 back to like the the testing pyramid,
+01:07:14 right? Of like you should have small
+01:07:17 super granular tests and then you should
+01:07:19 also have uh what is it? Testing pyramid
+01:07:25 Oh
+01:07:26 man, for formal term terminology for
+01:07:30 all. Exactly. Yeah. Exactly. Exactly.
+01:07:32 This is the thing of like you should
+01:07:33 have little incremental tests at the
+01:07:35 smallest possible granularity because
+01:07:37 these are faster, they're more isolated
+01:07:39 and you can iterate quicker and then you
+01:07:41 should have end to end I mean in in the
+01:07:43 AI case it's not UI tests, it's like end
+01:07:45 to end full pipeline tests. Yeah. Um but
+01:07:48 this idea like a lot of your tests
+01:07:50 should be these smaller more granular
+01:07:52 units. Yeah. Because if you know that
+01:07:54 the intent capturing is correct, we can
+01:07:56 worry about the next steps, not the
+01:07:57 first steps. Um, if you know your
+01:08:00 messages have the right tone because you
+01:08:02 look at them and you vibe eval them, you
+01:08:04 can worry about the intent analysis
+01:08:05 being correct. Exactly. Engineering is
+01:08:08 engineering. Um, there's no shortcut
+01:08:10 here. So that's those are like two big
+01:08:12 ones. Things that I recommend focusing
+01:08:14 energy on as a team is I always
+01:08:16 recommend people build structured
+01:08:18 outputs uh whenever possible and like
+01:08:20 break your problems down. Like Daxter
+01:08:22 says this all the time and is one of
+01:08:23 those things like think of all LM things
+01:08:25 as tools or really just classes that
+01:08:27 you're
+01:08:27 returning like once you're able to do
+01:08:30 that it becomes really really easy to
+01:08:32 write evals for certain parts of your
+01:08:34 pipeline. Um and then really it's more
+01:08:38 about don't use numbers for confidence
+01:08:40 scores. Uh and the reason you don't use
+01:08:42 numbers because like when I got an
+01:08:44 English paper I remember this all the
+01:08:46 time. I don't understand why I got a 92
+01:08:48 instead of a 97 half the time. It felt
+01:08:51 like discretion. Well, okay, that's I
+01:08:54 realize this was the uh Are we bragging
+01:08:56 about our English paper scores now? Let
+01:08:58 me be more honest. An 82 instead of a
+01:09:01 97. Um, listen, you don't have to lie.
+01:09:04 We love you for who you are. Um, yes.
+01:09:06 Uh, that's right. But in reality, I
+01:09:08 never understood what those numbers
+01:09:10 meant because they felt very
+01:09:12 arbitrary. And most people when they
+01:09:14 give a numerical system don't have a
+01:09:16 system. They have like a completely
+01:09:17 arbitrary system. So it's like you
+01:09:19 notice that when I actually wrote the
+01:09:20 eval system when I was writing it is I
+01:09:22 just asked it and like the model came up
+01:09:24 with a good idea for what an eval system
+01:09:26 is for that but categorical
+01:09:29 categorical systems are generally way
+01:09:32 better than numerical systems because no
+01:09:34 one knows the difference between score
+01:09:35 seven and eight. So don't don't put a
+01:09:38 category in there that has no meaning.
+01:09:40 This is do you put like emu enums in
+01:09:42 that as well of like outputting like a
+01:09:45 string that represents like a category?
+01:09:47 Yeah. when you had like slow versus
+01:09:51 medium versus fast, right? Exactly.
+01:09:54 Exactly. And like Jonathan said it
+01:09:56 right. It's like it's same with stars on
+01:09:58 Yelp. Like I don't go to a restaurant
+01:09:59 that has less than 4.8 because that
+01:10:00 means they suck. Uh like if they don't
+01:10:03 have a 4.8, they're just really bad. Um
+01:10:06 and it's more about thinking about
+01:10:08 categories better. And you can add
+01:10:10 descriptions to categories to say
+01:10:11 exactly what they mean and just break
+01:10:13 your problem down to a classification
+01:10:15 problem. you on the probe on the probe
+01:10:18 question real quick that just came up. I
+01:10:20 I think the idea here would be like in
+01:10:22 your we'll share this in the whiteboard,
+01:10:24 but basically like you have your full
+01:10:26 pipeline where you pull out an intent
+01:10:28 and then you list the products for that
+01:10:30 intent and then you build your answer
+01:10:31 and you return the answer and you also
+01:10:33 return things about the intermediate
+01:10:35 step so that in your test you get the
+01:10:37 output and the probe. And we're actually
+01:10:39 not going to make assertions about the
+01:10:40 answer because it's like a chatbot
+01:10:42 generated big string. Maybe you can. But
+01:10:44 the idea is like let's make assertions
+01:10:47 about so that when this test fails for
+01:10:49 some reason, maybe we are also
+01:10:50 evaluating the answer. We immediately
+01:10:53 have assertions about each intermediate
+01:10:55 step as well that we can see like oh the
+01:10:57 intent was wrong and so everything was
+01:10:59 screwed up. And the alternative here is
+01:11:02 this concept is I think the concept that
+01:11:04 people are most familiar with that looks
+01:11:06 like this is mocking.
+01:11:09 So instead of uh instead of actually
+01:11:12 doing it's like you could technically
+01:11:13 mock what get in intense does and then
+01:11:16 you kind of have um you can kind of eval
+01:11:20 just the next part of your system if
+01:11:21 that makes sense, right? You test your
+01:11:23 get intense function and then you can
+01:11:25 mock it in your pipeline and you say hey
+01:11:27 as long as we get the intents right and
+01:11:28 we get the products right then the we
+01:11:31 are just now testing the final chat
+01:11:33 output. So that's an alternative to
+01:11:35 probes right? Can you they're kind of
+01:11:38 similar. Can you go back to your system
+01:11:40 the diagram that you had really fast
+01:11:41 just to articulate this better? So like
+01:11:44 here you can imagine that I wrote it. So
+01:11:46 probes are one way to do it. It's the
+01:11:47 easiest way for most people to do it for
+01:11:49 people that are more uh that are more
+01:11:51 comfortable with mocking. What I would
+01:11:52 recommend is in and in chatbot you could
+01:11:55 just mock the get products function and
+01:11:58 the chat response function to return a
+01:11:59 fixed thing. Well, you don't have to
+01:12:01 pass it in. You can just use a mocking
+01:12:02 library. Sure. And then you can just
+01:12:04 mock what get products and chat response
+01:12:06 does like like yeah there's exactly you
+01:12:10 get the point. And now what you can say
+01:12:12 is now you can basically assert what
+01:12:14 intent should be in your mocked
+01:12:17 functions. So there's multiple ways to
+01:12:19 go write this code out. Yeah.
+01:12:24 Exactly.
+01:12:26 Exactly. Oh, I can't believe you
+01:12:28 actually know this off top of your head.
+01:12:29 This is why you're a much better
+01:12:30 engineer than me. I don't know about
+01:12:33 that. Um I do not know this stuff. I
+01:12:36 just uh Yeah. So, and then you can
+01:12:38 Exactly. And so then you don't really
+01:12:41 care about this probe stuff anymore and
+01:12:43 you're just going to like break down the
+01:12:45 problem and solve it at each level of
+01:12:46 the pyramid basically. Exactly. So now
+01:12:49 if you have ever seen this talk, we'll
+01:12:51 put in the show notes. Uh I think it's
+01:12:53 JD
+01:12:56 Reignsburgger degraded test scam. Uh,
+01:13:01 this is an incredible talk. Um, yeah,
+01:13:03 integrated tests are a scam. It's an
+01:13:06 hour and five minutes on why only
+01:13:08 testing things end to end is going to
+01:13:10 destroy your team and your product and
+01:13:12 your company and the value of like
+01:13:15 following this pyramid and focusing on
+01:13:17 small pieces and the contracts between
+01:13:19 parts of the system. Yeah. And then can
+01:13:21 you go back and then uh Yeah. Yeah.
+01:13:24 Yeah. Sorry, not to here to the
+01:13:25 dashboard uh to the notes that you're
+01:13:28 writing. Yep.
+01:13:30 Um and really this is a checklist and
+01:13:32 and I think the most important part is
+01:13:34 uh yeah what else is missing from this?
+01:13:35 Oh sorry one last thing use prod data to
+01:13:38 build up your build up your golden data
+01:13:40 set continuously over time do not stop
+01:13:44 uh specifically you should write only
+01:13:45 integration only using integration tests
+01:13:47 is a scam.
+01:13:49 Sorry. Yeah integration tests are
+01:13:51 fantastic and you should have
+01:13:52 integration tests but if you only have
+01:13:54 integration tests you are being scammed.
+01:13:57 Yeah. Well, it's like if you're if
+01:13:58 you're using an integration test to
+01:14:00 catch a thing that broke between these
+01:14:02 two small components of the system, it's
+01:14:05 quickly going to explode into 700
+01:14:08 integration tests that are very slow to
+01:14:10 run and very slow to run one of them,
+01:14:13 let alone run all of them. And when one
+01:14:15 of them breaks, it's going to be very
+01:14:17 unclear which part of the pipeline
+01:14:19 broke. Exactly. Um, and I and I'm going
+01:14:23 to pause here because I think uh
+01:14:24 hopefully what I can do is I can send
+01:14:26 over like some actual like tooling
+01:14:28 scripts that we have that have been
+01:14:29 useful, but we'll share some of them
+01:14:32 pretty soon. But really, you want things
+01:14:33 that can
+01:14:34 pull pull d. What you really need is you
+01:14:36 need something that can pull data from
+01:14:38 prod. You need to build tooling to
+01:14:39 visualize the differences between
+01:14:41 different
+01:14:42 outputs. And you just need to make that
+01:14:44 really easy so that every engineer wants
+01:14:46 to go do that all the time. And I think
+01:14:48 the best analogy I have at this is like
+01:14:50 back at the hedge fund that I was
+01:14:51 working at, they have they had like
+01:14:54 around I think um their unit test used
+01:14:57 to take like 30 something hours to go
+01:14:58 run. So obviously none of the engineers
+01:15:01 ever ran the unit test or they'd run
+01:15:02 like the one file that they know. But we
+01:15:04 all know that changing one um one file
+01:15:09 running one file unit test is often not
+01:15:11 good enough.
+01:15:13 So like what we found was we built a
+01:15:16 system that could say given a git diff
+01:15:18 we wanted to predict exactly all the
+01:15:20 unit tests that would need to be run and
+01:15:22 we actually built that system and we
+01:15:25 found that on average for 90% of commits
+01:15:27 people had about five minutes of test to
+01:15:28 run and that changed how people ran
+01:15:31 worked because they always ran all the
+01:15:32 tests like because they just and what we
+01:15:35 did was we made a single command. It was
+01:15:36 called delta test. you would just run
+01:15:38 delta test and look at your diff and be
+01:15:40 like, "Ah, this is what you need to
+01:15:41 run." It would just run it for you. And
+01:15:43 that was actually even easier for people
+01:15:45 to run than actually determining
+01:15:49 um than actually like even thinking
+01:15:51 about the file that they're run because
+01:15:52 even one less work work
+01:15:55 item. And I think people need something
+01:15:57 like that for AI systems. Like if
+01:15:59 someone is working on a prompt, they
+01:16:01 don't have to think about running a unit
+01:16:02 test for that prompt. They want to run
+01:16:03 something like delta test and basically
+01:16:06 say run the entire pipeline that depends
+01:16:08 on that test and never think about it
+01:16:10 again. And I think that is going to be
+01:16:12 the answer. Steve, you had a question.
+01:16:16 So now that you've teased everyone with
+01:16:18 this magic system, how was that? How
+01:16:21 were the what training was used to then
+01:16:24 predict you know what tests to run? Like
+01:16:27 what did that look like at a high level?
+01:16:28 I wrote an
+01:16:31 algorithm. There was really an algorithm
+01:16:32 that I wrote. So were you like parsing
+01:16:34 the parsing the a of the entire codebase
+01:16:37 and then doing a like analyzing the
+01:16:39 graph basically? Yes. But the only
+01:16:42 problem is in Python you can modify
+01:16:43 global variables and changes the a quite
+01:16:46 in nasty ways and then you have C Python
+01:16:48 code that you have to deal with and then
+01:16:49 network dependencies and data
+01:16:50 dependencies. So I wrote an algorithm to
+01:16:52 deal with that. Um it was fun. It was
+01:16:55 very fun. um a lot of state um testing.
+01:17:01 So I think we'll probably end up
+01:17:02 building something like that for um LMS
+01:17:05 because I think people want something
+01:17:06 like that as well. We got a good
+01:17:08 question from Adisha here. Um struggling
+01:17:11 a bit to understand the value of the
+01:17:13 different UI. Okay, let me let me tell
+01:17:15 you why why you want the dipping UI. Can
+01:17:17 we like whiteboard out like the workflow
+01:17:19 steps or something like that? Yeah. What
+01:17:21 screen am I sharing? This is
+01:17:24 cursor.
+01:17:25 Cursor. Do you see cursor? What do you
+01:17:28 see now?
+01:17:30 Uh I saw trees for a sec and now I see
+01:17:32 cursor. Oh yeah, now I see it. Okay. Why
+01:17:35 is this better? Well, Adisha, the most
+01:17:37 important part here that you have to uh
+01:17:39 kind of uh get around is that when you
+01:17:41 go do
+01:17:42 this, this is just easier to go read
+01:17:45 than looking at JSON dumps. And when
+01:17:47 you're looking at hundreds of them, you
+01:17:49 need to go do this. And it's not
+01:17:50 actually it's not embarrassing at all.
+01:17:52 It's actually it's really really
+01:17:53 intuitive. It's it makes sense like hey
+01:17:55 we're programmers we're engineers we run
+01:17:57 all this stuff programmatically why are
+01:17:59 we suddenly building UIs for this and I
+01:18:01 think the best analogy is data science
+01:18:03 we all have recognized Jupyter notebook
+01:18:05 is incredibly powerful for data
+01:18:07 scientists and for machine learning
+01:18:08 people and the reason Jupyter notebook
+01:18:10 is really powerful because it combines
+01:18:12 visuals with
+01:18:14 code and that's what you need to do when
+01:18:16 you're in this world you need to look at
+01:18:18 visuals plus code to get really fast
+01:18:20 feedback and really this isn't even good
+01:18:22 enough it's like I want to I want an
+01:18:24 arrow I can click to
+01:18:28 quickly skim test uh
+01:18:33 indexes. Like I really want an arrow
+01:18:35 that I can click that'll just like do it
+01:18:37 for me so I can just like make it really
+01:18:38 really
+01:18:39 fast. Um and I think once you get in the
+01:18:42 habit of thinking of it this way, like I
+01:18:44 used to get so annoyed every time I had
+01:18:46 to spin up a Jupyter notebook because I
+01:18:47 was like I have to install IPI kernel
+01:18:49 and I have to like remember what it is.
+01:18:51 But once you get in the habit of it,
+01:18:52 it's like there's no better way to build
+01:18:53 plots and analyze data because I'm
+01:18:56 manipulating things all the time. Um,
+01:18:58 and I think normally I would say stick
+01:19:01 to Python if that's what you're most
+01:19:03 comfortable in. But the problem is you
+01:19:07 we're no longer looking at graphs and
+01:19:09 analytics. We're looking at things that
+01:19:11 are a lot less graphical.
+01:19:14 No, they don't just like plug into
+01:19:15 standard components like an XYaxis or a
+01:19:18 pandas table. Exactly. And that's not
+01:19:20 what we're doing. So it's like, okay,
+01:19:21 now I have to just like and now I just
+01:19:22 want to like rotate here and just like
+01:19:24 go do this. And it's like I don't know
+01:19:24 why it's taking forever to load. It's so
+01:19:27 slow. I'm like, okay. And I'm I'm
+01:19:29 literally just going to tell like
+01:19:30 instead of
+01:19:32 loading load everything at once, then
+01:19:37 show it so it doesn't
+01:19:41 lag when I uh press
+01:19:46 next. And like it'll it'll just figure
+01:19:49 things out. And I don't actually spend a
+01:19:50 lot of time while I'm doing this because
+01:19:51 what I often do is like I'm iterating on
+01:19:53 this thing while it's running and then
+01:19:54 while I'm on there I'm actually like
+01:19:55 just running stuff in the playground
+01:19:57 looking at things manually to build a
+01:19:58 better you're changing your prompt and
+01:20:00 then you're looking at how the diff
+01:20:01 change and then you're changing your
+01:20:02 prompt you're changing the order of
+01:20:04 functions. I mean, this is all about
+01:20:05 again that quick like iteration loop at
+01:20:09 the end of the day. Like, yes, this is
+01:20:10 useful as an artifact to like before PR
+01:20:13 goes in like eyeball and make sure it's
+01:20:15 not going to break anything too
+01:20:16 impactful. But it's also it's like cool,
+01:20:18 I'm trying to make this thing more
+01:20:19 accurate or I'm going to try to like I'm
+01:20:21 trying I'm trying to get it. It's 99%
+01:20:23 but it always up this weird edge
+01:20:24 case. Can I change the prompt or change
+01:20:26 the pipeline or change the format to get
+01:20:28 this weird edge case? And this becomes
+01:20:30 the thing that you can do to be like,
+01:20:31 cool, I solved my problem. Oh, but I
+01:20:33 broke seven other things. And it's very
+01:20:35 visually like I clicked three times and
+01:20:37 I can see that it's broken. So, we have
+01:20:38 to go back to the drawing board.
+01:20:40 Exactly. And it's just going to be
+01:20:41 faster to iterate. It's it's it's really
+01:20:43 annoying. I know for a lot of people
+01:20:44 this feels annoying, but um like I
+01:20:48 honestly I have nothing to say. And
+01:20:50 you're going to see how like nice this
+01:20:52 is. I can just like look at this like
+01:20:53 cool and I can just like manually see
+01:20:55 like what's happening between the two
+01:20:56 and I can be like cool this is the
+01:20:58 difference.
+01:21:00 Yeah. And you can show this to a
+01:21:02 non-technical person and you can say
+01:21:03 like, "Hey, here's how we're improving
+01:21:05 this week versus last week." Exactly.
+01:21:08 Um, and this is really it just makes
+01:21:10 life way
+01:21:13 faster. And and by the way, don't do
+01:21:17 this the minute you start writing your
+01:21:18 prompts. Do not do this. The answer
+01:21:21 is look at it 5 valid. Honestly, I ship
+01:21:25 things with five evals and that's okay.
+01:21:26 I've seen many people do that because
+01:21:28 what we want to do is 5 eval. that's
+01:21:30 good enough. Ship it to prod, collect
+01:21:32 prod data, use prod data to build golden
+01:21:35 data sets, and then build diffing and
+01:21:37 all this other tooling. After that, we
+01:21:40 had a we had a really mediocre prompt
+01:21:43 live in our production systems for about
+01:21:45 12 weeks. And then one day, a customer
+01:21:48 wrote in was like, "Hey, it did this one
+01:21:49 thing weird." And we went and we found
+01:21:51 the exact data from the weird thing it
+01:21:53 did. We added that to our test case
+01:21:54 suite and said, "We need to handle this
+01:21:55 as well." And we grabbed a couple other
+01:21:57 weird test cases while we were in there.
+01:21:58 like some of this stuff doesn't look
+01:22:00 right. And the issue was we had this
+01:22:01 thing where like a smaller model like a
+01:22:03 40 mini was kind of just like
+01:22:04 regurgitating data from its training
+01:22:06 set. I don't know if you all have ever
+01:22:07 seen that thing. It was like okay cool
+01:22:10 like let's add a couple tests for these
+01:22:12 weird things and let's change the
+01:22:13 prompt. And we actually ended up
+01:22:14 changing the model which broke a bunch
+01:22:16 of our existing tests. So we had to
+01:22:17 change the because 40 is a lot more it
+01:22:21 it's a lot smarter but it's also a lot
+01:22:23 smarter. And so some of the things that
+01:22:25 we were relying on GPT4 many to do
+01:22:27 cleanly because it's too dumb to
+01:22:28 actually think about the problem. We had
+01:22:31 to go like change the prompt to be like
+01:22:32 don't try to be smart about this. Don't
+01:22:34 try to answer the question. Just just
+01:22:35 pull the text
+01:22:37 out. Um but anyway that that's like a
+01:22:39 real workflow that we had in production
+01:22:40 where it's like we shipped a prompt that
+01:22:41 was like pretty good. I vibed it on a
+01:22:43 couple things and then I waited for it
+01:22:44 to break and then we iterated as we go.
+01:22:47 I mean, putting things that you know are
+01:22:48 going to break is bad, but also like
+01:22:50 spending six months on evals before you
+01:22:51 ship a product to somebody and like find
+01:22:53 out if they even want it is really
+01:22:55 dangerous. Yes, it's way worse. And
+01:22:58 think of it like that fake buy now
+01:23:00 button that we used to have on websites,
+01:23:02 but they literally just do that to see
+01:23:03 if you clicked on it and if you clicked
+01:23:04 on it, they'd be like, "Shit, we should
+01:23:05 sell that thing." And then they'd go
+01:23:06 sell it. Yeah. And now you're called it
+01:23:09 the fake door test. You'd be like, "If
+01:23:10 people try to open the door, then you
+01:23:11 know they want to go in there and then
+01:23:12 you go, you know, build out whatever's
+01:23:14 supposed to be behind it." Yeah. If
+01:23:15 people are complaining about your
+01:23:16 system, then you you have real data that
+01:23:18 you can work with to make it better. All
+01:23:21 right, let's do one or two more
+01:23:22 questions and then we should probably
+01:23:23 wrap up. Yes, we're 30 minute 25 minutes
+01:23:25 over. Two last questions and we will
+01:23:27 call it quits for today. Um, and if
+01:23:29 there no more questions, we can call it
+01:23:30 quits and go back to
+01:23:33 work. What's a good mental model to when
+01:23:36 to split a prompt into intermediate
+01:23:38 steps? Um, I don't think there's
+01:23:40 generally a great model because it
+01:23:42 really depends on the capacity of the
+01:23:43 model that you're using. If you're using
+01:23:44 an AB model, it's probably earlier
+01:23:46 rather than later. If you're using a if
+01:23:49 you're using a if you're using a
+01:23:50 stronger model, but your your steps are
+01:23:52 very very intertwined, it might be
+01:23:54 earlier rather than later because you
+01:23:56 might want have value in discreetly
+01:23:58 defining those steps. It's really about
+01:24:01 how well you can define the problem. And
+01:24:03 honestly, just like press play and keep
+01:24:04 on testing it until you get to a good
+01:24:06 point. Like you you have to build that
+01:24:08 intuition yourself based on your domain.
+01:24:11 Yep. All right. One more question. Would
+01:24:14 it make sense to self- introspect on
+01:24:15 outputs during runtime and correct them
+01:24:17 if the LMS take no time to output and
+01:24:19 eval?
+01:24:24 Yeah. Uh that's basically what we did
+01:24:27 the deterministic runtime evals that we
+01:24:29 did of adding stuff table-wise and
+01:24:31 row-wise. Does it make sense to also do
+01:24:33 kind of introspective LLM based evals at
+01:24:36 runtime if they're if they're fast?
+01:24:38 I mean I mean whether you're using an
+01:24:40 LLM or like math to do that calculation
+01:24:43 doesn't really matter. It's up to you
+01:24:44 and you can definitely definitely do
+01:24:45 that. And we have people the the
+01:24:48 financial thing I've shown is I've seen
+01:24:49 multiple people take variations of that
+01:24:51 approach to build like document uh
+01:24:53 validation for all sorts of things and
+01:24:56 like we have people running pipelines
+01:24:57 with 99% plus accuracy on like a 100page
+01:25:02 plus PDFs on data extraction. it works
+01:25:05 because what ends up happening is when
+01:25:06 things go wrong, they literally ask an
+01:25:08 LLM to go fix the thing that went wrong.
+01:25:10 And because of how LM's work, because
+01:25:12 they're now focusing on just one part of
+01:25:14 it, they're able to go get the right
+01:25:16 answer more often than not
+01:25:18 afterwards. So, if you get feedback from
+01:25:22 an LLM, like a really tiny one, maybe a
+01:25:23 1D model or something that you're
+01:25:25 running on an edge device, you can use
+01:25:27 that to build corrective behavior as
+01:25:29 long as as long as the thing that you're
+01:25:30 measuring on is actually good. Um, and I
+01:25:33 was showing this for example, like right
+01:25:35 over here, like you can imagine for this
+01:25:37 visa form, I could build the same
+01:25:38 system. I'll find everyone that was
+01:25:40 flagged as first trip to Cambodia true
+01:25:43 in my data set, and if they're flagged
+01:25:45 as true, first trip to Cambodia, I'll
+01:25:47 make sure a human looks at it. If it's
+01:25:50 false, what I'll do is I'll literally
+01:25:51 look up their passport number or
+01:25:53 whatever I have in here, I'll look up
+01:25:55 their passport number in my database and
+01:25:57 see how much of the information
+01:25:59 validates. If everything matches and
+01:26:02 it's all the same, but the address is
+01:26:04 different, I'll kick it off to human and
+01:26:05 have them only compare the address and
+01:26:07 say like, is this the right is this a
+01:26:08 good up-to-date address? Should we
+01:26:10 update this? Or maybe even email the
+01:26:11 person be like, are you are you sure you
+01:26:13 want to validate your address at this at
+01:26:15 this way? And I've kind of built this
+01:26:17 automated system. That's an incredible
+01:26:21 note to close on. Um to summarize all of
+01:26:24 this is building evals is not that hard
+01:26:27 and it's not that much code. Um, I think
+01:26:30 there's a lot of like eval systems off
+01:26:32 the shelf that you can buy that force
+01:26:34 you into a very structured way of
+01:26:36 thinking about this problem, but at the
+01:26:38 end of the day, none of them will let
+01:26:39 you build the pipeline that Vivov just
+01:26:41 described. And as you scale, it might
+01:26:44 make sense to grab a solution off the
+01:26:46 shelf. But at the start, you should
+01:26:48 understand what you're testing, how
+01:26:50 you're testing it, and like keep the
+01:26:52 flexibility to build this however you
+01:26:54 want, so that you can have a really
+01:26:56 flexible pipeline architecture, and you
+01:26:58 can evolve your testing systems with it.
+01:27:02 Dexter nailed it. I I will add the
+01:27:04 links, the vzero, and we'll push the
+01:27:06 code up so you can just see what that
+01:27:07 ends up looking like as a whole. Real
+01:27:09 quick announcement, thank you, Andrew.
+01:27:11 Uh we are doing a workshop. If you're in
+01:27:13 San Francisco, um we'll post the link.
+01:27:15 Um but um we are going to do a all day
+01:27:18 workshop mini conference in SF. Um so if
+01:27:21 you're in town uh come hang out. It's
+01:27:23 going to be a good time. We just did it
+01:27:24 in New York last weekend. People loved
+01:27:26 it. So should be great. Um and then um
+01:27:29 we'll see you guys next week.
+01:27:31 All right, folks.
+01:27:33 Bye everyone. See you. Bye.

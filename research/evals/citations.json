@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "title": "Demystifying evals for AI agents \\ Anthropic",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/html/2406.12045v1",
+      "title": "𝜏-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/html/2404.07972v2",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 4,
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "title": "Quantifying infrastructure noise in agentic coding evals \\ Anthropic",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 5,
+      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities | OpenAI",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/html/2306.05685v3",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 7,
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "title": "Evaluation best practices",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 8,
+      "url": "https://developers.openai.com/api/docs/guides/agent-evals",
+      "title": "Evaluate agent workflows",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/README.md",
+      "title": "S02E01 – Designing Evals README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py",
+      "title": "S02E01 – Designing Evals hello.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+      "title": "S02E01 – Designing Evals baml_src/lessonplan.baml",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/README.md",
+      "title": "Evals for Classification README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/correctness.py",
+      "title": "Evals for Classification src/shared/correctness.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/data/test_cases.py",
+      "title": "Evals for Classification tests/data/test_cases.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "title": "Evals for Classification tests/integration/test_pipeline_accuracy.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/README.md",
+      "title": "S02E12 – Evaluating Prompts Across Models README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "title": "S02E12 – Evaluating Prompts Across Models streamlit_app.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/README.md",
+      "title": "Multimodal Evals README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/transcript.md",
+      "title": "Multimodal Evals transcript.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+      "title": "Multimodal Evals src/receipt_evaluator.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/test_evaluator.py",
+      "title": "Multimodal Evals src/test_evaluator.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/README.md",
+      "title": "SOTA Coding Agent Benchmarks README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "title": "SOTA Coding Agent Benchmarks transcript.txt",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/README.md",
+      "title": "SlopCodeBench README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/transcript.txt",
+      "title": "SlopCodeBench transcript.txt",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+      "title": "syncs and A/B testing 200 agents README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "title": "syncs and A/B testing 200 agents transcript.txt",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/README.md",
+      "title": "Your Model is Already Obsolete README.md",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "title": "Your Model is Already Obsolete transcript.txt",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "title": "Your Model is Already Obsolete harness/gate.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "title": "Your Model is Already Obsolete harness/runner.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/config.py",
+      "title": "Your Model is Already Obsolete harness/config.py",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py",
+      "title": "Your Model is Already Obsolete tests/test_gate.py",
+      "accessed": "2026-10-11"
+    }
+  ]
+}

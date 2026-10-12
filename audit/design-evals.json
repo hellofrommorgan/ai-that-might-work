@@ -1,0 +1,152 @@
+{
+  "id": "evals",
+  "review_status": "reviewed",
+  "as_of": "2026-10-12",
+  "guide": "wiki/designs/evals.md",
+  "read_files": [
+    "research/evals/2026-10-12-01-demystifying-evals-for-ai-agents.md",
+    "research/evals/2026-10-12-02-2406.12045v1.md",
+    "research/evals/2026-10-12-03-2404.07972v2.md",
+    "research/evals/2026-10-12-04-infrastructure-noise.md",
+    "research/evals/2026-10-12-05-why-we-no-longer-evaluate-swe-bench-verified.md",
+    "research/evals/2026-10-12-06-judge-calibration.md",
+    "research/evals/2026-10-12-07-evaluation-best-practices.md",
+    "research/evals/2026-10-12-08-agent-evals.md",
+    "research/evals/2026-10-12-09-openai-deprecations.md",
+    "raw/upstream/2025-05-13-designing-evals/hello.py",
+    "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+    "research/evals/episode-notes.md",
+    "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+    "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+    "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+    "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+    "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt"
+  ],
+  "read_scope": {
+    "source_1": "lines 1-421, complete",
+    "source_2": "lines 1-140, methods/introduction only",
+    "source_3": "lines 1-110, methods/introduction only",
+    "source_4": "lines 1-91, complete",
+    "source_5": "lines 1-200, opening audit findings only",
+    "source_6": "lines 1-100, abstract/introduction only",
+    "source_7": "lines 1-393, complete",
+    "source_8": "lines 1-59, complete",
+    "source_9": "retrieved deprecation timeline excerpt",
+    "source_10": "lines 1-30, complete",
+    "source_11": "lines 1-230, trial loop/aggregation only",
+    "source_12": "Focused passages independently inspected around line 251; ranges in research/evals/episode-notes.md.",
+    "source_13": "Focused passages independently inspected around line 527; ranges in research/evals/episode-notes.md.",
+    "source_14": "Focused passages independently inspected around line 365; ranges in research/evals/episode-notes.md.",
+    "source_15": "Focused passages independently inspected around line 196; ranges in research/evals/episode-notes.md.",
+    "source_16": "Focused passages independently inspected around line 290; ranges in research/evals/episode-notes.md."
+  },
+  "claims_checked": [
+    {
+      "claim": "Trials, outcomes, harness scope and repeated-success metrics are distinct",
+      "source": "[1][2]",
+      "result": "documented"
+    },
+    {
+      "claim": "Runtime resource configuration changes reported coding results",
+      "source": "[4]",
+      "result": "attributed vendor experiment, not independently reproduced"
+    },
+    {
+      "claim": "SWE-bench flaw figure describes selected audit subset",
+      "source": "[5]",
+      "result": "scope preserved"
+    },
+    {
+      "claim": "Evals retirement dates",
+      "source": "[9]",
+      "result": "current primary documentation captured"
+    },
+    {
+      "claim": "Cost assertion and missing entrypoint",
+      "source": "[10]",
+      "result": "direct source inspection"
+    },
+    {
+      "claim": "Exceptions omitted from accuracy denominator",
+      "source": "[11]",
+      "result": "direct source inspection"
+    },
+    {
+      "claim": "Historical progression distinguishes invariant checks, evaluator quality, model agreement, incremental requirements, and data representations",
+      "source": "[12][13][14][15][16]",
+      "result": "Attributed transcript claims checked against original passages. Single-run and unverified-experiment limits preserved."
+    }
+  ],
+  "limitations": [
+    "No benchmark/API execution or production deployment.",
+    "Some research reviewed in scoped sections, not complete papers.",
+    "Episode evolution integrates focused source passages cross-checked against extraction notes. Full corpus transcript reading is separately audited."
+  ],
+  "captured_sources": [
+    {
+      "path": "research/evals/2026-10-12-01-demystifying-evals-for-ai-agents.md",
+      "sha256": "60948e52d1d4219c9691d931d9e6b72b36aee2147c74d0b5e51e1a41fcce437d"
+    },
+    {
+      "path": "research/evals/2026-10-12-02-2406.12045v1.md",
+      "sha256": "872be88eeec01a9b7de45f8b031817b8ccd10b51eb74a11bc989eb8f3f436e60"
+    },
+    {
+      "path": "research/evals/2026-10-12-03-2404.07972v2.md",
+      "sha256": "10393829f084744cab2e7cbbd107e6780b316ded77e6a0460d6f6f81d9f3c533"
+    },
+    {
+      "path": "research/evals/2026-10-12-04-infrastructure-noise.md",
+      "sha256": "8d61129c2fa4b9c44c79a5215f4540ecb9de7d2eefe538977e1dc5465c78bbad"
+    },
+    {
+      "path": "research/evals/2026-10-12-05-why-we-no-longer-evaluate-swe-bench-verified.md",
+      "sha256": "a095f969123d88bc5b5c3a009f27e6896cf1dcf81186e8e721bcbd92175574df"
+    },
+    {
+      "path": "research/evals/2026-10-12-06-judge-calibration.md",
+      "sha256": "f4b4832d921c4a9081bcacc9ddcae6803014a78c6d0b20a6873c82547aef97a5"
+    },
+    {
+      "path": "research/evals/2026-10-12-07-evaluation-best-practices.md",
+      "sha256": "026dd78697a7723597e36744ed7790fa5f0e43b8bdaeb0ba2ae0854a84adc438"
+    },
+    {
+      "path": "research/evals/2026-10-12-08-agent-evals.md",
+      "sha256": "55804edbdfb1df0df3eca148783b7c832f2e4ff00e0718ca385b10489792e887"
+    },
+    {
+      "path": "research/evals/2026-10-12-09-openai-deprecations.md",
+      "sha256": "7bff70f4be40fadc4c7d118a2a76fcf920420463b57e17d8a7de9e43f93848de"
+    },
+    {
+      "path": "raw/upstream/2025-05-13-designing-evals/hello.py",
+      "sha256": "12a74ba18d8fe7e0ead5911dcf2407f1fde2a4dd7259bacd3fac6bb5c9ebd2a4"
+    },
+    {
+      "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "sha256": "8e90eaceb5edb6d911dac29c429bd8d6604bd5ce0589baa9ea5abec5eb08c918"
+    },
+    {
+      "path": "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+      "sha256": "bc77964c4e225a1085b7442d898de95bd0b589416bded94a7b070f8b5c13e60f"
+    },
+    {
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "sha256": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a"
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "sha256": "7ba41a5ac79b784a0c53e4ed6026ae13ba1f15fcd56984891510ffeba81509f6"
+    },
+    {
+      "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+      "sha256": "89343f9226567cc9b0303be8d8b0f276335d0662ede686664954bd0f6279ecf3"
+    },
+    {
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "sha256": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5"
+    }
+  ],
+  "guide_sha256": "046854dc8e47e03b88bccfbbd8d5574ce10db756a5f0f3958fceeb42569defd1"
+}

@@ -1,0 +1,1723 @@
+00:00:01 There we go.
+00:00:03 Um
+00:00:03 where we have env vars and these are
+00:00:05 also just like installed by the user.
+00:00:09 Now, I'm going to make a couple of
+00:00:10 constraints onto our problem just to
+00:00:12 make this easier.
+00:00:14 I'm going to assume env vars are
+00:00:16 completely locked and cannot be Oh, I
+00:00:18 cannot
+00:00:22 env vars are completely locked and
+00:00:23 cannot be modified by I cannot do that.
+00:00:27 Env vars are completely locked and
+00:00:29 cannot be modified by um
+00:00:31 by the end user
+00:00:33 at any point during the run time of the
+00:00:34 system. We're going to simplify this a
+00:00:36 little bit.
+00:00:38 Um we'll assume the things that we are
+00:00:40 allowed to modify are the files and
+00:00:42 where you should be able to install new
+00:00:43 things into our system.
+00:00:45 Um
+00:00:46 Okay, so like the packages and things
+00:00:47 like that, like pip packages and things
+00:00:49 Okay. Exactly.
+00:00:52 Um now that we have our environment
+00:00:53 defined, let's talk about what our what
+00:00:55 the user is going to tell us. Oops.
+00:00:59 The user is likely going to give us some
+00:01:00 sort of instructions. Uh so like
+00:01:03 instructions.
+00:01:06 And this will come in the form of some
+00:01:07 text for now. Uh we can talk about
+00:01:09 multimodal later, but just to keep it a
+00:01:11 little bit easier, we'll uh we'll talk
+00:01:13 about just text.
+00:01:15 And at some point, what I really want
+00:01:17 coming out of this
+00:01:19 is effectively a new environment
+00:01:24 that somehow has slightly different
+00:01:25 files.
+00:01:26 Um
+00:01:29 Oops, let me Let me make this the wrong
+00:01:31 thing.
+00:01:36 And then
+00:01:37 excel. Okay.
+00:01:39 Somehow what I want to do is I want to
+00:01:40 take the new I want to take a shot I
+00:01:42 want to take a some environment and some
+00:01:45 I want to take some environment and some
+00:01:46 instructions and spit out a new
+00:01:48 environment out of this.
+00:01:49 So at the very high level,
+00:01:52 what we'll do is figure out how we can
+00:01:54 go do this. Now there's a couple of
+00:01:55 different problems that we want to go
+00:01:57 into this. The first problem is
+00:01:59 the user's instructions may not be very
+00:02:01 good.
+00:02:03 The second problem is I will somehow
+00:02:05 want to know exactly which files are
+00:02:07 actually relevant over here. So I'll
+00:02:08 start writing some of this stuff down.
+00:02:12 Uh why is this so ugly?
+00:02:15 Um okay.
+00:02:17 Uh
+00:02:18 cool.
+00:02:20 Uh instruc- instructions unclear.
+00:02:25 Very hard to write.
+00:02:27 Instructions are going to be unclear,
+00:02:28 and then also we're going to have to
+00:02:30 figure out find the right files.
+00:02:33 But let us assume that these two
+00:02:35 problems can eventually be solved.
+00:02:37 Somehow we can write a different bot
+00:02:38 that can go solve these problems.
+00:02:40 Even if I have the instructions and I
+00:02:42 have all the right files, there's
+00:02:43 another problem, which is
+00:02:46 generate the right code.
+00:02:48 And this last problem ends up in my eyes
+00:02:50 being a lot more complicated and harder
+00:02:53 than uh or at least being
+00:02:55 perceived to be a lot more complicated
+00:02:57 and harder than it actually is.
+00:02:59 So before we dive really deep into how
+00:03:01 to clarify instructions and how to find
+00:03:02 the right files, let's focus on the
+00:03:04 bottom part of the problem, which is how
+00:03:06 we can actually generate the right code
+00:03:08 given clear instructions and the right
+00:03:10 subset of files involved.
+00:03:14 Let's see what we can do to take
+00:03:15 advantage of the fact that this is code
+00:03:17 and not plain English.
+00:03:20 So when I go write this,
+00:03:22 there's a there's a couple of different
+00:03:23 things we can do, but I'm going to write
+00:03:24 some pseudo code over here.
+00:03:27 Def uh update file
+00:03:29 instructions
+00:03:31 stir and then uh files map
+00:03:36 stir stir.
+00:03:39 Let's talk about what pseudo code for
+00:03:40 this kind of problem would end up
+00:03:42 looking like.
+00:03:43 The first thing we could do is we could
+00:03:44 just ask the LLM to regenerate the whole
+00:03:46 file. That is probably not going to be
+00:03:49 very effective just because eventually
+00:03:50 we all have files that are more than
+00:03:52 4,000 tokens long or 8,000 tokens long.
+00:03:54 So we just know off the bat that that
+00:03:56 won't work for any sophisticated system.
+00:03:59 So let's break this out into smaller
+00:04:00 things. What we'll do is we'll have it
+00:04:02 generate diffs of some kind.
+00:04:05 Uh generate diffs
+00:04:07 uh instructions
+00:04:13 files.
+00:04:14 And the reason that I'm jumping straight
+00:04:16 to diffs and not even talking about why
+00:04:17 to generate files is again because it
+00:04:19 can't actually be solved. It's not
+00:04:21 possible given the output token limits
+00:04:23 of the models today to really solve the
+00:04:25 constraint around this problem. And yes,
+00:04:27 I know I can run a while loop on the
+00:04:29 models and let it keep generating more
+00:04:30 tokens.
+00:04:32 But at least in my experience, the code
+00:04:33 bases are a little bit too complex to
+00:04:35 have it go do that. Diffs seem a little
+00:04:36 bit more tractable and naturally
+00:04:38 compressing the information I need to
+00:04:39 just what I need.
+00:04:41 Now what I can do is for diff in diff
+00:04:46 or maybe I should do this.
+00:04:49 Apply diff
+00:04:51 diffs files.
+00:04:53 And somehow I should be able to generate
+00:04:54 new files by then applying the diffs.
+00:04:56 And once I apply the diffs, I want to
+00:04:58 somehow run some validation.
+00:05:01 Validate
+00:05:02 uh
+00:05:03 validate where I'm going to pass in
+00:05:04 instructions
+00:05:08 new files.
+00:05:10 Oops.
+00:05:12 Files.
+00:05:16 Uh and then have some sort of result out
+00:05:18 of this.
+00:05:20 And what I might want to do is more
+00:05:22 along the lines of this. While true,
+00:05:33 solve that pass.
+00:05:38 Return new files.
+00:05:42 And I'll
+00:05:43 this is kind of breaking down the core
+00:05:45 of just bag of tools into some kind of
+00:05:48 more smaller deterministic glue between
+00:05:51 some really focused small things we can
+00:05:53 write as really focused small prompts.
+00:05:55 Exactly. And the real reason that we
+00:05:57 want to go do this is because if I go
+00:06:00 look at what generate diffs can do, this
+00:06:02 itself could be a whole agentic loop on
+00:06:03 its own, and we'll go talk about this.
+00:06:06 How you apply the diffs could or could
+00:06:08 not be an LLM.
+00:06:10 Um and then the actual result itself is
+00:06:12 likely not going to be an LLM because at
+00:06:14 some point we want to probably run some
+00:06:16 code to determine if it's good or bad.
+00:06:20 So let's go talk about how we could
+00:06:22 apply the diffs
+00:06:24 to our system. And then I think the last
+00:06:26 thing I'm going to go do is
+00:06:30 Let's talk about how we can generate the
+00:06:31 diffs. So when I go into the diff
+00:06:33 generation, I think the easiest way to
+00:06:35 talk about this is actually write
+00:06:37 writing some code.
+00:06:39 So I have some code over here.
+00:06:40 Uh where did it go?
+00:06:46 And
+00:06:47 Dash, you want to give them a quick walk
+00:06:49 through on what this code is that I'm
+00:06:50 sharing?
+00:06:51 Uh yeah, yeah, I think you should pull
+00:06:53 the latest though. Uh I think there's
+00:06:55 like an extra file in there.
+00:07:00 There you go.
+00:07:01 Uh so there's not much here right now.
+00:07:03 Um so we've got some kind of like base
+00:07:05 So we have a project on the on the left
+00:07:08 which is just a
+00:07:09 small little like calculator
+00:07:10 application. It's like a
+00:07:12 CLI that can uh run thing run uh
+00:07:16 run basic calculations. Uh I showed it
+00:07:18 to Vaibhav. He said it sucks. I was like
+00:07:20 perfect. Let's get the agent uh let's
+00:07:22 have the agent make it better.
+00:07:24 Uh I actually agree. This is a terrible
+00:07:26 implementation of a calculator. I think
+00:07:28 Claude wrote this.
+00:07:30 So yeah, if you want to do math, uh you
+00:07:33 have seven steps to add 5 + 2.
+00:07:37 Uh so this is the program the example
+00:07:40 program that we'll have our agent code
+00:07:42 up and make better and we'll improve the
+00:07:45 uh the kind of UX of this thing. But um
+00:07:47 and then in this this other folder in
+00:07:49 agent, we have kind of a scaffolding out
+00:07:51 of um a small AI application.
+00:07:54 Um the only thing that's already written
+00:07:56 here is just code to walk a directory
+00:07:58 tree and give us kind of a dictionary of
+00:08:01 file name to file contents.
+00:08:04 Yep.
+00:08:05 Um so let's start off with the first
+00:08:07 part. Let's generate a diff.
+00:08:12 Now you've all probably seen functions
+00:08:14 that generate diffs before, but I'm
+00:08:16 going to show like two or three
+00:08:17 different options on how to generate
+00:08:18 diffs because they can make a huge
+00:08:19 difference, and especially if we have um
+00:08:23 especially the minute you start going to
+00:08:25 smaller models, it can really really
+00:08:27 dramatically change the quality of your
+00:08:28 results as we go talk about this. And I
+00:08:30 think that's going to be a very
+00:08:31 interesting part about this. So generate
+00:08:32 diff.
+00:08:34 What we're going to have is instructions
+00:08:37 string
+00:08:38 and then what we'll have is like code.
+00:08:42 And for now we'll pass in only a single
+00:08:44 file. We won't pass in more than one
+00:08:45 file at once. We'll ask it to generate a
+00:08:47 So that's like the current code, the
+00:08:48 current state of the file basically,
+00:08:50 right?
+00:08:50 Exactly. Uh I'll call it I'll call it
+00:08:51 something better. Current code.
+00:08:54 And what I want to output is some code.
+00:08:57 Uh
+00:08:58 Let's use GPT-4 over now and I'll bump
+00:09:00 myself down.
+00:09:03 Um
+00:09:05 instructions, here's the current code.
+00:09:10 I'll give you a set output format.
+00:09:16 And then what I will do is I will
+00:09:18 probably do this. dot roll user
+00:09:22 cuz we're using OpenAI's models, they
+00:09:23 send to they send to like system
+00:09:25 instructions with roll users, and then
+00:09:27 we'll add another part of it, which is
+00:09:28 going to be
+00:09:30 file path.
+00:09:32 Um No, I don't need file path. Okay,
+00:09:33 let's just add current code.
+00:09:36 Okay, let's open this, and then I'm
+00:09:38 going to start pasting in some test
+00:09:39 cases really fast.
+00:09:42 Oops.
+00:09:47 Okay, uh
+00:09:48 and when I go ahead and actually get the
+00:09:50 calculator, let's grab this calculator
+00:09:52 code just so I can test it.
+00:09:54 Mhm.
+00:09:59 Okay. Now I have something I can go test
+00:10:01 really fast that is
+00:10:04 doing interesting things
+00:10:06 with the calculator.
+00:10:08 Oh man, this is so this is so clean.
+00:10:10 What instructions are you going to give
+00:10:11 it? So what I think I'm going to do is
+00:10:14 I'm going to say let's say I want to add
+00:10:16 exponent
+00:10:17 uh capability on the on the
+00:10:19 go.
+00:10:24 operator
+00:10:25 So it's a pretty clear instruction. The
+00:10:27 code is pretty clear and it's pretty
+00:10:28 self-constrained as to exactly what it
+00:10:31 should go do.
+00:10:33 And I probably want to go ahead and
+00:10:35 figure out what I can go do and I don't
+00:10:36 know what this do.
+00:10:38 I don't even know what this is.
+00:10:42 Uh and then it's going to go add add
+00:10:43 multiply divide. So it will have to
+00:10:46 touch multiple files in the system.
+00:10:49 But we'll go see exactly what we can do
+00:10:51 if we can go add the exponent operations
+00:10:52 to the calculator.
+00:10:54 If I go run this, it will probably go do
+00:10:56 something.
+00:10:57 Um
+00:11:00 And the first part that I will get is
+00:11:02 it's not going to really go to do in the
+00:11:04 right way. It's going to offer like uh
+00:11:06 giant update system in a way that isn't
+00:11:08 very useful. So let's make it actually
+00:11:09 better at this.
+00:11:11 Uh class this
+00:11:14 Uh what we'll do is like we'll say goal
+00:11:16 string.
+00:11:19 Mhm.
+00:11:20 It's just kind of having it outline its
+00:11:21 reasoning a little bit before it goes
+00:11:23 out into generation.
+00:11:27 description And then I'll have it
+00:11:29 generate the diff right over here.
+00:11:31 Um and I'll say the return type of this
+00:11:33 is going to be a diff.
+00:11:36 So now what I have Oh, let me do word
+00:11:38 wrap.
+00:11:40 Now what I have over here is I have a
+00:11:41 method that can go ahead and return some
+00:11:44 sort of goal and then diff back to me.
+00:11:46 Oh, probably don't want to call this
+00:11:47 goal. I'll call it like update
+00:11:50 description.
+00:11:52 Cool.
+00:11:54 Cool.
+00:11:55 So it kind of did a diff, but it did it
+00:11:57 in a format that is
+00:11:59 kind of useful, not super useful.
+00:12:02 Um because I can't actually be
+00:12:04 guaranteed that any of this is going to
+00:12:05 be abided by because I didn't give it a
+00:12:07 way to read the diff.
+00:12:08 So let's add a little bit more
+00:12:09 constraints onto this. Wait, I didn't I
+00:12:11 didn't quite follow that. Um cuz I saw
+00:12:14 that my first impression was like, "Oh,
+00:12:15 that's a diff. That's a patch file I can
+00:12:16 go apply to my project right away." So
+00:12:18 what's what's missing from this? So the
+00:12:20 first thing that's really missing from
+00:12:21 this for me is a couple of things.
+00:12:24 Yeah.
+00:12:24 Um and the first one is really just the
+00:12:26 fact that like calculator_original.py is
+00:12:29 probably not the name of my file.
+00:12:33 Right?
+00:12:34 I see. Okay.
+00:12:35 Uh calculator_updated.py is not the name
+00:12:36 of the output file.
+00:12:38 There's these small nuances and I think
+00:12:40 these nuances are dramatically going to
+00:12:42 change how we parse and go read things
+00:12:43 around it.
+00:12:45 But
+00:12:45 Okay. what I do see is that this thing
+00:12:47 probably wants to know what it is going
+00:12:50 to go do. So let's give it like a file
+00:12:51 path file name in general.
+00:12:54 Okay. Real quick by the way, there was a
+00:12:56 question about like which part of this
+00:12:57 is in the user pro user message versus
+00:13:00 system prompt um if you want to clarify
+00:13:02 that.
+00:13:02 doing right now is everything above this
+00:13:04 for GPT-4o is generally going to by
+00:13:06 default being the system message,
+00:13:08 instructions that the user gives me, and
+00:13:10 the output format I want. And the actual
+00:13:12 code goes into the user message. I'm
+00:13:14 basically treating the instructions of
+00:13:16 the user as good as a
+00:13:19 uh as good as um
+00:13:21 instructions that I gave on the team. Uh
+00:13:24 as someone uh on our code wrote. Even
+00:13:26 though it's user incoming message, I
+00:13:27 treat it like a system message.
+00:13:30 So let's talk about like
+00:13:31 like what is it like a lot of them all
+00:13:32 models have better instruction following
+00:13:34 for what you put in the system prompt,
+00:13:36 right?
+00:13:37 Why not put the current code in the user
+00:13:39 prompt?
+00:13:40 Um
+00:13:42 Oh, why why put the current code? So
+00:13:44 there's a couple of different reasons of
+00:13:46 why we put this in the current why we
+00:13:47 put this in the current code as opposed
+00:13:49 to the user prompt. And the biggest
+00:13:50 reason is just like the way the models
+00:13:51 are oriented. So let's just take a look
+00:13:53 at what what this does. If I were to go
+00:13:55 were to go read the prompt
+00:13:57 you can view like the you can view these
+00:13:59 role semantics as basically just like
+00:14:01 automatic um oops
+00:14:03 I should fix that.
+00:14:06 As automatic um
+00:14:08 breakers for where the code actually
+00:14:10 lives. So now if I were to go write
+00:14:12 this, it isn't actually obvious where
+00:14:13 the section of my code begins or doesn't
+00:14:15 begin. I'd have to add some prefix like
+00:14:17 uh code here.
+00:14:20 But if I'm using user
+00:14:21 I see. system messages, I kind of get
+00:14:23 that by default because these are
+00:14:25 special tokens that the model ingest
+00:14:28 that let it know that it's eliminating
+00:14:31 something by default.
+00:14:33 Okay, so you're you're not really
+00:14:34 relying on the assistant user tuning in
+00:14:37 terms of like a chat conversation, but
+00:14:40 you're just using switching the user
+00:14:41 mode as a really really well-tuned
+00:14:44 separator between whatever came before
+00:14:46 whatever's coming next.
+00:14:47 Exactly.
+00:14:48 Cool. Cuz the model is well-tuned to
+00:14:50 understand this and this gives me a
+00:14:51 really really free way to go paste this
+00:14:53 down.
+00:14:55 Um Yeah, I think it's he's saying like
+00:14:57 basically like if you if you used XML
+00:14:59 tags around it, that would be similar.
+00:15:00 We're just using this for the purpose of
+00:15:02 separating. Yeah, and like we can go do
+00:15:04 this and like this
+00:15:05 we can do this even now, but it we
+00:15:07 really don't need to
+00:15:09 because this is pretty well understood
+00:15:11 in terms of what the errors they could
+00:15:13 have are.
+00:15:16 Cool.
+00:15:16 Sorry, you were talking about diffs.
+00:15:18 Let's Let's go back to diffs. Now, I do
+00:15:21 like the update descriptions. I think
+00:15:23 these descriptions could be a little bit
+00:15:25 better. So like uh let's just rename
+00:15:28 this to update notes. And right now I'm
+00:15:29 just updating it directly
+00:15:31 uh rather than changing like alias or
+00:15:33 anything because I'm just I I'm not
+00:15:35 really using this code anywhere. And now
+00:15:36 let's talk about diffs. Now, a couple of
+00:15:40 Okay. So
+00:15:43 return in
+00:15:45 this format. Let's give it a more
+00:15:47 constrained format.
+00:15:49 diff
+00:15:51 And then what I want is I'm going to
+00:15:53 make it generate the diff in a markdown
+00:15:54 file.
+00:15:57 And I'm going to try and look like this
+00:15:58 diff as much as possible cuz this seems
+00:16:00 to be the thing the model likes to do.
+00:16:08 Is this like proper
+00:16:12 uh my file.
+00:16:27 Yeah, Gabe. Great uh great question.
+00:16:29 Yeah, so we're going to start with
+00:16:30 GPT-4o and then um we're going to show
+00:16:32 how we can use some prompt techniques to
+00:16:34 make this work really well even with 4o
+00:16:36 mini or something.
+00:16:41 There we go. So I'm going to let it go
+00:16:42 do this
+00:16:44 uh in this example.
+00:16:45 Where the way that it's going to
+00:16:46 generate the diff is I want it to tell
+00:16:48 me what file it's removing, what file
+00:16:49 it's adding. And then it's going to put
+00:16:51 in some like line numbers or something
+00:16:53 around this, I guess. And then
+00:16:55 surrounding code, add the deleted code,
+00:16:57 add the added code, and give me back
+00:16:58 surrounding code at the very end.
+00:17:01 Um and it added the closing XML marks by
+00:17:04 default. So it didn't really work. So I
+00:17:06 updated so it's not a closing tag.
+00:17:08 Now, this clearly looks like it could be
+00:17:10 misinterpreted. So I'm going to I'm
+00:17:12 going to write it like this just to like
+00:17:13 make it a little bit more clear that's
+00:17:15 not XML or something by default.
+00:17:21 So let's try running this now.
+00:17:24 Um
+00:17:26 Return this format. Don't need quotes.
+00:17:29 So escape this.
+00:17:35 Um what is it doing?
+00:17:38 So let's go read this code and see what
+00:17:40 actually pulled out.
+00:17:43 So it did actually do something pretty
+00:17:44 nice for me whereas it gave me a diff.
+00:17:47 It said these lines changed.
+00:17:49 And then it gave me another diff where
+00:17:51 it says these lines changed. And it told
+00:17:52 me exactly what I need to add remove and
+00:17:54 add uh this format.
+00:17:57 Which is kind of interesting because it
+00:17:58 actually was able to detect that the
+00:17:59 divide needed a comma and then it added
+00:18:01 the exponent.
+00:18:02 Mhm. So this seems to work pretty well
+00:18:04 in terms of what it's parsing and what
+00:18:06 it's returning back to me.
+00:18:08 Um Looks like it did still have the
+00:18:09 backticks though. Were you trying to get
+00:18:11 rid of those? Yeah, let me see uh return
+00:18:13 this format. Use
+00:18:15 So I told it not to do something as we
+00:18:18 saw like my prompt said don't need to
+00:18:20 add quotes to escape this. Instead of a
+00:18:22 don't, let's add this. Let's Let's give
+00:18:23 it a capability instead of removing a
+00:18:25 capability. Use triple backticks
+00:18:31 to
+00:18:32 Do you want triple backticks though?
+00:18:34 Like aren't you going to just going to
+00:18:34 strip those out later? characters.
+00:18:37 So I'll show you what I mean.
+00:18:39 Okay.
+00:18:42 Um
+00:18:46 Let's see if I can get to do this.
+00:18:48 Yeah.
+00:18:50 Uh
+00:18:52 Let's call this field something else.
+00:19:00 Oops, sorry.
+00:19:05 And this is kind of like a version of
+00:19:07 few-shot sampling, I guess you could
+00:19:08 say.
+00:19:10 That's trying to produce some good code
+00:19:12 here. Let's try and run this. Funny, we
+00:19:14 have syntax highlighting broken.
+00:19:19 Did it go do it? No, it's still adding
+00:19:21 the triple backticks. So it sounds like
+00:19:23 I can go do this.
+00:19:25 Um
+00:19:26 So you're telling it to use backticks?
+00:19:29 Let me tell you why I'm trying to use
+00:19:30 triple backticks.
+00:19:31 So the problem is if I don't use triple
+00:19:33 backticks, it's going to put the thing
+00:19:34 in quotes. If I put it in quotes, it's
+00:19:37 going to be really hard for me to find
+00:19:39 out where this quotes start and stop cuz
+00:19:42 my code itself has quotation marks in
+00:19:44 it.
+00:19:45 So when I generate the diff, it's going
+00:19:47 to break eventually because if it
+00:19:49 doesn't the quotes correctly or do
+00:19:50 something else correctly, it's
+00:19:51 definitely going to go break. So, maybe
+00:19:53 what I need to do is I need to call this
+00:19:56 diff update diff.
+00:20:00 Let it code. Let's call this updated
+00:20:01 code.
+00:20:03 And then try something here again.
+00:20:06 Use triple backticks to prevent escape
+00:20:08 characters.
+00:20:11 There we go.
+00:20:12 So, it's what it looked like is naming
+00:20:14 it diff over here was confusing the
+00:20:16 model.
+00:20:18 But, now that I'm using a name that's a
+00:20:19 little bit more unique and specifically
+00:20:21 not related to the actual thing I'm cuz
+00:20:23 I'm overloading the word diff to mean
+00:20:24 too many things. It's both the name of
+00:20:25 my output and the action that I want it
+00:20:27 to go do.
+00:20:28 So, by renaming it to update code, it's
+00:20:30 probably a just a little bit easier for
+00:20:32 the model to go understand what's going
+00:20:34 on.
+00:20:35 Um
+00:20:37 escape characters uh
+00:20:39 and no quotes.
+00:20:43 Let's try this one more time see if I
+00:20:44 can get something good.
+00:20:46 Um nope, the other way was necessary.
+00:20:49 Okay.
+00:20:50 Oops, there we go. Okay, so this is
+00:20:52 actually a a sort of like um
+00:20:55 an intuition you have about specifically
+00:20:57 about how the YAML parser is pulling
+00:20:59 things out of this field. Well, it's
+00:21:02 also just about what I need the model to
+00:21:03 go do. I do not want the model to
+00:21:05 generate worry about these quotes cuz it
+00:21:07 will mess up cuz I'm generating large
+00:21:09 sequences of code.
+00:21:11 Oh, because it's trying to make JSON and
+00:21:13 those triple quotes are going to like
+00:21:14 make it think that it accidentally made
+00:21:15 invalid JSON or something.
+00:21:17 Exactly. Got you.
+00:21:18 And that's going to be really really
+00:21:19 hard thing for me to go get. And the raw
+00:21:22 output of the
+00:21:23 uh prompt looks like this.
+00:21:24 Thanks, someone else.
+00:21:28 Yeah, so that context that output format
+00:21:30 ends up translating into this this is
+00:21:33 like the full raw prompt. And I'm
+00:21:35 noticing like answering JSON the schema,
+00:21:37 I'll just get rid of that really fast
+00:21:39 because this is so finicky.
+00:21:41 Prefix
+00:21:43 equals
+00:21:46 answer using
+00:21:50 the schema.
+00:21:54 Prevent escape characters like
+00:22:05 Um and then why is that outputting JSON
+00:22:07 so Let me go update this. Okay, so your
+00:22:10 concern is that it's trying to escape
+00:22:11 all the quotes in the JSON and the
+00:22:13 concern is that if the model has to
+00:22:15 think about that, then it's going to
+00:22:16 kind of gum up and take attention away
+00:22:18 from the core task, which is generating
+00:22:20 good code. Exactly. So, let's add a
+00:22:22 couple more things. Let's add
+00:22:24 temperature zero to my system.
+00:22:26 Let's run this one more time and see
+00:22:28 what it does.
+00:22:29 Um
+00:22:30 and let's try this one more time.
+00:22:35 What I'm going to do is I'm going to
+00:22:35 actually move this out of the
+00:22:37 description and just try seeing if I can
+00:22:38 give it a few-shot example right over
+00:22:40 here.
+00:22:47 Allow
+00:22:49 for no
+00:22:51 escape characters.
+00:22:54 And now the prompt looks like this.
+00:22:59 I see. So, you took the description out
+00:23:01 of the actual schema and you're just
+00:23:03 adding this as a standalone instruction.
+00:23:04 Exactly. So, allow for Oh, I know what
+00:23:07 it To allow for multi-
+00:23:10 line strings.
+00:23:12 There we go.
+00:23:14 And now we have it working. I see. Okay,
+00:23:16 so you And this comes after the thing
+00:23:17 that I think I've heard you say a lot
+00:23:19 before, which is this idea of like let
+00:23:20 the model write code in the way that
+00:23:23 it's most trained to write code, which
+00:23:24 is not code inside a big JSON object,
+00:23:28 but is just stream the code out flat as
+00:23:31 as it as an actual file. And so, by
+00:23:33 telling it to use triple backticks, the
+00:23:35 model thinks, "Oh, now I don't have to
+00:23:37 deal with escape characters. I can just
+00:23:39 do this as multi- multi-line string."
+00:23:41 Exactly. Exactly. And one quick thing to
+00:23:43 note here is I told it to a multi-line
+00:23:46 string and you saw me iterate in many
+00:23:47 different ways. I wrote a lot of nots in
+00:23:49 the before.
+00:23:50 And really what I was able to nail nail
+00:23:52 down here is by getting rid of all the
+00:23:54 nots and really thinking hard about what
+00:23:56 I was trying to get it to do, which was
+00:23:57 really just like I wanted to output
+00:23:58 multi-line strings.
+00:24:02 By letting it go do that,
+00:24:04 it can now understand exactly what it's
+00:24:06 going trying to go do a lot better.
+00:24:10 Right, cuz it hasn't been trained on
+00:24:11 generating code inside a JSON object.
+00:24:14 It's been trained on generating code as
+00:24:16 a flat thing. Exactly. And like it's
+00:24:18 really about the not concept that is
+00:24:19 hard to go wrap my head around,
+00:24:21 especially the minute I go to like the
+00:24:22 smaller models. So, let's use like a
+00:24:23 smaller model like this one.
+00:24:25 Temperature 0.1.
+00:24:27 Let's just boil this down and see if it
+00:24:28 does approximately the right thing.
+00:24:34 The idea of a not is just very very hard
+00:24:37 for it to go do. And now you can notice
+00:24:38 that the diff has gone a little bit
+00:24:39 longer because of the slightly smaller
+00:24:41 model.
+00:24:42 And if I'm doing this, the first worry
+00:24:45 that I have is, "Oh, is the model just
+00:24:46 outputting like a lot more code than it
+00:24:48 needs to?" Let's see if I can trim that
+00:24:49 down.
+00:24:50 One easy way to trim that down is to
+00:24:52 just make it return multiple diffs
+00:24:54 instead of one diff.
+00:24:57 Cool.
+00:24:58 Right? So, let's just go do that.
+00:25:04 That's a lot of return.
+00:25:08 Another diff.
+00:25:14 Let's see what it does.
+00:25:17 Oh, it's outputting a lot more code.
+00:25:20 Uh let's add some instructions.
+00:25:23 Keep diffs
+00:25:25 small and
+00:25:27 and use multiple diffs.
+00:25:30 I wonder if this thing is messing it up
+00:25:32 right now
+00:25:33 because it's actually telling me that
+00:25:35 this allow Technically, the diff format
+00:25:37 allows for multiple things to be
+00:25:38 included. Let's get rid of this.
+00:25:41 Uh Are you going to be able to what Keep
+00:25:43 going. I have questions. I'm going to
+00:25:46 Let's let's hear this example.
+00:25:48 Okay, let's run this.
+00:25:52 Let's see what this does.
+00:25:58 Um this did not add any pluses or
+00:26:01 minuses and we'll talk about this in a
+00:26:02 little bit later. And let's go add one
+00:26:04 more thing.
+00:26:06 I actually change this to be update
+00:26:07 notes just to be um a string
+00:26:10 instead of a multi-line string cuz
+00:26:12 what's likely happening is writing
+00:26:13 multiple diffs
+00:26:15 and then it's going to head and just um
+00:26:18 not really understanding what it needs
+00:26:19 to go do. So, what we should really do
+00:26:22 is class
+00:26:25 updated code string array.
+00:26:29 So, here's what I'm going to do. I'm
+00:26:31 going to let notes be multiple and for
+00:26:33 each one of these notes, I want it to
+00:26:34 generate one code sample.
+00:26:40 And I'll add this in here.
+00:26:50 Use block from multi-line string.
+00:27:08 I think this will work.
+00:27:12 Um and then this will return multiple
+00:27:14 multiple and then I do not need this
+00:27:17 anymore.
+00:27:20 And one more try.
+00:27:22 What What's the prompt look like now?
+00:27:25 There we go.
+00:27:27 But, here's what the prompt looks like
+00:27:27 now.
+00:27:28 Let's go read this fast. Um
+00:27:31 So, what we really want to go do is what
+00:27:34 we want to go do is we want to say that
+00:27:35 we're going to generate a triple
+00:27:37 backtick string for multi-line files.
+00:27:39 We're going to literally let it generate
+00:27:40 the code. Then we're going to say you
+00:27:41 can actually generate multiple diffs in
+00:27:43 this format.
+00:27:45 Uh and then we're going to keep the
+00:27:46 diffs small, use multiple diffs for the
+00:27:47 same file.
+00:27:49 What the model ends up generating is
+00:27:50 something actually very useful, which is
+00:27:52 add exponentiation operation to the
+00:27:53 calculator and this is GPT-4 mini.
+00:27:55 And actually it was able to break it
+00:27:56 down to say my file, it says, "I need to
+00:27:59 go add exponentiate over here and I need
+00:28:01 to go ahead and add exponentiate down
+00:28:03 here."
+00:28:05 Now, the thing that's missing it looks
+00:28:07 like is the at symbols actually helped
+00:28:09 it quite a lot.
+00:28:12 It also added an exponentiate function
+00:28:14 directly into this method instead of
+00:28:16 adding it to the import.
+00:28:18 Um let's go ahead and add a little bit
+00:28:20 more context onto here.
+00:28:24 Do you want to tell it what file name
+00:28:25 we're changing as one of the parameters?
+00:28:27 That's kind of what I was thinking as
+00:28:29 well.
+00:28:29 Cuz it seems like it's getting uh
+00:28:32 confused by this.
+00:28:36 File name file
+00:28:41 And that's probably good enough.
+00:28:43 So, let me know if that
+00:28:45 file name calculator.py.
+00:28:48 So, let's read the prompt one more time.
+00:28:49 We have the file calculator.py, we have
+00:28:51 the actual contents of the file.
+00:28:54 And then what we really have is
+00:28:56 uh let's run this code in one more time.
+00:29:00 I just want to let you know we're at
+00:29:01 about 20 minutes left, so I'm um not
+00:29:04 sure if when you want to you want to
+00:29:05 switch to actually like applying these
+00:29:07 diffs.
+00:29:07 Cool. That's a good point. Or kind of
+00:29:09 the other stages of the pipeline. Let's
+00:29:11 talk about the next stage of the
+00:29:12 pipeline. So, we have something that
+00:29:13 seems to be able to generate some amount
+00:29:15 of code from here. And we then we also
+00:29:17 have something that can also apply
+00:29:19 diffs.
+00:29:20 So, now let's talk about the next part,
+00:29:21 which is actually generating diffs. I
+00:29:22 think we had one last question, which is
+00:29:25 how much does indentation matter in the
+00:29:27 description in the prompt?
+00:29:28 Um indentation pretty much just matters
+00:29:30 because it's just like noise.
+00:29:32 For example, if I were to not indent
+00:29:34 this versus indent this, it probably
+00:29:36 just reads slightly differently.
+00:29:38 You want to show the token view?
+00:29:40 Um can we see if it changes the actual
+00:29:42 like tokens? It I mean, indentation is
+00:29:45 white space, but like in the end what it
+00:29:47 really it doesn't really matter too
+00:29:49 much. And the reason it doesn't matter
+00:29:50 too much is
+00:29:52 the way I look at this is like
+00:29:54 think about like a human reading it for
+00:29:56 clarity. If I indent this, then the real
+00:29:59 benefit that I get as a human is I can
+00:30:00 really quickly jump down here and see if
+00:30:02 this is where it ends.
+00:30:03 Mhm.
+00:30:04 The model can also pick up on patterns
+00:30:06 while reading this sort of thing, and it
+00:30:08 should be able to detect that this thing
+00:30:10 it just belongs to the thing above it
+00:30:11 because it's indented.
+00:30:14 So, in reality, I should probably be
+00:30:16 like tapping these in as well, just
+00:30:17 because it's just like easier for it to
+00:30:18 see like, oh, this is like one
+00:30:21 one indentation and this is two
+00:30:22 indentations.
+00:30:24 Cuz there are tokens that exist for like
+00:30:25 four four space tokens.
+00:30:28 So, it just like it reads two tokens as,
+00:30:29 oh, it probably belongs to a diff inside
+00:30:31 of this array. It probably belongs to a
+00:30:32 diff inside of this array.
+00:30:34 And then I'm going to go back to the
+00:30:36 photo.
+00:30:37 And now I want to talk about the next
+00:30:38 part, which I think a lot of people
+00:30:39 overlook, which is how can I actually go
+00:30:41 ahead and apply this diff?
+00:30:44 Because once you start applying the
+00:30:45 diff,
+00:30:46 the hardest thing that most people run
+00:30:47 into is actually going to be
+00:30:53 I'm going to go back to here, which is
+00:30:55 when we go out and apply this diff and
+00:30:56 we have a bunch of diffs,
+00:30:57 most people are like, I'll just go and
+00:30:59 like string replace, go do this. But
+00:31:01 actually, the best way to think about
+00:31:02 this problem is on a per file basis.
+00:31:06 So, instead of viewing this as a massive
+00:31:08 um
+00:31:09 as a I'm going to apply all the diffs at
+00:31:11 once, what I'm going to do is I'm going
+00:31:12 to apply a single diff
+00:31:13 at one point at a time. So, there's
+00:31:15 going to be a diff object,
+00:31:17 and this will be all and this will be
+00:31:18 only that one file that it really
+00:31:20 touches.
+00:31:21 And I want to go think about this
+00:31:23 problem.
+00:31:24 The first thing you have to do in this
+00:31:25 problem is you have to go ahead and say
+00:31:29 find match
+00:31:33 diff.old.
+00:31:36 And this is going to be like some find
+00:31:37 match function of the old method of the
+00:31:39 file and then like the current version
+00:31:41 of the file.
+00:31:42 And if you failed to find a match,
+00:31:43 there's a couple of things you can go
+00:31:44 do.
+00:31:45 You can toss it to another LLM
+00:31:51 to go ahead and see if you can find a
+00:31:53 match. You can use something like uh
+00:31:55 Levenshtein distance or something else
+00:31:56 to see if there's something
+00:31:57 approximately close to the match.
+00:32:00 But in reality, if you failed to find a
+00:32:01 complete match, then this whole thing
+00:32:03 that it generated at the top is probably
+00:32:04 not very useful, even if if you can't
+00:32:06 toss it to an if another LLM is unable
+00:32:08 to find another match for you.
+00:32:11 Yeah, I've seen I've seen cloud code
+00:32:12 mess this up a lot, and I I think
+00:32:14 there's this not like plus minus diffing
+00:32:16 and it's a little bit more like
+00:32:18 string to replace So, they do it with
+00:32:20 like a find replace basically, and then
+00:32:22 it if it can't find the string to
+00:32:23 replace, it'll fall back to trying to
+00:32:25 use like said and grep. Yeah. So, if you
+00:32:28 remember, there was this thing that we
+00:32:30 we talked about a couple sessions ago,
+00:32:32 which is about managing the context and
+00:32:33 like the case of like an error system
+00:32:35 where like um
+00:32:37 when I'm generating like a Cypher query,
+00:32:40 uh I'm going to have the user generate
+00:32:41 some context, and at some point the
+00:32:43 model will get it wrong.
+00:32:45 Well, then what I will end up doing is
+00:32:47 when the model gets it wrong, I will add
+00:32:48 some new context on top of it. I will
+00:32:50 let the model go generate a new
+00:32:51 response, and then it will probably
+00:32:53 hopefully get it right at this point.
+00:32:56 And for my final context window, what I
+00:32:57 end up doing is I say
+00:33:00 I will literally just ignore everything
+00:33:01 that the model did in the middle and
+00:33:03 only give the right query.
+00:33:05 Oops, I'll change the colors on here so
+00:33:07 it's a little bit more clear.
+00:33:09 And only give it the right query and
+00:33:10 delete these other two contexts out of
+00:33:12 it.
+00:33:14 So, I'm basically just managing the
+00:33:15 context. I'm pretending like I got the
+00:33:17 answer on the right on the first try.
+00:33:19 I can go do the same thing with a diff
+00:33:21 system,
+00:33:22 which is once I find a match in here,
+00:33:25 uh whether it's by using an LLM, whether
+00:33:27 it's by using like a string match,
+00:33:29 Levenshtein distance, or anything else
+00:33:30 onto here, I'll I'll do my best to find
+00:33:33 a match. If I failed to find a match, I
+00:33:35 have to abort out of the loop
+00:33:37 and leave and go back.
+00:33:39 But once I find a match,
+00:33:40 then I can do a couple of different
+00:33:42 things, which is I can apply the match.
+00:33:53 And this is a basic operation to just do
+00:33:55 like a string replace.
+00:33:59 And once I'm able to go ahead and apply
+00:34:01 the match, I can do the next part of the
+00:34:02 system, which I think
+00:34:06 is the part that most people never do,
+00:34:08 which is leverage the AST.
+00:34:12 What does that mean?
+00:34:14 Well, there's two parts of code that
+00:34:16 needs to be correct when I go generate
+00:34:17 this.
+00:34:18 One of the parts of code that needs to
+00:34:20 be correct when I go generate this is
+00:34:21 going to be that the syntax of the code
+00:34:23 is actually correct.
+00:34:25 I can I can use the AST library
+00:34:30 uh uh Python provides to go validate the
+00:34:33 file itself. And it's not actually going
+00:34:35 to make sure that all my imports are
+00:34:36 correct or anything else, but what it
+00:34:38 can do is just validate the actual
+00:34:39 syntax that the LLM generated in the new
+00:34:41 diff is correct. So, for example, if it
+00:34:44 missed a comma or something else. And I
+00:34:45 can find exactly what line has the AST
+00:34:48 mistake,
+00:34:49 and I can do put this in a while loop.
+00:35:00 Okay, so this isn't going to catch
+00:35:02 issues with like imports that are broken
+00:35:04 or methods from other files that are
+00:35:06 called wrong, but at least we'll know
+00:35:07 that the code was syntactically correct.
+00:35:09 Exactly. Cuz I want to scope down the
+00:35:11 problem as much as possible because if
+00:35:13 I'm going to go use
+00:35:15 um if I'm going to go use something like
+00:35:18 um
+00:35:19 like code generation, I don't want to
+00:35:21 have the model worry about everything
+00:35:23 always all at once.
+00:35:25 If I can have guarantee like what
+00:35:27 guarantee do I provide at the first
+00:35:28 sentence? I provide a guarantee that the
+00:35:31 match of the old diff exists in some
+00:35:34 shape or form matching the existing file
+00:35:35 somehow.
+00:35:37 And it doesn't matter that I use an LLM
+00:35:39 or string replace inside of this method
+00:35:41 to go find that exact line.
+00:35:43 All that matters is that I was able to
+00:35:45 find it.
+00:35:47 And when I apply the match, this is a
+00:35:48 string replace. I don't have to think
+00:35:49 about it. But what I wanted to go do
+00:35:51 here is I want to make sure that
+00:35:54 um
+00:35:56 Okay, so you have another LLM with a
+00:35:57 very specific prompt that is like, hey,
+00:35:59 here was the change you tried to make,
+00:36:01 here was the original goal, here were
+00:36:03 the errors. Exactly.
+00:36:05 And generate a new diff basically.
+00:36:07 I may not even need to give it
+00:36:09 uh I may not even need to give it
+00:36:12 uh
+00:36:13 I may not even need to give it uh what
+00:36:15 they called the original file.
+00:36:18 Since it's just a purely syntactical
+00:36:20 error approach.
+00:36:21 What's nice about this
+00:36:23 like
+00:36:24 validate it again or something.
+00:36:26 What's nice about this method is that
+00:36:27 this fix error method
+00:36:30 I'm going to try drawing a curvy arrow.
+00:36:35 The fix error method could really be a
+00:36:38 thing.
+00:36:39 Ooh, I tried. Uh could really be a thing
+00:36:41 that goes back to my update files with
+00:36:43 just a single file with a very specific
+00:36:46 instruction that I have hardcoded to
+00:36:48 help it analyze the errors.
+00:36:52 So, it could technically go back into my
+00:36:53 rebel loop
+00:36:55 and that I'm building out here and have
+00:36:56 it go generate this.
+00:36:58 And it could be like a version of this
+00:36:59 method that doesn't actually need to go
+00:37:01 run in terms of like um in terms of run
+00:37:04 the code. It just needs to go make it
+00:37:05 syntactically valid.
+00:37:06 So, rather than the errors, you would
+00:37:08 actually have kind of like some kind of
+00:37:09 new instructions here. Exactly. And
+00:37:11 you're kind of recursively you're
+00:37:12 recursing. And then what's the exit
+00:37:13 condition of this while loop? Is it
+00:37:15 like, you know,
+00:37:16 if not errors, break?
+00:37:19 Yeah, exactly.
+00:37:26 Cool.
+00:37:27 That's exactly it.
+00:37:29 Cool. And I can do something a little
+00:37:31 bit more sophisticated where like if I
+00:37:32 have like 50 errors or like 20 if like
+00:37:34 I've done this loop like five times, I
+00:37:36 break anyway.
+00:37:38 Yeah. Um but this kind of gets me there
+00:37:41 kind of most of the way there. And this
+00:37:42 is the same thing. I generate a diff, I
+00:37:44 go apply the diff, and I run this in a
+00:37:45 loop.
+00:37:46 It's pretty similar, but it's defined
+00:37:48 it's breaking down the problem in a way
+00:37:50 where the only goal of the thing when
+00:37:52 the only goal of the update file when it
+00:37:54 enters from the fix errors context
+00:37:57 is to just fix these errors.
+00:38:01 If that makes sense.
+00:38:04 Cool. Following. Yeah, this is uh this
+00:38:07 is starting to feel like a an ambitious
+00:38:08 topic to try to cover in an hour, but um
+00:38:11 I think this is super interesting. The
+00:38:13 next thing that we really want to go do
+00:38:15 is actually find all the imports. And
+00:38:17 again, we can leverage the AST
+00:38:19 to go do this.
+00:38:29 So, we don't actually have to use an LLM
+00:38:30 to go do this. I mean, we could, but we
+00:38:32 can also just use the AST in the Python
+00:38:34 library to tell us what are all the
+00:38:36 imports that are imported into this
+00:38:37 file.
+00:38:38 And any new imports that are done,
+00:38:44 we can just
+00:38:45 import them.
+00:38:47 It turns out that this is a pretty
+00:38:48 straightforward task as long as you have
+00:38:49 all imports provided to you. So, if you
+00:38:51 see any files that are local files, we
+00:38:54 can know the difference between those
+00:38:55 because we can detect which are local
+00:38:56 files because we have access to all the
+00:38:58 source code.
+00:38:59 And we can just update the environment
+00:39:01 to import everything uh
+00:39:03 relative here.
+00:39:05 If we run into any errors,
+00:39:08 we do the same thing over here.
+00:39:18 Uh now, this one gets a little bit more
+00:39:22 um sophisticated in terms of how you
+00:39:23 would have to deal with these kinds of
+00:39:24 errors.
+00:39:25 And the reason for that is there's a
+00:39:27 couple of different types of errors that
+00:39:28 we can imagine that the system has.
+00:39:30 One of the types of errors that the
+00:39:31 system could end up having
+00:39:33 is the fact that
+00:39:35 stuff just doesn't exist. It's a made-up
+00:39:37 repository.
+00:39:39 In that case, there's no amount of
+00:39:41 install steps that we could go do to go
+00:39:43 fix this and we have to go back up to
+00:39:44 here and abort out of the system and
+00:39:47 somehow add some new observations into
+00:39:49 here that says do not use this library.
+00:39:52 The next type of error that we could
+00:39:53 really have is the fact that we just
+00:39:55 installed something incorrectly in a
+00:39:57 slightly different way. Like for
+00:39:58 example, one common mistake I make is I
+00:40:00 do pip install dot and
+00:40:02 where you have to do pip install python
+00:40:03 dash dot and.
+00:40:05 Mhm. And fixing that sort of error may
+00:40:07 require some other like there's a couple
+00:40:09 of different ways to go um inspect into
+00:40:12 that. One of them is you use like a web
+00:40:14 search agent to go and call it and say
+00:40:16 how could I fix this error?
+00:40:17 One is you go ahead and just like
+00:40:20 ask the LM how to go fix the error.
+00:40:23 And there's different approaches here,
+00:40:25 but in general you can do this.
+00:40:29 Um
+00:40:34 Jonathan says why not both?
+00:40:37 Why not both? You can do both.
+00:40:40 It's just a matter of time and
+00:40:42 expediency that you really have to think
+00:40:43 about when you build these systems.
+00:40:47 Um
+00:40:48 fix errors.
+00:40:51 Fix install errors um and I've also like
+00:40:54 fixed
+00:40:55 uh AST errors.
+00:40:59 Uh errors and then we're going to give
+00:41:02 it actually the file and we're going to
+00:41:04 do a new thing in here that we probably
+00:41:05 have to think about that I forgot to
+00:41:06 include in here which is
+00:41:09 uh you want to have some sort of
+00:41:10 observations object that you're kind of
+00:41:12 tracking over time that you're going to
+00:41:14 pass into this.
+00:41:18 The observations object needs to be a
+00:41:20 thing that is passed into every other
+00:41:21 object downstream.
+00:41:24 That you can somehow modify in some way
+00:41:27 and then go ahead and update as well. So
+00:41:28 in this case you might need to go ahead
+00:41:29 and update the observations.
+00:41:34 Um unfixable.
+00:41:41 If unfixables
+00:41:56 There we go. And then you kind of just
+00:41:58 want to abort out of this.
+00:42:00 Raise
+00:42:02 stop exception.
+00:42:05 And then
+00:42:07 on this method
+00:42:11 try
+00:42:20 catch. I can't write to the code very
+00:42:22 fast.
+00:42:27 Uh and I want to abort out of this loop
+00:42:29 and really just add some unfixable
+00:42:30 errors down here.
+00:42:32 But the whole
+00:42:33 I think the whole point of what I really
+00:42:34 wanted to cover today is that when
+00:42:36 you're trying to go build like a diffing
+00:42:38 agent the way most people apply this
+00:42:40 agent is a very simple loop of ask the
+00:42:42 LM to go fix something, if it breaks,
+00:42:45 give it the error and go build that loop
+00:42:46 forever.
+00:42:48 And when you're trying to go do that
+00:42:49 system,
+00:42:51 the problem with that is you run into a
+00:42:53 lot of brittle edge cases that the model
+00:42:55 just cannot fix.
+00:42:58 And specifically what you're running
+00:42:59 into is the same problem that we usually
+00:43:01 talk about which is context management.
+00:43:03 Which is if you're not manually building
+00:43:05 the context up out of the system
+00:43:08 it is very very hard for you to navigate
+00:43:10 and get the model to go output it
+00:43:12 correctly. For example,
+00:43:14 maybe GPT-5 or 4.1 can go do this in one
+00:43:18 shot for a lot of problems. But GPT-4O
+00:43:20 mini cannot go do this very well. It
+00:43:23 will just struggle to apply a diff. And
+00:43:25 it will struggle to
+00:43:27 perfect it.
+00:43:27 ability to actually just like understand
+00:43:30 full context when it especially as that
+00:43:31 context window gets longer with more and
+00:43:33 different kinds of errors. Um
+00:43:36 yeah you lose you kind of lose the
+00:43:38 thread and you spin out, right?
+00:43:39 Exactly. So the whole point when we
+00:43:42 talked about like the side protection
+00:43:43 generation where we're actually able to
+00:43:44 remove these two messages out of the
+00:43:46 context window and not have to have them
+00:43:48 long term and we only keep them around
+00:43:50 temporarily becomes even more important
+00:43:53 when you're doing a complex task like
+00:43:54 code generation.
+00:43:56 And the most important part to do is be
+00:43:57 able to decompose the problem to very
+00:43:59 small problems
+00:44:01 and then say all I have to do is find a
+00:44:03 match. Cool. I will take the diff. If I
+00:44:05 can find the exact string match, I'll go
+00:44:07 do it. If I can't, I'll use an LM to
+00:44:09 find the line of code that's referring
+00:44:10 to.
+00:44:12 And if none of that works
+00:44:14 then I'll literally just abort and add
+00:44:16 an observation to my system and then
+00:44:17 have it go do this. And at some point
+00:44:19 when it gets to a good state I want to
+00:44:22 go ahead and clear the observations.
+00:44:25 Cuz they're no longer interesting to the
+00:44:27 like next set of problems that we're
+00:44:28 solving or the next step back plan.
+00:44:31 Exactly.
+00:44:32 And it's kind of me tracking this
+00:44:34 history over time. And then what I
+00:44:36 really want to do is I want to go
+00:44:37 leverage existing tools that are really
+00:44:39 good for doing certain kinds of tasks.
+00:44:41 Like the LM should not to be doing
+00:44:43 syntax validation.
+00:44:44 I likely also shouldn't be using an LM
+00:44:48 to look at the whole file and tell me
+00:44:50 here's all the errors go go find out
+00:44:53 what they are and go fix them.
+00:44:55 If I instead use an AST to tell me this,
+00:44:57 then I can give it the exact pinpoint of
+00:44:59 surrounding code and say go fix the
+00:45:00 syntax.
+00:45:03 Yeah, I think Jonathan that's exactly
+00:45:04 right. And like the LM's job is to turn
+00:45:06 context into new tokens, new code. Your
+00:45:10 job of everything else is to get exactly
+00:45:12 the right most optimal context into the
+00:45:14 LM so it can do that as well as possible
+00:45:16 as cheaply as possible. Exactly. And
+00:45:18 then same with installs. Instead of
+00:45:20 asking instead of running the code and
+00:45:22 telling me what I need to install, I can
+00:45:24 just find
+00:45:26 all the imports. So like for example,
+00:45:28 there's a
+00:45:29 there's a python library in here that
+00:45:31 you can use.
+00:45:32 It's called like
+00:45:34 import
+00:45:36 AST.
+00:45:38 Def find find imports.
+00:45:43 Uh code.
+00:45:45 You can literally just call AST.parse.
+00:45:48 And you can literally just walk through
+00:45:50 this tree and find everything that's a
+00:45:52 module of AST import.
+00:45:55 And it will literally just tell you
+00:45:56 exactly what this node is.
+00:46:03 And it will actually yield out exact all
+00:46:05 the all the imports for you.
+00:46:07 You can get import from as well.
+00:46:11 Um
+00:46:12 and I believe this will do everything
+00:46:13 for you.
+00:46:15 Now this won't catch every import cuz it
+00:46:16 will miss out on some of the most like
+00:46:18 edge casey imports that you have.
+00:46:21 But you can still detect most of them
+00:46:24 from here.
+00:46:25 Um now the other thing and I can run
+00:46:27 this code if people are curious. The
+00:46:29 other thing that you're able to go do is
+00:46:30 I could also go generate this um yeah I
+00:46:32 can also go generate this from actual
+00:46:34 code as well.
+00:46:35 Function find imports.
+00:46:45 Um let's just go write this. Test.
+00:46:49 Oops.
+00:46:53 If I give it the same code that I have
+00:46:54 down below
+00:47:01 Let's go.
+00:47:05 Oops.
+00:47:06 If I give it
+00:47:06 Should be LM parse out all the imports.
+00:47:08 And then I can just find LM parse out
+00:47:10 all the imports. Um
+00:47:18 Oops.
+00:47:22 And it will probably respond fine.
+00:47:25 And it says the only import is
+00:47:26 operations.
+00:47:27 Which if I look at the code is actually
+00:47:29 true.
+00:47:32 Right? If I add a couple more
+00:47:38 it will pull it out. And the beauty of
+00:47:40 this thing is there's like this art to
+00:47:41 kind of figure out what kind of model
+00:47:43 you want to go use for these kinds of
+00:47:44 things.
+00:47:45 If I were someone what I would want to
+00:47:46 do is I'd want to figure out the
+00:47:47 smallest model that I can use for each
+00:47:50 task.
+00:47:51 And in this case finding imports is a
+00:47:53 pretty small task so I could probably
+00:47:54 throw GPT-4O mini at it. I could
+00:47:55 probably throw like a deep sequel or
+00:47:57 even like I don't know. Probably like
+00:47:58 something.
+00:47:59 Like maybe even like a llama
+00:48:02 8B.
+00:48:19 Oh, that's pretty good.
+00:48:21 If you put it out, I think I have llama
+00:48:24 uh latest.
+00:48:25 I think I have a llama running.
+00:48:30 I do not.
+00:48:32 Um I can start
+00:48:33 know if you need the latest tag, do you?
+00:48:35 Uh llama PS. O LS.
+00:48:39 O llama LS.
+00:48:45 Do I have any of these?
+00:48:48 Yeah, you kind of do need the latest
+00:48:49 tag. It's kind of annoying.
+00:48:52 Uh do you want latest?
+00:48:54 Uh
+00:48:55 V1.
+00:48:58 Um I'll figure out why. I'm probably
+00:48:59 missing some
+00:49:01 really parameter here.
+00:49:02 Um
+00:49:04 so I'm going to go do that.
+00:49:05 But really determining what model you
+00:49:07 have to go use can make a huge
+00:49:08 difference. So in this case what I
+00:49:10 really want is if I all I want to do is
+00:49:11 find imports and I don't want to write
+00:49:13 the AST code over here
+00:49:15 I can literally just use O llama to go
+00:49:17 leverage instead because I know this is
+00:49:18 a small enough task. And if 90% of my
+00:49:21 system that I'm that I'm writing over
+00:49:23 here
+00:49:24 ends up using mostly a small small
+00:49:27 model, but then some of it ends up using
+00:49:29 like let's say GPT-4O, I can get a lot
+00:49:32 of value
+00:49:33 just by reducing the amount of cost that
+00:49:35 I have to go do in in terms of latency
+00:49:37 and in terms of accuracy.
+00:49:40 Because the most important part I want
+00:49:41 to do the hard part as much as possible
+00:49:43 with a big model. I want to do this I
+00:49:46 want to do the small parts
+00:49:48 uh with smaller models.
+00:49:51 Um and because when I'm going to go run
+00:49:53 this
+00:49:54 I run into this problem where like
+00:49:55 generate diffs, especially if I'm on day
+00:49:58 zero of my system, I do not want to go
+00:50:00 ahead and like get all of this down
+00:50:03 in terms of the cost and accuracy. I
+00:50:05 just want the accuracy to be high and I
+00:50:06 don't care about cost. I'll throw this
+00:50:08 at GPT-4o.
+00:50:10 And because I've spent more time on on
+00:50:12 applied diffs, more of this will be
+00:50:14 smaller models. And what you do is you
+00:50:16 incrementally replace parts of your
+00:50:18 pipeline with smaller and smaller
+00:50:19 models. And as you add smaller models,
+00:50:22 the real work around to make smaller
+00:50:24 models better is one some of the prompt
+00:50:26 engineering stuff that you end up doing.
+00:50:28 But the real thing is really about like
+00:50:30 adding supporting systems around them.
+00:50:33 So you can actually go ahead and make
+00:50:35 them better. So in this case, leveraging
+00:50:37 the AST allows me to use a smaller model
+00:50:40 because the goal of the smaller model is
+00:50:41 no longer generate perfect code and fix
+00:50:44 all of your errors. The goal is generate
+00:50:46 something that's pretty close to correct
+00:50:48 and be able to fix syntactical errors.
+00:50:51 It doesn't have to fix logical errors.
+00:50:53 It only has to fix syntactical errors.
+00:50:56 And then when I go to validate, I live
+00:50:58 in this world where I'm again validating
+00:51:00 large running code.
+00:51:02 And I might have even something detect
+00:51:04 what kind of error this is. If it's a
+00:51:06 simple error, I'll toss it at a smaller
+00:51:08 model. If it's a more complex error,
+00:51:10 I'll toss it at GPT-4o or 4.1.
+00:51:14 And
+00:51:14 And so you're just constantly adding new
+00:51:15 probes and knobs and dials on your
+00:51:17 pipeline that you can make changes and
+00:51:19 you can swap out a bigger slightly
+00:51:21 bigger model slightly smaller model etc.
+00:51:23 Exactly. And in the end all of this is
+00:51:25 really about a distribution play, right?
+00:51:27 We have a distri- oops.
+00:51:29 How do I draw a line?
+00:51:31 Uh
+00:51:32 up here. Yeah. Draw a line. Okay. All I
+00:51:35 really want is I want a distribution
+00:51:37 where the majority of my users fall
+00:51:39 under this and I have some long tail of
+00:51:41 this and where this is like dollars
+00:51:42 going up higher.
+00:51:45 I just want I want to make sure that
+00:51:46 most of my users fall under this domain.
+00:51:50 If like 5% of my users are extremely
+00:51:52 expensive, that doesn't really matter
+00:51:54 for most use cases. If 5% is really
+00:51:57 slow, it doesn't really matter. It is
+00:51:58 going to be really really hard for
+00:52:00 someone to build an AI pipeline that
+00:52:02 looks like this
+00:52:04 while having good accuracy. That's just
+00:52:06 not the way AI pipelines can work
+00:52:08 because of the nature of problems that
+00:52:09 users will constantly ask you to go do.
+00:52:12 So one way to deal with this, especially
+00:52:14 when your problem is very very expansive
+00:52:16 like generating code, is you design your
+00:52:19 pipeline from the very beginning to kind
+00:52:20 of follow this sort of distribution.
+00:52:23 And the whole point is your pipeline Oh,
+00:52:25 how do I make this thinner? I hate this.
+00:52:27 Okay.
+00:52:28 Your pipeline starts off at a
+00:52:30 distribution that looks like this. It's
+00:52:32 very expensive. Right. You're using big
+00:52:34 model. This is like what you keep the
+00:52:36 kind of the recurring point is like
+00:52:38 start with a big model that can do a
+00:52:39 bunch of things pretty well and then
+00:52:41 slowly over time like as you say, oh,
+00:52:44 this is worth building. This is
+00:52:45 valuable. We want to invest more
+00:52:47 engineering time on this. You're
+00:52:48 constantly shifting that code that that
+00:52:50 curve to the left and making it kind of
+00:52:52 better.
+00:52:52 Exactly. So like what I what I can do by
+00:52:54 swapping just applied diff section cuz
+00:52:56 applied diff is almost definitely the
+00:52:58 most expensive part of my pipeline cuz
+00:53:00 that's where it's going to make
+00:53:01 mistakes. I have to re-correct them and
+00:53:02 I have to loop in that forever. It's
+00:53:03 probably not in generating diff. It's
+00:53:05 probably in applied diff.
+00:53:07 By shifting applied diff to be better, I
+00:53:09 probably just shift my pipeline to the
+00:53:10 whole very much to the left.
+00:53:13 And then eventually what I can do is I
+00:53:14 can work on generating things that are
+00:53:15 really really good for Python and maybe
+00:53:17 even fine-tune a tiny model for that and
+00:53:19 slowly just over time shift my pipeline
+00:53:21 over. But this is the whole point of
+00:53:24 where you move your pipeline over is all
+00:53:26 about
+00:53:28 moving it to the left and adding
+00:53:30 engineering over here. What we're really
+00:53:33 doing is we're applying engineering to
+00:53:34 make it cheaper, faster, more accurate
+00:53:36 by taking a better control of the
+00:53:38 system.
+00:53:39 Does that describe the high-level thing
+00:53:40 of what we were trying to do in today's
+00:53:42 conversation? It was a It was pretty
+00:53:43 ambitious, I guess, to take all of this
+00:53:45 and go implement all of this from
+00:53:46 scratch.
+00:53:47 Yeah, there's a lot of requests for
+00:53:49 people want to get working code for all
+00:53:50 of this. So maybe maybe we'll have a
+00:53:52 hack day this weekend and
+00:53:53 Yeah. Yeah, we'll go do that. We'll go
+00:53:54 to hack day and we'll give you like
+00:53:56 working code from this sample and get
+00:53:57 this out. Um no, this is good and I I I
+00:54:00 think what's also like what what wasn't
+00:54:01 explicitly mentioned but is really
+00:54:03 really important to keep in mind is like
+00:54:05 every single one of these techniques
+00:54:06 that is like, oh, cool. We'll take a big
+00:54:08 model and then we'll make it cheaper,
+00:54:09 smaller, faster, better. You could take
+00:54:11 all of those techniques and just drop in
+00:54:14 a big model again and suddenly because
+00:54:17 you're doing these accuracy techniques,
+00:54:19 your big model is going to perform a lot
+00:54:20 better than just a naively single shot
+00:54:23 single prompted big model.
+00:54:25 Yeah. Exactly. Exactly.
+00:54:27 I think what we should really do, Dax,
+00:54:29 is we should take this code and actually
+00:54:30 just turn this into real code cuz I
+00:54:31 don't think I could have pseudo coded
+00:54:33 and written the code in real time.
+00:54:35 Yeah. Are we going to build an AI to
+00:54:36 clone this weekend? I'm doing a I'm
+00:54:37 doing a hack day on Friday, dude. Maybe
+00:54:39 we'll have you join remote. Yeah. We'll
+00:54:41 go do that. So we'll probably send out
+00:54:43 an email slightly later with today's
+00:54:44 session with the working code. Uh expect
+00:54:47 it probably around the weekend.
+00:54:49 Um are there questions that people have?
+00:54:51 I know there were a couple that were
+00:54:52 asked as we were going on.
+00:54:57 Yeah, feel free to come off mute mute
+00:54:59 and shout and tell us what you liked or
+00:55:00 what was confusing still or drop it in
+00:55:02 the chat. Hey hey Vaibhav. Hey Dax.
+00:55:05 Thanks thanks for the great session. Um
+00:55:06 so this
+00:55:07 this was super great for the problem of,
+00:55:10 you know, making targeted changes in
+00:55:12 code. I'm curious if you guys have any
+00:55:14 thoughts of, you know, how how how the
+00:55:16 problem kind of changes when we're
+00:55:18 thinking of, you know, building
+00:55:19 something from scratch, right? So like
+00:55:20 if I were to go to, you know, StackBlitz
+00:55:22 or V0 or whatever, I just I want to get
+00:55:24 a whole bunch right off the initial
+00:55:26 prompt. How do you guys think about that
+00:55:28 that problem?
+00:55:29 I view that as a totally separate
+00:55:31 problem as updating existing code. So if
+00:55:34 I were building a system that were going
+00:55:36 to go do this, and again, it's all about
+00:55:37 like this left-to-right movement, Yep.
+00:55:39 the way I'd move this system from left
+00:55:41 to right,
+00:55:43 uh
+00:55:44 the way I'd move this system from left
+00:55:45 to right is I'd first build a system
+00:55:48 uh that is able to like I'd build two
+00:55:52 separate systems like generate new code
+00:55:57 and
+00:55:58 update existing code.
+00:56:01 And really just build a router between
+00:56:03 them
+00:56:05 that decides which one I'm going to. And
+00:56:07 I'd treat them as two totally totally
+00:56:08 separate systems.
+00:56:11 Um and that's why V0 is so freaking good
+00:56:14 at giving you a UI out of the box, but
+00:56:16 it's so bad at updating code eventually
+00:56:19 because at least what I run into is like
+00:56:21 I get amazing draft one. Chat message
+00:56:23 one, beautiful. Chat message two,
+00:56:25 amazing. Chat message like 25, I'm like,
+00:56:28 oh my god, I'm ripping my hair out
+00:56:29 trying to get it to do the thing I
+00:56:30 wanted to go do.
+00:56:32 Because it's just not as um
+00:56:35 it's just not as precise.
+00:56:37 And it's just this balance that you end
+00:56:39 up having to go do for now given today's
+00:56:41 models. Does that answer your question,
+00:56:42 Tal?
+00:56:43 Yeah, I I I guess I'm I'm curious how
+00:56:46 you how feasible you think it is for
+00:56:48 something like V0, maybe like what what
+00:56:50 the time and this is a you know, a very
+00:56:52 loaded question like what the time frame
+00:56:54 might be where something like that could
+00:56:55 be commoditized.
+00:56:57 think I think a lot of getting this
+00:56:58 working is actually not about getting it
+00:57:00 working but also giving people really
+00:57:01 good tools. So V0 has started to go do
+00:57:03 this. But one of the things that you'll
+00:57:05 notice like Cursor do, so like I'm in my
+00:57:07 I'm in my I'm in my Rust code base,
+00:57:09 is Cursor will actually let me like
+00:57:11 refer to actual code right in here.
+00:57:14 Yep. And the reason they do that is
+00:57:15 because it turns out this problem that I
+00:57:17 saw at the very beginning of finding the
+00:57:19 right context is really really really
+00:57:21 hard.
+00:57:22 I get a lot of value by the user just
+00:57:24 telling me what they want me to pass in.
+00:57:27 So instead of having to build this out
+00:57:29 directly from scratch, V0 likely has to
+00:57:32 build some sort of tooling to make this
+00:57:34 better. So I'll show you some of the
+00:57:35 tooling that they've built out that I
+00:57:36 think is headed in this direction and
+00:57:37 shows this point very directly.
+00:57:40 So like um
+00:57:41 I'll just open this floating bubbles,
+00:57:43 whatever.
+00:57:44 Right? Um and look at what they can do
+00:57:46 here. They actually allow you to now
+00:57:47 select these elements very directly and
+00:57:49 apply quick changes. Why are they doing
+00:57:51 that?
+00:57:53 Because if you don't do this, you will
+00:57:56 not generate good code. Like they cannot
+00:57:59 do it.
+00:58:00 So a lot of these paradigms in terms of
+00:58:03 generating perfect responses will not
+00:58:05 just require
+00:58:06 uh not just require like code changes
+00:58:08 foundationally at the very bottom layer,
+00:58:10 but they also require UX workflows that
+00:58:13 are
+00:58:14 tuned perfectly to the exact way that
+00:58:16 you are currently writing that code.
+00:58:18 V0's case means point to that part of
+00:58:20 the element. Cursor's case means refer
+00:58:23 to that file. So if you are building a
+00:58:25 competitor, then what I would do is I
+00:58:27 would figure out what is the
+00:58:30 what is the most UX friendly way for the
+00:58:32 person to give you the right context?
+00:58:34 Cuz if you have the right context and
+00:58:35 you have good instructions, it is really
+00:58:37 easy to go do that.
+00:58:38 Good instructions are a lot easier to
+00:58:40 correct using a model and ask clarifying
+00:58:42 questions. Bad context is virtually
+00:58:44 impossible
+00:58:46 to correct. So just help the user give
+00:58:48 you the right piece of code.
+00:58:50 Does that answer Yeah, that's Yeah,
+00:58:53 that's that's awesome. I didn't know I
+00:58:54 didn't know that was in V0. I I have
+00:58:55 used V0 from time to time. I do think
+00:58:57 browser tools
+00:58:58 has that as well. I have I have used
+00:59:00 that functionality with the browser
+00:59:01 tools MCP via Cursor. So if anyone's
+00:59:04 using Cursor, they may want to check
+00:59:05 that out, too. But thanks.
+00:59:08 Um I don't know if there's a hand
+00:59:10 raising. I just wanted to say thank you.
+00:59:13 I love the V0. I'm using it more. Um I
+00:59:16 do a planning and task operation first
+00:59:20 and I tell V0 to write in a documents
+00:59:24 folder. It will create documents,
+00:59:26 scripts, everything else. I'll do up to
+00:59:29 20 planning and documentation steps
+00:59:32 before it actually starts to instantiate
+00:59:34 and write code. What I actually give it
+00:59:37 is a full PRD with a front end spec that
+00:59:40 I write outside. I've been able to
+00:59:42 generate up to like 200 files, half of
+00:59:45 which are docs and half of which are
+00:59:47 code with like uh
+00:59:50 like 11 different directories with only
+00:59:54 just a few errors in the final initial
+00:59:56 page generation, just as an FYI. With
+00:59:59 the right planning and having it write
+01:00:01 to its system and read it.
+01:00:04 in a week.
+01:00:04 Yeah, from what I've seen I'm pretty
+01:00:06 sure V0 is doing something special with
+01:00:07 import and stuff because they see with
+01:00:09 import detection like just from relative
+01:00:11 files.
+01:00:13 Because that's like the easiest way to
+01:00:15 go fix this and like given how technical
+01:00:17 the Next.js team is in TypeScript
+01:00:18 specifically, they have a really easy
+01:00:20 way to showcase some of these errors and
+01:00:22 go fix these bugs.
+01:00:25 I just want to say thanks. This is my
+01:00:26 second session with you. I'm new to
+01:00:28 Vercel.
+01:00:31 And absolutely brilliant everything I
+01:00:32 can. Thanks so much for today. Thanks,
+01:00:34 Derek. Awesome. Love it. Thanks for
+01:00:36 bringing your energy.
+01:00:37 Yeah. Um other questions from anyone
+01:00:39 else that's left on?
+01:00:45 Cool. Um in that case, we'll call it a
+01:00:48 good day today. Um and then Dex and I
+01:00:51 will send out working code for this
+01:00:54 uh on the calculator repo.
+01:00:55 Hey, you you committed it. That's on
+01:00:57 recording. I mean, yeah, it's recorded.
+01:00:59 It's going to happen. Um
+01:01:01 it's never hurts to write code.
+01:01:03 It'll be really fun.
+01:01:04 All right. Thank you, everyone. And
+01:01:06 thank you again, Dex. This was really
+01:01:08 fun.
+01:01:09 Yep. And last, thanks, everybody.
+01:01:11 See you guys in the next week.
+01:01:13 Catch you all later.
+01:01:13 Bye-bye. Thanks, Dex. See you.
+01:01:16 See you.
+01:01:17 See you.

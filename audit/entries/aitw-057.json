@@ -1,0 +1,95 @@
+{
+  "id": "aitw-057",
+  "page": "wiki/episodes/2026-05-12-code-mode-deep-dive.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "wiki/episodes/2026-05-12-code-mode-deep-dive.md",
+    "raw/upstream/2026-05-12-code-mode-deep-dive/meta.md",
+    "raw/upstream/2026-05-12-code-mode-deep-dive/transcript.txt",
+    "raw/upstream/2026-05-12-code-mode-deep-dive/README.md",
+    "raw/upstream/2026-05-12-code-mode-deep-dive/email.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity/date and code mode as executable scripting tool; catalog differs from execution environment.",
+      "evidence": "meta.md lines 2-11; transcript lines 71-75, 135-159, 209-269.",
+      "result": "supported"
+    },
+    {
+      "claim": "Sullivan reports proxy-based authentication, caching and rate limiting.",
+      "evidence": "transcript lines 209-212 and 1240-1241.",
+      "result": "supported as implementation report, not inspected source or isolation proof"
+    },
+    {
+      "claim": "Generated programs can compose tools and reduce returned intermediate data; shell test truncation is an anecdote.",
+      "evidence": "transcript lines 609-706.",
+      "result": "supported as discussed mechanism and speaker experience, not measured token savings"
+    },
+    {
+      "claim": "No runtime type-check gate in Sullivan implementation at that time.",
+      "evidence": "transcript lines 654-675.",
+      "result": "supported; compiler-guarantee assumption rejected"
+    },
+    {
+      "claim": "Read-email/deny-send requires agent permissions distinct from user permissions.",
+      "evidence": "transcript lines 514-554.",
+      "result": "supported as design concern, not verified authorization enforcement"
+    },
+    {
+      "claim": "JavaScript execution alone omits discovery/declarations/conversion; catalog and OpenAPI advice are independent of code mode.",
+      "evidence": "transcript lines 1020-1109, 1140-1162.",
+      "result": "supported as recommendations"
+    },
+    {
+      "claim": "CLI login scope is not audited; PR output example has an acknowledged problem; CLI forecasts differ from present usefulness.",
+      "evidence": "transcript lines 452-485, 772-803, 1180-1214; full transcript lines 1-1285.",
+      "result": "limits retained; no benchmark or universal replacement claim"
+    }
+  ],
+  "limitations": [
+    "Full committed transcript read, including frequent automatic-transcription filler and identifier mistakes. Exact command identifiers should not be reconstructed from the transcript alone.",
+    "No standalone executor code, execution trace, sandbox test or benchmark captured or executed in this re-review. Proxy benefits are speaker reports.",
+    "Google CLI account scope, API capability and security assertions are historical discussion, not present configuration or authorization audits.",
+    "No guaranteed type checking, safe isolation, universal Bash replacement or measured token saving established.",
+    "README/email overstate the GitHub PR JSON-output illustration and CLI forecasts. Page retains the acknowledged example flaw and present usefulness distinction.",
+    "Video frames and cited screenshots/whiteboard image were not inspected."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2026-05-12-code-mode-deep-dive/transcript.txt",
+    "lines": 1285,
+    "ranges": [
+      [
+        1,
+        200
+      ],
+      [
+        201,
+        400
+      ],
+      [
+        401,
+        620
+      ],
+      [
+        621,
+        840
+      ],
+      [
+        841,
+        1060
+      ],
+      [
+        1061,
+        1280
+      ],
+      [
+        1281,
+        1285
+      ]
+    ]
+  }
+}

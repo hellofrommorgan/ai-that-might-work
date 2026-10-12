@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/README.md",
+      "title": "S02E09 – Building AI with Memory & Context (README.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Don't try to make your agent remember everything. Implement a summarization strategy like Decaying Resolution Memory (DRM) to create a focused, scalable memory that surfaces what's important over time.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "When creating summarization tasks, provide the model with the existing memory context. This allows it to understand what is 'notable' in the new information relative to the entire history.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Give your agent semantically meaningful, human-like tools (e.g., 'check_calendar', 'search_inbox') instead of a generic 'retrieve_memory' function. Sandbox these tools to the current user to improve security and simplify the agent's task.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/README.md",
+      "title": "S02E10 – Implementing Decaying-Resolution Memory (README.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "The key insight of DRM is that not all memories need the same resolution over time. Recent events stay detailed, while older events naturally compress into higher-level summaries.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "The implementation focuses on practical concerns: storage efficiency, retrieval speed, and maintaining semantic coherence across different time resolutions",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "title": "S02E10 – Implementing Decaying-Resolution Memory (examine_threads.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "cursor, batch = r.scan(cursor, match=\"thread_*\", count=100)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "items = r.lrange(key, 0, -1)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "fields = r.hgetall(key)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "def export_threads_to_files(r: redis.Redis, output_dir: str = \"raw\"):",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "ttl = r.ttl(key)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Get all items for analysis\n                items = r.lrange(key, 0, -1)\n                print(f\"📋 Items:\")\n                for idx, item in enumerate(items[:5]):  # Show first 5\n                    try:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "elif key_type == 'hash':\n            fields = r.hgetall(key)\n            print(f\"\\n🗂️ Hash Fields ({len(fields)}):\")\n            for field, value in fields.items():\n                print(f\"  - {field}: {value[:100]}...\" if len(value) > 100 else f\"  - {field}: {value}\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Check TTL\n        ttl = r.ttl(key)\n        if ttl > 0:\n            print(f\"\\n⏰ TTL: {ttl} seconds ({ttl // 3600} hours, {(ttl % 3600) // 60} minutes)\")\n        elif ttl == -1:",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+      "title": "S02E10 – Implementing Decaying-Resolution Memory (baml_src/extract_date.baml)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function ExtractDate(text: string) -> Dates | NotFound {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Extract the date from the following text in YYYY-MM-DD format.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/redact_pii.py",
+      "title": "S02E10 – Implementing Decaying-Resolution Memory (redact_pii.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "CHUNK_SIZE = 1000",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "return text  # Return original if error",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "redacted_results.sort(key=lambda x: x[0])",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "CHUNK_SIZE = 1000\n\nasync def redact_pii_in_text(text: str) -> str:\n    \"\"\"Use BAML RedactPII to redact sensitive information asynchronously\"\"\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Sort by original chunk order\n        redacted_results.sort(key=lambda x: x[0])\n        redacted_content = ''.join([r[1] for r in redacted_results])\n\n        output_path.parent.mkdir(exist_ok=True)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "title": "S02E15 – Interruptible Agents (runtime.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "self.events: Deque[ProgressEvent] = deque(maxlen=max_events)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "def __init__(self, convo_id: str, max_events: int = 500) -> None:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.current_query = merged",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.message_queue: Queue[Message] = Queue()\n        self.events: Deque[ProgressEvent] = deque(maxlen=max_events)\n        self.events_cv = threading.Condition()\n        self.lock = threading.RLock()\n        self.cancel_event = threading.Event()",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Replace the query semantics on replan\n                self.current_query = merged\n                self.runtime.emit(\"replan\", f\"Replanned with new query:\")\n                self.runtime.emit(\"replan_query\", self.current_query)\n            else:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Registry helpers for single-process usage\nclass InMemoryAgentSystem:\n    def __init__(self) -> None:\n        self._convos: dict[str, ConversationRuntime] = {}\n        self._threads: dict[str, AgentThread] = {}",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Registry helpers for single-process usage",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

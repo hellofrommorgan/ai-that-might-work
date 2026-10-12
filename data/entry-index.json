@@ -1,0 +1,999 @@
+[
+  {
+    "id": "aitw-001",
+    "slug": "2025-03-31-large-scale-classification",
+    "title": "S01E01 \u2013 Large Scale Classification",
+    "date": "2025-03-31",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-03-31-large-scale-classification.md"
+  },
+  {
+    "id": "aitw-002",
+    "slug": "2025-04-07-reasoning-models-vs-prompts",
+    "title": "S01E02 \u2013 Reasoning Models vs Reasoning Prompts",
+    "date": "2025-04-08",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-04-07-reasoning-models-vs-prompts.md"
+  },
+  {
+    "id": "aitw-003",
+    "slug": "2025-04-15-code-generation-small-models",
+    "title": "S01E03 \u2013 Code Generation with Small Models",
+    "date": "2025-04-15",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-04-15-code-generation-small-models.md"
+  },
+  {
+    "id": "aitw-004",
+    "slug": "2025-04-22-twelve-factor-agents",
+    "title": "S01E04 \u2013 Twelve Factor Agents",
+    "date": "2025-04-22",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-04-22-twelve-factor-agents.md"
+  },
+  {
+    "id": "aitw-workshop-nyc",
+    "slug": "2025-05-10-workshop-nyc-twelve-factor-agents",
+    "title": "Workshop NYC \u2013 Twelve Factor Agents",
+    "date": "2025-05-10",
+    "kind": "workshop",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-10-workshop-nyc-twelve-factor-agents.md"
+  },
+  {
+    "id": "aitw-005",
+    "slug": "2025-05-13-designing-evals",
+    "title": "S02E01 \u2013 Designing Evals",
+    "date": "2025-05-13",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-13-designing-evals.md"
+  },
+  {
+    "id": "aitw-workshop-sf",
+    "slug": "2025-05-17-workshop-sf-twelve-factor-agents",
+    "title": "Workshop SF \u2013 Twelve Factor Agents",
+    "date": "2025-05-17",
+    "kind": "workshop",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-17-workshop-sf-twelve-factor-agents.md"
+  },
+  {
+    "id": "aitw-006",
+    "slug": "2025-05-20-policies-to-prompts",
+    "title": "S02E02 \u2013 Policy to Prompt: Evaluating w/ the Enron Emails Dataset",
+    "date": "2025-05-20",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-20-policies-to-prompts.md"
+  },
+  {
+    "id": "aitw-007",
+    "slug": "2025-05-27-mcp-with-10000-tools",
+    "title": "S02E03 \u2013 12-factor agents: selecting from thousands of MCP tools",
+    "date": "2025-05-27",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-05-27-mcp-with-10000-tools.md"
+  },
+  {
+    "id": "aitw-008",
+    "slug": "2025-06-03-humans-as-tools-async",
+    "title": "S02E04 \u2013 Humans as Tools: Async Agents and Durable Execution",
+    "date": "2025-06-03",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-06-03-humans-as-tools-async.md"
+  },
+  {
+    "id": "aitw-009",
+    "slug": "2025-06-10-cracking-the-prompting-interview",
+    "title": "S02E05 \u2013 Cracking the Prompting Interview",
+    "date": "2025-06-10",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-06-10-cracking-the-prompting-interview.md"
+  },
+  {
+    "id": "aitw-010",
+    "slug": "2025-06-17-entity-extraction",
+    "title": "S02E06 \u2013 Entity Resolution: Extraction, Deduping, and Enriching",
+    "date": "2025-06-17",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-06-17-entity-extraction.md"
+  },
+  {
+    "id": "aitw-011",
+    "slug": "2025-06-24-ai-content-pipeline",
+    "title": "S02E07 \u2013 Building an AI Content Pipeline",
+    "date": "2025-06-24",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-06-24-ai-content-pipeline.md"
+  },
+  {
+    "id": "aitw-012",
+    "slug": "2025-07-01-ai-content-pipeline-2",
+    "title": "S02E08 \u2013 Boosting AI Output Quality",
+    "date": "2025-07-01",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-01-ai-content-pipeline-2.md"
+  },
+  {
+    "id": "aitw-013",
+    "slug": "2025-07-08-context-engineering",
+    "title": "S02E09 \u2013 Building AI with Memory & Context",
+    "date": "2025-07-08",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-08-context-engineering.md"
+  },
+  {
+    "id": "aitw-014",
+    "slug": "2025-07-15-decaying-resolution-memory",
+    "title": "S02E10 \u2013 Implementing Decaying-Resolution Memory",
+    "date": "2025-07-15",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-15-decaying-resolution-memory.md"
+  },
+  {
+    "id": "aitw-015",
+    "slug": "2025-07-22-multimodality",
+    "title": "S02E11 \u2013 PDFs, Multimodality, Vision Models",
+    "date": "2025-07-22",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-22-multimodality.md"
+  },
+  {
+    "id": "aitw-016",
+    "slug": "2025-07-29-eval-many-models-same-prompt",
+    "title": "S02E12 \u2013 Evaluating Prompts Across Models",
+    "date": "2025-07-29",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-29-eval-many-models-same-prompt.md"
+  },
+  {
+    "id": "aitw-017",
+    "slug": "2025-08-05-advanced-context-engineering-for-coding-agents",
+    "title": "S02E13 \u2013 Context Engineering for Coding Agents",
+    "date": "2025-08-05",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-05-advanced-context-engineering-for-coding-agents.md"
+  },
+  {
+    "id": "aitw-018",
+    "slug": "2025-08-12-manus-context-engineering",
+    "title": "S02E14 \u2013 Decoding Context Engineering Lessons from Manus",
+    "date": "2025-08-12",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-12-manus-context-engineering.md"
+  },
+  {
+    "id": "aitw-019",
+    "slug": "2025-08-19-interruptible-agents",
+    "title": "S02E15 \u2013 Interruptible Agents",
+    "date": "2025-08-19",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-19-interruptible-agents.md"
+  },
+  {
+    "id": "aitw-020",
+    "slug": "2025-08-26-claude-for-non-code-workflows",
+    "title": "Claude for Non-Code Tasks",
+    "date": "2025-08-26",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-08-26-claude-for-non-code-workflows.md"
+  },
+  {
+    "id": "aitw-021",
+    "slug": "2025-09-02-voice-agent-supervisor-threading",
+    "title": "Voice Agents and Supervisor Threading",
+    "date": "2025-09-02",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-09-02-voice-agent-supervisor-threading.md"
+  },
+  {
+    "id": "aitw-022",
+    "slug": "2025-09-09-generative-uis",
+    "title": "Generative UIs and Structured Streaming",
+    "date": "2025-09-09",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-09-09-generative-uis.md"
+  },
+  {
+    "id": "aitw-023",
+    "slug": "2025-09-16-coding-agent-tools-bash-vs-mcp",
+    "title": "Bash vs. MCP - token efficient coding agent tooling",
+    "date": "2025-09-16",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-09-16-coding-agent-tools-bash-vs-mcp.md"
+  },
+  {
+    "id": "aitw-024",
+    "slug": "2025-09-23-evals-for-classification",
+    "title": "Evals for Classification",
+    "date": "2025-09-23",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-09-23-evals-for-classification.md"
+  },
+  {
+    "id": "aitw-025",
+    "slug": "2025-09-30-dyanmic-schemas",
+    "title": "Dynamic Schemas",
+    "date": "2025-09-30",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-09-30-dyanmic-schemas.md"
+  },
+  {
+    "id": "aitw-026",
+    "slug": "2025-10-07-anthropic-post-mortem",
+    "title": "Anthropic Post Mortem",
+    "date": "2025-10-07",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-07-anthropic-post-mortem.md"
+  },
+  {
+    "id": "aitw-unconference-sf",
+    "slug": "2025-10-12-unconference-sf",
+    "title": "Unconference SF",
+    "date": "2025-10-12",
+    "kind": "workshop",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-12-unconference-sf.md"
+  },
+  {
+    "id": "aitw-027",
+    "slug": "2025-10-14-no-vibes-allowed",
+    "title": "No Vibes Allowed - Live Coding with AI Agents",
+    "date": "2025-10-14",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-14-no-vibes-allowed.md"
+  },
+  {
+    "id": "aitw-028",
+    "slug": "2025-10-21-agentic-rag-context-engineering",
+    "title": "Agentic RAG + Context Engineering",
+    "date": "2025-10-21",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-21-agentic-rag-context-engineering.md"
+  },
+  {
+    "id": "aitw-029",
+    "slug": "2025-10-28-ralph-wiggum-coding-agent-power-tools",
+    "title": "Ralph Wiggum under the hood: Coding Agent Power Tools",
+    "date": "2025-10-28",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-10-28-ralph-wiggum-coding-agent-power-tools.md"
+  },
+  {
+    "id": "aitw-030",
+    "slug": "2025-11-05-event-driven-agents",
+    "title": "Event-driven agentic loops",
+    "date": "2025-11-04",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-11-05-event-driven-agents.md"
+  },
+  {
+    "id": "aitw-031",
+    "slug": "2025-11-11-dates-and-times",
+    "title": "Dates, Times, and LLMs",
+    "date": "2025-11-11",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-11-11-dates-and-times.md"
+  },
+  {
+    "id": "aitw-032",
+    "slug": "2025-11-18-building-an-animation-pipeline",
+    "title": "Building an Animation Pipeline",
+    "date": "2025-11-18",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2025-11-18-building-an-animation-pipeline/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-11-18-building-an-animation-pipeline.md"
+  },
+  {
+    "id": "aitw-033",
+    "slug": "2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer",
+    "title": "No Vibes Allowed: Using CodeLayer to Build CodeLayer",
+    "date": "2025-11-25",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.md"
+  },
+  {
+    "id": "aitw-035",
+    "slug": "2025-12-02-multimodal-evals",
+    "title": "Multimodal Evals",
+    "date": "2025-12-02",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2025-12-02-multimodal-evals/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-02-multimodal-evals.md"
+  },
+  {
+    "id": "aitw-034",
+    "slug": "2025-12-09-git-worktrees",
+    "title": "Git Worktrees for AI Coding Agents",
+    "date": "2025-12-09",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2025-12-09-git-worktrees/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-09-git-worktrees.md"
+  },
+  {
+    "id": "aitw-036",
+    "slug": "2025-12-16-prompt-optimizer",
+    "title": "Building a Prompt Optimizer",
+    "date": "2025-12-16",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2025-12-16-prompt-optimizer/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-16-prompt-optimizer.md"
+  },
+  {
+    "id": "aitw-037",
+    "slug": "2025-12-23-founding-humanlayer",
+    "title": "Founding HumanLayer: Dex's Journey",
+    "date": "2025-12-23",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2025-12-23-founding-humanlayer/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-23-founding-humanlayer.md"
+  },
+  {
+    "id": "aitw-038",
+    "slug": "2025-12-30-founding-boundary",
+    "title": "Founding Boundary: Vaibhav's Journey",
+    "date": "2025-12-30",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2025-12-30-founding-boundary/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-30-founding-boundary.md"
+  },
+  {
+    "id": "aitw-039",
+    "slug": "2026-01-06-latency",
+    "title": "Understanding Latency in AI Applications",
+    "date": "2026-01-06",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-01-06-latency/transcript.md"
+    ],
+    "page": "wiki/episodes/2026-01-06-latency.md"
+  },
+  {
+    "id": "aitw-040",
+    "slug": "2026-01-13-applying-12-factor-principles-to-coding-agent-sdks",
+    "title": "Applying 12-Factor Principles to Coding Agent SDKs",
+    "date": "2026-01-13",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md"
+    ],
+    "page": "wiki/episodes/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks.md"
+  },
+  {
+    "id": "aitw-041",
+    "slug": "2026-01-20-email-is-all-you-need",
+    "title": "Email is All You Need",
+    "date": "2026-01-20",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-01-20-email-is-all-you-need.md"
+  },
+  {
+    "id": "aitw-042",
+    "slug": "2026-01-27-no-vibes-allowed",
+    "title": "No Vibes Allowed",
+    "date": "2026-01-27",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-01-27-no-vibes-allowed/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-01-27-no-vibes-allowed.md"
+  },
+  {
+    "id": "aitw-043",
+    "slug": "2026-02-03-prompting-is-becoming-a-product-surface",
+    "title": "Prompting Is Becoming a Product Surface",
+    "date": "2026-02-03",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-02-03-prompting-is-becoming-a-product-surface.md"
+  },
+  {
+    "id": "aitw-044",
+    "slug": "2026-02-10-agentic-backpressure-deep-dive",
+    "title": "Agentic Backpressure Deep Dive",
+    "date": "2026-02-10",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-02-10-agentic-backpressure-deep-dive.md"
+  },
+  {
+    "id": "aitw-045",
+    "slug": "2026-02-17-automating-aitw",
+    "title": "AI Content Pipeline Revisited",
+    "date": "2026-02-17",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-02-17-automating-aitw/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-02-17-automating-aitw.md"
+  },
+  {
+    "id": "aitw-046",
+    "slug": "2026-02-24-no-vibes-february",
+    "title": "No Vibes Allowed February",
+    "date": "2026-02-24",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-02-24-no-vibes-february/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-02-24-no-vibes-february.md"
+  },
+  {
+    "id": "aitw-047",
+    "slug": "2026-03-03-pii-redaction-and-sensitive-data-scrubbing",
+    "title": "PII Redaction and Sensitive Data Scrubbing",
+    "date": "2026-03-03",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-03-pii-redaction-and-sensitive-data-scrubbing.md"
+  },
+  {
+    "id": "aitw-048",
+    "slug": "2026-03-10-claude-agent-skills-deep-dive",
+    "title": "Claude Agent Skills Deep Dive",
+    "date": "2026-03-10",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-03-10-claude-agent-skills-deep-dive/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-10-claude-agent-skills-deep-dive.md"
+  },
+  {
+    "id": "aitw-049",
+    "slug": "2026-03-17-prompt-injections-guardrails",
+    "title": "Prompt Injections Guardrails",
+    "date": "2026-03-17",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-17-prompt-injections-guardrails.md"
+  },
+  {
+    "id": "aitw-050",
+    "slug": "2026-03-24-mcp-is-dead",
+    "title": "MCP is Dead?",
+    "date": "2026-03-24",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-03-24-mcp-is-dead/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-24-mcp-is-dead.md"
+  },
+  {
+    "id": "aitw-051",
+    "slug": "2026-03-31-no-vibes-march",
+    "title": "No Vibes Allowed March Edition",
+    "date": "2026-03-31",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-03-31-no-vibes-march/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-31-no-vibes-march.md"
+  },
+  {
+    "id": "aitw-052",
+    "slug": "2026-04-07-sse-streaming",
+    "title": "SSE Streaming",
+    "date": "2026-04-07",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-04-07-sse-streaming/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-04-07-sse-streaming.md"
+  },
+  {
+    "id": "extra-2026-04-11-unconf-sf",
+    "slug": "2026-04-11-unconf-sf",
+    "title": "Unconf Sf",
+    "date": "2026-04-11",
+    "kind": "supplement",
+    "status": "published",
+    "evidence_level": "metadata-only",
+    "transcripts": [],
+    "page": "wiki/episodes/2026-04-11-unconf-sf.md"
+  },
+  {
+    "id": "aitw-053",
+    "slug": "2026-04-14-agentic-coding-for-frontend-apps",
+    "title": "Agentic Coding for Frontend Apps",
+    "date": "2026-04-14",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-04-14-agentic-coding-for-frontend-apps.md"
+  },
+  {
+    "id": "aitw-054",
+    "slug": "2026-04-21-harness-engineering-without-the-hype",
+    "title": "Harness Engineering Without the Hype",
+    "date": "2026-04-21",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "transcripts": [],
+    "page": "wiki/episodes/2026-04-21-harness-engineering-without-the-hype.md"
+  },
+  {
+    "id": "aitw-055",
+    "slug": "2026-04-28-no-vibes-design-docs",
+    "title": "No Vibes Allowed - Building Design Docs with AI",
+    "date": "2026-04-28",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-04-28-no-vibes-design-docs.md"
+  },
+  {
+    "id": "aitw-056",
+    "slug": "2026-05-05-openai-tells-you-not-to-build-your-own-harness",
+    "title": "OpenAI tells you not to build your own harness",
+    "date": "2026-05-05",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-05-05-openai-tells-you-not-to-build-your-own-harness/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-05-05-openai-tells-you-not-to-build-your-own-harness.md"
+  },
+  {
+    "id": "aitw-057",
+    "slug": "2026-05-12-code-mode-deep-dive",
+    "title": "\"Code Mode\" Deep Dive",
+    "date": "2026-05-12",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-05-12-code-mode-deep-dive/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-05-12-code-mode-deep-dive.md"
+  },
+  {
+    "id": "aitw-058",
+    "slug": "2026-05-19-feature-flag-everything",
+    "title": "How AI Agents Can Safely Ship Code to Production",
+    "date": "2026-05-19",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-05-19-feature-flag-everything/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-05-19-feature-flag-everything.md"
+  },
+  {
+    "id": "aitw-059",
+    "slug": "2026-05-26-no-vibes-allowed-performance-engineering",
+    "title": "No Vibes Allowed: Performance Engineering",
+    "date": "2026-05-26",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "metadata-only",
+    "transcripts": [],
+    "page": "wiki/episodes/2026-05-26-no-vibes-allowed-performance-engineering.md"
+  },
+  {
+    "id": "aitw-060",
+    "slug": "2026-06-02-multilingual-ai-apps",
+    "title": "How to Build AI Agents that Work in Any Language",
+    "date": "2026-06-02",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-06-02-multilingual-ai-apps/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-02-multilingual-ai-apps.md"
+  },
+  {
+    "id": "aitw-061",
+    "slug": "2026-06-09-fable-5",
+    "title": "Hands-on with Fable 5",
+    "date": "2026-06-09",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-06-09-fable-5/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-09-fable-5.md"
+  },
+  {
+    "id": "aitw-062",
+    "slug": "2026-06-16-product-specs-with-ai",
+    "title": "Product Specs with AI",
+    "date": "2026-06-16",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-06-16-product-specs-with-ai/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-16-product-specs-with-ai.md"
+  },
+  {
+    "id": "aitw-063",
+    "slug": "2026-06-23-software-factory-for-agent-tools",
+    "title": "Software Factory for Agent Tools",
+    "date": "2026-06-23",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-06-23-software-factory-for-agent-tools.md"
+  },
+  {
+    "id": "aitw-064",
+    "slug": "2026-07-07-agent-observability",
+    "title": "agent observability",
+    "date": "2026-07-07",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-07-07-agent-observability/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-07-07-agent-observability.md"
+  },
+  {
+    "id": "aitw-065",
+    "slug": "2026-07-14-sota-coding-agent-benchmarks",
+    "title": "SOTA Coding Agent Benchmarks",
+    "date": "2026-07-14",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-07-14-sota-coding-agent-benchmarks.md"
+  },
+  {
+    "id": "aitw-066",
+    "slug": "2026-07-21-no-vibes-july",
+    "title": "No Vibes Allowed - July Edition",
+    "date": "2026-07-21",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-07-21-no-vibes-july/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-07-21-no-vibes-july.md"
+  },
+  {
+    "id": "aitw-067",
+    "slug": "2026-07-28-your-model-is-already-obsolete",
+    "title": "Your Model is Already Obsolete",
+    "date": "2026-07-28",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-07-28-your-model-is-already-obsolete.md"
+  },
+  {
+    "id": "aitw-068",
+    "slug": "2026-08-04-slop-code-bench",
+    "title": "SlopCodeBench",
+    "date": "2026-08-04",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-08-04-slop-code-bench/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-08-04-slop-code-bench.md"
+  },
+  {
+    "id": "aitw-069",
+    "slug": "2026-08-11-unconference-recap",
+    "title": "Unconference RECAP",
+    "date": "2026-08-11",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-08-11-unconference-recap/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-08-11-unconference-recap.md"
+  },
+  {
+    "id": "aitw-070",
+    "slug": "2026-08-18-syncs-and-ab-testing-200-agents",
+    "title": "syncs and A/B testing 200 agents",
+    "date": "2026-08-18",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-08-18-syncs-and-ab-testing-200-agents.md"
+  },
+  {
+    "id": "aitw-071",
+    "slug": "2026-08-25-software-factory-design-patterns",
+    "title": "Software Factory Design Patterns",
+    "date": "2026-08-25",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-08-25-software-factory-design-patterns.md"
+  },
+  {
+    "id": "aitw-072",
+    "slug": "2026-09-01-code-mode-extensible-software",
+    "title": "Code Mode for Extensible Software",
+    "date": "2026-09-01",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-09-01-code-mode-extensible-software/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-01-code-mode-extensible-software.md"
+  },
+  {
+    "id": "aitw-073",
+    "slug": "2026-09-08-hands-on-software-factories",
+    "title": "Software Factories: Hands on with Real Builders",
+    "date": "2026-09-08",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-09-08-hands-on-software-factories/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-08-hands-on-software-factories.md"
+  },
+  {
+    "id": "aitw-074",
+    "slug": "2026-09-15-performance-engineering",
+    "title": "performance engineering",
+    "date": "2026-09-15",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-09-15-performance-engineering/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-15-performance-engineering.md"
+  },
+  {
+    "id": "aitw-075",
+    "slug": "2026-09-22-all-about-jev",
+    "title": "All About Jev",
+    "date": "2026-09-22",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-09-22-all-about-jev/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-22-all-about-jev.md"
+  },
+  {
+    "id": "aitw-076",
+    "slug": "2026-09-29-gtm-engineering",
+    "title": "GTM Engineering and AI at Rippling",
+    "date": "2026-09-29",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "transcript",
+    "transcripts": [
+      "raw/upstream/2026-09-29-gtm-engineering/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-09-29-gtm-engineering.md"
+  },
+  {
+    "id": "aitw-077",
+    "slug": "2026-10-06-building-a-memory-pipeline",
+    "title": "Building a Memory Pipeline",
+    "date": "2026-10-06",
+    "kind": "episode",
+    "status": "published",
+    "evidence_level": "metadata-only",
+    "transcripts": [],
+    "page": "wiki/episodes/2026-10-06-building-a-memory-pipeline.md"
+  },
+  {
+    "id": "aitw-078",
+    "slug": "2026-10-13-software-factory-debate",
+    "title": "Software Factory Debate",
+    "date": "2026-10-13",
+    "kind": "episode",
+    "status": "upcoming",
+    "evidence_level": "metadata-only",
+    "transcripts": [],
+    "page": "wiki/episodes/2026-10-13-software-factory-debate.md"
+  },
+  {
+    "id": "aitw-079",
+    "slug": "2026-10-20-building-evals-on-production-data",
+    "title": "Building Evals on Production Data",
+    "date": "2026-10-20",
+    "kind": "episode",
+    "status": "upcoming",
+    "evidence_level": "metadata-only",
+    "transcripts": [],
+    "page": "wiki/episodes/2026-10-20-building-evals-on-production-data.md"
+  }
+]

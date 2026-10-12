@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "title": "Demystifying evals for AI agents \\ Anthropic",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "* The **outcome** is the final state in the environment at the end of the trial. A flight-booking agent might say “Your flight has been booked” at the end of the transcript, but the outcome is whether a reservation exists in the environment’s SQL database.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/html/2406.12045v1",
+      "title": "𝜏-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "We employ an efficient and faithful evaluation process that compares the database state at the end of a conversation with the annotated goal state. We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple trials. Our experiments show that even state-of-the-art function calling agents (like gpt-4o ) succeed on $<50\\%$ of the tasks, and are quite inconsistent (pass^8 < 25% in retail). Our findings point to the need for methods that can improve the ability of agents to act consistently and follow rules reliably.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/html/2404.07972v2",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "Each task example is derived from real-world computer use cases and includes a detailed initial state setup configuration and a custom execution-based evaluation script for reliable, reproducible evaluation.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "title": "Quantifying infrastructure noise in agentic coding evals \\ Anthropic",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "Agentic coding benchmarks like SWE-bench and Terminal-Bench are commonly used to compare the software engineering capabilities of frontier models—with top spots on leaderboards often separated by just a few percentage points. These scores are often treated as precise measurements of relative model capability and increasingly inform decisions about which models to deploy. However, we’ve found that infrastructure configuration alone can produce differences that exceed those margins. In internal experiments, the gap between the most- and least-resourced setups on Terminal-Bench 2.0 was 6 percentage points (p < 0.01).",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities | OpenAI",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "1. **Tests reject correct solutions:** We audited a 27.6% subset of the dataset that models often failed to solve and found that at least 59.4% of the audited problems have flawed test cases that reject functionally correct submissions, despite our best efforts in improving on this in the initial creation of SWE-bench Verified.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/html/2306.05685v3",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "title": "Evaluation best practices",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "* Maintain agreement: Use human feedback to calibrate automated scoring.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://developers.openai.com/api/docs/guides/agent-evals",
+      "title": "Evaluate agent workflows",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "Trace grading is the fastest way to identify workflow-level issues. A trace captures the end-to-end record of model calls, tool calls, guardrails, and handoffs for one run. Graders let you score those traces with structured criteria so you can find regressions and failure modes at scale.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "title": "Deprecations",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "| Nov 30, 2026 | The Evals dashboard and API are scheduled to shut down. |",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py",
+      "title": "raw/upstream/2025-05-13-designing-evals/hello.py",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "assert evaluation.estimatedCosts < 0",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "title": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "accuracy_percent = (correct_classifications / len(results)) * 100",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/transcript.md",
+      "title": "Multimodal Evals",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "So this is the final one of I ended up doing 350 receipts total instead of 100 I showed you yesterday. Just to kind of fill it out a little bit more. And you can see here, right? This is the, these are the evals data completeness. Are there receipts and grand total grand total calculation does the sub total. mean, so",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "title": "SOTA Coding Agent Benchmarks",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "And then they have a very cool thing, which is like we haven't talked about mutation testing on this show before. but we also have a like did do the new tests fail on the pre-patch code? so the agent writes code and it writes tests. we actually ignore the agent's tests for these things because we don't want the model changing the test to make the stuff pass. And so when the when these verifiers run, we actually like",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "title": "Your Model is Already Obsolete",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "And so and that gives you your initial answer of how similar is the output from these, right? So that gives you that answer. It doesn't tell you about like the latency and speed and cost. I mean you can't you can do that analysis, but that is kind of a a a shortcut for test cases. And and ones where they disagree, those are the ones I that I think are probably the most interesting cases that I would kick to a human or an engineer or or an ex a SME, have that person label it.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/transcript.txt",
+      "title": "SlopCodeBench",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "They're both great providers. We only did one run. Like this is not statistically significant. you should use both of them. Thanks to both of them for sponsoring the inference. I had actually kept the modal one a secret, just in case I didn't want to say which provider it was, in case one of them did way worse, I would rather like give them that feedback in private. But they were both like in the same arena.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "title": "syncs and A/B testing 200 agents",
+      "accessed": "2026-10-12",
+      "quotes": [
+        {
+          "text": "Yeah. Yeah. so this is not something you can really catch in CI. The tests were green the entire time. I had all of them write tests. Like they all passed, I guess. this yeah, you you can't really Yeah. There's no way to catch this. So the options to prevent it are either one, know your know like your representation, all your features ahead of time.",
+          "added": "2026-10-12"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "aitw-019",
+  "page": "wiki/episodes/2025-08-19-interruptible-agents.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-08-19-interruptible-agents.md",
+    "audit/batch-08.json",
+    "raw/captions/2025-08-19-interruptible-agents.txt",
+    "raw/upstream/2025-08-19-interruptible-agents/README.md",
+    "raw/upstream/2025-08-19-interruptible-agents/meta.md",
+    "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+    "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+    "raw/upstream/2025-08-19-interruptible-agents/hello.py",
+    "raw/upstream/2025-08-19-interruptible-agents/baml_src/research.baml"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity and historical date.",
+      "evidence": "meta.md L2-L18; selected manifest and recovery records.",
+      "result": "aitw-019, August 19, 2025, and original recording URL are supported."
+    },
+    {
+      "claim": "Complete recovered captions read, not sampled.",
+      "evidence": "Captions L1-L1624 read in contiguous chunks 1-400, 401-800, 801-1200, 1201-1500, 1501-1624.",
+      "result": "Opening research demo, interruption architectures, live coding prompt, observed failure, supervisor discussion and closing preview all read."
+    },
+    {
+      "claim": "Queued acknowledgement, immediate interruption and mixed urgency policies are distinct architectural options.",
+      "evidence": "Captions L401-L601, 00:15:19-00:22:36; L645-L762; L780-L865.",
+      "result": "Supported as speaker proposals. The pseudo-code race/restart architecture is not attributed as an implemented capability of the saved phase-boundary runtime."
+    },
+    {
+      "claim": "The live coding request intentionally chooses phase-boundary interruption and a single-process threaded design.",
+      "evidence": "Captions L1018-L1058, 00:37:59-00:39:40.",
+      "result": "Supported. Speaker requests no interruption within individual phases and corrects the coding agent's unwanted web-service proposal."
+    },
+    {
+      "claim": "Research workflow and structured output.",
+      "evidence": "manager.py L14-L63; research.baml L4-L32, L44-L71 and L87-L110; captions L167-L301.",
+      "result": "Planning, concurrent searches, successful-summary collection and report writing are supported. Search client requires the provider's web_search_preview tool. Output shape does not prove factual research accuracy."
+    },
+    {
+      "claim": "Threaded input and rendering operate alongside cooperative boundary checks.",
+      "evidence": "runtime.py L27-L49, L74-L138, L140-L183; hello.py L11-L62.",
+      "result": "Supported by static code. Checks occur before the three phases, not within awaited model/search calls. The runtime is narrower than the general immediate-interrupt design discussion."
+    },
+    {
+      "claim": "Replan coalescing changes the query without regenerating the saved search plan.",
+      "evidence": "runtime.py L96-L122 and L145-L177; manager.py L39-L63; captions L1228-L1234 and L1325-L1340.",
+      "result": "Supported. Any replan in a drained batch replaces the query with all nonempty info/replan messages in that batch. Searches retain the old plan; report writing receives the changed query and existing summaries."
+    },
+    {
+      "claim": "The live test demonstrates input access and merging but fails to establish corrected searches or phase rewind.",
+      "evidence": "Captions L1201-L1340, 00:45:15-00:50:29; L1471-L1487, 00:55:04-00:55:38.",
+      "result": "Supported. Speakers observe late replan, call the name inaccurate, and say rewind still needs work. Claimed source use is not treated as independently verified."
+    },
+    {
+      "claim": "Final-phase cancellation or correction can remain unprocessed.",
+      "evidence": "runtime.py L116-L133 and L140-L143.",
+      "result": "Static limitation added to page. There is no boundary check after report writing; a command arriving during that call need not prevent report output or done status. This was not separately executed."
+    },
+    {
+      "claim": "In-memory progress events do not imply durable recovery or authorization.",
+      "evidence": "runtime.py L28-L37 and L190-L227; captions L17-L31 and L523-L546.",
+      "result": "500-event deque and in-memory registry are supported. Durable-agent and human-approval contrasts remain explicit editorial classifications, not implemented approval or restart guarantees."
+    },
+    {
+      "claim": "Supervisor-for-voice and closing diagram preview are separate from the implemented research demo.",
+      "evidence": "Captions L1341-L1468, 00:50:32-00:54:58; L1510-L1570, 00:56:35-00:58:56.",
+      "result": "Supervisor is a proposed future application and speaker opinion, not a tested architecture. The diagram preview is described as not live yet. No claims about other products' private implementations are adopted."
+    }
+  ],
+  "limitations": [
+    "Recovered English captions contain speech-recognition errors. No independent visual inspection of the terminal, diagrams or preview video.",
+    "The runtime and model/search calls were not executed in this review. Code findings are static inspection.",
+    "No interruption latency, cancellation of a remote operation, successful research-source change, search accuracy or restart recovery is verified.",
+    "The saved implementation has no phase rewind or approval gate, and commands during final report writing can go unprocessed.",
+    "Aggregate manifest, source index, graph, coverage and build integration remain parent-owned. Only this episode page and its individual audit were changed."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-08-19-interruptible-agents.txt",
+    "lines": 1624,
+    "ranges": [[1, 400], [401, 800], [801, 1200], [1201, 1500], [1501, 1624]]
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "id": "aitw-workshop-nyc",
+  "page": "wiki/episodes/2025-05-10-workshop-nyc-twelve-factor-agents.md",
+  "evidence_level": "notes-and-code",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/meta.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/README.md",
+    "data/entry-index.json",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/00-hello-world/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/README.md",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/walkthrough/03b-agent.ts",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/walkthrough/04c-agent.baml",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/walkthrough/07b-agent.ts",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/walkthrough/09-state.ts",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-agent.ts",
+    "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-server.ts"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Event overview schedules May 10, 2025 code-along and hackathon; no recording is supplied.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/README.md:8,31-49",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/meta.md:9-11",
+        "data/manifest.json:aitw-workshop-nyc video_url null and transcripts []"
+      ],
+      "result": "Supported as a planned agenda and source-availability statement; not evidence that live activities occurred."
+    },
+    {
+      "claim": "Pre-work builds TypeScript setup, a BAML next-step CLI and permits provider changes.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/README.md:19-40",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/00-hello-world/README.md:1-142",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/README.md:1-6,35-54,139-197"
+      ],
+      "result": "Supported by written instructions; examples were not executed."
+    },
+    {
+      "claim": "The curriculum progresses through calculator tools, loop, tests, human clarification, prompting, context, HTTP, state and approval.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/README.md:5-16",
+        "Every numbered step README listed in read_files"
+      ],
+      "result": "Supported by the curriculum overview and all numbered chapter READMEs."
+    },
+    {
+      "claim": "Calculator variants are typed model outputs; application code dispatches tools and retains calls and responses.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/README.md:5-58",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/walkthrough/03b-agent.ts:22-81"
+      ],
+      "result": "Supported by definitions and sampled reference implementation."
+    },
+    {
+      "claim": "BAML test fixtures assert an intent and a final message from supplied event history.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/README.md:20-60,101-150",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/walkthrough/04c-agent.baml:28-103"
+      ],
+      "result": "Supported as test definitions only; no pass rate or execution claim."
+    },
+    {
+      "claim": "Human clarification returns control to the CLI; division pauses for explicit approval and approved HTTP requests execute it.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/README.md:11-40,71-126",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-agent.ts:33-40,84-106",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-server.ts:46-90"
+      ],
+      "result": "Supported in the samples; production authorization and authentication are not established."
+    },
+    {
+      "claim": "Prompt customization adds planning instructions; context customization replaces JSON with tagged per-event text.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/README.md:15-30",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/README.md:9-61,79-239",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/walkthrough/07b-agent.ts:15-30"
+      ],
+      "result": "Supported as curriculum changes; no comparative accuracy or token-efficiency result asserted."
+    },
+    {
+      "claim": "The initial HTTP chapter leaves GET status unimplemented; state chapter adds thread lookup and response resumption.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/README.md:22-42",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/README.md:45-121"
+      ],
+      "result": "Supported by chapter endpoint examples."
+    },
+    {
+      "claim": "ThreadStore is process-local Map storage; Redis, SQLite and Postgres are suggested replacements, not implemented persistence.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/walkthrough/09-state.ts:5-23"
+      ],
+      "result": "Supported; durable execution is not established."
+    },
+    {
+      "claim": "The sampled loop has no iteration cap; execution-budget advice is editorial.",
+      "evidence": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/walkthrough/03b-agent.ts:62-86"
+      ],
+      "result": "Supported for the sampled reference loop only; advice explicitly labelled Recommendation."
+    },
+    {
+      "claim": "The aitw-004 cross-link is indexed as Twelve Factor Agents.",
+      "evidence": [
+        "data/entry-index.json:aitw-004 title S01E04 – Twelve Factor Agents"
+      ],
+      "result": "Metadata-only navigation verified; no claims about that episode content."
+    }
+  ],
+  "limitations": {
+    "source_read_ranges": [
+      {
+        "path": "SCHEMA.md",
+        "lines": "1-17"
+      },
+      {
+        "path": "data/manifest.json",
+        "scope": "entry fields and all 121 paths; no hashes printed"
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/README.md",
+        "lines": "1-57",
+        "total_lines": 57
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/meta.md",
+        "lines": "1-19",
+        "total_lines": 19
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/README.md",
+        "lines": "1-40",
+        "total_lines": 40
+      },
+      {
+        "path": "data/entry-index.json",
+        "scope": "parsed identifiers; relevant entry metadata only printed"
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/00-hello-world/README.md",
+        "lines": "1-142",
+        "total_lines": 142
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/README.md",
+        "lines": "1-209",
+        "total_lines": 209
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/README.md",
+        "lines": "1-64",
+        "total_lines": 64
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/README.md",
+        "lines": "1-84",
+        "total_lines": 84
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/README.md",
+        "lines": "1-188",
+        "total_lines": 188
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/README.md",
+        "lines": "1-166",
+        "total_lines": 166
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/README.md",
+        "lines": "1-228",
+        "total_lines": 228
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/README.md",
+        "lines": "1-60",
+        "total_lines": 60
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/README.md",
+        "lines": "1-239",
+        "total_lines": 239
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/README.md",
+        "lines": "1-70",
+        "total_lines": 70
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/README.md",
+        "lines": "1-144",
+        "total_lines": 144
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/README.md",
+        "lines": "1-221",
+        "total_lines": 221
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/walkthrough/03b-agent.ts",
+        "lines": "1-86",
+        "total_lines": 86
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/walkthrough/04c-agent.baml",
+        "lines": "1-105",
+        "total_lines": 105
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/walkthrough/07b-agent.ts",
+        "lines": "1-99",
+        "total_lines": 99
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/walkthrough/09-state.ts",
+        "lines": "1-23",
+        "total_lines": 23
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-agent.ts",
+        "lines": "1-111",
+        "total_lines": 111
+      },
+      {
+        "path": "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/walkthrough/10-server.ts",
+        "lines": "1-112",
+        "total_lines": 112
+      }
+    ],
+    "source_coverage": {
+      "captured_files": 121,
+      "source_files_read": 21,
+      "source_files_not_read": 100,
+      "unread_paths": [
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/00-hello-world/walkthrough/00-index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/01-cli-and-agent/walkthrough/01-index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/README.md",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/pre-requisites/final/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/walkthrough/02-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/02-calculator-tools/walkthrough/02-tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/03-tool-loop/walkthrough/03-agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/walkthrough/04-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/04-baml-tests/walkthrough/04b-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/walkthrough/05-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/walkthrough/05-agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/walkthrough/05-cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/walkthrough/05b-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/05-human-tools/walkthrough/05c-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/06-customize-prompt/walkthrough/06-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/walkthrough/07-agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/07-context-window/walkthrough/07c-agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/08-api-endpoints/walkthrough/08-server.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/src/server.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/09-state-management/walkthrough/09-server.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/baml_src/agent.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/baml_src/tool_calculator.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/src/agent.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/src/cli.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/src/index.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/src/server.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-agents/10-human-approval/src/state.ts",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/README.md",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/baml_src/clients.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/baml_src/generators.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/baml_src/resume.baml",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/hello.py",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/parse_json_schema.py",
+        "raw/upstream/2025-05-10-workshop-nyc-twelve-factor-agents/workshop-bonus/pyproject.toml"
+      ]
+    },
+    "no_recording": "Manifest video_url is null and transcripts is empty; meta.md media URL is null. No claims about what was said or demonstrated live.",
+    "execution": "No source code, BAML tests, HTTP examples or external model calls were executed. Runtime behavior and production reliability are unverified.",
+    "scope": "All pre-requisite 00/01 and workshop-agents 02-10 READMEs, the top overview, meta, pre-requisites overview and workshop-agents overview were read fully in bounded chunks. Six bounded walkthrough code files were read fully. Other captured files, including bonus content and final/src code, were not read.",
+    "editorial": "Design and concept classifications, recommendations and the metadata-only aitw-004 navigation link are explicitly editorial. No performance benefit, measured accuracy or authenticated production approval claim is made."
+  },
+  "review_status": "reviewed"
+}

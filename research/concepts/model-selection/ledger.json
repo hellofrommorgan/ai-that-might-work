@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/README.md",
+      "title": "S01E03 – Code Generation with Small Models (README.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Start with big expensive models, improve coverage with smaller models over time",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "A BAML-based project that shows how to use small models to generate and modify code.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "title": "S01E03 – Code Generation with Small Models (agent/baml_src/generate_diff.baml)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "function FindImports(code: string) -> string[] {\n    client Llama8b",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "function GenerateDiff(instructions: string, file_name: string, current_code: string) -> Diff[] {\n    client CustomGPT4o",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Keep diffs small. can use mutliple diffs for the same file",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/README.md",
+      "title": "S02E12 – Evaluating Prompts Across Models (README.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "A slightly \"less accurate\" but significantly faster model can often provide a better user experience.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Model vs Model for the same prompt/task. Task vs Task for the same model/prompt. Prompt vs Prompt for the same task/model.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/main.py",
+      "title": "S02E12 – Evaluating Prompts Across Models (main.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "cr = ClientRegistry()\n    cr.set_primary(model)\n    try:\n        result = await b.DraftEmail(summary, structure, baml_options={ \"cr\": cr })\n        unescaped_model = model.replace(\"/\", \"_\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "result = await b.DraftEmail(summary, structure, baml_options={ \"cr\": cr })",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "tasks = [run_unit_test(test_name, model) for test_name in [\"EmailStructure\", \"Burningguineafowl\"] for model in models]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "title": "S02E12 – Evaluating Prompts Across Models (streamlit_app.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "def load_results():\n    \"\"\"Load all results from the results directory with structure {test}/{model}.json\"\"\"\n    results_dir = Path(\"results\")\n    results = {}",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "show_raw_json = st.checkbox(\"Show Raw JSON\", value=False)\n        comparison_mode = st.checkbox(\"Comparison Mode\", value=True)\n        highlight_llm = st.checkbox(\"Highlight LLM Patterns\", value=True, help=\"Highlight em-dashes, hyperbolic language, and other LLM-characteristic patterns\")\n        \n        if highlight_llm:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "with st.expander(\"View Body\", expanded=False):\n                                    display_text_with_llm_detection(data['body'], highlight_llm)\n                            \n                            if 'we_covered' in data:\n                                st.write(\"**We Covered:**\")",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "title": "Your Model is Already Obsolete (harness/gate.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if candidate.cost_per_call is None or baseline.cost_per_call is None:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if not baseline.results or not candidate.results:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "name=\"accuracy\",\n            ok=drop <= budget.max_accuracy_drop,\n            # Report the delta from the CANDIDATE's point of view, so \"+\"\n            # always means better. `drop` is baseline-minus-candidate and\n            # inverting it here avoids a minus sign that reads as a",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "name=\"latency\",\n            ok=latency_ratio <= budget.max_latency_multiple,\n            detail=(\n                f\"p95 {candidate.p95_latency_ms:.0f}ms vs \"\n                f\"{baseline.p95_latency_ms:.0f}ms \"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "return GateResult(passed=all(c.ok for c in checks), checks=checks)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "title": "Your Model is Already Obsolete (harness/budget.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "#: points. 0.0 means \"no regression at all\".\n    max_accuracy_drop: float = 0.0\n\n    #: Cost per call may be at most this multiple of the incumbent's.\n    max_cost_multiple: float = 1.2",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "#: Cost per call may be at most this multiple of the incumbent's.\n    max_cost_multiple: float = 1.2\n\n    #: p95 latency may be at most this multiple of the incumbent's.\n    max_latency_multiple: float = 1.5",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "#: p95 latency may be at most this multiple of the incumbent's.\n    max_latency_multiple: float = 1.5\n\n    def to_optimizer_weights(self) -> str:\n        \"\"\"Render as `baml-cli optimize --weight` argument.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "max_accuracy_drop=0.0,\n    max_cost_multiple=0.5,\n    max_latency_multiple=2.0,\n)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "max_cost_multiple=0.5,\n    max_latency_multiple=2.0,\n)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "title": "Your Model is Already Obsolete (harness/runner.py)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Validators are deterministic — pure Python comparisons against gold.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "#: produced two wrong conclusions during design. Always repeat.\nDEFAULT_REPEATS = 3\n\n\ndef validate(expense, case: Case) -> tuple[str, ...]:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "registry = ClientRegistry()\n    registry.set_primary(client)\n    collector = Collector(name=client)\n\n    started = time.perf_counter()",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "for case in (cases or CORPUS)\n        for _ in range(repeats)\n    ]\n    # Prices stay `None` when unverified. Do NOT coerce to 0.0 — see the\n    # note on Report.usd_per_1m_prompt.",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

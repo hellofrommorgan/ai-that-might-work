@@ -1,0 +1,105 @@
+{
+  "id": "aitw-030",
+  "page": "wiki/episodes/2025-11-05-event-driven-agents.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-11-05-event-driven-agents.md",
+    "audit/batch-08.json",
+    "audit/citations-08.json",
+    "raw/captions/2025-11-05-event-driven-agents.txt",
+    "raw/upstream/2025-11-05-event-driven-agents/README.md",
+    "raw/upstream/2025-11-05-event-driven-agents/meta.md",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/events.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/utils/interruptible.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-executor.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-service.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/ui-display-state.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/server.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/messages-state.ts"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity and chronology retain the original discrepancy.",
+      "evidence": "meta.md L2-L20; selected manifest and transcript-recovery records.",
+      "result": "aitw-030 and the November 4 metadata date are preserved alongside the unchanged November 5 directory/page slug."
+    },
+    {
+      "claim": "Complete recovered captions read.",
+      "evidence": "Captions L1-L1635 read in contiguous chunks 1-400, 401-800, 801-1200, 1201-1500, 1501-1635.",
+      "result": "Read opening application demo, prototype, architecture, source walkthrough, persistence discussion and closing applicability limits. No transcript sample substituted for full reading."
+    },
+    {
+      "claim": "Existing SageKit workflow UI is separate from the new event-driven prototype.",
+      "evidence": "Captions L159-L264, 00:05:35-00:09:12; L273-L321, 00:09:29-00:11:22; L1624-L1627.",
+      "result": "Anders says new queuing/interruption is not in the production app yet. The Reddit workflow is a speaker-narrated demo, not a verified scrape or benchmark. Prototype streaming, stop and queued messages are described separately."
+    },
+    {
+      "claim": "Events and projections are the speakers' design argument, not a universal requirement.",
+      "evidence": "Captions L588-L624, L823-L849, L1435-L1446 and L1497-L1524.",
+      "result": "Supported. Anders identifies synchronization problems and explicitly says the architecture is overkill for simple back-and-forth chat. README race-freedom and deterministic-test wording is not adopted as a demonstrated guarantee."
+    },
+    {
+      "claim": "Prototype bus and message state are in memory, not a persisted event log.",
+      "evidence": "event-bus.ts L11-L40; messages-reducer.ts L56-L172; captions L1228-L1249, 00:44:23-00:45:06.",
+      "result": "Supported. PubSub is bounded at 1,000 items and reducers derive retained state. No database writer or saved-history replay is implemented in the inspected bus."
+    },
+    {
+      "claim": "Database-column report and persistence proposals have distinct scopes from the demonstrated code.",
+      "evidence": "Captions L794-L817, 00:28:24-00:29:17; L1250-L1308, 00:45:08-00:47:08; remainder L1309-L1635.",
+      "result": "Anders reports an event array in a database column for his approach. Speakers discuss publish/subscriber persistence and ask Claude Code for help, but no completed persistence diff or save/reload test appears before the recording ends."
+    },
+    {
+      "claim": "Queued messages, prompt memory and UI receive different representations.",
+      "evidence": "messages-reducer.ts L80-L172; messages-state.ts L21-L69; llm-memory-state.ts L14-L39; ui-display-state.ts L54-L174; captions L1331-L1372.",
+      "result": "Supported. Queued inputs remain outside the model-memory map until admitted. UI shows pending inputs and hides raw function-call records. Completion can trigger the next model response."
+    },
+    {
+      "claim": "Runtime IDs and timestamps limit exact deterministic replay.",
+      "evidence": "events.ts L67-L70; messages-reducer.ts L91-L116, L174-L230.",
+      "result": "Supported by static inspection. generateId uses Date.now and Math.random; several message timestamps use current time rather than event-supplied values."
+    },
+    {
+      "claim": "Saved approval path is not authenticated or protected against repeated state transitions.",
+      "evidence": "command-reducer.ts L39-L47; command-state.ts L20-L30; command-executor.ts L21-L33; server.ts L54-L69 and L90-L110.",
+      "result": "Approval produces a start event, but handlers shown do not enforce approver ownership or prior command status. Repeated approvals are not guarded and executor does not check prior execution. Static finding only, not an executed exploit."
+    },
+    {
+      "claim": "Interruption and stream failure have different completion effects.",
+      "evidence": "interruptible.ts L33-L52 and L84-L112; interrupt-reducer.ts L27-L47; llm-service.ts L101-L121 and L150-L157; messages-reducer.ts L140-L172.",
+      "result": "Supported. Interrupted stream emits interrupted, completed and cleanup events; failed-stream branch emits only interrupted. Only completion flushes queued messages in this reducer. No universal cleanup or rollback guarantee claimed."
+    },
+    {
+      "claim": "Direct eval is a security and cancellation limitation.",
+      "evidence": "command-executor.ts L30-L33 and L82-L98.",
+      "result": "Direct eval has no containment in the reviewed function. Approval and Effect racing do not establish safe preemption of synchronous code or rollback of external effects."
+    },
+    {
+      "claim": "Transcript provenance and numbered source mappings are explicit.",
+      "evidence": "Caption source [35] from recovery URL; existing citation ledger IDs 11-17 and 30-35 preserved. New inspected files assigned in-memory ledger IDs 36-40 from manifest source URLs.",
+      "result": "Sources section and frontmatter include every cited file. Shared audit/citations-08.json was not modified because ownership excludes it; aggregate citation-ledger integration remains parent-owned."
+    }
+  ],
+  "limitations": [
+    "Recovered English captions contain speech-recognition errors. No independent visual inspection of the application, terminal or whiteboards.",
+    "Selected TypeScript was inspected statically. Bun tests, model calls and the demo server were not executed during this review.",
+    "No benchmark ranking, Reddit collection accuracy, race-freedom proof, production deployment of the new event loop or completed persistence/reload result is independently verified.",
+    "The code does not establish durable replay, authenticated approval ownership, repeated-approval safety, sandboxing or safe cancellation of arbitrary synchronous eval and external effects.",
+    "Metadata date November 4 and preserved November 5 slug disagree; neither was silently normalized.",
+    "Only this episode page and its individual audit were changed. Aggregate manifest, source index, graph, coverage, citation-ledger and build integration remain parent-owned."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-11-05-event-driven-agents.txt",
+    "lines": 1635,
+    "ranges": [[1, 400], [401, 800], [801, 1200], [1201, 1500], [1501, 1635]]
+  }
+}

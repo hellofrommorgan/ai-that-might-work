@@ -1,0 +1,60 @@
+{
+  "id": "aitw-059",
+  "page": "wiki/episodes/2026-05-26-no-vibes-allowed-performance-engineering.md",
+  "evidence_level": "metadata-only",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-05-26-no-vibes-allowed-performance-engineering/meta.md",
+    "raw/catalog.json",
+    "data/transcript-recovery.json",
+    "wiki/designs/observability.md",
+    "wiki/designs/evals.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The preserved metadata identifies aitw-059, its exact title, May 26, 2026 event time, season 2, episode 59, and episode event type.",
+      "evidence": "meta.md and raw/catalog.json record with guid aitw-059",
+      "assessment": "Verified as metadata only."
+    },
+    {
+      "claim": "The description announces VM performance engineering and names latency, memory bottlenecks, compute costs, configuration, resource management, and overhead.",
+      "evidence": "meta.md description and matching catalog description",
+      "assessment": "Verified as announcement wording, not as delivered speaker claims or demonstrated outcomes."
+    },
+    {
+      "claim": "The catalog marks the event as past and not a workshop.",
+      "evidence": "raw/catalog.json record with guid aitw-059: isPast true, isWorkshop false",
+      "assessment": "Verified as catalog flags, not proof of event delivery."
+    },
+    {
+      "claim": "There is one preserved episode source file, no transcript, and no individual recording URL in the manifest or catalog record.",
+      "evidence": "data/manifest.json entry aitw-059; all of its source_files; raw/catalog.json record with guid aitw-059",
+      "assessment": "Verified. The media URL is a playlist and is not represented as an individual episode recording. The preserved source hash matches the manifest."
+    },
+    {
+      "claim": "Transcript recovery reports no-recording for aitw-059 because no individual recording URL appears in the catalog or episode notes.",
+      "evidence": "data/transcript-recovery.json entry aitw-059",
+      "assessment": "Verified as the local recovery result. No claim is made about recordings outside the captured corpus."
+    },
+    {
+      "claim": "Links to observability and evals are editorial topic classification, not evidence of episode discussion or support for a design.",
+      "evidence": "Explicit qualification in both relationship evidence fields and in the page body; both target page ids exist.",
+      "assessment": "Reviewed. No speaker claims, benchmarks, recommendations, or demonstrations are attributed to the episode."
+    },
+    {
+      "claim": "The page preserves the metadata-only evidence gap, uses pinned source URLs, and specifies what evidence would permit a future substantive review.",
+      "evidence": "SCHEMA.md; manifest pinned commit; meta.md; catalog provenance; page frontmatter and evidence-gap sections",
+      "assessment": "Reviewed. Future evidence requirements are editorial and are not episode claims."
+    }
+  ],
+  "limitations": [
+    "The sole preserved episode file is announcement metadata. The catalog repeats that description and is not independent session evidence.",
+    "No transcript, individual recording URL, speaker attribution, technical session notes, configuration examples, or benchmark results are present in the preserved episode materials.",
+    "The recovery result records the absence of an individual recording URL in the checked materials. It does not prove that no recording exists elsewhere.",
+    "No claims can be made about what speakers said, recommended, demonstrated, or measured. Promotional performance promises are not verified results.",
+    "Observability and evals relationships are editorial classification only and cannot supply supporting evidence to current design pages.",
+    "Build outputs, aggregate audits, indexes, coverage reports, and logs are outside this entry's assigned write scope."
+  ],
+  "review_status": "reviewed"
+}

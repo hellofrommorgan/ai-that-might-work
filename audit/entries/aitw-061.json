@@ -1,0 +1,74 @@
+{
+  "id": "aitw-061",
+  "page": "wiki/episodes/2026-06-09-fable-5.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-06-09-fable-5/README.md",
+    "raw/upstream/2026-06-09-fable-5/meta.md",
+    "raw/upstream/2026-06-09-fable-5/transcript.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The June 9 episode changed its planned observability topic to an unscripted Fable 5 evaluation.",
+      "evidence": "meta.md lines 2-9; README.md line 4; transcript.txt lines 10-22 and 734-743.",
+      "result": "Supported as the archive's episode identity and the hosts' account, not independently verified release history."
+    },
+    {
+      "claim": "The BAML VM task seeks code-derived diagrams, lossless profiling, concurrent execution, and low overhead.",
+      "evidence": "transcript.txt lines 47-74 and 95-107.",
+      "result": "Supported as design requirements; page does not present performance goals as achieved measurements."
+    },
+    {
+      "claim": "The initial test supplies two documents and asks for architecture comprehension and overlooked details.",
+      "evidence": "transcript.txt lines 134-142 and 303-319; README.md lines 16-17.",
+      "result": "Supported."
+    },
+    {
+      "claim": "Vaibhav values the causality-clock idea and bookkeeping simplifications but says some changes need further review.",
+      "evidence": "transcript.txt lines 550-557 and 583-593.",
+      "result": "Supported as the speaker's assessment, not independently validated implementation correctness."
+    },
+    {
+      "claim": "The model misses the thread-identifier-width constraint without prompting.",
+      "evidence": "transcript.txt lines 618-649 and 697-711; README.md line 19.",
+      "result": "Supported as a reported evaluation failure; numerical wraparound estimates omitted."
+    },
+    {
+      "claim": "Dex saves commit/prompt benchmarks and reconstructs a pre-fix task with symptoms rather than the answer.",
+      "evidence": "transcript.txt lines 182-185, 336-340, and 437-438.",
+      "result": "Supported; no unstated commit identifier or prompt text invented."
+    },
+    {
+      "claim": "The approval flow crosses Claude Code, MCP, a daemon, a database, and a UI; the expected fix carries the upstream tool-call identifier.",
+      "evidence": "transcript.txt lines 669-686.",
+      "result": "Supported as Dex's description of this historical system, not a universal uniqueness guarantee for providers."
+    },
+    {
+      "claim": "The live race-condition attempt adds correlation with a different, nonunique key and fails the one-shot test.",
+      "evidence": "transcript.txt lines 685-688; README.md line 18.",
+      "result": "Supported as the reported run outcome; not independently reproduced."
+    },
+    {
+      "claim": "The hosts give conflicting latency impressions and do not conduct an extended-loop experiment.",
+      "evidence": "transcript.txt lines 343-358, 404-418, and 740-743.",
+      "result": "Supported; no general latency ranking or long-horizon success claim made."
+    },
+    {
+      "claim": "Acceptance checks, boundary correlation verification, and applicability advice are editorial recommendations.",
+      "evidence": "Page implementation lessons and editorial applicability sections explicitly label recommendations and assessment.",
+      "result": "Editorial synthesis clearly distinguished from episode claims."
+    }
+  ],
+  "limitations": [
+    "Full 759-line transcript read in nonoverlapping chunks; transcription noise and inconsistent model-name renderings remain.",
+    "Only the assigned transcript, README, and metadata are used as episode evidence; the email was not read or cited.",
+    "Captured sources lack the tested design documents and benchmark implementation, so reported outcomes were not independently reproduced.",
+    "The live session is ad hoc with setup and approval-mode friction, conflicting latency impressions, and potential model-versus-tool-orchestration confounds.",
+    "No controlled model ranking, achieved profiling overhead, exact collision calculation, or extended autonomous-loop outcome is established.",
+    "Release naming and timing are attributed to the archive, not externally verified.",
+    "Only the assigned page and audit object were written in the repository; index, graph, coverage, log, commit, push, and deployment remain outside this worker's scope."
+  ],
+  "review_status": "reviewed"
+}

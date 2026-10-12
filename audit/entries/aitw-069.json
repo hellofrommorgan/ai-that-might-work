@@ -1,0 +1,92 @@
+{
+  "id": "aitw-069",
+  "page": "wiki/episodes/2026-08-11-unconference-recap.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "wiki/episodes/2026-08-11-unconference-recap.md",
+    "raw/upstream/2026-08-11-unconference-recap/README.md",
+    "raw/upstream/2026-08-11-unconference-recap/meta.md",
+    "raw/upstream/2026-08-11-unconference-recap/transcript.txt",
+    "raw/upstream/2026-08-11-unconference-recap/email.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode and unconference dates, attribution restrictions and varied processes are host accounts.",
+      "evidence": "meta.md lines 2-13; README line 4; transcript lines 183-209.",
+      "result": "supported as attributed recap, not attendee census"
+    },
+    {
+      "claim": "Roughly seventy Rust linters and cheap-model language checks are anecdotes, not accuracy/cost measurements.",
+      "evidence": "transcript lines 208-236.",
+      "result": "supported with speaker-report distinction"
+    },
+    {
+      "claim": "Skill evaluation reuses successful plan while changing one skill; implementation solved is Vaibhav framing.",
+      "evidence": "transcript lines 408-442.",
+      "result": "supported as proposed evaluation method, not completed experiment"
+    },
+    {
+      "claim": "Review loops precede human review; adversarial wording is not a correctness guarantee; performance/compiler/browser feedback are discussed.",
+      "evidence": "transcript lines 444-462 and 636-650.",
+      "result": "supported"
+    },
+    {
+      "claim": "Plans sync through hooks, API, watchers and local filesystem; version history exists but race condition remains.",
+      "evidence": "transcript lines 759-829.",
+      "result": "supported as described system; no source inspection or concurrency test"
+    },
+    {
+      "claim": "Reasoning-effort cache effect is a prompt-token example, not a provider-wide verified result.",
+      "evidence": "transcript lines 295-333 and 361-397.",
+      "result": "supported limits retained"
+    },
+    {
+      "claim": "Large PR was split for review and not all proposed PRs had landed.",
+      "evidence": "transcript lines 661-723.",
+      "result": "supported as personal account"
+    },
+    {
+      "claim": "Shared documents are not established durable memory, crash recovery or conflict-free state; recommendations remain editorial.",
+      "evidence": "transcript lines 799-855; SCHEMA.md lines 9-15.",
+      "result": "appropriate limits and typed classifications retained"
+    }
+  ],
+  "limitations": [
+    "Full committed transcript reviewed; it includes automatic transcription errors.",
+    "Unconference coverage is the hosts recap under attribution restrictions, not a participant inventory or independent access to all talks.",
+    "No linter code, skill experiment outputs, large-PR artifacts, document-sync implementation or concurrency test captured or executed during this review.",
+    "Natural-language checking cost/accuracy, cache invalidation and provider details are historical speaker claims, not independently verified behavior.",
+    "Document sync explicitly retains an unresolved race condition; no CRDT guarantee, safe auto-merge, restart recovery or long-term memory validation follows.",
+    "No video frames, schedule/whiteboard image or external talk slides inspected."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2026-08-11-unconference-recap/transcript.txt",
+    "lines": 927,
+    "ranges": [
+      [
+        1,
+        180
+      ],
+      [
+        181,
+        360
+      ],
+      [
+        361,
+        560
+      ],
+      [
+        561,
+        760
+      ],
+      [
+        761,
+        927
+      ]
+    ]
+  }
+}

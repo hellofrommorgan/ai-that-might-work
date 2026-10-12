@@ -1,0 +1,111 @@
+{
+  "id": "aitw-018",
+  "page": "wiki/episodes/2025-08-12-manus-context-engineering.md",
+  "evidence_level": "recovered-captions-and-notes",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "data/entry-index.json",
+    "raw/upstream/2025-08-12-manus-context-engineering/README.md",
+    "raw/upstream/2025-08-12-manus-context-engineering/meta.md",
+    "raw/upstream/2025-08-12-manus-context-engineering/email.md",
+    "raw/captions/2025-08-12-manus-context-engineering.txt",
+    "scripts/verify.py",
+    "scripts/recover_transcripts.py",
+    "wiki/episodes/2025-08-12-manus-context-engineering.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The episode is aitw-018, S02E14, dated August 12, 2025, with the preserved recording URL.",
+      "evidence": "meta.md L2-L20; matching manifest entry selected via Python.",
+      "result": "Supported. Historical status and original title preserved."
+    },
+    {
+      "claim": "Recovered captions provide evidence beyond the manifest's original notes-and-code label.",
+      "evidence": "data/transcript-recovery.json entry aitw-018 has result recovered; raw/captions/2025-08-12-manus-context-engineering.txt L1-L2231 read in nine contiguous chunks.",
+      "result": "Supported. Page and audit use recovered-captions-and-notes rather than implying source code exists."
+    },
+    {
+      "claim": "The hosts frame their discussion as deriving context-engineering techniques from inference first principles.",
+      "evidence": "Captions L14-L61, 00:00:28-00:02:02; README.md L22-L35.",
+      "result": "Supported as the hosts' framing, not as verification of every architecture explanation."
+    },
+    {
+      "claim": "Stable prompt prefixes and late dynamic variables are recommended for cache reuse.",
+      "evidence": "Captions L415-L500, 00:13:52-00:16:37; README.md L31; email.md L11.",
+      "result": "Supported as episode advice. No cost multiplier or current provider guarantee claimed."
+    },
+    {
+      "claim": "Goal reinjection can deliberately trade cache reuse for improved decisions.",
+      "evidence": "Captions L1087-L1117, 00:36:14-00:37:15; task-reminder discussion L534-L656.",
+      "result": "Supported as a proposed trade-off, not a measured accuracy gain."
+    },
+    {
+      "claim": "Bulky observations can be replaced by references or summaries and restored later.",
+      "evidence": "Captions L1527-L1588, 00:50:26-00:52:27.",
+      "result": "Supported as a reversible-compression proposal with extra retrieval calls and context-size trade-offs."
+    },
+    {
+      "claim": "Tool masking preserves definitions but overlapping token prefixes can lead to a permitted unintended selection.",
+      "evidence": "Captions L1678-L1825 and L1873-L1968, 00:55:34-01:05:31.",
+      "result": "Supported as an illustrative explanation. No executed masking test or measured selection accuracy established."
+    },
+    {
+      "claim": "The host does not know whether hosted APIs expose the required function-calling masking controls.",
+      "evidence": "Captions L1725-L1730, 00:57:11-00:57:19.",
+      "result": "Supported. Page does not imply universal API availability."
+    },
+    {
+      "claim": "Provider-reported cache usage is distinguished from latency, and the late request inspection reports cache misses.",
+      "evidence": "Captions L774-L786, 00:25:42-00:26:05; L2144-L2191, 01:11:26-01:13:23.",
+      "result": "Supported. No successful live cache hit or measured speedup inferred from the demonstration."
+    },
+    {
+      "claim": "The hosts distinguish output-quality evaluation from speed and cost evaluation.",
+      "evidence": "Captions L860-L895, 00:28:45-00:29:56.",
+      "result": "Supported. Links to evals and observability represent explicitly discussed concerns."
+    },
+    {
+      "claim": "Retaining error history and using few-shot examples are conditional context-management choices.",
+      "evidence": "Captions L1151-L1206, L1302-L1360, and L1442-L1508; README.md L18 and L33.",
+      "result": "Supported. No blanket requirement to retain failures or ban all examples."
+    },
+    {
+      "claim": "The opening relates context compression to the preceding coding-agent workflow.",
+      "evidence": "Captions L193-L205, 00:06:14-00:06:36; email.md L18; data/entry-index.json aitw-017 identity.",
+      "result": "Supported. Relationship uses discusses, not an invented dependency."
+    },
+    {
+      "claim": "The captured episode directory contains no authored implementation, and the opening Manus product inspection does not complete a task.",
+      "evidence": "Directory listing returns only README.md, meta.md, email.md; manifest source paths agree. Captions L130-L134, 00:04:20-00:04:27, report exhausted credits.",
+      "result": "Supported within the captured corpus. No assertion that code or successful tasks never existed elsewhere."
+    },
+    {
+      "claim": "Provider-internal explanations include speculation and an on-air correction about KV caching.",
+      "evidence": "Captions L369-L407, L673-L727, and L804-L859.",
+      "result": "Supported. Page treats these as a limitation rather than authoritative architecture documentation."
+    },
+    {
+      "claim": "The hosts warn against prioritizing cache optimization for tiny agent loops.",
+      "evidence": "Captions L1604-L1620, 00:53:01-00:53:34.",
+      "result": "Supported. Editorial recommendation distinguishes long-running workflows from tiny loops without claiming a universal threshold."
+    },
+    {
+      "claim": "The compiled page meets this entry's local structure, word-count, citation, and relationship requirements.",
+      "evidence": "Targeted Python validation returned PASS: 511 prose words, source identifiers 1-4, four source objects, seven unique wikilinks and seven valid relationship objects. All source paths resolve. Final citation-only patches do not change the validated word count or target set.",
+      "result": "Supported by execution. Aggregate build and batch-audit verification remain parent-owned."
+    }
+  ],
+  "limitations": [
+    "Recovered YouTube captions contain recognition errors and are not a manually checked transcript.",
+    "The recording's visuals and the linked whiteboard images were not reviewed separately.",
+    "The linked Manus article and current provider documentation were not separately fetched; article-specific advice is attributed to this episode's discussion.",
+    "No authored code is present in the captured episode directory. The work-mode masking example is illustrative, not an executed model-accuracy test.",
+    "The late request inspection reports cache misses; no successful live cache hit, measured speedup, or reliability gain is established.",
+    "Provider-internal speculation and historical API behavior are not treated as current implementation guarantees.",
+    "Application-side authorization and representative workload testing are explicitly editorial recommendations, not reported episode implementations.",
+    "Only this episode page and its per-entry audit were written in the repository. Global index, graph, build, coverage, and batch audit integration remain outside this worker's ownership."
+  ],
+  "review_status": "reviewed"
+}

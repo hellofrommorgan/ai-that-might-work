@@ -1,0 +1,42 @@
+{
+  "id": "aitw-022",
+  "page": "wiki/episodes/2025-09-09-generative-uis.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "wiki/episodes/2025-09-09-generative-uis.md",
+    "raw/captions/2025-09-09-generative-uis.txt",
+    "raw/upstream/2025-09-09-generative-uis/README.md",
+    "raw/upstream/2025-09-09-generative-uis/email.md",
+    "raw/upstream/2025-09-09-generative-uis/meta.md",
+    "raw/upstream/2025-09-09-generative-uis/my-app/README.md",
+    "raw/upstream/2025-09-09-generative-uis/my-app/baml_src/recipe.baml",
+    "raw/upstream/2025-09-09-generative-uis/my-app/baml_src/resume.baml",
+    "raw/upstream/2025-09-09-generative-uis/my-app/src/app/action.ts",
+    "raw/upstream/2025-09-09-generative-uis/my-app/src/app/page.tsx"
+  ],
+  "claims_checked": [
+    "The hosts contrast raw numeric token updates with complete values and present schema-controlled partial-object streaming.",
+    "Recipe name and servings use @stream.not_null, completed ingredient array elements use @stream.done, and instructions can stream incrementally.",
+    "The recorded type walkthrough changes ingredient-unit optionality by adding or removing completion constraints; chunks represent accumulated object state.",
+    "A prebuilt recipe interface has an interactive serving slider, but the live React sketch requires correction and the captured page has no generation trigger or slider.",
+    "The to-do demo fails an initial request for five chess steps, is reset, and later shows streamed updates and manual checkbox interaction.",
+    "The invoice example generates a schema and extracts data; dynamically generating a React renderer is a proposed third step.",
+    "Starting downstream research on completed array elements is a proposed concurrent workflow, not a benchmarked speedup.",
+    "The speakers explicitly say streaming does not optimize token usage and refer to episode 19 for interruption mechanics.",
+    "Captured mapping calculations discard their results; the page does not render its extracted error or implement persistence, cancellation or disclosure controls."
+  ],
+  "limitations": [
+    "All recovered automatic captions were read; screen contents and recognition-sensitive technical details were not independently verified.",
+    "No captured app, parser test, model request or external example was executed during this re-review.",
+    "The public React app is incomplete; later prebuilt examples do not prove this exact snapshot runs end to end.",
+    "The failed to-do request and live React correction limits remain explicit; no latency, engagement, token savings or comprehensive reliability result is established.",
+    "Partial-data type guarantees are not factual correctness or security guarantees; no tested sensitive-data disclosure control is supplied.",
+    "Original source URLs, citation numbers, page identifiers, taxonomy and typed relationships were preserved."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-09-09-generative-uis.txt",
+    "lines": 1522,
+    "ranges": [[1, 400], [401, 800], [801, 1200], [1201, 1522]]
+  }
+}

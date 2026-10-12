@@ -1,0 +1,82 @@
+{
+  "id": "aitw-064",
+  "page": "wiki/episodes/2026-07-07-agent-observability.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "raw/upstream/2026-07-07-agent-observability/transcript.txt",
+    "raw/upstream/2026-07-07-agent-observability/README.md",
+    "raw/upstream/2026-07-07-agent-observability/email.md",
+    "raw/upstream/2026-07-07-agent-observability/meta.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Exact episode identity, July 7, 2026 historical date, and committed transcript source.",
+      "evidence": "Programmatically selected manifest and recovery entries aitw-064; meta.md L2-L18.",
+      "result": "Supported. Actual local creation/update date is 2026-10-12."
+    },
+    {
+      "claim": "Complete committed transcript review, including post-outro Q&A.",
+      "evidence": "Lines 1-826 read contiguously in bounded chunks 1-250, 251-450, 451-650, 651-826. Transcript runs 00:00.941-01:00:51.022.",
+      "result": "Complete. Includes opening audio failures, tracing demo, payload tradeoffs, typed-query proposal, and final warning about false agent conclusions."
+    },
+    {
+      "claim": "Runtime observability complements selective code reading and supports unanticipated hindsight questions.",
+      "evidence": "Transcript L181-L208, 00:09:11-00:10:39; L293-L357, 00:19:00-00:23:21.",
+      "result": "Supported as speaker reasoning. The claim that observability is the only way to understand code is attributed, not adopted as a universal fact."
+    },
+    {
+      "claim": "Rising disappointing outcomes may reflect changing usage and expectations rather than deterioration.",
+      "evidence": "Transcript L266-L286, 00:15:28-00:17:48.",
+      "result": "Supported as Vaibhav's explanation, not a measured reliability trend or excuse to disregard incidents."
+    },
+    {
+      "claim": "Live image-generation retry loop lacks a counter increment and requires cancellation and code changes.",
+      "evidence": "Transcript L386-L447, 00:26:35-00:29:26; L449-L453, 00:30:12.",
+      "result": "Supported. Intended three-attempt limit, source-map loss, and reruns are preserved. No successful final bounded run is independently verified."
+    },
+    {
+      "claim": "Waterfall/flame graph exposes nested calls and HTTP-send latency without reading every function.",
+      "evidence": "Transcript L427-L475, 00:28:55-00:33:15.",
+      "result": "Supported by the spoken walkthrough. No visual inspection or measured latency value is claimed."
+    },
+    {
+      "claim": "Typed code-shaped queries over input arguments, image outputs, function calls, and latency are proposed for agents.",
+      "evidence": "Transcript L515-L530, 00:35:34-00:36:19; L570-L602, 00:41:28-00:43:02.",
+      "result": "Supported as a target interface. The transcript does not establish execution of the illustrated typed query."
+    },
+    {
+      "claim": "Broad instrumentation is qualified by selective value capture, deduplication, and risky-value omission.",
+      "evidence": "Transcript L530-L551, 00:36:19-00:39:08; README.md L32 and email.md L19.",
+      "result": "The transcript describes avoiding default capture of all values, recording LLM input/output and fetches, deduplicating images, and omitting headers/environment-variable values. Notes' trace-everything shorthand does not prove comprehensive capture or redaction."
+    },
+    {
+      "claim": "OpenTelemetry criticism and illustrative serialization growth are not independently validated results.",
+      "evidence": "Transcript L610-L648, 00:44:13-00:47:25; email.md L11.",
+      "result": "Page attributes the criticism without endorsing a universal type restriction or repeating the email's claim of a measured eightfold expansion. No measurement method is captured."
+    },
+    {
+      "claim": "Design-to-execution feedback and subagent incident investigation retain uncertainty and human judgment.",
+      "evidence": "Transcript L747-L765, 00:55:49-00:56:45; L797-L819, 00:58:44-01:00:35.",
+      "result": "Supported as proposed design feedback and Dex's reported shared telemetry/subagent workflow. False conclusions are explicitly acknowledged. Regression evals are editorial recommendations, not episode implementation."
+    },
+    {
+      "claim": "Canonical relations and numbered Sources references resolve to real pages and captured URLs.",
+      "evidence": "SCHEMA.md L9-L15; canonical page metadata IDs; frontmatter Sources [1]-[2].",
+      "result": "Relationships target observability, autonomous-agents, agent-security, and evals. The evals relationship is explicitly editorial."
+    }
+  ],
+  "limitations": [
+    "Committed transcript contains recognition errors. No separate visual inspection of the waterfall, whiteboard, source maps, or code editor was performed.",
+    "The captured episode directory contains notes, email, metadata, and transcript, but no authored implementation example. Model calls and tracing code were not executed.",
+    "Typed queries are proposed rather than verified executions. Live demo completion after reruns is not independently established.",
+    "OpenTelemetry attribute-type and overhead claims are speaker criticisms, not a current specification audit or reproduced benchmark.",
+    "The email describes illustrative serialization overhead as a team measurement, but the transcript supplies no measurement method. Page does not repeat the stronger claim.",
+    "No complete redaction, exhaustive trace capture, deterministic replay, diagnosis accuracy, or production reliability finding follows from the reviewed material.",
+    "Final Q&A warns that agents can jump to false conclusions. Reported usefulness is not proof of autonomous root-cause authority.",
+    "Ownership is limited to this page and audit. Manifest, index, graph, coverage, and build integration remain parent-owned."
+  ],
+  "review_status": "reviewed"
+}

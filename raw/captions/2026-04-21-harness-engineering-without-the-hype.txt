@@ -1,0 +1,1799 @@
+00:00:00 And this is the thing of like building a
+00:00:02 harness that I think is the new thing
+00:00:04 that is like worth hyping up. And people
+00:00:06 [music] who are talking about like
+00:00:07 shipping their own harnesses, who are
+00:00:09 doing this,
+00:00:10 uh are able to build products that are
+00:00:13 better than what you could do with just
+00:00:15 [music] context engineering and just
+00:00:17 agent engineer.
+00:00:18 >> I agree. Yes, if you own the harness and
+00:00:20 you own the model, you do have alpha uh
+00:00:22 to build a better harness because you
+00:00:24 can you can
+00:00:25 like divert the model to prefer that
+00:00:27 harness. The hardest part is picking the
+00:00:29 part of the code that should be written
+00:00:30 in that way.
+00:00:31 And that's all vibes. There's no
+00:00:33 objective way to know that cuz you can't
+00:00:35 survey the code realistically. You just
+00:00:37 be like, "Uh I'm pretty sure this is a
+00:00:39 good use of time and like I'm pretty
+00:00:41 sure if I handwrite this, I can beat the
+00:00:42 compiler."
+00:00:44 All right? And most people probably
+00:00:46 can't beat the compiler for most
+00:00:47 situations, even extreme experts cuz
+00:00:49 compilers are really damn good.
+00:00:52 But every now and then you're like, "I
+00:00:53 understand something about the data
+00:00:54 pattern. I understand something more
+00:00:56 about cash locality that I know the
+00:00:57 compiler cannot generalize.
+00:00:59 >> [music]
+00:00:59 >> And therefore, I should handwrite the
+00:01:01 assembly and I'll whoop its ass."
+00:01:03 >> And like every engineer needs to build
+00:01:05 an agent and do the first tool
+00:01:08 registration, play with the system
+00:01:10 prompt, but that's not necessarily where
+00:01:12 you're going to spend [music]
+00:01:13 your time for the business. But if you
+00:01:16 don't understand the inner components,
+00:01:19 then how are you going to be able to
+00:01:20 work at the next level of abstraction?
+00:01:23 >> If really good code is really easy to
+00:01:26 produce, which I don't think it is,
+00:01:28 then you should be totally okay [music]
+00:01:30 in the next version of like the model to
+00:01:33 throw all that stuff away and just do
+00:01:36 the right thing for your problem like at
+00:01:39 this time, right? If like code is super
+00:01:40 easy to generate, then just like throw
+00:01:42 it away.
+00:01:45 >> [music]
+00:01:48 >> This episode is going to be a ton of
+00:01:49 fun. We're going to go through and talk
+00:01:51 about all sorts of things ranging from
+00:01:53 context engineering to harness
+00:01:55 engineering to what sort of things you
+00:01:57 should learn in this world of software
+00:01:58 engineering.
+00:01:59 We're excited to have Viv over from
+00:02:01 LangChain and then Jeff who was one of
+00:02:03 the creators of
+00:02:05 the raffle will get them loop. I hope
+00:02:06 you guys learn a lot. Let's get started.
+00:02:08 >> What's up guys? We are live.
+00:02:11 I am at live from AI engineer Miami
+00:02:14 right now
+00:02:15 and our buddies at
+00:02:17 we don't do sponsors on this show but I
+00:02:18 will give a shout out. Our buddies at
+00:02:19 Code Rabbit were nice enough to furnish
+00:02:22 us with their podcast studio for the
+00:02:24 hour so
+00:02:25 >> Thank you Code Rabbit. We use you. We
+00:02:27 use you in our PRs. They're great.
+00:02:30 >> Okay. All right. Take it easy.
+00:02:31 >> [laughter]
+00:02:34 >> No genuinely though honestly every AI
+00:02:36 every every team that doesn't have an AI
+00:02:38 code review bot is freaking dumb. Add
+00:02:40 that to your code system right now.
+00:02:42 >> A hot take dropping. Nice.
+00:02:44 >> No that's not even a hot take. That's
+00:02:45 just an objectively right take.
+00:02:48 >> [laughter]
+00:02:49 >> We got Viv here from LangChain. Viv is
+00:02:51 one of the
+00:02:52 in the last three months but also since
+00:02:55 like early like mid last year one of the
+00:02:56 most prolific writers on agent
+00:02:58 engineering and harness engineering.
+00:03:01 So welcome Viv.
+00:03:02 >> Yo thank you guys. Thank you guys. I
+00:03:04 guess you know sometimes the yap does
+00:03:05 pay off so we've been yapping for like
+00:03:07 six seven months and like let's just
+00:03:09 let's continue the yap.
+00:03:11 >> Yeah and next time I'm in New York I
+00:03:12 want to hang out. I think last time it
+00:03:14 didn't work out but we're going to make
+00:03:15 that happen.
+00:03:16 >> I know.
+00:03:16 >> We may or may not have a surprise guest
+00:03:19 joining us here if he can find his
+00:03:20 laptop and we don't have too many AV
+00:03:22 issues.
+00:03:23 >> [laughter]
+00:03:24 >> But today is an episode that I really
+00:03:27 wanted to do because I've been seeing a
+00:03:29 ton a ton a ton of discourse and about
+00:03:32 harness engineering on Twitter and on
+00:03:34 the news and everyone is like diving
+00:03:37 into this hype cycle and you know what
+00:03:39 we do on this show is cut through the
+00:03:40 hype and cut through the the demos and
+00:03:42 actually get you what what is new what
+00:03:44 is actually kind of like intellectually
+00:03:47 value and build AI that that really
+00:03:49 works. And so I'm really excited to chat
+00:03:52 with some people who've been thinking
+00:03:52 about harnesses and agent engineering
+00:03:54 for a while. We're going to talk a
+00:03:55 little bit about like
+00:03:56 where we came from, like even all the
+00:03:58 way going all the way back to like 2024
+00:04:00 in agent engineering and context
+00:04:02 engineering and like what about harness
+00:04:04 engineering is new and worth getting
+00:04:05 excited about, what about harness
+00:04:07 engineering is like kind of just
+00:04:09 rehashing stuff we've been talking about
+00:04:11 for years, and uh hopefully maybe get
+00:04:13 some tips from some experts on how to do
+00:04:15 it well.
+00:04:15 >> All right, let's go.
+00:04:17 >> Let's do it.
+00:04:17 >> Let's do it. Systems design
+00:04:19 conversation.
+00:04:21 That's what I'm hearing.
+00:04:22 >> Okay. I think we talked We talked a lot
+00:04:25 about agents and context windows and all
+00:04:27 sorts of fun stuff on the show. And like
+00:04:29 the most basic definition of an agent
+00:04:33 was uh
+00:04:35 you know uh you send a context window
+00:04:37 full of like tool calls and system
+00:04:39 messages and user messages
+00:04:42 and you would take these in and over and
+00:04:44 over again you would send this
+00:04:45 recursively to an LLM.
+00:04:48 And the LLM would output the next step,
+00:04:50 which might be like a tool call.
+00:04:55 And then your agent, at the time we
+00:04:57 called them agents, but the agent would
+00:04:58 then go execute that against some
+00:05:00 system, you know, they would call an API
+00:05:03 or read a file or whatever it is.
+00:05:06 Uh you would put the answer back in.
+00:05:11 You get the response.
+00:05:13 Uh
+00:05:15 and then you would send this to the LLM.
+00:05:17 The LLM would send you the next tool
+00:05:18 call or maybe eventually it would send
+00:05:20 you a final answer.
+00:05:22 And then maybe you could put in like
+00:05:23 another user message if you wanted to to
+00:05:25 append to this context window. And
+00:05:28 uh yeah. And this was an agent. I
+00:05:29 remember I think the first agent I built
+00:05:31 that did this was in all April of 2023
+00:05:34 and I used LangChain to like ingest an
+00:05:37 OpenAPI spec and like call an API over
+00:05:40 and over again. And you would print out
+00:05:41 the thinking messages and it would do
+00:05:43 the reasoning and it was like all kinds
+00:05:44 of stuff that you need a lot of code to
+00:05:46 do well back in the day and now a lot of
+00:05:47 models can do this without a ton of like
+00:05:50 code around them, but like are we all
+00:05:52 aligned? This is kind of like a good
+00:05:54 definition for a 2024 agent.
+00:05:57 >> Yep.
+00:05:58 >> Yeah. Yeah, yeah.
+00:05:59 >> I'd say it's a good definition for just
+00:06:01 an agent in general, but uh
+00:06:03 >> Yeah, yeah.
+00:06:05 >> Yeah, regard- you can remove the
+00:06:06 timeline in my opinion, but I think it's
+00:06:08 probably a good definition there.
+00:06:10 >> Okay, cool. And then at a certain point
+00:06:13 we had this thing called Claude code,
+00:06:14 right?
+00:06:17 Which was
+00:06:20 you know, it was a really good model.
+00:06:24 Oops, let's see.
+00:06:26 We had a model.
+00:06:27 >> Here, there's your LLM.
+00:06:29 >> Thank you. Oh, yes. Sorry, thank you.
+00:06:30 You had your LLM
+00:06:32 and then you had your tools,
+00:06:34 uh your like tool definitions,
+00:06:37 and then you had kind of like the tool
+00:06:39 executions, right?
+00:06:43 >> I would they're kind of tied together,
+00:06:45 but yeah, we can we can say that they're
+00:06:47 separate, I think. That's fine.
+00:06:48 >> like this is like cuz these are like
+00:06:49 JSON schemas, right?
+00:06:51 And these these end up being
+00:06:54 >> they could be just parameters of the
+00:06:55 function, but I would say that like the
+00:06:57 fact that they're these are linked.
+00:06:59 >> Yes.
+00:06:59 >> Like you can't really have one without
+00:07:00 the other.
+00:07:02 >> Yeah. This was your deterministic code
+00:07:03 that would actually go run the stuff.
+00:07:05 >> Yeah.
+00:07:05 >> And this at some point we decided this
+00:07:08 was called
+00:07:09 uh a harness, right?
+00:07:12 >> What? Uh this part? The bottom part?
+00:07:15 >> Um yeah, so like
+00:07:18 the harness was all of the deterministic
+00:07:20 code that would come in. Hello, welcome.
+00:07:22 Uh we got we got Jeff joining us as
+00:07:24 well. Jeff, get the mic really close to
+00:07:25 your face cuz it's super noisy in here.
+00:07:27 >> Jeff, always good to see you. Great
+00:07:29 outfit.
+00:07:32 >> I told Jeff he actually needs to get you
+00:07:33 one of these hats. This is his uh lab
+00:07:35 hat from New Zealand.
+00:07:37 >> Oh,
+00:07:38 Jeff, if you don't get me one, I'm
+00:07:40 offended.
+00:07:41 >> You don't need all that. I will I will
+00:07:42 come to New Zealand and collect it as
+00:07:44 well.
+00:07:45 >> Yeah.
+00:07:46 I'm going to get his ASV set up. You
+00:07:48 guys riff on harnesses for a sec.
+00:07:50 >> I mean, I
+00:07:51 So, I would say what's interesting, at
+00:07:52 least from my perspective, is when I see
+00:07:54 this stuff, I kind of I don't know if
+00:07:56 you agree with it, but like what I do is
+00:07:58 I just take the first thing
+00:08:00 and I just like swap this out with like
+00:08:01 Claude, and it's the same thing for me.
+00:08:04 Like the architecture fundamentally
+00:08:06 doesn't really change, even though it's
+00:08:07 using a different intelligence mechanism
+00:08:09 rather than just pinging a model.
+00:08:11 >> Yeah. Some I want to do.
+00:08:13 Some I want to do. I would also like
+00:08:15 kind of disagree, cuz I think like
+00:08:17 there there is probably a decent mental
+00:08:19 model where it's like the first things
+00:08:21 we were actually doing were basically
+00:08:22 doing like a bunch of like harness
+00:08:23 wrapping around chat completions. And
+00:08:27 like there was tons of like little
+00:08:28 plumbing stuff that we had to do, right?
+00:08:30 And like all of this actually like
+00:08:32 defined the harness. So, like I think
+00:08:34 tool calling is is basically underlying
+00:08:37 primitive around all of it. But there
+00:08:38 there's like other stuff as well. So, I
+00:08:40 think like we have a chat completions
+00:08:41 API and like slowly over time, we like
+00:08:44 turned into agent API, and like we never
+00:08:47 really ever discussed when like, "Hey,
+00:08:49 like when did this shift happen?" And
+00:08:51 like what was like all the stuff that we
+00:08:53 actually put in the agent API that's
+00:08:55 like different. I think like one
+00:08:56 immediate thing from here is like, "What
+00:08:58 happens in your world?"
+00:08:59 >> the difference?
+00:09:00 >> Like okay, so like it's basically just
+00:09:02 like a bunch of decisions that we had to
+00:09:04 make
+00:09:05 based on like what's going in the
+00:09:07 context window, right? And I think like
+00:09:08 a lot of this like centers around
+00:09:10 context engineering, which is like,
+00:09:11 "Okay, like I have this like chat
+00:09:12 completions loop. Like what the hell do
+00:09:14 I do when I run out of context?" Like
+00:09:16 that that's like a decision that someone
+00:09:17 has to make at like some API level, or
+00:09:20 like I handle that, or like Claude code
+00:09:22 handles that, but like someone needs to
+00:09:24 like cut off the top of my message
+00:09:26 history, or like we need to do like
+00:09:29 compaction or offloading, but like the
+00:09:31 model object itself will not even like
+00:09:34 accept the thing that I'm putting in
+00:09:36 there. And like it's our job
+00:09:38 to facilitate that like intelligence.
+00:09:40 >> I think what you're I think what you're
+00:09:43 saying is like the main difference to
+00:09:45 you is like this agent loop has no
+00:09:48 batteries included. The right side has
+00:09:50 batteries included.
+00:09:51 >> Yeah, well I I think I I think I think
+00:09:53 some some of this stuff is batteries,
+00:09:55 right? And like some of this stuff is
+00:09:56 like like
+00:09:58 is it really that complicated batteries?
+00:09:59 Like what what are you what are you
+00:10:00 going to do like when you run out of
+00:10:02 context, you know? It's like
+00:10:04 yeah, so I would say like somewhat like
+00:10:05 batteries you kind of need useful stuff.
+00:10:09 >> I would say most of this is systems
+00:10:10 engineering. Like when I look at this
+00:10:11 like what Dexter what I was saying and
+00:10:13 Jeff what I was saying is like you have
+00:10:14 this agent loop over here. From my
+00:10:16 perspective, all that happened in the
+00:10:17 last year is you just took this agent
+00:10:19 loop, you copied and pasted it, you
+00:10:20 swapped out the LLM call with cloud code
+00:10:22 calls.
+00:10:24 And that gave you some nice little
+00:10:26 benefits in the form of like what Viv
+00:10:28 said. Like you have all these benefits
+00:10:29 of like it loads a cloud MD for you
+00:10:32 automatically. You don't have to think
+00:10:33 about that. So users get that for free.
+00:10:35 It gets you context management like
+00:10:37 context compression and all these other
+00:10:39 things.
+00:10:40 But it kind of still feels like your app
+00:10:41 is still designed the same way.
+00:10:44 >> Okay, so so one things that the harness
+00:10:46 adds over here is extension points,
+00:10:49 right? So you have MCPs and cloud MD.
+00:10:52 >> Yeah yes. So like loading the skill MDs
+00:10:54 I'll add one or more over here. MCP
+00:10:57 MCP built in.
+00:10:59 So you don't have to do that work
+00:11:00 yourself.
+00:11:02 >> Yep.
+00:11:03 Um
+00:11:04 Well, speak Yeah, it's it Well, it's
+00:11:06 it's basically it's extend it's ways to
+00:11:07 take additional things out of your
+00:11:09 environment and insert them into the
+00:11:10 system prompt and make them available as
+00:11:12 tools and things like this.
+00:11:15 Um
+00:11:16 And this is kind of where we got to like
+00:11:17 by the end of 2025, right? I I I kind of
+00:11:19 gave it this name and Viv Viv coined
+00:11:21 this term con harness engineering and I
+00:11:24 did not see that paper read it. So I I
+00:11:26 tried to coin it as well and my take was
+00:11:28 like harness engineering is not like how
+00:11:31 do you build a harness, but it was some
+00:11:33 sort something towards like how do you
+00:11:36 engineer on top of the harness that
+00:11:38 you're given? How do you take the
+00:11:41 configuration surface area of something
+00:11:43 like Claude code and bring a engineering
+00:11:47 systems engineering context engineering
+00:11:48 approach to how you use the like harness
+00:11:53 plus model? How you use the agent? It's
+00:11:55 funny we stopped using the word agent
+00:11:57 and everyone said uses harness to mean
+00:11:59 what we see as
+00:12:00 >> same thing.
+00:12:01 >> You know what I mean? By the way, Jeff,
+00:12:02 can you try saying something? I just
+00:12:03 want to make sure you have your audio is
+00:12:05 working.
+00:12:06 >> Yeah, the way I look
+00:12:10 >> Oh he's going to give us real
+00:12:11 content. Nice.
+00:12:12 >> is really the all braces
+00:12:15 around the agent and the agent is the
+00:12:17 wild true loop.
+00:12:19 >> Yeah.
+00:12:22 >> Yeah, I I don't know. At least what what
+00:12:24 do you guys see as a big difference?
+00:12:25 Like what other batteries come in when
+00:12:27 you swap out from an LLM to like Claude
+00:12:29 code?
+00:12:30 >> I don't think this is a
+00:12:32 I don't think this is a faithful like
+00:12:34 representation cuz there's still just an
+00:12:35 LLM here. Like Claude code, the LLM
+00:12:37 thing is not a separate machine. It's
+00:12:40 just
+00:12:41 >> Yeah.
+00:12:41 >> It's It's just the It's It's the Claude
+00:12:43 code thing is the Claude code thing is
+00:12:45 Claude code thing is this. It's this
+00:12:48 part of it.
+00:12:49 >> Yeah.
+00:12:49 >> Oh, interesting. I kind of view it like
+00:12:51 this.
+00:12:52 >> Like I feel like like the the unit that
+00:12:54 I work backwards from is actually like
+00:12:56 the model. It's like the LLM and like
+00:12:59 these arrows pointed to Claude code,
+00:13:01 like this red box, like this red diamond
+00:13:04 here, is also the same as this like
+00:13:06 rectangle here. Just with like tons of
+00:13:08 opinions in there and like how it works.
+00:13:10 And I And I think actually, like this is
+00:13:12 my mental model, but I think it's really
+00:13:14 useful to basically work backwards from
+00:13:16 like the model artifact that the labs
+00:13:18 are making. And then like what is the
+00:13:20 whole like like Jeff pointed out OS, but
+00:13:23 like what's all the stuff that we're
+00:13:24 going to put around that to make it do
+00:13:25 useful work? And there's like tons of
+00:13:27 like limitations of like this bundle of
+00:13:29 weights essentially. It's like basically
+00:13:31 just like takes tokens in and it like it
+00:13:35 outputs tokens. And like the first
+00:13:37 version of making that useful was to
+00:13:39 give it some sort of like execution
+00:13:40 environment which is like these like
+00:13:42 JSON packets that are coming out of it
+00:13:44 that actually maps to like me taking an
+00:13:46 action in the execution environment and
+00:13:48 like running code basically. And like we
+00:13:50 basically like extended that mental
+00:13:52 model to saying like, okay, it's it's
+00:13:55 tool calls but it's also like, okay,
+00:13:57 this harness will also engineer context
+00:14:00 into the context window.
+00:14:01 >> Can I get everyone's perspective on here
+00:14:03 really fast? What's another engineering
+00:14:05 paradigm that perhaps isn't like this
+00:14:08 but uh feels very similar for you guys?
+00:14:11 Do you guys have one?
+00:14:12 So then we can like cuz we might or or
+00:14:14 do you guys think this is truly
+00:14:15 different than previous engineering
+00:14:17 systems?
+00:14:18 >> I mean like I don't know how would you
+00:14:19 compare this to something like temporal
+00:14:21 where there is like a very kind of like
+00:14:24 baked and like specific interface you
+00:14:27 get to a very complex system that you
+00:14:29 don't have to like think about so much.
+00:14:30 Is that Is that Is that a helpful
+00:14:33 metaphor Is that too different?
+00:14:35 >> For me it feels different. For me the
+00:14:37 closest one probably feels more like
+00:14:39 uh Tailwind and CSS uh Tailwind and like
+00:14:41 Shadcn almost. Like the Shadcn feels
+00:14:43 like the harness kind of stuff.
+00:14:45 Where but like Tailwind is like the very
+00:14:48 bare primitive.
+00:14:50 And they're kind of built off of the
+00:14:51 same thing. They kind of compose in
+00:14:52 interesting ways and people generally
+00:14:54 prefer using Shadcn over Tailwind
+00:14:56 directly.
+00:14:57 Uh when you get like built-in components
+00:14:59 but then you still tweak the Tailwind
+00:15:01 system to go do interesting things for
+00:15:03 your own personalization.
+00:15:06 >> Interesting. Okay, so you're you're cuz
+00:15:08 you're reaching in through some
+00:15:10 interface. The interface is Shadcn and
+00:15:12 it makes the components but it's very
+00:15:14 open in the way that you can actually
+00:15:15 just reach in and change whatever you
+00:15:16 want about what's happening in the
+00:15:18 component that's generated.
+00:15:20 >> Exactly. And it's all the same
+00:15:21 primitives if that makes sense.
+00:15:23 Right? It's all built off of tool one.
+00:15:27 >> I would say like the Claude code harness
+00:15:28 is is interesting in a way because like
+00:15:31 I want to get to like a an interesting
+00:15:32 point here that like made made the
+00:15:34 harness engineering thing like
+00:15:37 different from just agent engineering,
+00:15:39 which is like the idea of
+00:15:42 R L'ing a model for a specific harness,
+00:15:45 right? Like if you look at like Codex
+00:15:47 down here in the right, like you have
+00:15:50 apply patch,
+00:15:52 which is how Codex edits files.
+00:15:55 And it has this weird syntax of like
+00:15:58 you know, it's it's it looks like a get
+00:16:00 patch, right? Have you seen this?
+00:16:01 >> Yeah, yeah, I have.
+00:16:02 >> Yeah, Codex definitely writes that.
+00:16:05 >> You're having like you know, plus line,
+00:16:07 minus line.
+00:16:08 >> Don't write a get patch, man. Don't We
+00:16:10 believe you. We know what a get patch
+00:16:11 looks like.
+00:16:12 >> Yeah.
+00:16:14 Right. Whereas like Claude code has this
+00:16:17 other thing, which is like old string,
+00:16:19 new string, right?
+00:16:20 >> Yeah.
+00:16:20 >> Claude code has this edit tool, right?
+00:16:23 And this is just literally like find and
+00:16:25 replace.
+00:16:26 >> Yep. I think it takes in a span of the
+00:16:29 code.
+00:16:31 >> Uh it's like a file Well, the old string
+00:16:33 is the span that you're targeting.
+00:16:35 Um
+00:16:36 >> Um
+00:16:37 Yeah, I think it takes in like a file
+00:16:39 range cuz sometimes you have the same
+00:16:40 thing because if you have like the same
+00:16:42 string in multiple parts.
+00:16:44 But regardless, point stands.
+00:16:47 >> Yeah, yeah, yeah. Yeah, point stands.
+00:16:48 And so what you would do is you would go
+00:16:50 take this you would take your Claude
+00:16:52 code
+00:16:54 and you would put it in an R L in an R L
+00:16:56 environment and you would have it solve
+00:16:58 coding problems and then you would have
+00:17:00 some, you know, cost function function
+00:17:03 that actually like gives back pressure.
+00:17:06 >> And then the model inside the harness
+00:17:08 gets better
+00:17:10 at calling specific tools. Cuz this was
+00:17:12 the problem before before Claude code,
+00:17:14 it was sort of like
+00:17:15 we weren't able to like the models just
+00:17:17 like people said they weren't good at
+00:17:19 tool calling. They weren't good at
+00:17:21 selecting the right tools. They weren't
+00:17:22 good at passing the right data to the
+00:17:24 tools. And the way we did this is we
+00:17:26 made the model we took a dedicated a
+00:17:28 huge chunk of the weights in that model
+00:17:31 to being able to call these tools really
+00:17:33 really well. And like you can see this
+00:17:35 in that like if you try to use cloud
+00:17:37 code models in the Codex harness, it's
+00:17:40 complete trash. It does not work. And
+00:17:42 like GPT OSS 120B can call apply patch
+00:17:46 really easily. It cannot run an old
+00:17:48 string new string. It has no idea how to
+00:17:49 do it. And this is the thing of like
+00:17:52 building a harness that I think is the
+00:17:54 new thing that is like worth hyping up.
+00:17:56 And people who are talking about like
+00:17:58 shipping their own harnesses who are
+00:17:59 doing this
+00:18:00 uh are able to build products that are
+00:18:03 better than what you could do with just
+00:18:05 context engineering and just agent
+00:18:08 engineering.
+00:18:08 >> I agree. Yes, if you own the harness and
+00:18:10 you own the model, you do have alpha uh
+00:18:12 to build a better harness because you
+00:18:14 can you can
+00:18:15 like divert the model to prefer that
+00:18:17 harness.
+00:18:18 >> I want to introduce another concept
+00:18:19 that's been kicking around in my head a
+00:18:20 lot which is like you have the harness
+00:18:22 in the model, right? And between these
+00:18:23 two things you have something like cloud
+00:18:25 code
+00:18:26 um or Codex. And then what I what we
+00:18:28 started seeing like sometime last year
+00:18:29 was I what I would call like the outer
+00:18:31 harness.
+00:18:32 Uh
+00:18:33 >> Okay.
+00:18:34 >> And the outer harness may not even look
+00:18:36 anything like the inner harness. Uh the
+00:18:38 outer harness could be something like uh
+00:18:41 a bash script that says, you know, while
+00:18:42 true
+00:18:44 you know run
+00:18:45 >> Yeah, keep running.
+00:18:46 >> cloud code
+00:18:48 with a prompt
+00:18:50 and then uh you know, print looped and
+00:18:52 just do this forever, right?
+00:18:55 Uh
+00:18:55 It's almost like uh
+00:18:57 uh something that Jeff came up with last
+00:18:59 year.
+00:19:01 And I think Jeff's smiling at me cuz he
+00:19:02 doesn't want to talk cuz he has a lot of
+00:19:04 echo, but um
+00:19:05 Jeff, does that sound right to you?
+00:19:08 Is the outer harness the right word or
+00:19:09 all that is like an orchestration layer?
+00:19:12 That's the way I look at it.
+00:19:13 >> Okay.
+00:19:14 >> Like I see an agent as being essentially
+00:19:18 the it's the
+00:19:20 while true loop with tools registered
+00:19:22 in. I see an agent harness as being like
+00:19:26 the orchestration layer around that
+00:19:29 agent or while true loop that handles
+00:19:31 permission checks, um
+00:19:34 handling policy enforcement topics,
+00:19:37 provisioning of
+00:19:39 like
+00:19:40 secrets configuration
+00:19:42 that control the agent. Like for
+00:19:45 example, if you've got
+00:19:47 Floordcode is interesting because it's
+00:19:48 both an agent and a harness.
+00:19:50 So, for example, if you want to deploy
+00:19:53 Floordcode out, you can do it with an
+00:19:55 Ansible playbook. And when you do the
+00:19:57 Ansible playbook, it pushes out
+00:19:59 configuration. That configuration for
+00:20:01 the harness controls the agent.
+00:20:04 There's this really blurred line.
+00:20:06 They're almost the same thing.
+00:20:08 Um but I think the most simplest thing
+00:20:09 is an agent is the while true loop. Like
+00:20:12 like in fancying state machines terms.
+00:20:15 And then the harness is anything that
+00:20:17 wraps around it, that configuration
+00:20:19 layer, pipe topics, and the execution
+00:20:22 environment cuz that could be it's
+00:20:24 undefined. The execution environment
+00:20:25 could be local, it could be remote. It
+00:20:28 could fan out to other.
+00:20:30 And then it would This is where we get
+00:20:32 into Gas Town, Ralph, and other things.
+00:20:35 You have these orchestrators that
+00:20:37 allocate memory to the harness and
+00:20:40 instructions what need to be done. I
+00:20:42 think the everything really kind of got
+00:20:44 good after RLE. That That was a huge
+00:20:47 part. And it was also
+00:20:50 it was also uh people just remember the
+00:20:53 fundamentals. These context windows are
+00:20:55 good for one goal, one activity with the
+00:20:57 right context, and it will that order
+00:20:59 will progress towards that. And you'll
+00:21:01 see a really good implementation of this
+00:21:02 in Floordcode. They're continually
+00:21:04 recycling in context windows.
+00:21:07 >> I like it. Yeah, I think I think yeah,
+00:21:09 this this idea of
+00:21:12 you're right. There's there's way more
+00:21:13 to like I mean this is the idea behind
+00:21:15 Ralph Loga in the first place, right? It
+00:21:17 was like you have
+00:21:19 this is the dumbest possible
+00:21:21 orchestration layer you could possibly
+00:21:23 have and it still works pretty well. And
+00:21:26 so the technique of building
+00:21:28 deterministic or non-deterministic code
+00:21:30 around a good harness is incredibly
+00:21:33 powerful.
+00:21:35 Um
+00:21:35 >> You know what's You know what's
+00:21:36 interesting
+00:21:37 >> based on what you guys are saying and I
+00:21:38 think there's a couple questions in the
+00:21:39 chat that are kind of similar.
+00:21:41 I think all of these primitives kind of
+00:21:44 go off this concept that there's a while
+00:21:45 loop that at some point terminates. And
+00:21:48 like we had these level one agents which
+00:21:50 were very very basic and directly
+00:21:52 required you to work with the model.
+00:21:54 And then we said, "Okay, well now we're
+00:21:55 going to make we're going to bump up
+00:21:57 intelligence." Well, how do we do that?
+00:21:58 Well,
+00:21:59 we take our while loop and inside of the
+00:22:01 thing that we call we put another while
+00:22:02 loop inside of that thing. So that thing
+00:22:05 does more work, right? And like what's
+00:22:07 the next thing? Well, it's the same
+00:22:08 thing, right?
+00:22:09 >> Well, I Yeah, exactly.
+00:22:11 Well, I would say like this thing has an
+00:22:12 environment. That's what make Claude
+00:22:13 code. And then we said, "You know what?
+00:22:15 Let's add intelligence level two B."
+00:22:17 And then we added the environment and
+00:22:18 then we also gave sub agents here.
+00:22:20 Right? And like what we did was we said
+00:22:23 instead of just giving Claude code a
+00:22:24 thing, well, the thing I call in Claude
+00:22:26 code, I'll give that thing a while loop
+00:22:28 inside of itself.
+00:22:30 So it basically just gets nested while
+00:22:31 loops with different layers and every
+00:22:33 layer of while loop that we add
+00:22:34 basically gives you a level of
+00:22:35 abstraction that says, "I'm a little bit
+00:22:38 smarter on top because the thing
+00:22:40 underneath me is doing more work."
+00:22:42 That's the basic idea of what we're
+00:22:44 really trying to do here.
+00:22:45 Right? Like a harness is just another
+00:22:47 while loop that happens to have
+00:22:48 environmental controls. Then we said sub
+00:22:51 agents are a harness that has another
+00:22:52 while loop that has another while loop
+00:22:54 inside of it. And then someone's going
+00:22:56 to go and say, "You know what? Ralph is
+00:22:57 pretty good. What if I put a while loop
+00:22:59 around the while loop?" And then you get
+00:23:01 Gas town.
+00:23:02 And all you're really
+00:23:03 >> while loops, but
+00:23:05 >> It's the same concept though. All you're
+00:23:07 doing is like to basically like abstract
+00:23:08 away this idea of intelligence. You're
+00:23:12 just saying intelligence is defined by
+00:23:14 work happening autonomously. Well, the
+00:23:17 core primitive that everything builds
+00:23:18 off of that is
+00:23:20 do this again is a while loop. So, you
+00:23:23 just nest them infinitely and that's how
+00:23:25 you get more layers. And this I think
+00:23:26 goes into a question that someone else
+00:23:28 is saying in the chat, which is like,
+00:23:29 when does it make sense to build your
+00:23:31 own harness or
+00:23:32 environment or like orchestration there?
+00:23:36 Well, when the while loop that you're
+00:23:37 operating on is no longer smart enough
+00:23:39 for your task, well, just add another
+00:23:40 while loop around it. And add some more
+00:23:43 configuration there and all of a sudden
+00:23:44 you've got a little bit smarter of a
+00:23:46 system that's more bespoke to your
+00:23:48 thing.
+00:23:50 >> But then you haven't built a harness,
+00:23:51 you've built an orchestrator. And I
+00:23:53 guess my question is like when when
+00:23:55 should you build your own harness? My
+00:23:57 take is like if you are going to RL a
+00:24:00 model on a specific set of tools that it
+00:24:02 is not currently good at call it.
+00:24:05 >> But I guess if they all if
+00:24:06 architecturally it all looks like while
+00:24:08 loops that fundamentally each one of
+00:24:10 them calls an API, which itself has its
+00:24:13 own while loop and doesn't matter what
+00:24:14 its while loop is,
+00:24:16 they're all the same piece of code. We
+00:24:18 can call them orchestrators, we can call
+00:24:19 them harnesses, we can call them agents.
+00:24:22 But the code is always the same at the
+00:24:24 top layer. It's just a little bit
+00:24:26 smarter.
+00:24:28 I don't know if you guys agree.
+00:24:30 >> Well, so I I think there's like other
+00:24:31 interesting concepts in here that we can
+00:24:33 kind of drill into to kind of pull more
+00:24:35 out of this. So, like I think Jeff
+00:24:36 pulled up like there's other things that
+00:24:38 the orchestrator needs to do
+00:24:39 bidirectionally with the harness. Like
+00:24:42 uh you know, managing MCPs maybe if you
+00:24:45 want to keep them outside the harness
+00:24:46 can do that itself. There's like
+00:24:48 permissioning stuff. Like if you want to
+00:24:49 ask permissions from the user and then
+00:24:51 like ferry those back. And then Vivus
+00:24:54 said something that's really interesting
+00:24:55 to me, which is like there's this idea
+00:24:57 of like, you know, like providing a file
+00:24:59 system here. Like by default, the cloud
+00:25:01 code tools just talk to your file
+00:25:02 system. And the alternative to hey, I
+00:25:05 built a bunch of tools that are not a
+00:25:07 file system, but they read and write and
+00:25:08 search data. The alternative to like,
+00:25:11 oh, okay, I'm going to RL a model on my
+00:25:13 set of tools is a thing I think that you
+00:25:15 guys have gone really deep on over
+00:25:17 there, which is like or we could just
+00:25:18 make the other systems book like the
+00:25:21 tools that the model is RL'd on. And
+00:25:23 then you don't need to do training and
+00:25:25 fine-tuning of a model, then all you
+00:25:27 have to do is make the make your thing
+00:25:30 fit into the tool set the model already
+00:25:32 is really freaking good at using.
+00:25:35 >> Yeah. Yeah, I I I think I think there's
+00:25:36 like one question around this, which is
+00:25:37 like, okay, like we had we had like base
+00:25:40 model and it like sucked at everything.
+00:25:41 It like sucked at tool calling. And then
+00:25:43 like we RL'd it or like not we, like
+00:25:45 OpenAI and like Anthropic RL'd the
+00:25:47 models on like particular tool schemas
+00:25:50 to make them like really good at that.
+00:25:52 And like there's one question, which is
+00:25:53 like,
+00:25:54 if this whole like in-context learning
+00:25:56 thing was like true and like the models
+00:25:59 like really really smart enough to like
+00:26:00 fit to everything, then like you you
+00:26:03 shouldn't really need to do
+00:26:05 you shouldn't really need to do any of
+00:26:06 that stuff, really. Like you should be
+00:26:08 able to like fit that model intelligence
+00:26:11 like to your task. And that's why like I
+00:26:13 sort of get like Vi thing, which is
+00:26:15 like, okay, I'm just going to like keep
+00:26:16 nesting wild loops to like higher levels
+00:26:19 of abstraction and it's just a wild
+00:26:21 loop. But like the part that I disagree
+00:26:22 with is like the details at each stack
+00:26:26 matter like so importantly that like
+00:26:30 that like it doesn't to me it doesn't
+00:26:32 make sense if I'm like talking to a
+00:26:33 customer or someone like a builder. Like
+00:26:34 hey, like just keep stacking like wild
+00:26:36 loops. Actually, I'd be like, no, like
+00:26:38 go to the like the most like simple like
+00:26:40 harness, which is like the tool calling
+00:26:42 thing with a file system, right? And
+00:26:44 like you should just like grind super
+00:26:47 hard on the system prompt, the the tool
+00:26:50 design, like how context gets like
+00:26:52 funneled into the context window, and
+00:26:54 like you should totally exhaust all the
+00:26:57 avenues in this like intelligence one
+00:26:59 stack before you even think about like
+00:27:01 adding the second wild card. Cuz it
+00:27:03 would basically be like, "I'm just going
+00:27:04 to throw more computer at the problem
+00:27:05 and I'll fix it." I'm like, "Or you
+00:27:07 could sit down with your team and the
+00:27:09 customer and like figure out like what
+00:27:11 are these instruction sets,
+00:27:12 like these skills I need to put in
+00:27:13 here?" I think that's It's like the
+00:27:16 details like matter so much, actually.
+00:27:18 And it's like uh
+00:27:19 >> You know
+00:27:20 >> Yeah.
+00:27:20 >> What's really funny about that, like
+00:27:21 Dexter can probably attest to this, I
+00:27:23 was really big on that camp,
+00:27:25 uh on that exact same camp like a year
+00:27:27 ago. I was like, "Hey, you should learn
+00:27:29 every single bit about this."
+00:27:30 But the thing that's
+00:27:31 >> expert prompt engineer, right? You
+00:27:33 should build the perfect intuition about
+00:27:35 how LLMs prompt process every single
+00:27:37 token before you go try to fine-tune a
+00:27:39 model. Like do everything you can
+00:27:41 >> is trash. No one should fine-tune, in my
+00:27:44 opinion.
+00:27:44 >> Well, so I I I'm in the RL fine-tuning
+00:27:46 camp.
+00:27:47 >> Okay, RL to me is different than
+00:27:49 fine-tuning cuz it's
+00:27:51 you're more building a general purpose
+00:27:52 model rather than a like a specific
+00:27:54 purpose model.
+00:27:56 But I think the big difference for me
+00:27:58 >> You could RL a model
+00:27:59 >> I agree. There There There's companies
+00:28:01 that are doing like vertical RL. And
+00:28:03 like
+00:28:04 >> Yeah. That's fine. Vertical RL is fine.
+00:28:07 In my opinion. But like a like very
+00:28:09 niche RL for like a classification task
+00:28:11 something is like not worth it unless
+00:28:12 you really save money. Like if you're
+00:28:14 concerned about money or latency, then
+00:28:16 like train a tiny model and like do like
+00:28:17 some sort of distillation.
+00:28:20 But what I was trying to say earlier is
+00:28:21 like the thing that probably changed for
+00:28:22 me is Yeah. There is a big factor now in
+00:28:25 today's economy where like speed to
+00:28:26 execution matters a lot.
+00:28:29 And the benefit of using like
+00:28:31 intelligence two or a two-B layer, in my
+00:28:33 opinion, is that you get to have reap
+00:28:35 the benefits much sooner and then
+00:28:37 actually decide where you spend your
+00:28:39 time context engineering. So like like I
+00:28:41 come from like before high-performance
+00:28:43 optimization, mostly writing low-level
+00:28:44 assembly code. And the hardest part is
+00:28:46 not actually writing assembly when we
+00:28:47 did that work. The hardest part is
+00:28:49 picking the part of the code that should
+00:28:51 be written in assembly.
+00:28:52 And that's all vibes. There's no
+00:28:54 objective way to know that cuz you can't
+00:28:56 survey the code realistically. You just
+00:28:58 have to be like, "Uh I'm pretty sure
+00:29:00 this is a good use of time and like I'm
+00:29:01 pretty sure if I handwrite this, I can
+00:29:03 beat the compiler."
+00:29:05 All right. And most people probably
+00:29:07 can't beat the compiler for most
+00:29:08 situations. Even extreme experts cuz
+00:29:10 compilers are really damn good.
+00:29:13 But every now and then you're like, "I
+00:29:14 understand something more about the data
+00:29:15 pattern. I understand something more
+00:29:16 about cash locality that I know the
+00:29:18 compiler cannot generalize. And
+00:29:20 therefore, I should handwrite the
+00:29:21 assembly and I'll whoop its ass."
+00:29:25 >> And in this this metaphor, like beating
+00:29:27 the compiler is beating a Frontier Labs
+00:29:30 RL model basically. It's like I should
+00:29:32 bring in whatever
+00:29:34 >> It's beating the Frontier Labs like
+00:29:36 40-person or 50-person engineering team
+00:29:38 who's sitting there like evaling Claude
+00:29:40 code every single day trying to make it
+00:29:42 slightly better. And their compaction
+00:29:44 team and their like uh tool definition
+00:29:49 team.
+00:29:50 It It's like do you think you have alpha
+00:29:51 over that time? It's time compression
+00:29:53 over everything else.
+00:29:55 >> You might reach in and say like, "I need
+00:29:57 to change the definition like the the
+00:29:59 the declaration string of this tool. Or
+00:30:01 I need to change the response that comes
+00:30:03 back for I need to do my own custom
+00:30:05 compaction because I know for this
+00:30:07 specific set of problems and even they
+00:30:09 maybe based on my eval that is worth me
+00:30:12 like breaking from the happy path of
+00:30:14 what the compiler what the you know, I
+00:30:17 guess the Open AI or Claude code team of
+00:30:18 40 or 50 engineers is compiling, you
+00:30:21 know, problem solving and and user
+00:30:23 information into like how to build the
+00:30:25 highest performance harness in this
+00:30:27 case.
+00:30:27 >> Yeah, it's like Cheng, right? Like Cheng
+00:30:29 worked on React for a while. You all saw
+00:30:30 like Preact, the thing going around on
+00:30:32 Twitter for a while where he made that
+00:30:33 thing.
+00:30:33 >> Yep.
+00:30:34 >> And like most people cannot do that. Not
+00:30:36 because they can't do it, but because it
+00:30:38 takes a level of creativity to recognize
+00:30:40 is that is worth doing.
+00:30:42 Right? It's It's not just abilities
+00:30:44 base. It's like ability to see the thing
+00:30:46 that is worth spending time on and
+00:30:48 having the time to spend on it to go do
+00:30:50 that kind of thing. So, like for harness
+00:30:52 engineering in context engine, I view it
+00:30:53 the same way. You're like, 90% of your
+00:30:55 prompts, I bet you an LLM will write a
+00:30:57 prompt, you can write a JSON spec or
+00:30:59 like some type definition or something,
+00:31:01 and it'll mostly work.
+00:31:03 And then you're like, holy cow, this
+00:31:04 system needs to go from like 90% or like
+00:31:07 80% to like 99.8% because we're in a
+00:31:10 financial regulation, and this thing is
+00:31:12 the final thing that we use for filing
+00:31:14 taxes for our customers, and we can't
+00:31:16  up.
+00:31:17 And then you spend all your team's
+00:31:18 energy on that part, but not on all the
+00:31:20 other harness engineering everywhere
+00:31:21 else in your company.
+00:31:23 >> And you build an eval for it first,
+00:31:24 right?
+00:31:25 >> Yes, of course. If you really need that
+00:31:26 high-level accuracy, like don't waste
+00:31:29 Don't waste time trying to understand
+00:31:30 the system without building like some
+00:31:32 sort of like evaluation loop.
+00:31:34 Cuz how do you even know you got better?
+00:31:37 >> Uh we got a good question from Kevin in
+00:31:38 the chat about the bitter lesson, and
+00:31:41 uh you know, thinking you're better at
+00:31:42 code design for agents is hubris. I
+00:31:44 think that's a whole 'nother episode,
+00:31:46 honestly. We talked a little bit about
+00:31:48 this in the MCP debate thing.
+00:31:50 Um I mean, do you want to do you want to
+00:31:52 draw the bitter lesson thing and why uh
+00:31:55 why why we've been ignoring it for the
+00:31:56 last year and a half?
+00:31:58 >> I mean, I think in a world where stuff
+00:32:00 is moving really fast, the best thing
+00:32:02 like very akin to what Viv said, like
+00:32:04 the way that you gain the most alpha is
+00:32:06 by being one of the best people in the
+00:32:07 industry at something.
+00:32:09 And to do that, you just have to be
+00:32:11 better. Like Anthropic just hires
+00:32:12 regular engineers. It's not like these
+00:32:14 engineers are like spawned out of magic.
+00:32:16 They're just regular engineers that get
+00:32:18 jobs there that are working on this
+00:32:19 stuff like you, like us, like anyone
+00:32:22 else.
+00:32:23 Um so, like you can do better than them
+00:32:25 because you're the same kind of
+00:32:26 individual.
+00:32:28 That's my take.
+00:32:28 >> to I'm going to give you my take, which
+00:32:31 is basically whenever someone says to me
+00:32:33 uh what about the bitter lesson. This
+00:32:35 is, by the way, the voice I assume that
+00:32:37 you're saying that to me, and this is
+00:32:39 the this is the face I hear in the the
+00:32:41 [laughter] voice I hear when you say
+00:32:42 this.
+00:32:44 Here's how Here's how I think this
+00:32:45 works. Basically, you have a specific
+00:32:48 model that has a specific performance
+00:32:50 level on a specific set of tasks, and by
+00:32:52 naive prompting, you can get it to be
+00:32:54 some percent accurate on this group of
+00:32:55 tasks.
+00:32:56 >> Yeah.
+00:32:56 >> And then you do some context
+00:32:57 engineering, and you get it to be a
+00:32:59 little bit better on all those tasks,
+00:33:01 right? And then, of course, as we know,
+00:33:03 new model comes along,
+00:33:05 applied to advance.
+00:33:09 New model comes along, and it's better
+00:33:10 at most of those tasks. Every once in a
+00:33:12 while, it's worse at certain tasks, but
+00:33:13 most of the time, it just like makes all
+00:33:14 of the code you wrote completely
+00:33:15 irrelevant. But then you can immediately
+00:33:17 go and do more context engineering and
+00:33:20 make it better. And like Dan Shipper
+00:33:22 calls this like basically like, and this
+00:33:24 is why that matters, but like he calls
+00:33:25 it surfing the models. I think this is a
+00:33:27 really like important concept is like,
+00:33:29 yes, the models will keep getting
+00:33:31 smarter, and nothing you do now will be
+00:33:32 relevant in a year, but also like, if
+00:33:36 you can keep doing this, you can use the
+00:33:38 models better than the models can get
+00:33:40 smarter.
+00:33:40 >> Exactly.
+00:33:41 >> Like you can learn to use them faster
+00:33:42 than they can release another model
+00:33:44 every 6 months. And so, you will always
+00:33:46 be 5 to 10% ahead.
+00:33:47 >> The principles constantly apply. I think
+00:33:49 performance engineering is probably the
+00:33:51 best analogy for this,
+00:33:52 cuz like hardware has gotten infinitely
+00:33:55 better when I first started coding. Like
+00:33:57 it is so much faster today than it used
+00:33:59 to be like 10 year 10, 15 years ago.
+00:34:02 But guess what? They pay performance
+00:34:04 engineers a lot more today than they
+00:34:06 used to pay 10 years ago.
+00:34:08 >> [laughter]
+00:34:08 >> Cuz it's so much higher leverage.
+00:34:09 >> But exactly. And it's so much harder to
+00:34:12 find people that are good at it. And the
+00:34:13 best people at it are people that have
+00:34:15 been doing it for a while.
+00:34:17 Um and like you just can't make this
+00:34:18 stuff up. Experience makes the biggest
+00:34:20 difference here.
+00:34:22 And like there will be people right now.
+00:34:24 >> Yeah, Viv, I know you've been writing a
+00:34:25 lot on this lately. I'm curious if you
+00:34:27 want to like screen share something
+00:34:29 you've written recently that you think
+00:34:30 is relevant and kind of walk through.
+00:34:31 We're going to make you write a bunch of
+00:34:33 diagrams from scratch, but if you have
+00:34:34 something you think would be relevant
+00:34:36 that you want to share and kind of walk
+00:34:38 us through, I'd be interested to kind of
+00:34:39 get your take cuz I know we we actually
+00:34:40 probably disagree on a couple of these
+00:34:42 things.
+00:34:43 >> Yeah, yeah. Let me let me switch to
+00:34:45 >> Uh while you pull There's some
+00:34:46 interesting questions in chat of like
+00:34:47 how do you know where you spend your
+00:34:48 time? To be completely honest, I think
+00:34:50 Amazon has this great leadership
+00:34:52 principle called leaders great leaders
+00:34:53 are right a lot.
+00:34:55 Like a skill issue. Like hopefully we're
+00:34:58 all right in what we're spending time
+00:35:00 on. Hopefully you're right on what
+00:35:01 you're spending time on. And if not,
+00:35:02 hopefully you can you can get data
+00:35:04 really quickly, revert, and like go on
+00:35:06 the direction that is correct.
+00:35:08 And like that muscle is really Yeah, or
+00:35:11 learn so you can make the better
+00:35:12 decision in the future. I wish we had a
+00:35:14 golden orb. Sadly, Cloud Code is not
+00:35:16 there yet where you just ask it what
+00:35:18 should I do next.
+00:35:19 Another wild learn.
+00:35:20 >> need the golden orb.
+00:35:23 What you kind of do is you build an
+00:35:25 intuition or making things as easy to
+00:35:28 delete. That's the skill. It's like
+00:35:31 designing so it's easy to delete. And
+00:35:33 thinking about like if if what I'm
+00:35:35 building now, is that adding capability
+00:35:38 to the model?
+00:35:39 Cool. What happens when the model
+00:35:41 advances? Does that new capability
+00:35:43 become a tech debt?
+00:35:45 Well, if you surface separate capability
+00:35:48 to a user, you've now hamstrung
+00:35:52 is people expect this feature to exist
+00:35:54 as a product substrate, but it's no
+00:35:56 longer needed because the model's got
+00:35:58 better. So what you do is you develop
+00:35:59 that intuition
+00:36:01 about being easy to delete and being
+00:36:03 very careful what you
+00:36:05 expose to users. And that's where a lot
+00:36:08 of time should be spent.
+00:36:10 >> And I also think the bitter lesson was
+00:36:14 coined and defined and suffered in a
+00:36:17 time like the idea, right? It's like you
+00:36:19 write a bunch of code around a model to
+00:36:20 make it better, and then the model gets
+00:36:22 better and all your code is irrelevant
+00:36:23 and you wasted all that time.
+00:36:25 That was designed and like discovered in
+00:36:28 a time when code was really freaking
+00:36:29 expensive. Like the the if you have a
+00:36:32 decent eval or you have the ability to
+00:36:35 create new evals fairly quickly you have
+00:36:37 a skill at that, then
+00:36:40 the code is actually not that hard to
+00:36:42 write. I mean we have freaking auto
+00:36:43 research now. So like I don't think you
+00:36:45 should be so concerned about writing a
+00:36:46 bunch of code that is irrelevant in 6
+00:36:48 months because half the people writing
+00:36:50 these like you know light soft slot
+00:36:51 factories are going to be end up drawing
+00:36:52 up half throwing out half their code
+00:36:54 base in 6 months anyways.
+00:36:56 >> I think there's somewhat halfway between
+00:36:57 it. Like every engineer needs to build
+00:37:00 an agent and do the first tool
+00:37:03 registration, play with a system prompt,
+00:37:05 but it's not necessarily where you're
+00:37:07 going to spend your time for the
+00:37:10 business, but if you don't understand
+00:37:12 the inner components then how are you
+00:37:14 going to be able to work at the next
+00:37:16 level of abstraction? So everyone needs
+00:37:19 to work at the most basic things and
+00:37:21 rebuild the engine, rebuild Claude code.
+00:37:23 And like the source code Claude code
+00:37:25 leaked, go look at it. Code X source
+00:37:28 code is there.
+00:37:29 The next level from there is looking at
+00:37:31 the techniques of how they and why
+00:37:33 they're recycling the context windows
+00:37:36 and how they do the explore tool or the
+00:37:39 plan tool. The plan tool goes to a
+00:37:41 different type of model.
+00:37:43 Or maybe if you look at Claude code how
+00:37:45 it does is this command safe? It it
+00:37:47 delegates down to high code for example.
+00:37:50 Learning that tricks all those tricks
+00:37:52 and like gaining understanding of the
+00:37:55 techniques and tricks
+00:37:56 before you
+00:37:58 start going to like level three type
+00:38:01 analyses where that stuff happens for
+00:38:04 you automatically. A weird way I kind of
+00:38:06 look at this is
+00:38:08 you you start the most fundamental level
+00:38:10 which is you're programming in C and
+00:38:13 you're you're mallocing memory to the
+00:38:14 array and next thing you know you've got
+00:38:16 these thing called sub agents. Sub
+00:38:18 agents are really just disposable heaps
+00:38:20 in memory. And if you look at
+00:38:23 old code code base from the right lens,
+00:38:25 they just rebuilt Erlang and they just
+00:38:28 doing pointer to pointer passing using
+00:38:30 file names. It's just message passing
+00:38:32 back and forth. And understanding those
+00:38:34 things at that level is going to be very
+00:38:36 important for every engineer.
+00:38:38 >> You know, we have like LeetCode with
+00:38:39 data structures 101.
+00:38:41 You just got to learn the data
+00:38:42 structures 101 for building an agent.
+00:38:43 And if you don't know those like
+00:38:45 >> Absolutely.
+00:38:46 >> It's just going to be hard to talk
+00:38:47 software. Like fundamentally, if you
+00:38:49 don't know what a sub agent is like if
+00:38:51 you don't even know
+00:38:52 like principally what it is down the
+00:38:54 hood to some degree
+00:38:58 >> [laughter]
+00:39:00 >> Jeff, that hat keeps all the wisdom into
+00:39:02 Jeff.
+00:39:04 >> Yeah, that's [clears throat] how he
+00:39:05 keeps it safe in his brain.
+00:39:06 >> But I think that's the biggest
+00:39:07 difference. Like people really just need
+00:39:08 to do those 101 courses. And sadly, I
+00:39:10 don't think there is really
+00:39:12 we're all discovering this kind of at
+00:39:13 the same time.
+00:39:15 >> Yeah, yeah. I think I think it it moves
+00:39:16 really fast, too. Like it's like
+00:39:18 you need the primitives, but also like
+00:39:20 if you want to be at frontier like you
+00:39:22 have to be like on the edge just like
+00:39:23 trying a bunch of stuff essentially and
+00:39:25 like seeing kind of what breaks.
+00:39:27 And I don't know. Okay, well let me give
+00:39:29 like quick spiel.
+00:39:29 >> Let's hear the spiel. Yeah, let's hear
+00:39:31 it.
+00:39:32 >> kind of disagree with it cuz like that
+00:39:33 would be sick. Um
+00:39:35 yeah, so I think like this is actually
+00:39:36 super related to what Jeff said. So I
+00:39:37 think like basically, the way that I
+00:39:40 think about it is like I have like model
+00:39:41 object basically and I have like goal,
+00:39:44 right? I like agent needs to do like
+00:39:46 something for me and I have like model.
+00:39:47 And like my job as a harness is just
+00:39:50 like bridge that gap essentially. This
+00:39:52 can be like
+00:39:53 >> Layer one.
+00:39:54 >> This can be like a while loop on top of
+00:39:55 my while loop or like I actually like
+00:39:57 don't even care like how it happens, but
+00:40:00 like there's primitives that we've
+00:40:03 roughly settled on that we think makes
+00:40:05 all this stuff work. And I think it's
+00:40:06 like working backwards from agent
+00:40:09 behavior and that's like wrapping the
+00:40:11 model into what do I need to like put
+00:40:14 around the model to get that behavior?
+00:40:16 Like
+00:40:17 that to me is a super useful mental
+00:40:19 model and it's like okay I need to like
+00:40:22 work with real data directly right?
+00:40:23 That's like file system right? I need to
+00:40:25 like execute code that was like the
+00:40:26 first okay like this JSON string means
+00:40:29 I'm going to go and like execute this
+00:40:30 Python code I'm going to return the
+00:40:31 context like back to the models. This is
+00:40:33 like reacting right? Um there's like
+00:40:35 infra stuff right? Which is like okay I
+00:40:37 need like permissions I need all that
+00:40:38 sort of stuff. Okay sandboxes like perms
+00:40:41 all that sort of stuff.
+00:40:43 And I think like
+00:40:44 there's there's like one maybe like one
+00:40:46 more layer of this which is
+00:40:49 we there's there's sort of this like
+00:40:51 double thing that happens right now
+00:40:52 which is like
+00:40:53 code is really really easy to produce
+00:40:56 but I have a bunch of like alpha in my
+00:40:58 harness and like both of those can't
+00:41:00 exactly be true at the same time in my
+00:41:02 mind like
+00:41:04 if really good code is really easy to
+00:41:06 produce which I don't think it is
+00:41:08 then you should be totally okay in the
+00:41:11 next version of like the model to throw
+00:41:14 all that stuff away. And just do the
+00:41:17 right thing for your problem like at
+00:41:19 this time right? If like code is super
+00:41:21 easy to generate then just like throw it
+00:41:23 away.
+00:41:23 >> Yeah you should.
+00:41:25 >> especially if you can make a good eval
+00:41:26 because because your eval becomes the
+00:41:28 ultimate deterministic spec is the model
+00:41:30 can just
+00:41:31 like write new code see if it did better
+00:41:33 on the eval or not and keep adding more
+00:41:35 determinant. This is this is like the
+00:41:36 core behind auto research right?
+00:41:39 >> Dude yes. So so I think like maybe like
+00:41:41 there's one more thing I'll add which is
+00:41:42 like super related to this. One is like
+00:41:45 basically to me like harness engineering
+00:41:46 is all about wrapping the model to do
+00:41:48 useful work on like some task that I
+00:41:50 care about. Like I think there's like
+00:41:52 some talk about like general purpose
+00:41:53 agent like is it not general purpose
+00:41:55 agent like I actually like don't even
+00:41:56 know what that means. I just know like
+00:41:58 there's like work that I need to do or
+00:42:00 like that my customers need to do and
+00:42:02 like I need to build a machine learning
+00:42:03 system to like make that work possible.
+00:42:06 Like I actually don't even care if it
+00:42:07 sucks at everything else because like
+00:42:08 I'm just selling to my customers is this
+00:42:10 thing basically. And I think like what
+00:42:12 Dex just said, this is what I'm most
+00:42:14 bullish on, which is
+00:42:16 like auto research and like evals are
+00:42:18 basically encoding the behavior
+00:42:21 that I need this agent to do. And like
+00:42:23 but the easiest leverage thing I can do
+00:42:25 right now is like edit the harness. And
+00:42:27 like what editing the harness basically
+00:42:29 is is like what skills do I need, what
+00:42:31 system prompts do I need, like what
+00:42:32 context engineering stuff do I need. And
+00:42:34 like if we really are a bitter lesson
+00:42:36 pilled, then my evals encode the
+00:42:39 behavior that I want if they're good
+00:42:41 evals. And like maybe I get them from
+00:42:42 like production traces and like they're
+00:42:43 really really good. And like I I fit my
+00:42:46 harness to like make those evals pass.
+00:42:49 And like if we get really smart models,
+00:42:51 then this should be easy, actually. And
+00:42:53 like we should be able
+00:42:55 >> I I disagree. I I think this is the
+00:42:57 thing. Um
+00:42:58 So I said this
+00:43:00 I'm the principle of evals being done is
+00:43:04 uh I agree with that. I like this is how
+00:43:06 code should be written. You should build
+00:43:07 metrics and then you basically just
+00:43:08 optimize around the metrics. But the
+00:43:10 part I disagree with
+00:43:12 is that if code is easy, this is easy.
+00:43:15 Cuz I don't think that's I don't think
+00:43:17 coding is the hard part about this. So
+00:43:19 like when I look at the best engineers
+00:43:20 I've ever worked with, the skill set
+00:43:21 that they really have is they have this
+00:43:23 thing called like what I call like long
+00:43:25 horizon for humans
+00:43:26 where like they can basically like look
+00:43:28 far ahead into the future and be like
+00:43:30 and they're the thing that they suggest
+00:43:32 is going to outlive a lot of things.
+00:43:34 So like some of the best engineers in
+00:43:36 this domain are like
+00:43:38 and video game engineers get a lot of
+00:43:39 crap for this, but their games last for
+00:43:41 a long time.
+00:43:43 And their code is pretty good. And like
+00:43:45 obviously the S3 and the EC2 team is
+00:43:47 similar. Their code lasts for a long
+00:43:50 time. Embedded systems engineers, their
+00:43:52 code lasts for a long time. They're able
+00:43:54 to predict systems and architectures
+00:43:56 that outlive them.
+00:43:57 And the hard part about the system has
+00:43:59 never been coding. It's been like
+00:44:00 designing the system that will be still
+00:44:04 like the invariants of the system that
+00:44:05 will hold true today and the invariants
+00:44:08 of the system that will hold true 6
+00:44:09 months from now, or a year from now when
+00:44:10 you've added five new features that now
+00:44:12 need to compose together.
+00:44:14 >> Okay.
+00:44:14 >> And that is really hard.
+00:44:16 >> I in general agree. I think some of your
+00:44:18 examples are not great because you're
+00:44:20 talking about code
+00:44:22 that is not changed. Like there's a
+00:44:24 difference between like shipping an
+00:44:25 embedded system where it's like, "Okay,
+00:44:27 this needs to service purpose for the
+00:44:28 lifetime of the hardware." Or like,
+00:44:31 "Hey, this video game needs this is
+00:44:32 going to like be in circulation for 10
+00:44:34 years." But it's not actually like
+00:44:35 changing every week over time. Some of
+00:44:37 those examples were good though of that
+00:44:38 idea of people who can like design the
+00:44:40 architecture of something like EC2 or
+00:44:42 S3, which will the API won't change, but
+00:44:45 it will be constantly evolved internally
+00:44:47 over time, and it needs to like that
+00:44:49 sort of thing outlasting the developer.
+00:44:52 >> Hopefully the core algorithms you write
+00:44:53 don't get evolved. Like, for example,
+00:44:55 like the like Git's core abstraction is
+00:44:58 so beautiful that it really hasn't
+00:44:59 evolved since it was created. The Linux
+00:45:02 core abstract The Unix
+00:45:03 >> Beautiful is the word I would use, but
+00:45:05 yes, Git has a good abstraction in it.
+00:45:07 >> Yeah, okay. Well, okay, I like
+00:45:09 coding is art to me. So, it's slightly
+00:45:11 different. Uh but that's how I look at
+00:45:12 it sadly.
+00:45:13 Uh it incites an emotion sadly, and
+00:45:15 unlike most artwork. Um but when I look
+00:45:17 at like um like um
+00:45:20 like same with like the Unix philosophy
+00:45:21 of like you do simple instruction that
+00:45:23 compose with a pipe operator, that thing
+00:45:25 composed and that principle withheld
+00:45:27 itself. That's why some of these people
+00:45:29 are like legendary engineers.
+00:45:31 Because most people can't come up It's
+00:45:33 not everyone can code that.
+00:45:36 But not everyone can invent that. No And
+00:45:39 it's not like it was hidden.
+00:45:39 >> philosophy.
+00:45:41 >> Exactly. And the philosophy engineering
+00:45:43 is what what makes evals hard. It's not
+00:45:45 that evals are not hard to code up. It's
+00:45:46 like, "How do you like
+00:45:48 How do you look at a problem and be
+00:45:49 like, "This is what I'm going to define
+00:45:51 as the eval for this problem. This is
+00:45:52 the right metric."
+00:45:54 >> Oh, we're going to have to call this
+00:45:55 episode philosophy engineering.
+00:45:57 >> It is. That honestly that's what I feel
+00:45:59 like of coding is mostly evolved into.
+00:46:03 >> Let's quickly play with this. Um
+00:46:06 it's actually
+00:46:08 harnesses now like
+00:46:11 and even workflows. It's potentially too
+00:46:14 soon to lock in like I've been playing
+00:46:16 around with like ideas of loom and like
+00:46:19 what's next after Ralph and there's gas
+00:46:20 towns and like
+00:46:22 there's cloud codes and there's products
+00:46:25 and people are building like G stacks
+00:46:27 and stuff on top.
+00:46:29 The biggest risk is it kind of can shape
+00:46:32 how you think and then codify your way
+00:46:34 of work.
+00:46:36 And that changes everything starts
+00:46:39 going, "Okay, how do I build with
+00:46:41 loops?" Maybe for example, sequential
+00:46:44 loops. And then so that's essentially
+00:46:47 I'm taking the unique
+00:46:50 unique computer like single processor.
+00:46:52 When you look at like Yegge Yegge is
+00:46:54 like, "Let's do everything from the
+00:46:55 1990s with parallel computer and figure
+00:46:58 out what we're going to do with parallel
+00:46:59 computers with loops and workflows." And
+00:47:01 that shapes how he thinks his knees
+00:47:03 direction and I have my direction and
+00:47:04 his direction. And then you look at like
+00:47:07 Gary and like the skills is the
+00:47:09 operating system. And these are these
+00:47:11 all shape how you think and it starts
+00:47:13 reinforcing your world views on how it
+00:47:16 should be. Meanwhile, the models are
+00:47:18 working in a completely different
+00:47:19 direction to your world views.
+00:47:22 So it's almost it's almost too soon to
+00:47:26 lock in
+00:47:27 particular things cuz people ask like,
+00:47:29 "Jeff, how do you build these days?" And
+00:47:31 it's like
+00:47:32 I'm still randomly making stuff up and
+00:47:34 trying different things cuz I don't want
+00:47:36 to lock in a particular way.
+00:47:38 >> This is Simon Willison's advice, too, is
+00:47:40 Simon is always saying things like, you
+00:47:42 know, you need to constantly be trying
+00:47:44 things that you don't think will work or
+00:47:46 that feel dumb or that feel futuristic
+00:47:48 or whatever it is because every once in
+00:47:50 a while
+00:47:51 it will work and this is how you keep
+00:47:54 your understanding of what models are
+00:47:55 capable of today.
+00:47:57 >> I agree. I mean, being flexible is like
+00:47:59 I think one of the most useful skill
+00:48:00 sets right now.
+00:48:02 Most people are just
+00:48:03 they get
+00:48:04 I think adapting your engineering
+00:48:05 workflow and thinking is so
+00:48:07 hard.
+00:48:08 >> Answer question in the chat. This will
+00:48:10 be published on YouTube.
+00:48:11 We send the videos out Monday morning.
+00:48:13 If you're on this event, you will get an
+00:48:14 update in the email. I also guys, I have
+00:48:17 10% on my laptop and this is the only
+00:48:19 laptop hooked up to AV here, so we
+00:48:20 should probably think about wrapping it
+00:48:22 up. Viv, I don't know like you We We
+00:48:25 like to interrupt each other on this
+00:48:26 show. So, if you had kind of like a
+00:48:28 final point you wanted to make in terms
+00:48:30 of harness building, I would love to get
+00:48:32 you in.
+00:48:33 >> Dude, yeah. Okay. Maybe like a
+00:48:35 throughout like chat also to you guys.
+00:48:37 Because like I I totally agree. I think
+00:48:39 it's like we we don't exactly know like
+00:48:41 what primitives are going to be super
+00:48:43 useful like four or five months from
+00:48:45 now. And I think actually that's like
+00:48:48 one of the reasons why like Pi type of
+00:48:51 stuff like really took off because it's
+00:48:53 like
+00:48:54 it's super simple and like there's no
+00:48:57 opinions actually in terms of like the
+00:48:59 primitives that you're going to use. And
+00:49:01 like you basically like bring task
+00:49:04 and like you're supposed to like
+00:49:04 self-evolve the harness building process
+00:49:07 to like fit to your task and stuff like
+00:49:08 that. How you do that might be like you
+00:49:11 chat with Pi and like it builds stuff
+00:49:13 for you or like you pointed a bunch of
+00:49:15 evals and it like auto researches
+00:49:17 self-discovers. But like what do you
+00:49:19 guys maybe think about like those two
+00:49:22 things? I'm like super bullish on one
+00:49:25 use case which is like I know Viv says
+00:49:27 like evals are like the the whole point
+00:49:30 is like you you make something like 10
+00:49:31 cents with like harness like agent
+00:49:33 building process. I'm like sort of in
+00:49:35 the other camp which is like
+00:49:37 sounds to me like that's sort of like
+00:49:37 wishful thinking to me at least. I'm
+00:49:39 like actually what we should do right
+00:49:41 now and like not be
+00:49:43 super like paralyzed by like bitter
+00:49:47 lesson stuff or like we'll never figure
+00:49:48 this out. It's basically like take
+00:49:50 really unopinionated harness.
+00:49:52 Take like task plus like production
+00:49:54 trades as like eval set and just like
+00:49:56 fit them and then like look at it as a
+00:49:58 human and like try to improve it
+00:49:59 basically. And I want to get like maybe
+00:50:01 your takes on that cuz I think like that
+00:50:03 is the best way maybe today at least
+00:50:06 given how
+00:50:07 the models are to to build stuff.
+00:50:09 >> I'm aligned. The while loop having a
+00:50:11 human in the loop is a great process of
+00:50:13 making way smarter. That's a great way
+00:50:15 to inject intelligence in that part of
+00:50:16 the layer.
+00:50:18 >> Yeah, and I I think I think there's uh
+00:50:20 we do a lot of uh
+00:50:22 big brain engineering on this show
+00:50:24 sometimes and I think there's something
+00:50:25 to be said for like a lot of people are
+00:50:28 trying to over-engineer stuff uh and
+00:50:31 like oh, how do we automate this thing
+00:50:33 that I could do in in in a day? Like
+00:50:36 great, automate it, but if it would take
+00:50:37 you 5 seconds and you would get the same
+00:50:39 result, then like why are you spending a
+00:50:41 week trying to automate it kind of
+00:50:42 thing?
+00:50:43 >> Just look at the damn thing. Like look
+00:50:45 at the damn data.
+00:50:47 I actually I think that's a mistake that
+00:50:49 many people make when they do any sort
+00:50:50 of context engineering or harness
+00:50:52 engineering or this eval loop that Biv
+00:50:53 is talking about. They never look at the
+00:50:55 data. They're just like Claude, figure
+00:50:57 it out. And I see this all the time.
+00:50:59 >> Yeah. Yeah. Well, maybe maybe like maybe
+00:51:01 a quick question.
+00:51:02 >> laughing cuz it sounds like he's already
+00:51:03 saying it.
+00:51:04 >> So like real quick on this eval thing,
+00:51:06 like I think like auto research is sick,
+00:51:08 but have you guys like ever like uh
+00:51:10 I like when people like post like the
+00:51:12 auto research things and you go and like
+00:51:13 you sort of like debug them and then you
+00:51:14 look at them, you're like, "Dude, like
+00:51:17 we've just like overfit to the entire
+00:51:19 eval set and this will like completely
+00:51:21 like not generalize like the second
+00:51:24 after and stuff. Like if you look at
+00:51:25 like the prompt that the auto research
+00:51:27 thing like created, it's like, "Oh, it
+00:51:28 like basically enumerated like 60 if
+00:51:31 else cases and like just put those in
+00:51:33 the system prompt like whatever it does,
+00:51:35 like I'm like, "Yeah." And it works.
+00:51:37 >> Yeah, it works. It works. It's like the
+00:51:39 the people who cheat on terminal bench,
+00:51:41 right?
+00:51:42 Yeah. The terminal bench system prompt
+00:51:44 with all the solutions embedded in or
+00:51:45 whatever.
+00:51:46 >> Oh, that's funny. I mean, have you guys
+00:51:48 You know what what orchestration there I
+00:51:50 think we're going to end up with? Have
+00:51:51 you guys ever seen like Facebook or
+00:51:52 Google's deployment system inside of
+00:51:54 their
+00:51:55 engineering teams?
+00:51:57 They do something really elegant, which
+00:51:59 is
+00:52:00 what they end up like what Google and
+00:52:02 Facebook end up doing is they say
+00:52:04 every engineer pushes code to prod
+00:52:06 and they do an automatic rollout for
+00:52:08 like up to 1% of traffic slowly and they
+00:52:11 slowly scale it up. But every engineer
+00:52:13 when you push a feature out the
+00:52:14 prod has a metric tied to their feature.
+00:52:17 And at least when I was there like super
+00:52:18 early in 2015
+00:52:20 if you did not hit I am at my desk
+00:52:23 effectively on the button, your feature
+00:52:24 did not go out with the release. They
+00:52:26 wanted you looking at the metric at the
+00:52:28 point of release cuz if hit the
+00:52:30 fan, you could just hit no and undo.
+00:52:33 And like that's kind of what you need in
+00:52:34 this agent loop where it's like you want
+00:52:36 that metric. You need prod data cuz if
+00:52:38 you don't have prod data, you'll overfit
+00:52:39 to like the wrong thing.
+00:52:40 >> Yeah.
+00:52:41 >> But then you need something to be like
+00:52:43 ship it, measure it and just like run
+00:52:45 that and forever and like put a human in
+00:52:46 the loop if you want high super high
+00:52:47 intelligence.
+00:52:50 Well, hopefully your humans are super
+00:52:51 high intelligence on your team.
+00:52:53 >> Well, no. I remember the days of having
+00:52:54 a release master and uh
+00:52:57 if you weren't there when the release
+00:52:58 master says your stuff's going out and
+00:53:01 you weren't there with an emergency
+00:53:03 bottle of scotch when your network
+00:53:05 up happens. [laughter]
+00:53:07 Like like that's how it used to work.
+00:53:11 There was someone figuring it out the
+00:53:13 the features out. You had to be all
+00:53:14 hands on when it happened and you needed
+00:53:16 emergency bottle of scotch to apologize
+00:53:18 when you made a mistake.
+00:53:20 >> Bring back the scotch.
+00:53:21 >> Yeah, bring back scotch driven
+00:53:23 development.
+00:53:25 >> Scotch driven, yeah.
+00:53:26 Uh the question we should ask on which
+00:53:28 is this is a really good question in
+00:53:29 chat, which is
+00:53:31 uh what advice would you give to young
+00:53:32 people who are getting into coding,
+00:53:33 software engineering, and AI? Is it
+00:53:35 still worth learning how to code the
+00:53:36 traditional way? Should they learn
+00:53:37 something else? Should they pair
+00:53:38 program?
+00:53:39 >> Fundamentals that they should learn. Um
+00:53:42 they should understand uh the tool
+00:53:44 calling loop at the most fundamental
+00:53:46 level. They should be able to draw a
+00:53:48 sequence diagram showing how the
+00:53:50 influencing works. They should be able
+00:53:52 to design a tool.
+00:53:54 They should be able to be able to teach
+00:53:56 someone at that level. And that's like
+00:53:58 that's the new skill. That's not even
+00:54:00 someone getting brand new into
+00:54:01 engineering.
+00:54:02 A shocking a large amount of engineers
+00:54:06 right now cannot even do that.
+00:54:09 You know the senior engineer unless you
+00:54:11 can teach these primitives.
+00:54:13 From there the fundamentals still
+00:54:14 matter.
+00:54:16 Like learning to why things like like
+00:54:20 functors exist if you're in functional
+00:54:22 programming.
+00:54:23 Learn about like ports and adapters or
+00:54:26 hexagonal architecture and learn why
+00:54:29 it's not needed when you're doing
+00:54:30 functional programming. Like learn about
+00:54:33 things like property based testing and
+00:54:36 all these other things.
+00:54:38 Think about library design. Like the
+00:54:40 these these agents copy and paste bad
+00:54:43 patterns everywhere in the code base.
+00:54:45 So what you want to do is think very
+00:54:47 carefully about software
+00:54:49 modularity.
+00:54:50 And like
+00:54:51 all topics of clean code and solid
+00:54:54 they're still
+00:54:55 still important as ever. Over to you
+00:54:58 Viv.
+00:54:58 >> Yeah yeah I'm down. I obviously echo
+00:55:00 everything Jeff said of course but I
+00:55:02 think like one maybe like practical
+00:55:04 thing for me is like
+00:55:05 like if you're like maybe like not doing
+00:55:07 CS or like graduating with CS I would
+00:55:09 say like just like pick like one thing
+00:55:12 in AI that you're like really kind of
+00:55:14 like down with or like passionate about
+00:55:16 and just like I would say like go ham on
+00:55:18 that. Like maybe write a blog about it
+00:55:20 and post it on Twitter and like some
+00:55:22 random people will see it if you like do
+00:55:24 that loop enough times and then you can
+00:55:27 like branch out from there. So I think
+00:55:29 it's like I'm
+00:55:30 I'm like a big proponent of like depth
+00:55:32 driven learning like today with AI
+00:55:34 because like you can actually like go
+00:55:36 super deep and you can become like you
+00:55:38 can become like top 20% if you like
+00:55:40 grind on something for like a month or
+00:55:43 like two months if it's like narrow
+00:55:44 enough. And I think like doing that and
+00:55:46 I'll also say like posting about it on
+00:55:49 Twitter, acts like wherever you feel
+00:55:50 comfortable, that's like a great way to
+00:55:51 like meet cool people and like get get
+00:55:53 good feedback along with like learning
+00:55:55 the
+00:55:55 like learn the basics and then tell
+00:55:57 people.
+00:55:57 >> You have to
+00:55:59 manifest your luck surface.
+00:56:02 And that is exactly that you need to
+00:56:04 write using a blog and you share ideas.
+00:56:08 And that is really important like stuff.
+00:56:10 Like if you want to be an entrepreneur,
+00:56:12 start building your distribution and
+00:56:13 your mailing list now today.
+00:56:16 Cuz
+00:56:17 identify yourself as a builder and then
+00:56:19 there going to be other people doing the
+00:56:20 same and then you become friends with
+00:56:22 those builders and they're all on the
+00:56:23 same journey together. Really important.
+00:56:26 >> Amazing. Guys, this has been a blast. We
+00:56:29 got to drop cuz I'm at 2% battery.
+00:56:31 >> your Give me your
+00:56:32 Give me your learning value before you
+00:56:33 hop off and maybe you'll
+00:56:35 >> My learning value? I don't know. Pair
+00:56:36 program more. There's a ton of intuition
+00:56:38 in all this stuff. Obviously knowing how
+00:56:40 context windows and LLMs work under the
+00:56:41 hood is super important. Uh but I think
+00:56:44 that everyone's discovering weird new
+00:56:46 corners of this space and you should go
+00:56:48 explore together with people and learn
+00:56:50 what they're learning and share your
+00:56:51 learnings. That's the fastest way to
+00:56:52 grow and that's why I love hanging out
+00:56:54 with people like you.

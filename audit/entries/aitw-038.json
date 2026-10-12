@@ -1,0 +1,78 @@
+{
+  "id": "aitw-038",
+  "page": "wiki/episodes/2025-12-30-founding-boundary.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "raw/upstream/2025-12-30-founding-boundary/README.md",
+    "raw/upstream/2025-12-30-founding-boundary/meta.md",
+    "raw/upstream/2025-12-30-founding-boundary/transcript.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The canonical episode is aitw-038, Founding Boundary: Vaibhav's Journey, dated December 30, 2025, with a committed transcript.",
+      "evidence": "data/manifest.json, aitw-038 record; raw/upstream/2025-12-30-founding-boundary/meta.md lines 2-9 and 16-18.",
+      "result": "supported"
+    },
+    {
+      "claim": "The episode is a founder retrospective rather than a reproducible technical tutorial.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/README.md lines 3 and 9-17; transcript.md lines 26-32. Complete transcript reviewed in chunks 1-250, 251-500, 501-750, 751-1000 and 1001-1039.",
+      "result": "supported; scope statement based on full transcript review"
+    },
+    {
+      "claim": "Vaibhav describes selective testing for a legacy Python codebase, complications from dynamic imports and mutable globals, and a rejected build-system migration.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 338-360.",
+      "result": "supported as attributed recollection; no performance figures repeated or independently verified"
+    },
+    {
+      "claim": "Vaibhav describes deployment bugs, responsive support, gradual rollout and keeping the old test system in place.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 362-388.",
+      "result": "supported as attributed recollection"
+    },
+    {
+      "claim": "Dissatisfaction with embedding and classification SDKs preceded the programming-language idea; the initial compiler lacked syntax highlighting and a language server.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 543-581.",
+      "result": "supported as attributed recollection; no compiler code executed"
+    },
+    {
+      "claim": "The founders set a time-bounded bet, redesigned syntax and migrated customers before deciding to continue.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 587-610.",
+      "result": "supported as attributed recollection; uncertain durations and growth counts omitted"
+    },
+    {
+      "claim": "User reports drove parser work involving recursive types, international text, emojis and missing quotation marks, as well as TypeScript and streaming support.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 628-673.",
+      "result": "supported as description of discussed cases and reported development process; parser correctness not established"
+    },
+    {
+      "claim": "Vaibhav distinguishes model-provider parsing improvements from application-level streaming choices and partial versus final types.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 812-863.",
+      "result": "supported as speaker's design argument; no general impossibility claim about TypeScript or other languages adopted"
+    },
+    {
+      "claim": "Vaibhav emphasizes maintainability across engineers and avoiding a single-person bottleneck for established customers.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 615-628.",
+      "result": "supported as attributed customer-needs account; productivity not measured"
+    },
+    {
+      "claim": "The growth-chart discussion includes a metrics-collection gap.",
+      "evidence": "raw/upstream/2025-12-30-founding-boundary/transcript.md lines 725-745.",
+      "result": "supported; no growth metrics inferred from the unseen chart"
+    },
+    {
+      "claim": "Connections to structured-output, verification-gates and software-factories classify the discussed concerns without asserting a deployed autonomous factory.",
+      "evidence": "SCHEMA.md lines 9-15; raw/upstream/2025-12-30-founding-boundary/transcript.md lines 338-388, 615-673 and 812-863.",
+      "result": "editorial classification; implementation advice and applicability explicitly labelled"
+    }
+  ],
+  "limitations": [
+    "Biographical, technical outcome and customer-adoption claims are speaker recollections, not independent corroboration.",
+    "Committed transcript contains transcription errors, uncertain chronology and references to screen-shared material not preserved in its text.",
+    "No video images, external founder blog post, parser test suite, test-selection implementation or streaming code were examined or executed.",
+    "No current model-provider behavior, customer adoption, productivity gains, growth figures or comparative BAML superiority was verified.",
+    "Relationship links and implementation advice are editorial classifications or recommendations, not deployment evidence."
+  ],
+  "review_status": "reviewed"
+}

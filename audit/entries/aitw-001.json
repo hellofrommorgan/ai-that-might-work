@@ -1,0 +1,128 @@
+{
+  "id": "aitw-001",
+  "page": "wiki/episodes/2025-03-31-large-scale-classification.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-03-31-large-scale-classification.md",
+    "raw/upstream/2025-03-31-large-scale-classification/README.md",
+    "raw/upstream/2025-03-31-large-scale-classification/hello.py",
+    "raw/upstream/2025-03-31-large-scale-classification/baml_src/pick_best_category.baml",
+    "raw/upstream/2025-03-31-large-scale-classification/meta.md",
+    "raw/captions/2025-03-31-large-scale-classification.txt"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity, historical date, and recording URL match aitw-001.",
+      "evidence": "meta.md lines 2-17; selected manifest and recovery entries.",
+      "result": "Supported; historical status preserved."
+    },
+    {
+      "claim": "Embedding text, retrieval count, and final LLM text are separate controls.",
+      "evidence": "Captions lines 424-508 and 801-900; hello.py lines 13-16.",
+      "result": "Supported; recommendations remain explicitly editorial."
+    },
+    {
+      "claim": "Code embeds with text-embedding-3-small, ranks cosine similarity, and retains five candidates.",
+      "evidence": "hello.py lines 39-58.",
+      "result": "Supported by authored code, not a local execution claim."
+    },
+    {
+      "claim": "Dynamic Category enum uses k aliases and LLM descriptions, and PickBestCategory requests one member through gpt-4o-mini.",
+      "evidence": "hello.py lines 70-82; pick_best_category.baml lines 1-26; captions lines 1301-1398.",
+      "result": "Supported design; membership is not semantic correctness."
+    },
+    {
+      "claim": "Buy Product disappeared from candidates after embedding text changed to do something with money.",
+      "evidence": "Captions lines 1501-1557 at 00:53:05-00:54:53; hello.py line 22.",
+      "result": "Supported live demonstration, not independently repeated."
+    },
+    {
+      "claim": "LLM narrowing requests three candidates but is disabled by default.",
+      "evidence": "hello.py lines 60-67 and 85-94; captions lines 1759-1800.",
+      "result": "Supported; multi-choice post-selection remains a README follow-up exercise."
+    },
+    {
+      "claim": "Retrieval membership should be checked before final-choice prompting.",
+      "evidence": "Captions lines 851-900 and 1858-1907; README.md lines 40-45.",
+      "result": "Supported discussion; editorial evaluation advice is labeled."
+    },
+    {
+      "claim": "Caching is omitted in sample code and suggested in the demonstration.",
+      "evidence": "hello.py lines 47-58; captions lines 1527-1536.",
+      "result": "Supported; no latency measurement inferred."
+    },
+    {
+      "claim": "Sample has sixteen shopping categories and one phone query; tracing ends with an unresolved data-model bug.",
+      "evidence": "hello.py lines 19-37 and 97-98; captions lines 1908-1943.",
+      "result": "Supported; no uninterrupted deployment or thousand-category benchmark claimed."
+    },
+    {
+      "claim": "MCP tool selection is a discussed extension, not a demonstrated deployed selector.",
+      "evidence": "README.md lines 28-38; captions lines 129-140, 366-377, and 1251-1256.",
+      "result": "Typed relationships and editorial tool-boundary applicability preserved."
+    }
+  ],
+  "limitations": [
+    "Recovered automatic captions may misrecognize names and technical words; video frames and README image diagrams were not visually inspected.",
+    "Live demo outcomes are recorded speaker/demo evidence, not a local reproduction. No authored code or LLM tests were executed.",
+    "The sample is not a measured thousand-category benchmark. Speaker reports about production use and latency do not establish independent accuracy or latency results.",
+    "Only assigned episode page and entry audit were written; shared index, graph, coverage, and log regeneration belongs to the parent."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-03-31-large-scale-classification.txt",
+    "lines": 2044,
+    "ranges": [
+      [
+        1,
+        450
+      ],
+      [
+        451,
+        1000
+      ],
+      [
+        1001,
+        1550
+      ],
+      [
+        1551,
+        2044
+      ]
+    ],
+    "findings": [
+      {
+        "range": [
+          1,
+          450
+        ],
+        "finding": "Introductions and classification problem; MCP scale anecdotes; diagrams introduce candidate retrieval and separate embedding text."
+      },
+      {
+        "range": [
+          451,
+          1000
+        ],
+        "finding": "Separate final prompt description; optional post-selector; category text examples; top-K discussion separates missing-candidate errors from final-choice errors."
+      },
+      {
+        "range": [
+          1001,
+          1550
+        ],
+        "finding": "Python/BAML implementation, dynamic aliases, setup bugs, phone query, and intentional Buy Product embedding perturbation."
+      },
+      {
+        "range": [
+          1551,
+          2044
+        ],
+        "finding": "Missing candidate explanation; membership/parser claims; unmeasured latency advice; tracing and unresolved Pydantic bug; user-feedback and next-session discussion."
+      }
+    ]
+  }
+}

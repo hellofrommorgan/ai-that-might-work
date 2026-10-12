@@ -1,0 +1,33 @@
+{
+  "id": "aitw-unconference-sf",
+  "page": "wiki/episodes/2025-10-12-unconference-sf.md",
+  "evidence_level": "notes-and-code",
+  "read_files": [
+    "raw/upstream/2025-10-12-unconference-sf/meta.md",
+    "raw/upstream/2025-10-12-unconference-sf/dex-ralph-demo/IMPLEMENTATION_PLAN.md",
+    "raw/upstream/2025-10-12-unconference-sf/dex-ralph-demo/loop.sh"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The event metadata supplies workshop classification and date.",
+      "evidence": "raw/upstream/2025-10-12-unconference-sf/meta.md",
+      "result": "supported by directly inspected source"
+    },
+    {
+      "claim": "The plan marks one of five planned features complete.",
+      "evidence": "raw/upstream/2025-10-12-unconference-sf/dex-ralph-demo/IMPLEMENTATION_PLAN.md",
+      "result": "supported by directly inspected source"
+    },
+    {
+      "claim": "loop.sh uses an unbounded loop and skipped permissions.",
+      "evidence": "raw/upstream/2025-10-12-unconference-sf/dex-ralph-demo/loop.sh",
+      "result": "supported by directly inspected source"
+    }
+  ],
+  "limitations": [
+    "No recording or transcript. Only three sources reviewed; remaining captured files unread.",
+    "No implementation or external integration execution."
+  ],
+  "review_status": "reviewed",
+  "reviewed_at": "2026-10-12"
+}

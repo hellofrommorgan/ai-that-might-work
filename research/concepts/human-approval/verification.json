@@ -1,0 +1,25 @@
+{
+  "id": "human-approval",
+  "page": "/Users/morgan/Developer/ai-that-might-work/wiki/concepts/human-approval.md",
+  "body_words": 472,
+  "published_episode_ids": [
+    "aitw-008",
+    "aitw-019"
+  ],
+  "source_count": 8,
+  "read_file_count": 8,
+  "wikilinks": [
+    "aitw-008",
+    "aitw-019",
+    "durable-agents",
+    "verification-gates",
+    "workflow-state"
+  ],
+  "claim_check_count": 10,
+  "citation_verification": {
+    "exit_code": 0,
+    "stdout": "info: stats: 31 prose sentence(s), 30 with declared provenance (97%) \u2014 30 cited, 0 marked [unverified] (a sentence may be both); 8 distinct source(s) cited, 8 in ledger (8 with evidence quotes)\ncitations OK"
+  },
+  "artifact_sha256": "d0e6d78b3a42cc871f645d8e33d7aeb7d1bd17a6f56d7eaccaedc163ed564b55",
+  "checks_passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "aitw-013",
+  "page": "wiki/episodes/2025-07-08-context-engineering.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "wiki/episodes/2025-07-08-context-engineering.md",
+    "raw/captions/2025-07-08-context-engineering.txt",
+    "raw/upstream/2025-07-08-context-engineering/README.md",
+    "raw/upstream/2025-07-08-context-engineering/baml_src/resume.baml",
+    "raw/upstream/2025-07-08-context-engineering/main.py",
+    "raw/upstream/2025-07-08-context-engineering/meta.md",
+    "raw/upstream/2025-07-08-context-engineering/pyproject.toml"
+  ],
+  "claims_checked": [
+    "The hosts distinguish retrieval, prompt rendering, structured-output instructions and parsing as parts of context engineering.",
+    "Bryan describes interaction summaries becoming daily, weekly and monthly memory, with the initially shown raw-message diagram out of date.",
+    "Existing condensed memory enters summarization prompts; output examples vary by summary granularity, and Bryan reports using o3.",
+    "Tools are scoped to a family, not necessarily one individual, and contact identifiers remain within that scope.",
+    "The local trace is fresh with no memory and only test email data; it checks tools and selects sleep rather than demonstrating long-term recall or delivery to a real family.",
+    "The recorded resume playground run requests missing information; the checked-in driver makes one call and has an entry-point argument mismatch.",
+    "Parent perceptions are speaker reports without a previous implementation baseline; evals and complete tutor code are not supplied.",
+    "Sublinear scaling is a speaker characterization, not a demonstrated complexity or measured token-growth result.",
+    "Deterministic context injection, task-shaped tools and application-side timezone normalization are speaker recommendations."
+  ],
+  "limitations": [
+    "Full automatic captions were read; screen contents and recognition-sensitive details were not independently verified.",
+    "No application source code, model tests, tutor integrations or authorization tests were executed during this re-review.",
+    "No public tutor evals, measured learning outcomes, comparative study or formal memory-growth bound is established.",
+    "The captured main.py calls main() without its required resume argument and does not implement continued clarification.",
+    "Original citation numbers, source URLs, taxonomy and typed relationships were preserved."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-07-08-context-engineering.txt",
+    "lines": 2641,
+    "ranges": [[1, 450], [451, 900], [901, 1350], [1351, 1800], [1801, 2250], [2251, 2641]]
+  }
+}

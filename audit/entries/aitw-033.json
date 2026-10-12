@@ -1,0 +1,111 @@
+{
+  "id": "aitw-033",
+  "page": "wiki/episodes/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.md",
+    "raw/captions/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.txt",
+    "raw/upstream/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer/README.md",
+    "raw/upstream/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer/meta.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode proposes titles, Obsidian opening and context-switch summaries, but demonstrates only the first two.",
+      "evidence": "meta.md lines 2-16; captions lines 50-213, 2765-2804, 3115-3140, 3692-3705.",
+      "result": "Supported as host-narrated outcomes, not three shipped features or verified production release."
+    },
+    {
+      "claim": "Research and planning styles differ and no controlled comparison establishes a winner.",
+      "evidence": "Captions lines 444-497, 647-699, 791-834, 975-983, 1636-1677, 3794-3833.",
+      "result": "Competing views retained; no fixed context threshold or productivity measurement."
+    },
+    {
+      "claim": "Title generation is deferred after launch, uses a separate AI column and favors manual titles.",
+      "evidence": "Captions lines 320-369, 417-439, 743-762, 999-1011, 1518-1539.",
+      "result": "Supported design discussion; no measured no-lag guarantee."
+    },
+    {
+      "claim": "Title model calls should use disposable context, Haiku, and user subscription rather than API-key dependency.",
+      "evidence": "Captions lines 417-439, 1313-1346, 1569-1612, 1911-1953.",
+      "result": "Supported instructions and narrated integration check. No local call or subscription verification."
+    },
+    {
+      "claim": "Empty database titles always indicate a failure.",
+      "evidence": "Captions lines 2571-2605, 2675-2693, 2833-2860, 3043-3054.",
+      "result": "Corrected. Empty column at schema-only phase is expected; later absence after background integration is the failed task-launch case."
+    },
+    {
+      "claim": "Persisted title display and event stream are verified end to end.",
+      "evidence": "Captions lines 3307-3364, 3469-3476, 3510-3591, 3622-3666, 3692-3705.",
+      "result": "Host-reported database fallback and streamed update retained; OpenAPI cleanup and absent Docker type generation noted. No independent visual or runtime verification."
+    },
+    {
+      "claim": "Obsidian opening can ignore vault setup.",
+      "evidence": "Captions lines 1139-1182, 1823-1877, 2042-2091, 2121-2143, 3115-3140.",
+      "result": "Rejected initial no-vault assumption; hosts keep vault requirement, shared dispatch and separate Markdown preference."
+    },
+    {
+      "claim": "Development state and credential failures are preserved.",
+      "evidence": "Captions lines 2395-2464, 2497-2515, 2610-2654, 2923-2932.",
+      "result": "Supported host accounts of wrong/shared database, missing worktree environment, Go restart requirement and reported key revocation. No credential value reproduced."
+    },
+    {
+      "claim": "Private authored feature code and release proof are available in the archive.",
+      "evidence": "Manifest entry contains README and meta only; captions lines 3227-3256, 3775-3780.",
+      "result": "Not established. PR review/merge and deployment remain unverified."
+    }
+  ],
+  "limitations": [
+    "Recovered automatic captions read completely through 02:22:36, including opening edited teaser and complete session.",
+    "Video, Obsidian window, database and private code were not visually or independently inspected; all live outcomes are transcript accounts.",
+    "Pinned README and metadata fully read; manifest has no authored feature implementation or tests.",
+    "No model calls, feature code, database migrations, type generation or PR operations executed in this review.",
+    "Reported key revocation was not independently verified; no secret value included.",
+    "Parent must regenerate shared index, graph, coverage, build and log."
+  ],
+  "metadata_read_scope": "Selected corpus id only in data/manifest.json and data/transcript-recovery.json",
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-11-25-no-vibes-allowed-using-codelayer-to-build-codelayer.txt",
+    "lines": 3885,
+    "ranges": [
+      [
+        1,
+        500
+      ],
+      [
+        501,
+        1000
+      ],
+      [
+        1001,
+        1500
+      ],
+      [
+        1501,
+        2000
+      ],
+      [
+        2001,
+        2500
+      ],
+      [
+        2501,
+        3000
+      ],
+      [
+        3001,
+        3500
+      ],
+      [
+        3501,
+        3885
+      ]
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "aitw-006",
+  "page": "wiki/episodes/2025-05-20-policies-to-prompts.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "raw/captions/2025-05-20-policies-to-prompts.txt",
+    "raw/upstream/2025-05-20-policies-to-prompts/README.md",
+    "raw/upstream/2025-05-20-policies-to-prompts/meta.md",
+    "raw/upstream/2025-05-20-policies-to-prompts/pipeline.py",
+    "raw/upstream/2025-05-20-policies-to-prompts/test_pipeline.py",
+    "raw/upstream/2025-05-20-policies-to-prompts/datasets.py",
+    "raw/upstream/2025-05-20-policies-to-prompts/questions.py",
+    "raw/upstream/2025-05-20-policies-to-prompts/baml_src/evaluate_policy.baml",
+    "raw/upstream/2025-05-20-policies-to-prompts/baml_src/evaluate_gift_policy.baml",
+    "raw/upstream/2025-05-20-policies-to-prompts/baml_src/questions.baml"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity and historical date.",
+      "evidence": "meta.md L2-L20 and programmatically selected manifest/index record aitw-006.",
+      "result": "Supported; creation and update use the actual local date 2026-10-12."
+    },
+    {
+      "claim": "Complete recovered transcript read, not a sample.",
+      "evidence": "Captions L1-L1835 read contiguously in chunks 1-280, 281-560, 561-840, 841-1120, 1121-1400, 1401-1680, 1681-1835.",
+      "result": "Complete, including opening discussion, demo failures, scaling discussion, and closing Q&A."
+    },
+    {
+      "claim": "Generic boolean wrongly treats a sent charity gift as accepting a gift.",
+      "evidence": "Captions L576-L613, 00:24:30-00:25:54; evaluate_policy.baml L87-L191; gift-schema sample L118-L156.",
+      "result": "Supported as an observed model judgment and the speakers' diagnosis; not a finding of illegal conduct."
+    },
+    {
+      "claim": "Typed gift analysis captures direction, party relationships, uncertainty, and follow-up actions.",
+      "evidence": "evaluate_gift_policy.baml L2-L53; captions L629-L840.",
+      "result": "Supported. External-party research remains a proposed next step."
+    },
+    {
+      "claim": "Non-gift and Unknown alternatives respond to observed validation failures.",
+      "evidence": "Captions L1067-L1125 and L1193-L1207; evaluate_gift_policy.baml L2-L14.",
+      "result": "Supported. No claim that validation errors were eliminated."
+    },
+    {
+      "claim": "Captured filter and concurrency mechanism.",
+      "evidence": "pipeline.py L12-L36 and L47-L61.",
+      "result": "Supported: substring filter, semaphore, completion-order collection, progress, medium/high retention, validation-error sentinel."
+    },
+    {
+      "claim": "Live dashboard and progress-display failures are preserved.",
+      "evidence": "Captions L1307-L1346, 00:56:35-00:58:18; L1623-L1646, 01:10:52-01:11:58.",
+      "result": "Supported; local serialization is distinguished from successful hosted trace inspection."
+    },
+    {
+      "claim": "A reviewed real email becomes a high-risk regression assertion.",
+      "evidence": "Captions L1422-L1526; test_pipeline.py L5-L20.",
+      "result": "Supported. A single captured test is not a representative golden dataset or an accuracy measurement."
+    },
+    {
+      "claim": "Human triage and sampling low-risk outputs are recommendations from the discussion.",
+      "evidence": "Captions L1411-L1420 and L1734-L1789.",
+      "result": "Supported as proposed workflow, not implemented human approval."
+    },
+    {
+      "claim": "Completion-order results can be paired with the wrong input email.",
+      "evidence": "pipeline.py L53-L55 append as_completed results; L75-L88 enumerate results and write emails[i].",
+      "result": "Supported by static inspection; not executed in this review."
+    },
+    {
+      "claim": "False error sentinel is unsafe in later non-null branches.",
+      "evidence": "pipeline.py L30-L31, L60-L61, L75-L88.",
+      "result": "Supported by static inspection: bool has no risk_level or model_dump attributes."
+    },
+    {
+      "claim": "Source distinction and legal scope remain explicit.",
+      "evidence": "meta.md and README describe broad regulatory goals; captions L199-L206 and L1542-L1558 narrow implementation to gifts; gift prompt L36-L45 uses simplified company-specific policy.",
+      "result": "No legal applicability or confirmed Enron violations inferred."
+    },
+    {
+      "claim": "Targeted page and audit validation completed before work began on the second assigned entry.",
+      "evidence": "Python returned PASS: 536 body words, seven resolvable source paths, five valid linked IDs matching relationship targets, reviewed transcript audit, and 1835 transcript lines. Citation ledger verification returned citations OK.",
+      "result": "Supported by execution. The generic strict citation checker groups paragraph citations and warns about two apparent over-cited sentences; exact citation identifiers and source URLs passed its normal verification. Aggregate build remains parent-owned."
+    }
+  ],
+  "limitations": [
+    "Recovered captions contain speech-recognition errors; no separate visual inspection of the video or whiteboards.",
+    "The upstream pipeline and model calls were not executed; code findings are static inspection.",
+    "No precision, recall, benchmark throughput, legal policy validation, or independently verified compliance findings are available in the reviewed sources.",
+    "The captured demo is a gift-policy triage prototype, not a complete SEC or Sarbanes-Oxley audit.",
+    "Audit ownership is limited to this episode page and its audit. Aggregate manifest/index/build/coverage integration remains parent-owned."
+  ],
+  "review_status": "reviewed"
+}

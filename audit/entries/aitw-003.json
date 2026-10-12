@@ -1,0 +1,146 @@
+{
+  "id": "aitw-003",
+  "page": "wiki/episodes/2025-04-15-code-generation-small-models.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-04-15-code-generation-small-models.md",
+    "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+    "raw/upstream/2025-04-15-code-generation-small-models/meta.md",
+    "raw/captions/2025-04-15-code-generation-small-models.txt",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/clients.baml",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/hello.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/utils.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/test_utils.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/project/calculator.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/project/operations.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/project/interface.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/project/main.py"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Session studies existing-code edits and assumes clear instructions and correct files.",
+      "evidence": "Captions lines 51-170; README.md lines 35-50; meta.md lines 2-17.",
+      "result": "Supported; historical identity and existing typed relationships retained."
+    },
+    {
+      "claim": "Exponentiation prompt demonstration iterates on notes, filenames, multiline code and small diffs, with imperfect output.",
+      "evidence": "Captions lines 251-350, 451-800.",
+      "result": "Supported demonstration; not claimed as a completed calculator update."
+    },
+    {
+      "claim": "Diff has notes/code arrays; GenerateDiff receives instructions, filename, current code and returns Diff[].",
+      "evidence": "generate_diff.baml lines 1-20 and 34-48.",
+      "result": "Supported authored schema; existing citations [1] and [2] preserved."
+    },
+    {
+      "claim": "Pinned GenerateDiff uses gpt-4o rather than the smaller model used during live prompt iteration.",
+      "evidence": "generate_diff.baml line 35; clients.baml lines 3-10 and 20-28; captions lines 670-792.",
+      "result": "Source distinction made explicit; no small-model-only implementation claim."
+    },
+    {
+      "claim": "Match/apply/check loop and fallback matching are proposed design, with abort and bounded repair.",
+      "evidence": "Captions lines 851-1059, 1101-1177.",
+      "result": "Supported proposal, not a tested authored patch loop."
+    },
+    {
+      "claim": "AST checks syntax but not import or behavioral correctness; repair stages and observations are separate.",
+      "evidence": "Captions lines 951-999 and 1051-1265.",
+      "result": "Supported; validation boundaries retained."
+    },
+    {
+      "claim": "Continuing context may retain corrected output rather than all failed intermediate attempts.",
+      "evidence": "Captions lines 911-950 and 1151-1244.",
+      "result": "Supported speaker advice; relation to context-engineering preserved."
+    },
+    {
+      "claim": "find_imports walks ast.Import and ast.ImportFrom but the executable main only prints a greeting.",
+      "evidence": "agent/hello.py lines 1-18.",
+      "result": "Supported by code inspection, no helper execution claimed."
+    },
+    {
+      "claim": "Directory loader tests cover file collection, not generated-code repair.",
+      "evidence": "agent/utils.py lines 19-74; agent/test_utils.py lines 1-20.",
+      "result": "Supported source scope; no test pass inferred from literal print statement."
+    },
+    {
+      "claim": "Large-to-small model replacement and error routing are advice without measured savings.",
+      "evidence": "Captions lines 1351-1500; README.md lines 25-31.",
+      "result": "Supported speaker advice, not fabricated cost or latency results."
+    },
+    {
+      "claim": "Full agent was not finished in session, local Llama setup fails, and calculator remains basic arithmetic.",
+      "evidence": "Captions lines 1324-1350, 1496-1533, 1708-1718; calculator.py lines 3-13; operations.py lines 3-19; interface.py lines 18-25.",
+      "result": "Supported limitation; no end-to-end small-model success claimed."
+    },
+    {
+      "claim": "New-code generation and existing-code editing are proposed separate workflows with user-selected context.",
+      "evidence": "Captions lines 1551-1657.",
+      "result": "Explicitly editorial recommendation based on attributed discussion."
+    }
+  ],
+  "limitations": [
+    "Complete recovered automatic captions read; possible ASR mistakes and clipped opening remain. Video frames and linked diagram images were not visually inspected.",
+    "Authored sources inspected, not executed; no model tests, calculator run, patch application, dependency installation, or production deployment verified.",
+    "Demo prompt outputs and speaker advice are separate from pinned implementation. The full pseudocode workflow and local Llama setup were not completed in the session.",
+    "No benchmark, correctness rate, measured cost/latency savings, or participant production anecdote independently verified.",
+    "Shared index/graph/coverage/log regeneration is outside this worker file ownership."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-04-15-code-generation-small-models.txt",
+    "lines": 1723,
+    "ranges": [
+      [
+        1,
+        450
+      ],
+      [
+        451,
+        900
+      ],
+      [
+        901,
+        1350
+      ],
+      [
+        1351,
+        1723
+      ]
+    ],
+    "findings": [
+      {
+        "range": [
+          1,
+          450
+        ],
+        "finding": "Environment assumptions; separate instruction/file discovery problems; calculator diff prompt, notes and role separation."
+      },
+      {
+        "range": [
+          451,
+          900
+        ],
+        "finding": "Diff-format failures; positive multiline instruction; smaller-model iteration and misplaced exponentiation function; matching strategy begins."
+      },
+      {
+        "range": [
+          901,
+          1350
+        ],
+        "finding": "Temporary repair context; AST syntax boundaries; bounded repair, imports, install errors, abort observations; local Llama setup trouble."
+      },
+      {
+        "range": [
+          1351,
+          1723
+        ],
+        "finding": "Large-to-small routing advice; unmeasured cost distributions; working-code promise; separate initial generation/editing and user context selection; closing."
+      }
+    ]
+  }
+}

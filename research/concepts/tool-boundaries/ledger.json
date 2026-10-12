@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/README.md",
+      "title": "aitw-007 2025-05-27 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "`tools.json` - Contains metadata for 10,674 tools from 1,285 MCP servers",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "uv run baml-cli generate\n```\n\n### Run the code\n\n```bash\n# Run the tool selection system\npython tools.py\n```\n\n## Key Files\n\n- `tools.json` - Contains metadata for 10,674 tools from 1,285 MCP servers\n- `tools.py` - Main tool selection and routing logic\n- `parse_json_schema.py` - Utilities for parsing tool schemas\n- `baml_src/` - BAML configuration for LLM interactions",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/tools.py",
+      "title": "aitw-007 2025-05-27 tools.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "tool_types = list(tools.values())[:100]",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "tool_options = tb.union(await _narrow_down_categories(query, tool_types))",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "async def load_tools(query: str, tool_file_path: str) -> TypeBuilder:\n    tb = TypeBuilder()\n    tools = parse_tools(tool_file_path, tb)\n    tool_types = list(tools.values())[:100]\n    tool_options = tb.union(await _narrow_down_categories(query, tool_types))\n    tb.Actions.add_property(\"tools\", tool_options)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "async def load_tools(query: str, tool_file_path: str) -> TypeBuilder:\n    tb = TypeBuilder()\n    tools = parse_tools(tool_file_path, tb)\n    tool_types = list(tools.values())[:100]\n    tool_options = tb.union(await _narrow_down_categories(query, tool_types))\n    tb.Actions.add_property(\"tools\", tool_options)\n    return tb\n\nclient = openai.AsyncOpenAI()\n\nasync def embed(text: str) -> list[float]:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "tool_types = list(tools.values())[:100]\n    tool_options = tb.union(await _narrow_down_categories(query, tool_types))\n    tb.Actions.add_property(\"tools\", tool_options)\n    return tb\n\nclient = openai.AsyncOpenAI()\n\nasync def embed(text: str) -> list[float]:\n    response = await client.embeddings.create(",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "cosine_similarity = np.dot(text_embedding, embedding) / (np.linalg.norm(text_embedding) * np.linalg.norm(embedding))\n        best_matches.append((category[0], cosine_similarity))\n    max_matches = 10\n    matches = sorted(best_matches, key=lambda x: x[1], reverse=True)[:max_matches]\n    return [match[0] for match in matches]",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "cosine_similarity = np.dot(text_embedding, embedding) / (np.linalg.norm(text_embedding) * np.linalg.norm(embedding))\n        best_matches.append((category[0], cosine_similarity))\n    max_matches = 10\n    matches = sorted(best_matches, key=lambda x: x[1], reverse=True)[:max_matches]\n    return [match[0] for match in matches]\n\ndef narrow_tools(query: str, tools: list[FieldType]) -> list[FieldType]:\n    return tools[:50]",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "tool: Dict[str, Any] = action.model_extra[\"tools\"]\n            tool_name = tool.pop(TOOL_NAME_KEY)\n            tool_args = tool\n            print(f\"I'd like to call tool: {tool_name}\")\n            print(f\"{json.dumps(tool_args, indent=2)}\")\n            break\n\nif __name__ == \"__main__\":\n    asyncio.run(dosomething())",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "async def load_tools(query: str, tool_file_path: str) -> TypeBuilder:\n    tb = TypeBuilder()\n    tools = parse_tools(tool_file_path, tb)\n    tool_types = list(tools.values())[:100]\n    tool_options = tb.union(await _narrow_down_categories(query, tool_types))\n    tb.Actions.add_property(\"tools\", tool_options)\n    return tb",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "async def _narrow_down_categories(text: str, tools: list[tuple[FieldType, Dict[str, Any]]]) -> list[FieldType]:\n    embeddings: list[tuple[FieldType, Awaitable[list[float]]]] = []\n    for category in tools:\n        embeddings.append((category[0], embed(json.dumps(category[1]))))\n    embedding_caught = await asyncio.gather(*[e[1] for e in embeddings])\n\n    text_embedding = await embed(text)\n    best_matches: list[tuple[FieldType, float]] = []\n    for category, embedding in zip(embeddings, embedding_caught):\n        cosine_similarity = np.dot(text_embedding, embedding) / (np.linalg.norm(text_embedding) * np.linalg.norm(embedding))\n        best_matches.append((category[0], cosine_similarity))\n    max_matches = 10\n    matches = sorted(best_matches, key=lambda x: x[1], reverse=True)[:max_matches]\n    return [match[0] for match in matches]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml",
+      "title": "aitw-007 2025-05-27 baml_src/resume.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "message_type \"request_clarification\" | \"respond_to_user\"\n  message string\n}\n\n\nclass OrderedTools {\n  tool_name string\n  dependencies string[]\n}\n\nfunction PickAction(state: string) -> Actions | HumanMessage {\n  client \"openai/gpt-4o\"\n  prompt #\"\n    You are an agent with access to any number of tools.\n\n    {{ ctx.output_format }}",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "class Actions {\n  @@dynamic\n}\n\nclass HumanMessage {\n  message_type \"request_clarification\" | \"respond_to_user\"\n  message string\n}\n\n\nclass OrderedTools {\n  tool_name string\n  dependencies string[]\n}\n\nfunction PickAction(state: string) -> Actions | HumanMessage {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/README.md",
+      "title": "aitw-023 2025-09-16 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "<img width=\"2964\" height=\"2290\" alt=\"image\" src=\"https://github.com/user-attachments/assets/12a3f216-60b5-4c0e-883e-f9ec49649348\" />\n\n\n## Key Takeaways\n\n- There is no one-size-fits-all solution in coding agents - choose tools based on your specific needs\n- Understanding the underlying mechanics of models and context management is crucial for effective use\n- The accuracy of results can be significantly impacted by how you manage context",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Line 10: result                                   cache_creation: 0\n--------------------------------------------------\n\nTotal tool calls: 3\nTotal cache creation tokens: 13225\n```\n\n\n\n#### Adding MCP tools and inspecting context differences\n\nuse mcp-linear.json to add linear mcp tools\n\n```\nclaude -p \"write arg foo to bar.txt\" \\",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Line 10: result                                   cache_creation: 0\n--------------------------------------------------\n\nTotal tool calls: 3\nTotal cache creation tokens: 18957\n```\n\n#### Linear CLI\n\n```\nexport LINEAR_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nbun run linear-cli/linear-cli.ts get-issue ENG-1709",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "bun run linear-cli/linear-cli.ts get-issue ENG-1709 --comments\n```\n\n```\ncp CLAUDE_linear_cli.md CLAUDE.md\n```\n\n```\nclaude -p \"write arg foo to bar.txt\" \\\n    --allowedTools=Bash(bun run linear-cli/:*) \\\n    --output-format=stream-json \\\n    --verbose \\\n    | bun run src/inspect-logs.ts --stdin\n```\n\nnow fetch the issue",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "| bun run src/inspect-logs.ts --stdin\n```\n\n### now fetch with mcp\n\n```\ncp CLAUDE_linear_mcp.md CLAUDE.md\n```\n\n```\nclaude -p \"fetch issue ENG-1709\" \\\n    --allowedTools='mcp__linear2__*' \\\n    --output-format=stream-json \\\n    --verbose \\\n    --mcp-config=mcp-linear.json \\\n    | bun run src/inspect-logs.ts --stdin",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "--mcp-config=mcp-linear.json \\\n    | bun run src/inspect-logs.ts --stdin\n```\n\n```\nclaude -p \"fetch issue ENG-1709 and all comments\" \\\n    --dangerously-skip-permissions \\\n    --output-format=stream-json \\\n    --verbose \\\n    --mcp-config=mcp-linear.json \\\n    | bun run src/inspect-logs.ts --stdin",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-16-coding-agent-tools-bash-vs-mcp/src/index.ts",
+      "title": "aitw-023 2025-09-16 src/index.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "responseBody: any\n) {\n  const logEntry = {\n    timestamp: new Date().toISOString(),\n    request: {\n      method,\n      url,\n      headers,\n      body: requestBody\n    },\n    response: {\n      status: responseStatus,\n      headers: responseHeaders,\n      body: responseBody\n    }\n  };",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "const logDir = path.join(__dirname, '..', 'logs');\n  await fs.mkdir(logDir, { recursive: true });\n\n  const logFile = path.join(logDir, getLogFileName());\n  await fs.appendFile(logFile, JSON.stringify(logEntry, null, 2) + '\\n');\n}\n\napp.use(async (req, res) => {\n  const targetUrl = `${ANTHROPIC_API_URL}${req.originalUrl}`;\n\n  try {\n    let requestBody: any;",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "async function logRequestResponse(\n  method: string,\n  url: string,\n  headers: any,\n  requestBody: any,\n  responseStatus: number,\n  responseHeaders: any,\n  responseBody: any\n) {\n  const logEntry = {\n    timestamp: new Date().toISOString(),\n    request: {\n      method,\n      url,\n      headers,\n      body: requestBody\n    },\n    response: {\n      status: responseStatus,\n      headers: responseHeaders,\n      body: responseBody\n    }\n  };\n\n  const logDir = path.join(__dirname, '..', 'logs');\n  await fs.mkdir(logDir, { recursive: true });\n\n  const logFile = path.join(logDir, getLogFileName());\n  await fs.appendFile(logFile, JSON.stringify(logEntry, null, 2) + '\\n');\n}",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ai-that-might-work",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "verify": "python3 scripts/verify.py",
+    "check": "bun run build && bun run verify",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "marked": "^16.0.0"
+  }
+}

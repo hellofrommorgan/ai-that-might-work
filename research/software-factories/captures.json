@@ -1,0 +1,58 @@
+[
+  {
+    "citation_id": 9,
+    "url": "https://factory.strongdm.ai/",
+    "title": "StrongDM Software Factory",
+    "retrieved_at": "2026-10-12T05:07:00.528473+00:00",
+    "path": "research/software-factories/strongdm-factory-2026-10-11.md",
+    "sha256": "7ba6e8a9559c3161b65ac7d0865b80e33ed64eee441c783adfec15e6817ffe81",
+    "capture": "complete web_extract content; no truncation",
+    "bytes": 7509
+  },
+  {
+    "citation_id": 10,
+    "url": "https://docs.temporal.io/activity-definition",
+    "title": "Activity Definition | Temporal Documentation",
+    "retrieved_at": "2026-10-12T05:07:00.763951+00:00",
+    "path": "research/software-factories/temporal-activities-2026-10-11.md",
+    "sha256": "290e2d2324104d327cba05b9ecb624e10d80497a63362fb18deaf26b8ef2e89d",
+    "capture": "complete web_extract content; no truncation",
+    "bytes": 13139
+  },
+  {
+    "citation_id": 11,
+    "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall",
+    "title": "Customizing or disabling the firewall for GitHub Copilot",
+    "retrieved_at": "2026-10-12T05:07:01.080683+00:00",
+    "path": "research/software-factories/github-agent-firewall-2026-10-11.md",
+    "sha256": "ae5b1526b616cdb6fa7b8a5f4b73c913886438f8e0323aeed52cf5d3da92d3d9",
+    "capture": "complete web_extract content; no truncation",
+    "bytes": 17822
+  },
+  {
+    "citation_id": 12,
+    "url": "https://slsa.dev/spec/v1.2/requirements",
+    "title": "SLSA \u2022 Requirements",
+    "retrieved_at": "2026-10-12T05:07:01.348209+00:00",
+    "path": "research/software-factories/slsa-requirements-2026-10-11.md",
+    "sha256": "72167f1d42178e691799bfe1e700a3ae49a8bafe538aa6d1926d2a7ee4864773",
+    "capture": "complete web_extract content; no truncation",
+    "bytes": 1059
+  },
+  {
+    "url": "https://www.swebench.com/SWE-bench/faq.html",
+    "retrieved_at": "2026-10-12T05:07:01.348255+00:00",
+    "error": "http_error"
+  },
+  {
+    "citation_id": 13,
+    "url": "https://slsa.dev/spec/v1.2/build-requirements",
+    "title": "SLSA \u2022 Build: Requirements for producing artifacts",
+    "retrieved_at": "2026-10-12T07:21:06.088166+00:00",
+    "path": "research/software-factories/slsa-build-requirements-2026-10-11.md",
+    "sha256": "56c9d20c6deb4dc49dc78704b1acee12529f79b20f4ce2f121fa44161a2b7fae",
+    "capture": "complete web_extract content; no truncation",
+    "bytes": 14939,
+    "note": "Followed the existing requirements index to resolve missing detailed build-track evidence."
+  }
+]

@@ -1,0 +1,439 @@
+[
+  {
+    "citation": 1,
+    "path": "research/autonomous-agents/01-running_agents-2026-10-11.md",
+    "url": "https://openai.github.io/openai-agents-python/running_agents/",
+    "sha256": "308d4f561d5b2d3dfeff4be27c580467ae4e138c90704340c577a24ca5f042ae",
+    "quotes": [
+      {
+        "lines": [
+          351,
+          363
+        ],
+        "text": "The runner then runs a loop:\n\n1. We call the LLM for the current agent, with the current input.\n2. The LLM produces its output.\n   \n    1. If the runner classifies the LLM's output as final output, the loop ends and we return the result.\n    2. If the LLM requests a handoff, we update the current agent and input, and re-run the loop.\n    3. If the LLM produces tool calls, we run those tool calls, append the results, and re-run the loop.\n3. If we exceed the `max_turns` passed, we raise a [`MaxTurnsExceeded`](https://openai.github.io/openai-agents-python/ref/exceptions/.exceptions.MaxTurnsExceeded \"MaxTurnsExceeded\") exception. Pass `max_turns=None` to disable this turn limit.\n\nNote\n\nThe rule for whether the LLM output is considered as a \"final output\" is that it produces text output with the desired type, and there are no tool calls."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 2,
+    "path": "research/autonomous-agents/02-human_in_the_loop-2026-10-11.md",
+    "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+    "sha256": "de55f33f92289e13e1dcfc85a37f6e5e7865d7e86640ca77ab3155fe7e930303",
+    "quotes": [
+      {
+        "lines": [
+          228,
+          230
+        ],
+        "text": "Use the human-in-the-loop (HITL) flow to pause agent execution until a person approves or rejects sensitive tool calls. Tools declare when they need approval, run results surface pending approvals as interruptions, and `RunState` lets you serialize paused runs and resume them after decisions are made.\n\nThat approval surface is run-wide, not limited to the current top-level agent. The same pattern applies when the tool belongs to the current agent, to an agent reached through a handoff, or to a nested [`Agent.as_tool()`](https://openai.github.io/openai-agents-python/ref/agent/.agent.Agent.as_tool \"as_tool\") execution. In the nested `Agent.as_tool()` case, the interruption still surfaces on the outer run, so you approve or reject it on the outer `RunState` and resume the original top-level run."
+      },
+      {
+        "lines": [
+          260,
+          260
+        ],
+        "text": "For local `ShellTool` and `ApplyPatchTool` , approval is opt-in: `needs_approval` defaults to `False` . An `on_approval` callback alone does not enable approval. Set `needs_approval=True` or a callable approval policy as well; the SDK invokes the callback only for calls that require approval and have no existing approval decision. See [approval for local shell and file edits](https://openai.github.io/openai-agents-python/tools/) for execution responsibilities and example configurations."
+      },
+      {
+        "lines": [
+          382,
+          397
+        ],
+        "text": "`RunState` is designed to be durable. Use `state.to_json()` or `state.to_string()` to store pending work in a database or queue and recreate it later with `RunState.from_json(...)` or `RunState.from_string(...)` .\n\n### Keep approval state on the server\n\nSerialized `RunState` contains execution state, including approval decisions, pending tool calls, and tool arguments. The SDK restores this state; `RunState.from_json()` and `RunState.from_string()` do not authenticate the snapshot or the person submitting it. Only deserialize snapshots from trusted storage, or snapshots whose complete integrity and ownership the application has verified. A schema check or a tool-call fingerprint does not authenticate a snapshot.\n\nFor browser or mobile approval interfaces, keep the complete snapshot in application-controlled server storage. Send the reviewer only the tool details that the reviewer is authorized to see and opaque identifiers for the pending decisions. Treat tool names and arguments as untrusted display content and escape them when rendering HTML.\n\nWhen a decision arrives, the server must:\n\n1. Authenticate the reviewer using the application's session or authentication middleware. Do not take the reviewer's identity from the approval request body.\n2. Authorize that reviewer to act on the stored run and the selected pending calls. Possession of a run ID or decision ID is not authorization.\n3. Validate the submitted decision identifiers and boolean decisions against the pending requests stored on the server. Load the server-owned snapshot and obtain the pending items with `state.get_interruptions()` ; do not accept replacement tool calls, arguments, approval records, or serialized state from the client.\n4. Apply `state.approve(...)` or `state.reject(...)` to those server-owned items, then resume the run. Coordinate consumption of each pending request with storage so concurrent or replayed submissions cannot resume the same snapshot twice. In shared storage, use an atomic owner-checked transition before starting resumed execution.\n\nThe [server-side approval example](https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/human_in_the_loop_server.py) demonstrates this pattern with a CLI client simulation and a store confined to one event loop in one process. It requires one decision for every pending call in a batch. The example consumes a request before deserialization and resumed execution, so failures and cancellations also consume the request. A production application must provide authentication, request protections, storage retention, and recovery that reconciles tool side effects before retrying; this example is not a deployable HTTP service."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 3,
+    "path": "research/autonomous-agents/03-overview-2026-10-11.md",
+    "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+    "sha256": "93d93ca385828ddcf18f4c70a85ea780ee3d37b526f52645a130a8de5ba0bfa8",
+    "quotes": [
+      {
+        "lines": [
+          113,
+          126
+        ],
+        "text": "An agent is an application that completes a task by planning its own steps and calling tools that read files, run commands, or edit code. The Agent SDK gives you the same tools, [agent loop](https://platform.claude.com/docs/en/agent-sdk/agent-loop) , and context management that power Claude Code, programmable in Python and TypeScript.\n\n## ​\n\nCompare the Agent SDK to other Claude tools\n\nThe Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs the agent, what comes built in, and how you reach it. Find the row that matches how you want to build and run yours.\n\n|You want to |Use |What you get |\n| --- | --- | --- |\n|Embed Claude Code’s agent in your own Python or TypeScript application, in a process you operate |**Agent SDK** |A library that runs the Claude Code binary, with Claude Code’s capabilities , such as built-in tools, permissions, sessions, and hooks. |\n|Do interactive development or run one-off tasks from a terminal |[**Claude Code CLI**](https://platform.claude.com/docs/en/overview) |The terminal interface, built for daily interactive use. |\n|Call the Claude API directly from your own code |[**Client SDK**](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) |Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK’s beta [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) drive it. |\n|Have Anthropic host the agent, configured through the Claude API |[**Managed Agents**](https://platform.claude.com/docs/en/managed-agents/overview) |A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) on your own infrastructure. Use it from the [SDK for your language](https://platform.claude.com/docs/en/managed-agents/quickstart) , the `ant` CLI, or the REST API. |"
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 4,
+    "path": "research/autonomous-agents/04-permissions-2026-10-11.md",
+    "url": "https://platform.claude.com/docs/en/agent-sdk/permissions",
+    "sha256": "b99b74785edf4a25e5512fd499f1ffa3a29a73c6d0fb9451ae8b7268f2bc83da",
+    "quotes": [
+      {
+        "lines": [
+          74,
+          96
+        ],
+        "text": "## Allow and deny rules\n\n`allowed_tools` and `disallowed_tools` (TypeScript: `allowedTools` / `disallowedTools`) add entries to the allow and deny rule lists in the evaluation flow above. If you name one of the task-tracking tools in `allowed_tools`, Claude Code also opts the session in. Any other tool not listed in `allowed_tools` is still available to Claude, and a call to it that needs approval falls through to the permission mode. Deny rules behave differently depending on whether they name a tool or scope a pattern within one.\n\n| Option | Effect |\n| :- | :- |\n| `allowed_tools=[\"Read\", \"Grep\"]` | `Read` and `Grep` are auto-approved, apart from reads from network paths. Other tools not listed here still exist, and calls to them that need approval fall through to the permission mode and `canUseTool`. |\n| `disallowed_tools=[\"Bash\"]` | The `Bash` tool definition is removed from the request. Claude does not see the tool and cannot attempt it. |\n| `disallowed_tools=[\"Bash(rm *)\"]` | `Bash` stays available. Calls matching `rm *` as written are denied in every permission mode, including `bypassPermissions`. Other `Bash` calls, including `/bin/rm`, fall through to the permission mode. |\n| `disallowed_tools=[\"*\"]` | Every tool definition is removed from the request. Tool-name globs are supported in deny rules: `\"*\"` matches every tool and `\"mcp__*\"` matches every MCP tool across all servers. |\n\nAllow rules accept tool-name globs only after a literal `mcp__<server>__` prefix. The server segment must be glob-free so the rule names a specific server you configured: `mcp__puppeteer__*` matches every tool from the `puppeteer` server, and `mcp__github__get_*` matches its `get_` tools. An unanchored entry like `allowed_tools=[\"*\"]` or `allowed_tools=[\"mcp__*\"]` is ignored with a startup warning and does not auto-approve anything.\n\nScoped rules for `Read` and `Edit` take a path pattern. `Edit(path)` rules govern all built-in tools that write files, including `Write` and `NotebookEdit`; a `Write(path)` rule is never matched by the file permission checks.\n\nUse `//path` for an absolute filesystem path: a deny rule of `Edit(//secrets/**)` blocks writes anywhere under `/secrets` on disk. With a single leading slash, `Edit(/secrets/**)` anchors at the rule's source instead. For rules passed through `allowed_tools` or `disallowed_tools`, that means the session's working directory, so the rule doesn't block `/secrets` on disk. See Read and Edit rules for the four anchor forms and how rules from settings files resolve.\n\n<Warning>\n  **Auto-approved tools never reach `canUseTool`.** A tool call approved at any earlier step, by `acceptEdits` or `bypassPermissions`, or by an allow rule, skips your `canUseTool` callback, so permission checks you put there are silently bypassed for that tool.\n\n  An allow rule never auto-approves `AskUserQuestion`, MCP tools marked [`_meta[\"anthropic/requiresUserInteraction\"]`](/docs/en/mcp), connector tools your organization set to `ask`, or `rm` and `rmdir` removals targeting a critical path. In `dontAsk` mode Claude Code denies these calls without invoking the callback. In other modes the first three reach the callback. Depending on the permission mode, a critical-path removal reaches the callback too or Claude Code denies it without calling it, as it does by default for an Agent SDK session in `auto` mode.\n\n  Coverage depends on the entry's form: a bare name like `Read` or `mcp__github__get_issue` auto-approves every call to that tool apart from those exceptions and reads from network paths, while a scoped rule like `Bash(npm test *)` auto-approves only matching calls, and other `Bash` calls that need approval still fall through to the callback. For checks that must run on every tool call, use a `PreToolUse` hook: hooks run before every other step, and a hook deny applies even in `bypassPermissions` mode."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 5,
+    "path": "research/autonomous-agents/05-typescript-2026-10-11.md",
+    "url": "https://platform.claude.com/docs/en/agent-sdk/typescript",
+    "sha256": "af75f80fa1986fa090643b09493253da36f04386c57a4a1b3e8b9d513274862a",
+    "quotes": [
+      {
+        "lines": [
+          496,
+          504
+        ],
+        "text": "| `abortController` | `AbortController` | `new AbortController()` | Controller for cancelling operations |\n| `additionalDirectories` | `string[]` | `[]` | Additional directories Claude can access. The SDK passes each entry to Claude Code as `--add-dir`, so with the `project` setting source Claude Code also loads the directory's skills, commands, and subagents |\n| `agent` | `string` | `undefined` | Agent name for the main thread. The agent must be defined in the `agents` option or in settings |\n| `agents` | `Record<string, `AgentDefinition`>` | `undefined` | Programmatically define subagents |\n| `agentProgressSummaries` | `boolean` | `false` | When `true`, generate one-line progress summaries for subagents and forward them on `task_progress` events via the `summary` field. Applies to foreground and background subagents |\n| `allowDangerouslySkipPermissions` | `boolean` | `false` | Enable bypassing permissions. Required when using `permissionMode: 'bypassPermissions'`, at startup or later through `setPermissionMode()`. See plan mode for how it interacts with `permissionMode: 'plan'` |\n| `allowedTools` | `string[]` | `[]` | Tools to auto-approve without prompting, apart from reads from network paths. This does not restrict Claude to only these tools. If you name one of the task-tracking tools here, Claude Code also opts the session in. Other unlisted tools fall through to `permissionMode` and `canUseTool`. Use `disallowedTools` to block tools. See Permissions |\n| `betas` | `SdkBeta``[]` | `[]` | Enable beta features |\n| `canUseTool` | `CanUseTool` | `undefined` | Custom permission function, invoked only when the permission flow falls through to a prompt. Not invoked for calls auto-approved by `allowedTools`, allow rules, or `permissionMode`. An allow rule doesn't pre-approve the actions no mode auto-approves. See `CanUseTool` for details |"
+      },
+      {
+        "lines": [
+          524,
+          526
+        ],
+        "text": "| `maxBudgetUsd` | `number` | `undefined` | Stop the query when the client-side cost estimate reaches this USD value. The estimate can pass this value, so leave headroom. Counts only the call's own spend; totals restored from a resumed session don't count. For accuracy caveats and reset behavior, see Track cost and usage |\n| `maxThinkingTokens` | `number` | `undefined` | *Deprecated:* Use `thinking` instead. Maximum tokens for thinking process |\n| `maxTurns` | `number` | `undefined` | Maximum agentic turns (tool-use round trips) |"
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 6,
+    "path": "research/autonomous-agents/06-secure-deployment-2026-10-11.md",
+    "url": "https://platform.claude.com/docs/en/agent-sdk/secure-deployment",
+    "sha256": "d13f575a060bb6bebb8c424c8ccaeac7a3bd0f9cf08bc42b8d335940a54e764b",
+    "quotes": [
+      {
+        "lines": [
+          15,
+          19
+        ],
+        "text": "## Threat model\n\nAgents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error. Claude models are designed to resist this; see the [model overview](https://platform.claude.com/docs/en/about-claude/models/overview) and the system card for the model you deploy for evaluation details.\n\nDefense in depth is still good practice though. For example, if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+      },
+      {
+        "lines": [
+          36,
+          48
+        ],
+        "text": "A security boundary separates components with different trust levels. For high-security deployments, you can place sensitive resources (like credentials) outside the boundary containing the agent. If something goes wrong in the agent's environment, resources outside that boundary remain protected.\n\nFor example, rather than giving an agent direct access to an API key, you could run a proxy outside the agent's environment that injects the key into requests. The agent can make API calls, but it never sees the credential itself. This pattern is useful for multi-tenant deployments or when processing untrusted content.\n\n### Least privilege\n\nWhen needed, you can restrict the agent to only the capabilities required for its specific task:\n\n| Resource | Restriction options |\n| - | - |\n| Filesystem | Mount only needed directories, prefer read-only |\n| Network | Restrict to specific endpoints via proxy |\n| Credentials | Inject via proxy rather than exposing directly |"
+      },
+      {
+        "lines": [
+          216,
+          223
+        ],
+        "text": "The recommended approach is to run a proxy outside the agent's security boundary that injects credentials into outgoing requests. The agent sends requests without credentials, the proxy adds them, and forwards the request to its destination.\n\nThis pattern has several benefits:\n\n1. The agent never sees the actual credentials\n2. The proxy can enforce an allowlist of permitted endpoints\n3. The proxy can log all requests for auditing\n4. Credentials are stored in one secure location rather than distributed to each agent"
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 7,
+    "path": "research/autonomous-agents/07-building-effective-agents-2026-10-11.md",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "sha256": "231a844e1f6b34cb0c6240873840be16f948c103e5fb0cfe1ced2fd22e4992c5",
+    "quotes": [
+      {
+        "lines": [
+          17,
+          21
+        ],
+        "text": "Published Dec 19, 2024\n\nWe've worked with dozens of teams building LLM agents across industries. Consistently, the most successful implementations use simple, composable patterns rather than complex frameworks.\n\n_Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see [**how we built Claude Managed Agents**](https://www.anthropic.com/engineering/managed-agents)_ _and the [**Managed Agents documentation** .](https://platform.claude.com/docs/en/managed-agents/overview)_  "
+      },
+      {
+        "lines": [
+          29,
+          40
+        ],
+        "text": "\"Agent\" can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as **agentic systems** , but draw an important architectural distinction between **workflows** and **agents** :\n\n* **Workflows** are systems where LLMs and tools are orchestrated through predefined code paths.\n* **Agents** , on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.\n\nBelow, we will explore both types of agentic systems in detail. In Appendix 1 (“Agents in Practice”), we describe two domains where customers have found particular value in using these kinds of systems.\n\n## When (and when not) to use agents\n\nWhen building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all. Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.\n\nWhen more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale. For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 8,
+    "path": "research/autonomous-agents/08-effective-context-engineering-for-ai-agents-2026-10-11.md",
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "sha256": "12fa78c009a258a4a0fbe516c5ea97a28fb64d8cc607d735e07916c9ea22bb8e",
+    "quotes": [
+      {
+        "lines": [
+          99,
+          113
+        ],
+        "text": "**Compaction**\n\nCompaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary. Compaction typically serves as the first lever in context engineering to drive better long-term coherence. At its core, compaction distills the contents of a context window in a high-fidelity manner, enabling the agent to continue with minimal performance degradation.\n\nIn Claude Code, for example, we implement this by passing the message history to the model to summarize and compress the most critical details. The model preserves architectural decisions, unresolved bugs, and implementation details while discarding redundant tool outputs or messages. The agent can then continue with this compressed context plus the five most recently accessed files. Users get continuity without worrying about context window limitations.\n\nThe art of compaction lies in the selection of what to keep versus what to discard, as overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later. For engineers implementing compaction systems, we recommend carefully tuning your prompt on complex agent traces. Start by maximizing recall to ensure your compaction prompt captures every relevant piece of information from the trace, then iterate to improve precision by eliminating superfluous content.\n\nAn example of low-hanging superfluous content is clearing tool calls and results – once a tool has been called deep in the message history, why would the agent need to see the raw result again? One of the safest lightest touch forms of compaction is tool result clearing, most recently launched as a [feature on the Claude Developer Platform](https://www.anthropic.com/news/context-management) .\n\n**Structured note-taking**\n\nStructured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window. These notes get pulled back into the context window at later times.\n\nThis strategy provides persistent memory with minimal overhead. Like Claude Code creating a to-do list, or your custom agent maintaining a NOTES.md file, this simple pattern allows the agent to track progress across complex tasks, maintaining critical context and dependencies that would otherwise be lost across dozens of tool calls."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 9,
+    "path": "research/autonomous-agents/09-effective-harnesses-for-long-running-agents-2026-10-11.md",
+    "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+    "sha256": "29682ed657209cf8f317c0efde671efdc006ca965af7519158f55b1d92978b24",
+    "quotes": [
+      {
+        "lines": [
+          75,
+          91
+        ],
+        "text": "Given this initial environment scaffolding, the next iteration of the coding agent was then asked to work on only one feature at a time. This incremental approach turned out to be critical to addressing the agent’s tendency to do too much at once.\n\nOnce working incrementally, it’s still essential that the model leaves the environment in a clean state after making a code change. In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file. This allowed the model to use git to revert bad code changes and recover working states of the code base.\n\nThese approaches also increased efficiency, as they eliminated the need for an agent to have to guess at what had happened and spend its time trying to get the basic app working again.\n\n### Testing\n\nOne final major failure mode that we observed was Claude’s tendency to mark a feature as complete without proper testing. Absent explicit prompting, Claude tended to make code changes, and even do testing with unit tests or `curl` commands against a development server, but would fail recognize that the feature didn’t work end-to-end.\n\nIn the case of building a web app, Claude mostly did well at verifying features end-to-end once explicitly prompted to use browser automation tools and do all testing as a human user would.\n\nScreenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone. Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone.\n\nProviding Claude with these kinds of testing tools dramatically improved performance, as the agent was able to identify and fix bugs that weren’t obvious from the code alone.\n\nSome issues remain, like limitations to Claude’s vision and to browser automation tools making it difficult to identify every kind of bug. For example, Claude can’t see browser-native alert modals through the Puppeteer MCP, and features relying on these modals tended to be buggier as a result."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 10,
+    "path": "research/autonomous-agents/10-demystifying-evals-for-ai-agents-2026-10-11.md",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "sha256": "60948e52d1d4219c9691d931d9e6b72b36aee2147c74d0b5e51e1a41fcce437d",
+    "quotes": [
+      {
+        "lines": [
+          41,
+          47
+        ],
+        "text": "* A **task** (a.k.a **problem** or **test case** ) is a single test with defined inputs and success criteria.\n* Each attempt at a task is a **trial** . Because model outputs vary between runs, we run multiple trials to produce more consistent results.\n* A **grader** is logic that scores some aspect of the agent’s performance. A task can have multiple graders, each containing multiple assertions (sometimes called **checks** ) **.**\n* A **transcript** (also called a **trace** or **trajectory** ) is the complete record of a trial, including outputs, tool calls, reasoning, intermediate results, and any other interactions. For the Anthropic API, this is the full messages array at the end of an eval run - containing all the calls to the API and all of the returned responses during the evaluation.\n* The **outcome** is the final state in the environment at the end of the trial. A flight-booking agent might say “Your flight has been booked” at the end of the transcript, but the outcome is whether a reservation exists in the environment’s SQL database.\n* An **evaluation harness** is the infrastructure that runs evals end-to-end. It provides instructions and tools, runs tasks concurrently, records all the steps, grades outputs, and aggregates results.\n* An **agent harness** (or **scaffold** ) is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. When we evaluate “an agent,” we’re evaluating the harness _and_ the model working together. For example, [Claude Code](https://claude.com/product/claude-code) is a flexible agent harness, and we used its core primitives through the [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) to build our [long-running agent harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) ."
+      },
+      {
+        "lines": [
+          266,
+          268
+        ],
+        "text": "**Step 0. Start early**\n\nWe see teams delay building evals because they think they need hundreds of tasks. In reality, 20-50 simple tasks drawn from real failures is a great start. After all, in early agent development, each change to the system often has a clear, noticeable impact, and this large effect size means small sample sizes suffice. More mature agents may need larger, more difficult evals to detect smaller effects, but it’s best to take the 80/20 approach in the beginning. Evals get harder to build the longer you wait. Early on, product requirements naturally translate into test cases. Wait too long and you're reverse-engineering success criteria from a live system."
+      },
+      {
+        "lines": [
+          290,
+          302
+        ],
+        "text": "**Step 5: Design graders thoughtfully**\n\nAs discussed above, great eval design involves choosing the best graders for the agent and the tasks. We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously for additional validation.\n\nThere is a common instinct to check that agents followed very specific steps like a sequence of tool calls in the right order. We’ve found this approach too rigid and results in overly brittle tests, as agents regularly find valid approaches that eval designers didn’t anticipate. So as not to unnecessarily punish creativity, it’s often better to grade what the agent produced, not the path it took.\n\nFor tasks with multiple components, build in partial credit **.** A support agent that correctly identifies the problem and verifies the customer but fails to process a refund is meaningfully better than one that fails immediately. It’s important to represent this continuum of success in results.\n\nModel grading often takes careful iteration to validate accuracy. LLM-as-judge graders should be closely calibrated with human experts to gain confidence that there is little divergence between the human grading and model grading. To avoid hallucinations, give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information. It can also help to create clear, structured rubrics to grade each dimension of a task, and then grade each dimension with an isolated LLM-as-judge rather than using one to grade all dimensions. Once the system is robust, it’s sufficient to use human review only occasionally.\n\nSome evaluations have subtle failure modes that result in low scores even with good agent performance, as the agent fails to solve tasks due to grading bugs, agent harness constraints, or ambiguity. Even sophisticated teams can miss these issues. For example, [Opus 4.5 initially scored 42% on CORE-Bench](https://x.com/sayashk/status/1996334941832089732?s=46&t=c5pEvnVdVbMkcR_rcCHplg) , until an Anthropic researcher found multiple issues: rigid grading that penalized “96.12” when expecting “96.124991…”, ambiguous task specs, and stochastic tasks that were impossible to reproduce exactly. After fixing bugs and using a less constrained scaffold, Opus 4.5’s score jumped to 95%. Similarly, [METR discovered](https://x.com/metr_evals/status/2001473506442375645?s=46) several misconfigured tasks in their time horizon benchmark that asked agents to optimize to a stated score threshold, but the grading required exceeding that threshold. This penalized models like Claude for following the instructions, while models that ignored the stated goal received better scores. Carefully double-checking tasks and graders can help avoid these problems.\n\nMake your graders resistant to bypasses or hacks. The agent shouldn’t be able to easily “cheat” the eval. Tasks and graders should be designed so that passing genuinely requires solving the problem rather than exploiting unintended loopholes."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 11,
+    "path": "research/autonomous-agents/11-managed-agents-2026-10-11.md",
+    "url": "https://www.anthropic.com/engineering/managed-agents",
+    "sha256": "36372cddd0abdb21d8a4fe13612d0364beca067de202443dff1b27f4a8d56992",
+    "quotes": [
+      {
+        "lines": [
+          45,
+          59
+        ],
+        "text": "The solution we arrived at was to decouple what we thought of as the “brain” (Claude and its harness) from both the “hands” (sandboxes and tools that perform actions) and the “session” (the log of session events). Each became an interface that made few assumptions about the others, and each could fail or be replaced independently.\n\n**The harness leaves the container.** Decoupling the brain from the hands meant the harness no longer lived inside the container. It called the container the way it called any other tool: `execute(name, input) → string` . The container became cattle. If the container died, the harness caught the failure as a tool-call error and passed it back to Claude. If Claude decided to retry, a new container could be reinitialized with a standard recipe: `provision({resources})` . We no longer had to nurse failed containers back to health.\n\n**Recovering from harness failure.** The harness also became cattle. Because the session log sits outside the harness, nothing in the harness needs to survive a crash. When one fails, a new one can be rebooted with `wake(sessionId)` , use `getSession(id)` to get back the event log, and resume from the last event. During the agent loop, the harness writes to the session with `emitEvent(id, event)` in order to keep a durable record of events.\n\n**The security boundary.** In the coupled design, any untrusted code that Claude generated was run in the same container as credentials—so a prompt injection only had to convince Claude to read its own environment. Once an attacker has those tokens, they can spawn fresh, unrestricted sessions and delegate work to them. Narrow scoping is an obvious mitigation, but this encodes an assumption about what Claude can't do with a limited token—and Claude is getting increasingly smart. The structural fix was to make sure the tokens are never reachable from the sandbox where Claude’s generated code runs.\n\nWe used two patterns to ensure this. Auth can be bundled with a resource or held in a vault outside the sandbox. For Git, we use each repository’s access token to clone the repo during sandbox initialization and wire it into the local git remote. Git `push` and `pull` work from inside the sandbox without the agent ever handling the token itself. For custom tools, we support MCP and store OAuth tokens in a secure vault. Claude calls MCP tools via a dedicated proxy; this proxy takes in a token associated with the session. The proxy can then fetch the corresponding credentials from the vault and make the call to the external service. The harness is never made aware of any credentials.\n\n## The session is not Claude’s context window\n\nLong-horizon tasks often exceed the length of Claude’s context window, and the standard ways to address this all involve irreversible decisions about what to keep. We’ve explored these techniques in [prior work](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) on context engineering. For example, compaction lets Claude save a summary of its context window and the memory tool lets Claude write context to files, enabling learning across sessions. This can be paired with context trimming, which selectively removes tokens such as old tool results or thinking blocks.\n\nBut irreversible decisions to selectively retain or discard context can lead to failures. It is difficult to know which tokens the future turns will need. If messages are transformed by a compaction step, the harness removes compacted messages from Claude’s context window, and these are recoverable only if they are stored. Prior work [has explored](https://arxiv.org/pdf/2512.24601) ways to address this by storing context as an object that lives _outside_ the context window. For example, context can be an object in a REPL that the LLM programmatically accesses by writing code to filter or slice it."
+      }
+    ],
+    "provenance": "retrieved full body"
+  },
+  {
+    "citation": 12,
+    "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+    "sha256": "5aa2166abab0cb62c71f7bb0d294b53bfc4238d21a09c6ec376bd590da349432",
+    "quotes": [
+      {
+        "lines": [
+          74,
+          96
+        ],
+        "text": "export async function agentLoop(thread: Thread): Promise<Thread> {\n\n    while (true) {\n        const nextStep = await b.DetermineNextStep(thread.serializeForLLM());\n        console.log(\"nextStep\", nextStep);\n\n        thread.events.push({\n            \"type\": \"tool_call\",\n            \"data\": nextStep\n        });\n\n        switch (nextStep.intent) {\n            case \"done_for_now\":\n            case \"request_more_information\":\n                // response to human, return the next step object\n                return thread;\n            case \"add\":\n            case \"subtract\":\n            case \"multiply\":\n            case \"divide\":\n                thread = await handleNextStep(nextStep, thread);\n        }\n    }"
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 13,
+    "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+    "sha256": "a3b425100f07f64d9918070222a38edd15eee58056fdae0ca0ad8e13c451e610",
+    "quotes": [
+      {
+        "lines": [
+          20,
+          31
+        ],
+        "text": "- **Architecture Matters (Threading vs. Loop):** Building this isn't magic. We dove into two main architectures: a simpler main loop that checks for user input between steps, and a more complex multi-threaded model that allows for true simultaneous operation. The choice depends entirely on your application's needs for responsiveness and complexity.\n\n## The One Thing to Remember\n\n> Don't use a framework. The nuances that you build by choosing an architecture is what gives your agent its identity. Own your own identity.\n\n## Key Takeaways\n\n- Interruptible agents transform the user experience by enabling real-time collaboration and course correction\n- Choose your architecture based on your needs: simple loop for straightforward cases, threading for true concurrent operation\n- The implementation details and nuances of your chosen architecture give your agent its unique identity\n- Building from scratch gives you control over the user experience that frameworks can't provide"
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 14,
+    "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+    "sha256": "2253b5013c1bcc2cc94dff9bf3f76bfe68c066d33224e84672eb8ff1f622b1b4",
+    "quotes": [
+      {
+        "lines": [
+          96,
+          122
+        ],
+        "text": "            # Phase 1: Planning\n            if self._boundary_check():\n                self._finish(\"cancelled\")\n                return\n            self.runtime.phase_index = 1\n            self.runtime.emit(\"phase\", \"Planning searches...\")\n            search_plan = loop.run_until_complete(mgr._plan_searches(self.current_query))\n            # Provide a structured echo similar to original manager\n            self.runtime.emit(\"section\", f\"Planned Searches ({len(search_plan.searches)})\")\n            for item in search_plan.searches:\n                self.runtime.emit(\"plan_item\", f\"{item.query} — {item.reason}\")\n\n            # Phase 2: Searches\n            if self._boundary_check():\n                self._finish(\"cancelled\")\n                return\n            self.runtime.phase_index = 2\n            self.runtime.emit(\"phase\", f\"Running {len(search_plan.searches)} searches...\")\n            search_results = loop.run_until_complete(mgr._perform_searches(search_plan))\n\n            # Phase 3: Write report\n            if self._boundary_check():\n                self._finish(\"cancelled\")\n                return\n            self.runtime.phase_index = 3\n            self.runtime.emit(\"phase\", \"Writing report...\")\n            report = loop.run_until_complete(mgr._write_report(self.current_query, search_results))"
+      },
+      {
+        "lines": [
+          140,
+          143
+        ],
+        "text": "    def _boundary_check(self) -> bool:\n        \"\"\"Return True if should stop (cancelled). Drain and apply messages otherwise.\"\"\"\n        if self.runtime.cancel_event.is_set() or self._stopped.is_set():\n            return True"
+      },
+      {
+        "lines": [
+          190,
+          195
+        ],
+        "text": "# Registry helpers for single-process usage\nclass InMemoryAgentSystem:\n    def __init__(self) -> None:\n        self._convos: dict[str, ConversationRuntime] = {}\n        self._threads: dict[str, AgentThread] = {}\n        self._lock = threading.RLock()"
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 15,
+    "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+    "sha256": "9efa44f4d6992aa2732577f30ba2eb900c3282a14d21e0528e80e2ee3585f578",
+    "quotes": [
+      {
+        "lines": [
+          147,
+          160
+        ],
+        "text": "Dex (10:26.402)\nWell, the thing I want to talk about is like, if you have this full deterministic workflow and one of these fails in a way that you don't predict, then you are screwed. But if you have a thing where like on an error, we loop back to an LLM step over here, then the LLM can try to wiggle its way out of the error in a way that you might not have thought of. Yes.\n\nVaibhav (10:32.699)\nyeah, Yeah, I see what you mean.\n\nDex (10:51.99)\nSo there's like this interesting, yeah, this is interesting trade off that I think is really important to think about in AI engineering, which is like.\n\nVaibhav (10:52.104)\nI hear what you wanna say.\n\nVaibhav (10:57.598)\nI think what you're trying to solve is like variance of inputs also goes up. Like the variance of inputs of what you can handle also goes up. But I think the thing that I was talking about is the thing that ends up going down is actually, let me put this over here. The thing that ends up going down is like the consistency."
+      },
+      {
+        "lines": [
+          213,
+          222
+        ],
+        "text": "Okay, you heard it here first, hot takes. So I had this make file and then I built this tiny little agent and it had two tools and it could do run, it was like read make tasks and run make tasks and it would just run the thing and give it the output, right?\n\nAnd I said, you know, hey, go build the project. And it freaked it, it messed it up. It got the wrong things. Like there was like a Docker thing that needed to happen. It just like couldn't really understand how to build the project. And this was also like, I think this was like Sonnet 3 or something. This was like before the really good Sonnet 3.5 model came out. And so like I started adding more directions. Like you have to build before you compile.\n\nand then I got parts of it right. And then I just kept adding more and more instructions here. And this is what I call control flow via prompt. And the lesson after the two hours of getting it working was I had literally just written run these seven tools in order and like.\n\ngo from there and if one of them failed, it couldn't really figure out its way out of it. And so like, the lesson there was like, okay, if I had just written a bash script to run this make file in order.\n\nDex (15:00.597)\nit would have taken me 90 seconds. And so was like, not everything is a good task for an agent. And if you know the order stuff is going to happen in, then you probably don't need it. Like you probably don't need an agent if you know the workflow order. And that's going to take me to like, what we're going to talk about today on the show is like, how do I apply these 12 factor agent principles to coding SDKs?"
+      },
+      {
+        "lines": [
+          1083,
+          1092
+        ],
+        "text": "Cool. Well, thank you guys so much. This was a blast. think the big takeaways were, and help me out here guys, my biggest takeaway that I would have you all take away from this is like.\n\nDex (01:14:44.514)\nDon't use prompts for control flow. If you know what the workflow is, use control flow for control flow because it's very, very good. And like start with something broad and robust in terms of being able to accept a wide range of inputs. And then when you learn about what the actual inputs look like, refine your workflow and try to have more happy paths available. And then you can still have the escape hatch of go fully agentic. You guys got takeaways?\n\nVaibhav (01:15:13.025)\nMichael Cheers.\n\nMike Hostetler (01:15:14.701)\nI would agree. There's a place for what I term classical AI, state machines, behavior trees. These are control flows that have been with us for 30 years. And now we're trying to insert this agentic loop with all this non-determinism and you need both. They both have a place. We're figuring out what that looks like, but you have to be on the cutting edge and it's going to be emergent over the next 12 to 18 months. And I'm excited for that."
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 16,
+    "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts",
+    "sha256": "7afc1de44b904a510a5fa12ba743589c0159cb569704bc038b49cd37f2d3ede2",
+    "quotes": [
+      {
+        "lines": [
+          129,
+          141
+        ],
+        "text": "        const answer = await rl.question(`${GREEN}>${RESET} `);\n        if (!answer || answer === \"EXIT\") {\n          inputQueue.close();\n        } else {\n          log(`${GREEN}[User]${RESET} ${answer}`);\n          inputQueue.push(answer);\n        }\n      }\n    }\n  }\n\n  if (!output) throw new Error(\"Step 1 failed\");\n  return output;"
+      },
+      {
+        "lines": [
+          231,
+          246
+        ],
+        "text": "        const answer = await rl.question(`${GREEN}>${RESET} `);\n        if (!answer || answer === \"EXIT\") {\n          inputQueue.close();\n        } else if (answer === \"APPROVE\") {\n          log(`${GREEN}[User]${RESET} Approved`);\n          inputQueue.push(\"The user approves this outline. Set userApprovedOutline to true.\");\n        } else {\n          log(`${GREEN}[User]${RESET} ${answer}`);\n          inputQueue.push(answer);\n        }\n      }\n    }\n  }\n\n  if (!output) throw new Error(\"Step 2 failed\");\n  return output;"
+      },
+      {
+        "lines": [
+          328,
+          335
+        ],
+        "text": "  try {\n    const step1 = await step1DesignDiscussion(task, rl, workflowLog, saveLog);\n    const step2 = await step2StructureOutline(task, step1.summary, rl, workflowLog, saveLog);\n    const step3 = await step3WritePlan(task, step2);\n\n    workflowLog.step3 = { output: step3, completedAt: new Date().toISOString() };\n    workflowLog.status = \"completed\";\n    workflowLog.completedAt = new Date().toISOString();"
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 17,
+    "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+    "sha256": "3eddcf46ee9775c47e577389d25e530e4cdf1550b8fc549c98419facf7016676",
+    "quotes": [
+      {
+        "lines": [
+          459,
+          464
+        ],
+        "text": "Dex (30:42.466)\nlike read the V2 docs and the existing learning tests and create a learning test that demonstrates how to use the new Stream Send API and document its behavior in various circumstances. And so literally, I just say this to Claude and Claude is gonna read, as long as you have a couple of these for it to read for examples and we'll push these up so you can use the, mean, these are for the Claude Agent SDK, but I also have one for like how does the node child process API work? Cause I think that's an interesting one.\n\nThere was an HMAC verification one of like how does the node crypto library work when like the lengths don't match and stuff like this But you basically log out some stuff and then you have assertions about like how this thing behaves so that if it changes you'll know But yeah, so what this is gonna do is literally gonna go read these v2 docs and generate for me a learning test and it's probably gonna make a learning test where these some of the initial assumptions are wrong like here's another one that we had a while ago where it's like\n\nwe think that allowed tools is a white list and this is the only tools that are allowed. And then when we run it, we actually see that like, we actually are gonna see that like this assertion fails. But what's nice is like Claude is giving, this is we talked about in the Ralph Wigum episode, we talked about back pressure and I think it's in the, I think it's actually, there's a picture in the notes."
+      },
+      {
+        "lines": [
+          638,
+          651
+        ],
+        "text": "\nDex (43:26.348)\nNo, but this is related to someone asked, have you guys experimented with LLM as judge for back pressure? And I think it's like, this is a really important nuance here is LLM as judge is useful in certain cases, but I think it's often over applied where you have the builder and the manager and they talk to each other and the manager gives feedback. It's like, they're both using the same freaking model.\n\nLike, yeah, maybe they're using different prompts and stuff, but you could just put the instructions from the manager into the builder prompt. The idea with real good back pressure is it's deterministic. Like a model can read code and say, hey, like this is good. You're like, hey, is this code great? And the model will read the code and be like, yep, it's good. It's comprehensive, got unit tests. You can ask the same model, same system prompt, but you ask like, hey, what's wrong with this code? And it will go find 10 things that are wrong with the code. And so like you can accidentally steer a model.\n\nVaibhav (43:55.855)\nYeah, exactly.\n\nVaibhav (44:16.772)\nExactly.\n\nDex (44:19.906)\nyou cannot accidentally steer a type checker. And so if you can give the model access to a tool that draws deterministic, like there's no opinions, there's no non-determinism in it, it's either right or wrong, and then give the model the feedback about why it gives the model a way to check its own work without having to rely on its decision-making, which is like, we all know models make bad decisions sometimes. They ship slop code, they do things wrong, they are constantly hallucinating. Yeah."
+      },
+      {
+        "lines": [
+          698,
+          708
+        ],
+        "text": "Vaibhav (46:43.867)\nThere's a tool in our code base called Cargosto that we built that does this. And this is another thing about these things. Dexter, for example, just did this back pressure episode where he built that tool to test the Cloud Code CLI. His team invested time to write unit tests and a unit testing framework like the pretty renderer, for example, for Cloud Code. So you can just easily see them. The model doesn't have to see the JSON. It sees a prettified response. Our team spent time that says look at our code base and produce that diagram.\n\nSo you can use our cargo stow, it's in our repo. can just like get it or like you can just copy and paste it, run your own stuff, but invest time in tooling.\n\nDex (47:21.87)\nAnother question from Varun, are there certain steps we can add in agents MD for back pressure? Yes, you can always prompt the model. Well, you can prompt the model and tell it how to run the things. But again, you want the back pressure to be somewhat deterministic. So it's like, if you directly tell the model, hey, when you're done, run the type check and here's how to run it. Great. If you tell it, hey, when you're done, run the type check and your agents MD has, here's how to run the type check for each package. Great.\n\nThe even more deterministic thing you could do is just have a global like stop hook where it's like whenever the agent thinks it's done talking you Deterministically run the checks and if any of them fail Then you inject that gets injected back into the models context window like hey this hook failed with this error or warning So lots of different ways to approach this\n\nVaibhav (48:08.087)"
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 18,
+    "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+    "sha256": "a9c42d7913b00c045e17b081b5bca70fdb005376f1c20c0d688dc0c363b42fea",
+    "quotes": [
+      {
+        "lines": [
+          34,
+          45
+        ],
+        "text": "\ttest(\"passing allowedTools: ['Read', 'Glob', 'Grep'] should restrict to read-only\", async () => {\n\t\tlet availableTools: string[] = [];\n\n\t\tconst q = query({\n\t\t\tprompt: \"Say hello\",\n\t\t\toptions: {\n\t\t\t\tcwd: tempDir,\n\t\t\t\tpermissionMode: \"default\",\n\t\t\t\tallowedTools: [\"Read\", \"Glob\", \"Grep\"], // <-- this looks like a whitelist\n\t\t\t\tmaxTurns: 1,\n\t\t\t\tmodel: \"haiku\",\n\t\t\t},"
+      },
+      {
+        "lines": [
+          48,
+          65
+        ],
+        "text": "\t\tfor await (const message of q) {\n\t\t\tif (message.type === \"system\" && message.subtype === \"init\") {\n\t\t\t\tavailableTools = message.tools;\n\t\t\t}\n\t\t}\n\n\t\tconsole.log(\"\\n--- What we expected ---\");\n\t\tconsole.log(\"Only Read, Glob, Grep available\");\n\t\tconsole.log(\"\\n--- What actually happened ---\");\n\t\tconsole.log(`Write available: ${availableTools.includes(\"Write\")}`);\n\t\tconsole.log(`Bash available:  ${availableTools.includes(\"Bash\")}`);\n\t\tconsole.log(`Edit available:  ${availableTools.includes(\"Edit\")}`);\n\t\tconsole.log(`Total tools:     ${availableTools.length}`);\n\n\t\t// If allowedTools is a whitelist, these dangerous tools should be GONE:\n\t\texpect(availableTools.includes(\"Write\")).toBe(false);  // should be gone... right?\n\t\texpect(availableTools.includes(\"Bash\")).toBe(false);   // should be gone... right?\n\t\texpect(availableTools.includes(\"Edit\")).toBe(false);   // should be gone... right?"
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  },
+  {
+    "citation": 19,
+    "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+    "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-17-prompt-injections-guardrails/transcript.txt",
+    "sha256": "30b33e37987eda1cae52ddb09eeba4505fb5105347dcf2003a97b0b266ec7316",
+    "quotes": [
+      {
+        "lines": [
+          149,
+          157
+        ],
+        "text": "like a for loop to build this context window in some various ways. But the key part is you obviously cannot trust the entire context window, so how do you deal with this? Well, one way is structured output. If you use structured output as an output, and you guarantee this, you kind of get prompt injection for free. And I'll talk about, okay, well we'll talk about this in a second. If you do it right,\n\nDex (10:31.672)\nAre you sure about that?\n\nYeah, because the tool call to post a request JSON of the user's data was structured output.\n\nVaibhav (10:43.031)\nYes, but that's because they're not doing it right. Let me show you the right way to do structured output that prevents this. And I'll do a couple different examples just to, think, prove my point. let's, let me actually, I will have to screen the screen share."
+      },
+      {
+        "lines": [
+          587,
+          595
+        ],
+        "text": "It really is. So what you do is you do this. Oops, okay, you changed the color. Yep. Every single time your AI pipeline is running, you're basically just running a background process that is inspecting the context.\n\nDex (34:32.438)\nYeah. So every time this happens, you have the developer, the user, you have the tool coming in and basically every single new message that gets added to the context window, you like kick off a background task, right?\n\nVaibhav (34:43.87)\nExactly. And this background task is its own agent loop. It could be as complicated or as simple as you want. It's like a guardrail agent.\n\nAnd what you do is, if this is ever bad, you basically submit a cancellation to this one."
+      },
+      {
+        "lines": [
+          623,
+          642
+        ],
+        "text": "Dex (36:48.674)\nYeah, so Joey's question was if the guardrail agent is slower, wouldn't the assistant returning the messages exposing the secret before the guardrail agent could catch it?\n\nVaibhav (36:59.508)\nSo now you just have to go decide how do you make this one faster? That's actually your job. And there's different things that you can say, for example. Like you could say like, hey, even though we have these buffer tokens in, we will not send them to the front end until the guardrail starts streaming. So you can build software around this to prevent this, where you're just like, okay, will not send any tokens to the front end until I get at least one token from the guardrail agent. And then I'll send some tokens in.\n\nDex (37:05.026)\nWell, it's also like the system message might be really...\n\nDex (37:18.36)\nOkay.\n\nDex (37:26.766)\nOkay, but then you're blocking on that inference, right? Then you're slow again.\n\nVaibhav (37:30.316)\nwhile you're blocking on that connection. Well, you're not as slow as this system though. This blocks on completion. This blocks on connection. So...\n\nDex (37:41.622)\nOkay, so it's like as long as you know that agent is starting to work. But yeah, the idea is like if the system message is really wrong, you might get the first five tokens of it, you know, URA dot dot dot, but then it gets deleted and replaced with actually I can't, like you cut the stream and you stop serving inference."
+      }
+    ],
+    "provenance": "immutable pinned artifact"
+  }
+]

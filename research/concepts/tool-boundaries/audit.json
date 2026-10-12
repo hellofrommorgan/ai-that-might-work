@@ -1,0 +1,121 @@
+{
+  "id": "tool-boundaries",
+  "date": "2026-10-11",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/README.md",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/tools.py",
+    "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/README.md",
+    "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/src/index.ts"
+  ],
+  "reading_method": "Full authored code/readme reads. No episode wiki pages used as evidence.",
+  "claim_checks": [
+    {
+      "claim": "May catalog scope comes from README, not a measured test of all tools.",
+      "citations": [
+        1
+      ],
+      "check": "README explicitly gives 10,674 tools and 1,285 servers.",
+      "result": "supported"
+    },
+    {
+      "claim": "Candidate selection truncates to 100 before ranking and retains 10 matches.",
+      "citations": [
+        2
+      ],
+      "check": "Full tools.py read confirms [:100], embedding calls, cosine sort, and max_matches = 10.",
+      "result": "supported"
+    },
+    {
+      "claim": "Selection becomes a dynamic Actions.tools union and can return a HumanMessage.",
+      "citations": [
+        2,
+        3
+      ],
+      "check": "Full tools.py and resume.baml read confirms TypeBuilder union, dynamic Actions, and PickAction return union.",
+      "result": "supported"
+    },
+    {
+      "claim": "May driver selects and prints rather than executing remote tools.",
+      "citations": [
+        2
+      ],
+      "check": "Full driver ends after printing selected name and arguments.",
+      "result": "supported"
+    },
+    {
+      "claim": "September token figures are archived cache-creation outputs, not a controlled universal benchmark.",
+      "citations": [
+        4
+      ],
+      "check": "README prints 13225 and 18957 total cache creation tokens for different demonstration commands.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "CLI and MCP permission examples differ.",
+      "citations": [
+        4
+      ],
+      "check": "README includes path-scoped Bash, mcp__linear2__*, and dangerously-skip-permissions examples.",
+      "result": "supported"
+    },
+    {
+      "claim": "Proxy writes headers and bodies without an explicit mask in the shown logger.",
+      "citations": [
+        5
+      ],
+      "check": "Full src/index.ts shows request/response objects passed to fs.appendFile. No redaction claim about an actual leak is made.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "Shortlisting, equivalent-permission comparison, and separate authority/log policy are recommendations.",
+      "citations": [
+        2,
+        4,
+        5
+      ],
+      "check": "Editorial synthesis explicitly labels recommendations as inference.",
+      "result": "editorial-inference"
+    }
+  ],
+  "limits": [
+    "May implementation considers only the first 100 parsed tools before ranking; catalog-wide recall is not reported.",
+    "May driver does not execute a remote tool.",
+    "September token examples differ in commands and permissions and do not establish a universal winner.",
+    "No observed credential disclosure is claimed from the diagnostic proxy."
+  ],
+  "checks": {
+    "required_frontmatter": "pass",
+    "dates_type_confidence_status": "pass",
+    "taxonomy_tags": "pass",
+    "body_words_excluding_frontmatter_sources_and_reference_markers": 454,
+    "body_range_300_600": "pass",
+    "minimum_two_published_primary_episodes": "pass",
+    "published_episode_ids": [
+      "aitw-007",
+      "aitw-023"
+    ],
+    "all_sources_exact_manifest_pairs": "pass",
+    "all_sources_pinned_to_manifest_commit": "pass",
+    "raw_source_sha256_matches_manifest": "pass",
+    "all_cited_sources_have_verbatim_quotes": "pass",
+    "numbered_sources_rendered_by_ledger_script": "pass",
+    "relationships_target_known_ids": "pass",
+    "editorial_synthesis_explicit": "pass",
+    "citation_verification": {
+      "command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/concepts/tool-boundaries/ledger.json verify wiki/concepts/tool-boundaries.md --strict --evidence --min-coverage 0.9",
+      "exit_code": 0,
+      "stdout": "info: stats: 29 prose sentence(s), 28 with declared provenance (97%) — 28 cited, 0 marked [unverified] (a sentence may be both); 5 distinct source(s) cited, 5 in ledger (5 with evidence quotes)\ncitations OK",
+      "stderr": ""
+    },
+    "local_verification_command": "python3 research/concepts/tool-boundaries/verify.py"
+  },
+  "principles_applied": [
+    {
+      "principle": "Prove It Works",
+      "choice": "Verify the actual page, manifest pairs, raw hashes, quotation matches, and citation ledger with a rerunnable local check."
+    }
+  ],
+  "integration_scope": "No navigation, manifest, schema, raw, global audit, graph, build outputs, skills, or commits were written. Root build and navigation integration belongs to the parent task."
+}

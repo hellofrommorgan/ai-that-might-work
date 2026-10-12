@@ -1,0 +1,683 @@
+{
+  "id": "observability",
+  "type": "design-audit",
+  "review_status": "reviewed",
+  "as_of": "2026-10-11",
+  "completed_at": "2026-10-12T00:47:20.547443-07:00",
+  "guide": "wiki/designs/observability.md",
+  "guide_sha256": "a3a138ba24aab222887dda4480a4b8c8a5a65c1b885656cff75a383ef8536f81",
+  "read_files": [
+    {
+      "path": "SCHEMA.md",
+      "sha256": "8499ec5c149c4ed9a2f03fc497b0eb0d1787bcc77ce7bfe33928fb72587c0f40",
+      "lines": 19,
+      "read_scope": "complete"
+    },
+    {
+      "path": "PRODUCT.md",
+      "sha256": "160be2acb6c17e878717965fec245ac8be3e205bd561c2f3b4957c2b52a3437f",
+      "lines": 39,
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/entry-index.json",
+      "sha256": "46294ddf9f77f750f787db5b370c3ddd9f694b1f4e3281065ce773f5f5d91f65",
+      "lines": 999,
+      "read_scope": "Initial lines 1-450 plus complete JSON parsed for exact episode IDs and transcript paths"
+    },
+    {
+      "path": "data/source-index.json",
+      "sha256": "9eb63102b88fb2fc84aa5ebf57636f288593a964b3c0fa01b6d65dd6c84b5949",
+      "lines": 8666,
+      "read_scope": "Complete JSON parsed for selected transcript URLs and hash validation"
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "6d858e604107e7a3356799204963c3075c4b676f9a420a1b7fa8f31603a66de8",
+      "lines": 10332,
+      "read_scope": "Lines 1-45 plus complete JSON parsed for retrieval metadata"
+    },
+    {
+      "path": "research/observability/captures.json",
+      "sha256": "f84e721a7ca7f60b4ceac3981595a31ffa6138fecfa9208d5b4196bbd64b9a5c",
+      "lines": 37,
+      "read_scope": "complete"
+    },
+    {
+      "path": "research/observability/recovered-primary-01.md",
+      "sha256": "e78dca1c37b3dfafcf555f1ba2678a3b967c50687b04940ef725840faaa9f53d",
+      "lines": 30,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ]
+    },
+    {
+      "path": "research/observability/recovered-primary-02.md",
+      "sha256": "fa6e933f08054be9802cf9af7d33faeadcae98d190b73b7f4b325e9792826e2c",
+      "lines": 613,
+      "read_scope": "Complete salvaged truncated extraction",
+      "read_ranges": [
+        [
+          1,
+          220
+        ],
+        [
+          221,
+          420
+        ],
+        [
+          421,
+          613
+        ]
+      ]
+    },
+    {
+      "path": "research/observability/recovered-primary-02-full.md",
+      "sha256": "018ffd339be99c7e56ddba7265dd3095ca0735ddf680d28f96036043641384f4",
+      "lines": 1661,
+      "read_scope": "Relevant restored sections reviewed; original head and tail cross-checked against salvaged extraction",
+      "read_ranges": [
+        [
+          441,
+          650
+        ],
+        [
+          795,
+          914
+        ],
+        [
+          1070,
+          1179
+        ]
+      ]
+    },
+    {
+      "path": "research/observability/recovered-primary-03.md",
+      "sha256": "1ef79be0f94ad50c9a40b8756c60ca5993426d0845805698f8af21b6dcb2e877",
+      "lines": 415,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          210
+        ],
+        [
+          211,
+          415
+        ]
+      ]
+    },
+    {
+      "path": "research/observability/recovered-primary-04.md",
+      "sha256": "11249d1f2988ee544303561c4734d1612592fbeb8d6d6ddac0ea961adeb13fc2",
+      "lines": 243,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          243
+        ]
+      ]
+    },
+    {
+      "path": "research/observability/recovered-primary-05.md",
+      "sha256": "9a05954b6bee4c5997c39320d620664257d8d5953e485d2b0f9c226b8bf7d7f5",
+      "lines": 207,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          207
+        ]
+      ]
+    },
+    {
+      "path": "research/observability/primary-06-traces.md",
+      "sha256": "75a17a1785a6f87a58ca6b390f490cf95b255b0ec3f2a123441a02b6530e02aa",
+      "lines": 389,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          389
+        ]
+      ]
+    },
+    {
+      "path": "wiki/concepts/workflow-state.md",
+      "sha256": "414dccaf6c3dad92f458e401f71081fd482c5fa7496841d18c55e99913e4b57f",
+      "lines": 160,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          130
+        ],
+        [
+          131,
+          160
+        ]
+      ]
+    },
+    {
+      "path": "wiki/concepts/agent-security.md",
+      "sha256": "66878a6364b100c9316714f3520fbab1d0e48f4c3782842aedbb463fc933b31d",
+      "lines": 115,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ]
+    },
+    {
+      "path": "wiki/concepts/human-approval.md",
+      "sha256": "d0e6d78b3a42cc871f645d8e33d7aeb7d1bd17a6f56d7eaccaedc163ed564b55",
+      "lines": 131,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          130
+        ],
+        [
+          131,
+          131
+        ]
+      ]
+    },
+    {
+      "path": "wiki/designs/evals.md",
+      "sha256": "41edb900342164a5924fb1d52d02a8c325e6a668411ca50b8356852647f32afa",
+      "lines": 45,
+      "read_scope": "Contemporaneous initial draft, used only to confirm canonical design ID"
+    },
+    {
+      "path": "scripts/verify.py",
+      "sha256": "3946687a5a7a1da7e31cd591fb345e3ea32b1c04cd5e2aae737fb716b7ec46ce",
+      "lines": 165,
+      "read_scope": "complete"
+    },
+    {
+      "path": "wiki/designs/observability.md",
+      "sha256": "a3a138ba24aab222887dda4480a4b8c8a5a65c1b885656cff75a383ef8536f81",
+      "lines": 256,
+      "read_scope": "complete"
+    },
+    {
+      "path": "raw/upstream/2026-07-07-agent-observability/transcript.txt",
+      "sha256": "732e1eb401c9837be842406e1b324cf24229d3e637d8b1ead46733367455cf88",
+      "lines": 826,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          210
+        ],
+        [
+          211,
+          520
+        ],
+        [
+          521,
+          826
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "sha256": "7cba8a99aee8688a46542403066c75fab8ba30b588b782d631fd0297be5b15b5",
+      "lines": 893,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          210
+        ],
+        [
+          211,
+          550
+        ],
+        [
+          551,
+          893
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "sha256": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a",
+      "lines": 788,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          550
+        ],
+        [
+          551,
+          788
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "sha256": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5",
+      "lines": 1009,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          350
+        ],
+        [
+          351,
+          680
+        ],
+        [
+          681,
+          1009
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-09-15-performance-engineering/transcript.txt",
+      "sha256": "d31ec73fedfb6f5a0d05e14d146c9bd39098221fe89a06b76ca56db59bcb936a",
+      "lines": 787,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          280
+        ],
+        [
+          281,
+          540
+        ],
+        [
+          541,
+          787
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "sha256": "3eddcf46ee9775c47e577389d25e530e4cdf1550b8fc549c98419facf7016676",
+      "lines": 793,
+      "read_scope": "complete",
+      "read_ranges": [
+        [
+          1,
+          270
+        ],
+        [
+          271,
+          540
+        ],
+        [
+          541,
+          793
+        ]
+      ]
+    }
+  ],
+  "captured_sources": [
+    {
+      "path": "research/observability/recovered-primary-01.md",
+      "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/README.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "e78dca1c37b3dfafcf555f1ba2678a3b967c50687b04940ef725840faaa9f53d",
+      "chars": 1617
+    },
+    {
+      "path": "research/observability/recovered-primary-02.md",
+      "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/gen-ai-agent-spans.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "fa6e933f08054be9802cf9af7d33faeadcae98d190b73b7f4b325e9792826e2c",
+      "chars": 60387
+    },
+    {
+      "path": "research/observability/recovered-primary-03.md",
+      "url": "https://arize-ai.github.io/openinference/spec/semantic_conventions.html",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "1ef79be0f94ad50c9a40b8756c60ca5993426d0845805698f8af21b6dcb2e877",
+      "chars": 41092
+    },
+    {
+      "path": "research/observability/recovered-primary-04.md",
+      "url": "https://opentelemetry.io/docs/collector/resiliency/",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "11249d1f2988ee544303561c4734d1612592fbeb8d6d6ddac0ea961adeb13fc2",
+      "chars": 10209
+    },
+    {
+      "path": "research/observability/recovered-primary-05.md",
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "9a05954b6bee4c5997c39320d620664257d8d5953e485d2b0f9c226b8bf7d7f5",
+      "chars": 9743
+    },
+    {
+      "path": "research/observability/recovered-primary-02-full.md",
+      "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/6fd0d763a092db245a54104fc1124031eb3c51d2/docs/gen-ai/gen-ai-agent-spans.md",
+      "retrieved_at": "2026-10-11T22:07:03-07:00",
+      "sha256": "018ffd339be99c7e56ddba7265dd3095ca0735ddf680d28f96036043641384f4",
+      "chars": 146974,
+      "note": "Complete cached extraction recovered; original head and tail match."
+    },
+    {
+      "path": "research/observability/primary-06-traces.md",
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "retrieved_at": "2026-10-12T00:19:55.058318-07:00",
+      "sha256": "75a17a1785a6f87a58ca6b390f490cf95b255b0ec3f2a123441a02b6530e02aa",
+      "chars": 13067
+    }
+  ],
+  "citation_ledger": "research/observability/ledger.json",
+  "claims_checked": [
+    {
+      "claim": "GenAI README and agent conventions remain Development and are labelled experimental.",
+      "citation": 1,
+      "source_path": "research/observability/recovered-primary-01.md",
+      "evidence_lines": [
+        [
+          5,
+          7
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "Remote versus internal agent invocation and workflow entry-point boundaries.",
+      "citation": 2,
+      "source_path": "research/observability/recovered-primary-02-full.md",
+      "evidence_lines": [
+        [
+          198,
+          210
+        ],
+        [
+          545,
+          564
+        ],
+        [
+          803,
+          824
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "Conversation IDs must not be fabricated using UUID, trace ID, or content-hash fallbacks.",
+      "citation": 2,
+      "source_path": "research/observability/recovered-primary-02-full.md",
+      "evidence_lines": [
+        [
+          283,
+          305
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "Detailed GenAI token counts are subsets of totals.",
+      "citation": 2,
+      "source_path": "research/observability/recovered-primary-02-full.md",
+      "evidence_lines": [
+        [
+          337,
+          374
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "OpenInference requires operation kind and represents token counts, USD costs, indexed documents, and multimodal fields.",
+      "citation": 3,
+      "source_path": "research/observability/recovered-primary-03.md",
+      "evidence_lines": [
+        [
+          8,
+          24
+        ],
+        [
+          91,
+          109
+        ],
+        [
+          119,
+          154
+        ],
+        [
+          311,
+          385
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "OpenTelemetry spans contain context, timestamps, attributes, events, status, and links; links connect async causality.",
+      "citation": 12,
+      "source_path": "research/observability/primary-06-traces.md",
+      "evidence_lines": [
+        [
+          166,
+          178
+        ],
+        [
+          294,
+          314
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "Head sampling cannot retain every error; tail sampling needs stateful capacity.",
+      "citation": 5,
+      "source_path": "research/observability/recovered-primary-05.md",
+      "evidence_lines": [
+        [
+          101,
+          176
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "Collector queues and retry expiry, crashes, and disk failure can lose telemetry.",
+      "citation": 4,
+      "source_path": "research/observability/recovered-primary-04.md",
+      "evidence_lines": [
+        [
+          27,
+          87
+        ],
+        [
+          189,
+          239
+        ]
+      ],
+      "classification": "documented-convention",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "July observability episode advocates rich queryable traces, omits risky values, and cautions against agent conclusions.",
+      "citation": 6,
+      "source_path": "raw/upstream/2026-07-07-agent-observability/transcript.txt",
+      "evidence_lines": [
+        [
+          530,
+          549
+        ],
+        [
+          573,
+          600
+        ],
+        [
+          800,
+          819
+        ]
+      ],
+      "classification": "episode-claim",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "March redaction episode distinguishes risk levels, discusses checker uncertainty, and describes reviewed eval feedback.",
+      "citation": 7,
+      "source_path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+      "evidence_lines": [
+        [
+          40,
+          51
+        ],
+        [
+          121,
+          156
+        ],
+        [
+          551,
+          565
+        ],
+        [
+          813,
+          840
+        ]
+      ],
+      "classification": "episode-claim",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "July benchmark episode questions one-off success as evidence of long-term maintainability.",
+      "citation": 8,
+      "source_path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "evidence_lines": [
+        [
+          180,
+          208
+        ],
+        [
+          622,
+          673
+        ]
+      ],
+      "classification": "episode-claim",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "August episode reports green tests despite representation problems and separates cancellation request from worker acknowledgement.",
+      "citation": 9,
+      "source_path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "evidence_lines": [
+        [
+          281,
+          294
+        ],
+        [
+          872,
+          885
+        ]
+      ],
+      "classification": "episode-claim",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "September episode discusses telemetry overhead, isolated measurements, and default omissions for cheap built-ins.",
+      "citation": 10,
+      "source_path": "raw/upstream/2026-09-15-performance-engineering/transcript.txt",
+      "evidence_lines": [
+        [
+          42,
+          53
+        ],
+        [
+          131,
+          138
+        ],
+        [
+          750,
+          755
+        ]
+      ],
+      "classification": "episode-claim",
+      "result": "supported-in-captured-text"
+    },
+    {
+      "claim": "February episode proposes learning tests for external contracts and describes changed session continuation.",
+      "citation": 11,
+      "source_path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "evidence_lines": [
+        [
+          194,
+          253
+        ],
+        [
+          354,
+          363
+        ]
+      ],
+      "classification": "episode-claim",
+      "result": "supported-in-captured-text"
+    }
+  ],
+  "editorial_recommendations": [
+    "Application-owned run/workflow/attempt/step identifiers and retry links",
+    "Operation coverage, cost accounting, and outcome schema",
+    "Pre-export allowlists and private multimodal artifact boundaries",
+    "Baseline plus error-enriched sampling, delivery alerts, and proposed retention",
+    "Sandboxed replay and reviewed production-to-eval feedback",
+    "Tenant-scoped diagnostic queries and adoption acceptance checks"
+  ],
+  "verification": {
+    "artifact_checks": {
+      "result": "PASS",
+      "body_words": 1406,
+      "words_including_sources": 1456,
+      "ledger_sources": 12,
+      "salvaged_capture_hashes_verified": 5,
+      "published_episode_transcripts": 6,
+      "relationships": 12,
+      "sql_queries_syntax_checked": 2,
+      "sql_scope": "EXPLAIN against an empty in-memory proposed schema, not production results",
+      "missing_compiled_targets": [],
+      "runtime_acceptance_checks_executed": false
+    },
+    "citation_check": {
+      "exit_code": 0,
+      "output": "info: stats: 125 prose sentence(s), 27 with declared provenance (22%) \u2014 27 cited, 0 marked [unverified] (a sentence may be both); 12 distinct source(s) cited, 12 in ledger (12 with evidence quotes)\ncitations OK\n"
+    },
+    "commands": [
+      "python3 research/observability/verify.py",
+      "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/observability/ledger.json verify wiki/designs/observability.md --strict --evidence"
+    ]
+  },
+  "limits": [
+    "No production instrumentation, exporter deployment, privacy audit, replay execution, or vendor performance comparison was performed. Guide acceptance checks are proposed, not passed runtime tests.",
+    "All six specified published transcripts were read completely in bounded chunks. Episode experiments and numerical estimates were not independently reproduced.",
+    "The original agent-spans salvage contains a truncated middle. Recovered the complete cached 146974-character extraction into a new file, verified matching captured head and tail, and preserved the original hash and file. Relevant restored sections were read, not every repeated generated table.",
+    "Experimental OTel GenAI conventions are pinned to the salvaged commit and retain the exact Development status line. OpenInference is a dated capture, not a promise of backend interchangeability.",
+    "Supplementary traces documentation was retrieved after midnight on 2026-10-12 local time. The guide retains the requested editorial as-of and created/updated dates of 2026-10-11; capture metadata preserves the actual retrieval time.",
+    "Repository-wide build, source-index regeneration, graph, coverage, and log updates are outside the delegated write scope and remain the parent task. No commit, push, or deployment occurred.",
+    "The evidence verifier reports low overall citation density because most prose is explicitly labelled editorial recommendations. All documented and episode claims have numbered citations and source excerpts."
+  ],
+  "issues_encountered": [
+    "An execute_code kernel restarted once; reloaded imports and state.",
+    "The initially referenced episode-page path was temporarily absent while sibling compilation ran, so transcript URLs came from data/source-index.json. All linked targets resolved by final scoped verification.",
+    "Strict citation verification initially treated citation-adjacent prose as over-cited sentences. Split source-bearing sentences onto separate lines, then reran successfully."
+  ]
+}

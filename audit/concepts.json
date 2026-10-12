@@ -1,0 +1,1295 @@
+{
+  "entries": [
+    {
+      "id": "context-engineering",
+      "page": "wiki/concepts/context-engineering.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/context-engineering.md",
+        "raw/upstream/2025-07-08-context-engineering/README.md",
+        "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+        "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+        "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+        "research/concepts/context-engineering/ledger.json"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/context-engineering.md",
+          "scope": "full page"
+        },
+        {
+          "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+          "lines": [
+            1,
+            60
+          ],
+          "total_lines": 60,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+          "lines": [
+            1,
+            69
+          ],
+          "total_lines": 69,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+          "lines": [
+            1,
+            126
+          ],
+          "total_lines": 126,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+          "lines": [
+            1,
+            164
+          ],
+          "total_lines": 164,
+          "coverage": "full"
+        },
+        {
+          "path": "research/concepts/context-engineering/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        }
+      ],
+      "claims_checked": [
+        "Checked July notes on unified token assembly, deterministic date/profile injection, application-owned timezone handling, existing-memory summarization context, and user-scoped calendar/inbox tools.",
+        "Checked August research/planning/implementation sequence, naming consistency, intentional compaction, specialized subagents, and human review against the original README.",
+        "Checked journal sequence of bad research, fresh-window fixation, stale six-month checkout, discarded documents, and renewed canary checkout. The incomplete comparison says no-research finished faster without a correctness verdict.",
+        "Checked researched plan preserves grammar and runtime, proposes semantic single-@ validation, and lists unchecked error-location/no-false-positive acceptance criteria rather than achieved test results.",
+        "Checked two published episode contexts and dated progression. Memory, tool-boundary, and model-selection relations are explicitly editorial mechanisms or inferences, not asserted speaker consensus."
+      ],
+      "limitations": [
+        "Read authored notes, preparation journal, and proposed plan in full; did not read full episode transcripts or inspect the referenced BAML repository implementation.",
+        "No model calls, implementation run, correctness comparison, or measured research-performance benefit established.",
+        "Model-selection relationship is an editorial evaluation recommendation, not a directly tested dependency in these sources."
+      ],
+      "source_episode_contexts": [
+        "aitw-013",
+        "aitw-017"
+      ],
+      "citation_evidence_check": {
+        "source_count": 4,
+        "quotes_checked": 14,
+        "failures": []
+      }
+    },
+    {
+      "id": "memory-systems",
+      "page": "wiki/concepts/memory-systems.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/memory-systems.md",
+        "research/concepts/memory-systems/ledger.json",
+        "raw/upstream/2025-07-08-context-engineering/README.md",
+        "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+        "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+        "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+        "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/memory-systems.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/memory-systems/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+          "lines": [
+            1,
+            60
+          ],
+          "total_lines": 60,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+          "lines": [
+            1,
+            48
+          ],
+          "total_lines": 48,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+          "lines": [
+            1,
+            203
+          ],
+          "total_lines": 203,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+          "lines": [
+            1,
+            47
+          ],
+          "total_lines": 47,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+          "lines": [
+            1,
+            80
+          ],
+          "total_lines": 80,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "lines": [
+            1,
+            229
+          ],
+          "total_lines": 229,
+          "coverage": "full"
+        }
+      ],
+      "claims_checked": [
+        "Verified July 8 notes recommend lossy memory, existing-memory context for summaries, and current-user-scoped calendar/inbox tools.",
+        "Verified July 15 README describes recent detail and older compressed summaries, names storage/retrieval/coherence concerns, and claims production readiness without supplying a verified decay interval or benchmark.",
+        "Inspected Redis scan/export, supported string/list/hash branches, and TTL inspection; these inspected files do not implement a decay scheduler.",
+        "Verified ExtractDate union and YYYY-MM-DD request, 1,000-character concurrent redaction with original-order restoration, and exception branch returning the original unredacted chunk.",
+        "Verified August runtime queue, cancellation, phase/status fields, default 500-event deque, appended info versus replaced replan query, and explicitly single-process in-memory registry.",
+        "Checked three published contexts and semantic contrast between lossy recall and exact workflow control. Durable-storage contrast and scoped-tool dependency are grounded editorial classifications."
+      ],
+      "limitations": [
+        "No Redis/model calls, redaction leakage experiment, recall benchmark, or restart-recovery test performed.",
+        "Negative scheduler/persistence conclusions are scoped to the cited inspected artifacts, not every file in the upstream episode.",
+        "README production-readiness/performance language remains attributed, not independently confirmed."
+      ],
+      "source_episode_contexts": [
+        "aitw-013",
+        "aitw-014",
+        "aitw-019"
+      ],
+      "citation_evidence_check": {
+        "source_count": 6,
+        "quotes_checked": 27,
+        "failures": []
+      }
+    },
+    {
+      "id": "model-selection",
+      "page": "wiki/concepts/model-selection.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/model-selection.md",
+        "research/concepts/model-selection/ledger.json",
+        "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+        "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+        "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+        "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+        "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+        "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+        "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+        "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/model-selection.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/model-selection/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+          "lines": [
+            1,
+            77
+          ],
+          "total_lines": 77,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+          "lines": [
+            1,
+            133
+          ],
+          "total_lines": 133,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+          "lines": [
+            1,
+            54
+          ],
+          "total_lines": 54,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+          "lines": [
+            1,
+            36
+          ],
+          "total_lines": 36,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+          "lines": [
+            1,
+            75
+          ],
+          "total_lines": 386,
+          "coverage": "bounded excerpt"
+        },
+        {
+          "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+          "lines": [
+            176,
+            325
+          ],
+          "total_lines": 386,
+          "coverage": "bounded excerpt"
+        },
+        {
+          "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+          "lines": [
+            1,
+            103
+          ],
+          "total_lines": 103,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+          "lines": [
+            1,
+            71
+          ],
+          "total_lines": 71,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+          "lines": [
+            1,
+            120
+          ],
+          "total_lines": 120,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+          "lines": [
+            161,
+            175
+          ],
+          "total_lines": 386,
+          "coverage": "bounded excerpt"
+        }
+      ],
+      "claims_checked": [
+        "Verified April expensive-first/small-model coverage recommendation and exact Llama8b versus CustomGPT4o routing, filename/current-code/instruction/schema inputs, and small-diff request.",
+        "Verified July fixed-prompt/model comparison recommendation, speed-versus-accuracy tradeoff, ClientRegistry override, shared DraftEmail call, result-file layout, and side-by-side textual-pattern viewer.",
+        "Verified July runner has no scored accuracy or latency/token-cost instrumentation. Viewer pattern highlighting is not a task-accuracy measure.",
+        "Verified July 2026 incumbent gate rejects empty reports, requires accuracy/cost/p95 checks together, and fails cost for unverified prices. Budget defaults are 0.0 accuracy drop, 1.2 cost, 1.5 latency; COST_DOWN uses 0.5 cost and 2.0 latency.",
+        "Verified deterministic gold-field checks and default three repeats in runner. No live result or ranking inferred from these mechanics.",
+        "Checked three published contexts, dates, contrasting budgets rather than invented presenter dispute, and editorial eval/context/gate dependencies."
+      ],
+      "limitations": [
+        "No provider calls, price refresh, new cost/latency/accuracy measurement, or current ranking produced.",
+        "Streamlit viewer inspected in bounded excerpts covering pattern checks, result loading, filtering, and comparison, not every rendering branch.",
+        "Later scorer returns no failures for an unlabelled gold case; page claim about gold comparisons is limited to labeled inputs and does not prove corpus coverage."
+      ],
+      "source_episode_contexts": [
+        "aitw-003",
+        "aitw-016",
+        "aitw-067"
+      ],
+      "citation_evidence_check": {
+        "source_count": 8,
+        "quotes_checked": 27,
+        "failures": []
+      }
+    },
+    {
+      "id": "tool-boundaries",
+      "page": "wiki/concepts/tool-boundaries.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/tool-boundaries.md",
+        "research/concepts/tool-boundaries/ledger.json",
+        "raw/upstream/2025-05-27-mcp-with-10000-tools/README.md",
+        "raw/upstream/2025-05-27-mcp-with-10000-tools/tools.py",
+        "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml",
+        "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/README.md",
+        "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/src/index.ts"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/tool-boundaries.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/tool-boundaries/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/README.md",
+          "lines": [
+            1,
+            57
+          ],
+          "total_lines": 57,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/tools.py",
+          "lines": [
+            1,
+            75
+          ],
+          "total_lines": 75,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-05-27-mcp-with-10000-tools/baml_src/resume.baml",
+          "lines": [
+            1,
+            134
+          ],
+          "total_lines": 134,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/README.md",
+          "lines": [
+            1,
+            231
+          ],
+          "total_lines": 231,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-09-16-coding-agent-tools-bash-vs-mcp/src/index.ts",
+          "lines": [
+            1,
+            144
+          ],
+          "total_lines": 144,
+          "coverage": "full"
+        }
+      ],
+      "claims_checked": [
+        "Verified May README attributes catalog size 10,674 tools/1,285 servers. Did not infer an independently counted catalog from that note.",
+        "Verified code truncates parsed tool catalog to first 100, embeds candidate schemas/query, cosine-ranks ten matches, and adds the shortlist union to dynamic Actions.tools.",
+        "Verified Actions/HumanMessage alternatives and driver that prints arguments then exits, not an implemented remote tool executor.",
+        "Verified September archived cache-creation totals 13,225 versus 18,957 occur under similar but different prompts, and README rejects a universal interface winner.",
+        "Verified Linear CLI Bash pattern, MCP tool-name allow pattern, separate dangerous-skip example, and proxy retaining headers/bodies without a masking step.",
+        "Checked two published contexts and substantive editorial MCP/catalog, context/schema-overhead, and security/permission relations. Token examples remain historical demonstration outputs, not controlled measurements."
+      ],
+      "limitations": [
+        "No embedding, catalog-recall evaluation, remote tool invocation, proxy run, or controlled Bash-versus-MCP benchmark performed.",
+        "Catalog counts remain source-attributed README values; tools.json itself was not enumerated.",
+        "Logger lacks masking in inspected file, but no actual credential leakage asserted."
+      ],
+      "source_episode_contexts": [
+        "aitw-007",
+        "aitw-023"
+      ],
+      "citation_evidence_check": {
+        "source_count": 5,
+        "quotes_checked": 23,
+        "failures": []
+      }
+    },
+    {
+      "id": "agent-security",
+      "page": "wiki/concepts/agent-security.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/agent-security.md",
+        "research/concepts/agent-security/ledger.json",
+        "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+        "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+        "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/event.baml",
+        "raw/upstream/2026-03-17-prompt-injections-guardrails/main.py",
+        "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/agent-security.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/agent-security/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+          "lines": [
+            1,
+            64
+          ],
+          "total_lines": 64,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+          "lines": [
+            1,
+            249
+          ],
+          "total_lines": 249,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/event.baml",
+          "lines": [
+            1,
+            47
+          ],
+          "total_lines": 47,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/main.py",
+          "lines": [
+            1,
+            25
+          ],
+          "total_lines": 25,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+          "lines": [
+            80,
+            163
+          ],
+          "total_lines": 998,
+          "coverage": "bounded excerpt"
+        },
+        {
+          "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+          "lines": [
+            428,
+            471
+          ],
+          "total_lines": 998,
+          "coverage": "bounded excerpt"
+        },
+        {
+          "path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt",
+          "lines": [
+            507,
+            654
+          ],
+          "total_lines": 998,
+          "coverage": "bounded excerpt"
+        }
+      ],
+      "claims_checked": [
+        "Verified GenerativeRule descriptions/examples, LeakRisk identifier/risk/reason, gpt-4o-mini detection/redaction, and empty CheckRedaction prompt.",
+        "Verified authored adversarial cases include spelled numbers, obfuscated contacts, contextual names, partial identifiers, medical notes, and a clean confusable message; no expected-result assertions or leakage metric claimed.",
+        "Verified Event nonempty date/participants assertions, embedded demonstration secret, schema-aware secret diversion, and Python system/user separation. Code supports attack construction, not universal confidentiality.",
+        "Read original transcript excerpts at 05:24-10:54, 23:58-27:05, and 29:24-38:23. Checked 10:11-10:43 Vaibhav/Dex disagreement about structured-output protection, deterministic constraints, triage, access/network proposals, serial false-positive/latency discussion, and background streaming race.",
+        "Checked two published March contexts. Shape-versus-confidentiality contrast, access-boundary dependency, and human-triage relationship have cited code/transcript support; recommendations remain explicitly editorial."
+      ],
+      "limitations": [
+        "Only bounded transcript excerpts read, not all 998 transcript lines. Incident discussion and vendor-internal suggestions were not independently verified.",
+        "No redaction or injection model run, leakage rate, or guardrail latency measurement produced.",
+        "Nonempty event fields do not enforce confidentiality, and the redaction checking function remains unfinished."
+      ],
+      "source_episode_contexts": [
+        "aitw-047",
+        "aitw-049"
+      ],
+      "citation_evidence_check": {
+        "source_count": 5,
+        "quotes_checked": 27,
+        "failures": []
+      }
+    },
+    {
+      "id": "structured-output",
+      "page": "wiki/concepts/structured-output.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/structured-output.md",
+        "research/concepts/structured-output/ledger.json",
+        "raw/upstream/2025-03-31-large-scale-classification/baml_src/pick_best_category.baml",
+        "raw/upstream/2025-03-31-large-scale-classification/hello.py",
+        "raw/upstream/2025-06-17-entity-extraction/baml_src/resume.baml",
+        "raw/upstream/2025-06-17-entity-extraction/hello.py",
+        "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+        "raw/upstream/2025-09-30-dyanmic-schemas/backend/server.py"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/structured-output.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/structured-output/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-03-31-large-scale-classification/baml_src/pick_best_category.baml",
+          "lines": [
+            1,
+            49
+          ],
+          "total_lines": 49,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-03-31-large-scale-classification/hello.py",
+          "lines": [
+            1,
+            98
+          ],
+          "total_lines": 98,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-06-17-entity-extraction/baml_src/resume.baml",
+          "lines": [
+            1,
+            138
+          ],
+          "total_lines": 138,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-06-17-entity-extraction/hello.py",
+          "lines": [
+            1,
+            91
+          ],
+          "total_lines": 91,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+          "lines": [
+            1,
+            113
+          ],
+          "total_lines": 113,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-09-30-dyanmic-schemas/backend/server.py",
+          "lines": [
+            1,
+            183
+          ],
+          "total_lines": 183,
+          "coverage": "full"
+        }
+      ],
+      "claims_checked": [
+        "Verified dynamic Category enum, scalar/array return contracts, caller-provided names/k aliases/descriptions, and active embedding shortlist of five before model selection.",
+        "Verified nested Resume/Experience/Company, verbatim name, well_known/well_known_subsidary/startup alternatives, nullable best-guess legal name, application company table and alias matching, unresolved absent names, and enrichment printed but not executed.",
+        "Verified GenerateBAML accepts text/image/audio/image array and proposes interface code/return type. Backend adds dynamic Response through TypeBuilder, catches construction BamlError as HTTP 400, and emits distinct partial/final envelopes.",
+        "Checked three published contexts and dated restriction-versus-dynamic-schema evolution. Context shortlist and application verification links describe mechanisms; execution-boundary/provisional-streaming/provenance advice is expressly editorial.",
+        "Checked absence of shortlist recall, entity-identity accuracy, schema failure measurements, and complete provenance/commit implementation in the inspected artifacts."
+      ],
+      "limitations": [
+        "No model evaluation, embedding call, identity lookup, dynamic-schema execution, or streaming integration run performed.",
+        "BAML type supports audio while inspected backend converts nontext/nonPDF uploaded binaries as Image; page does not assert fully implemented audio ingestion.",
+        "Existing ledger has only one quoted excerpt per source, so substantive claim verification relied on direct original-file reading rather than quote coverage alone."
+      ],
+      "source_episode_contexts": [
+        "aitw-001",
+        "aitw-010",
+        "aitw-025"
+      ],
+      "citation_evidence_check": {
+        "source_count": 6,
+        "quotes_checked": 6,
+        "failures": []
+      }
+    },
+    {
+      "id": "human-approval",
+      "page": "wiki/concepts/human-approval.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/human-approval.md",
+        "research/concepts/human-approval/ledger.json",
+        "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+        "raw/upstream/2025-06-03-humans-as-tools-async/baml_src/agent.baml",
+        "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+        "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+        "raw/upstream/2025-06-03-humans-as-tools-async/src/server.ts",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+        "raw/upstream/2025-08-19-interruptible-agents/baml_src/research.baml"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/human-approval.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/human-approval/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+          "lines": [
+            1,
+            70
+          ],
+          "total_lines": 70,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/baml_src/agent.baml",
+          "lines": [
+            1,
+            212
+          ],
+          "total_lines": 212,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+          "lines": [
+            1,
+            128
+          ],
+          "total_lines": 128,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+          "lines": [
+            1,
+            49
+          ],
+          "total_lines": 49,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/server.ts",
+          "lines": [
+            1,
+            187
+          ],
+          "total_lines": 187,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "lines": [
+            1,
+            229
+          ],
+          "total_lines": 229,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+          "lines": [
+            1,
+            87
+          ],
+          "total_lines": 87,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-19-interruptible-agents/baml_src/research.baml",
+          "lines": [
+            1,
+            129
+          ],
+          "total_lines": 129,
+          "coverage": "full"
+        }
+      ],
+      "claims_checked": [
+        "Verified June deterministic approval versus model-chosen human contact, potentially different approver/user, HumanTools union, and refund argument contract.",
+        "Verified inner loop stores proposal then pauses for divide/refund, arithmetic execution branches, division-only awaitingHumanApproval predicate, and refund executor storing success text without payment call.",
+        "Verified filesystem JSON/transcript persistence and reconstruction, callback thread_id reload, approval execution of last event, denial feedback, and unfinished HTTP askManager branch.",
+        "Verified August dedicated thread/boundary checks, appended information versus replacement query, concurrent completed-result consumption, and report input summaries. Late replan leaves existing search plan unchanged; cancellation is cooperative at boundaries.",
+        "Checked two published contexts and dated contrast between authorization waiting and ongoing steering. Workflow/persisted-proposal relationships and approval-versus-effect-verification contrast are grounded and explicitly editorial."
+      ],
+      "limitations": [
+        "No BAML/HTTP/payment/provider workflow executed; June server is visibly incomplete and predicate does not cover refunds.",
+        "Callback associates with a thread, not an independently validated immutable proposal. Editorial synthesis correctly recommends stronger proposal association.",
+        "August in-memory registry does not establish restart recovery or preemption during model/search calls."
+      ],
+      "source_episode_contexts": [
+        "aitw-008",
+        "aitw-019"
+      ],
+      "citation_evidence_check": {
+        "source_count": 8,
+        "quotes_checked": 30,
+        "failures": []
+      }
+    },
+    {
+      "id": "workflow-state",
+      "page": "wiki/concepts/workflow-state.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/workflow-state.md",
+        "research/concepts/workflow-state/ledger.json",
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+        "raw/upstream/2025-08-19-interruptible-agents/README.md",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-11-05-event-driven-agents/README.md",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/workflow-state.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/workflow-state/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+          "lines": [
+            1,
+            23
+          ],
+          "total_lines": 23,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+          "lines": [
+            1,
+            99
+          ],
+          "total_lines": 99,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+          "lines": [
+            1,
+            71
+          ],
+          "total_lines": 71,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+          "lines": [
+            1,
+            47
+          ],
+          "total_lines": 47,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+          "lines": [
+            1,
+            229
+          ],
+          "total_lines": 229,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+          "lines": [
+            1,
+            177
+          ],
+          "total_lines": 177,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+          "lines": [
+            1,
+            237
+          ],
+          "total_lines": 237,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+          "lines": [
+            1,
+            86
+          ],
+          "total_lines": 86,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+          "lines": [
+            1,
+            51
+          ],
+          "total_lines": 51,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+          "lines": [
+            1,
+            40
+          ],
+          "total_lines": 40,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+          "lines": [
+            1,
+            42
+          ],
+          "total_lines": 42,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+          "lines": [
+            1,
+            54
+          ],
+          "total_lines": 54,
+          "coverage": "full"
+        }
+      ],
+      "claims_checked": [
+        "Verified April Thread event serialization, proposed-call/result appends, done/clarification pause, HTTP response_url/resume path, UUID-keyed in-process Map, and storage-replacement comment.",
+        "Verified August README loop-versus-thread tradeoff and runtime queue/status/cancel/phase fields. Traced plan-search-write sequence and boundary message merge; no return to planning after a late replacement.",
+        "Verified November README projects independent UI/model state, reducer queues during streaming and flushes on response completion, and model-memory service uses messages rather than queuedUserMessages.",
+        "Verified requested/approved/rejected/completed/failed command statuses, command_started emitted after approval event, requested-versus-completed interruption cleanup counts, and bounded in-memory event bus.",
+        "Verified reducer reads Date.now and generates identifiers during transitions, limiting exact replay without additional nondeterministic-value policy.",
+        "Checked manifest event date November 4 despite retained November 5 folder, three published contexts, and grounded editorial durable-storage, approval-state, and late-instruction verification relationships."
+      ],
+      "limitations": [
+        "No model-dependent workflow, Effect/Bun tests, process-failure recovery, or exactly-once side-effect test executed.",
+        "Original cited notes/code inspected, not full episode transcripts. README deterministic-replay language remains qualified against implementation.",
+        "Event architecture and approval state alone do not prove durable storage, authenticated callbacks, or safe command execution."
+      ],
+      "source_episode_contexts": [
+        "aitw-004",
+        "aitw-019",
+        "aitw-030"
+      ],
+      "citation_evidence_check": {
+        "source_count": 12,
+        "quotes_checked": 37,
+        "failures": []
+      }
+    },
+    {
+      "id": "verification-gates",
+      "page": "wiki/concepts/verification-gates.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/verification-gates.md",
+        "research/concepts/verification-gates/ledger.json",
+        "raw/upstream/2025-05-13-designing-evals/README.md",
+        "raw/upstream/2025-05-13-designing-evals/hello.py",
+        "raw/upstream/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+        "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/00c-collect-and-check.ts",
+        "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+        "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02b-the-fix.test.ts",
+        "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-hmac-verification.test.ts",
+        "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+        "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTableInteractive.stories.tsx"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/verification-gates.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/verification-gates/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-05-13-designing-evals/README.md",
+          "lines": [
+            1,
+            76
+          ],
+          "total_lines": 76,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-05-13-designing-evals/hello.py",
+          "lines": [
+            1,
+            30
+          ],
+          "total_lines": 30,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+          "lines": [
+            1,
+            57
+          ],
+          "total_lines": 57,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/00c-collect-and-check.ts",
+          "lines": [
+            1,
+            54
+          ],
+          "total_lines": 54,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+          "lines": [
+            1,
+            67
+          ],
+          "total_lines": 67,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02b-the-fix.test.ts",
+          "lines": [
+            1,
+            79
+          ],
+          "total_lines": 79,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-hmac-verification.test.ts",
+          "lines": [
+            1,
+            177
+          ],
+          "total_lines": 177,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+          "lines": [
+            1,
+            27
+          ],
+          "total_lines": 27,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/stories/DataTableInteractive.stories.tsx",
+          "lines": [
+            1,
+            194
+          ],
+          "total_lines": 194,
+          "coverage": "full"
+        }
+      ],
+      "claims_checked": [
+        "Verified May README intermediate probes, rubric categories, and production-derived golden data advice; generation/evaluation serialized before explicit assertions in Python.",
+        "Verified pacing slow/medium/fast, biases, integer estimatedCosts, and literal negative-cost assertion estimatedCosts < 0. Page calls it a captured-example limitation rather than a recommended policy.",
+        "Verified SDK event collection checks init/assistant/terminal success; naive allowedTools test expects Write/Bash/Edit removed, while follow-up source reports failed assumption and tests disallowedTools with read-tool preservation.",
+        "Verified HMAC authored tests for unequal-length timingSafeEqual exception and length guard returning false on truncated/empty signatures. Findings remain source-authored, not newly reproduced.",
+        "Verified April frontend pure/wired distinction and interactive mock-data sort/filter/loading stories explicitly making no network call.",
+        "Checked three published dates/contexts and grounded editorial eval rubric, tool-contract, and failed-gate/workflow-state relations; direct presenter disagreement and universal SDK security guarantees are not claimed."
+      ],
+      "limitations": [
+        "No provider calls, SDK restriction tests, HMAC tests, or rendered Storybook run independently reproduced during this concept audit.",
+        "Historical source-authored checks/findings do not establish present SDK behavior, measured false-positive rates, or release safety.",
+        "Stories expose controlled rendering state, not network authorization/integration behavior."
+      ],
+      "source_episode_contexts": [
+        "aitw-005",
+        "aitw-044",
+        "aitw-053"
+      ],
+      "citation_evidence_check": {
+        "source_count": 9,
+        "quotes_checked": 26,
+        "failures": []
+      }
+    },
+    {
+      "id": "multimodal-systems",
+      "page": "wiki/concepts/multimodal-systems.md",
+      "review_status": "reviewed",
+      "read_files": [
+        "wiki/concepts/multimodal-systems.md",
+        "research/concepts/multimodal-systems/ledger.json",
+        "raw/upstream/2025-07-22-multimodality/README.md",
+        "raw/upstream/2025-07-22-multimodality/main.py",
+        "raw/upstream/2025-07-22-multimodality/baml_src/resume.baml",
+        "raw/upstream/2025-12-02-multimodal-evals/baml_src/receipts.baml",
+        "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py"
+      ],
+      "read_scope": [
+        {
+          "path": "wiki/concepts/multimodal-systems.md",
+          "scope": "full page"
+        },
+        {
+          "path": "research/concepts/multimodal-systems/ledger.json",
+          "scope": "JSON parsed; URL identities and all recorded quotes compared programmatically with raw source text"
+        },
+        {
+          "path": "raw/upstream/2025-07-22-multimodality/README.md",
+          "lines": [
+            1,
+            99
+          ],
+          "total_lines": 99,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-22-multimodality/main.py",
+          "lines": [
+            1,
+            162
+          ],
+          "total_lines": 162,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-07-22-multimodality/baml_src/resume.baml",
+          "lines": [
+            1,
+            67
+          ],
+          "total_lines": 67,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-12-02-multimodal-evals/baml_src/receipts.baml",
+          "lines": [
+            1,
+            76
+          ],
+          "total_lines": 76,
+          "coverage": "full"
+        },
+        {
+          "path": "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+          "lines": [
+            1,
+            245
+          ],
+          "total_lines": 994,
+          "coverage": "bounded excerpt"
+        },
+        {
+          "path": "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+          "lines": [
+            245,
+            541
+          ],
+          "total_lines": 994,
+          "coverage": "bounded excerpt"
+        },
+        {
+          "path": "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+          "lines": [
+            572,
+            685
+          ],
+          "total_lines": 994,
+          "coverage": "bounded excerpt"
+        }
+      ],
+      "claims_checked": [
+        "Verified July authored PDF-to-image/crop/summary-total/human-escalation recommendations, pixel ImageChops difference, positional regions/common bands, page classification and separate transaction extraction.",
+        "Verified July main path saves preprocessing images, and take_page returns transaction count without complete extraction-and-validation recovery.",
+        "Verified December arithmetic/nonnegative/subtotal/unit-price/grand-total/completeness checks, 0.01 tolerances, one retry only after successful extraction fails evaluation, immediate return on initial extraction error, and first-attempt retention.",
+        "Verified semaphore-bounded receipt work and result serialization of evaluations/retry history, scoped as intended code mechanics rather than a successfully run pipeline.",
+        "Verified commented-out unit_discount/service_charge/rounding/discount_on_total schema fields still accessed by evaluator, grayscale conversion commented out, contrast default one, and metadata_path unused for ground-truth comparison in evaluate_receipt.",
+        "Checked two published contexts and dated proposal-versus-implementation tension. Visual context, typed transaction fields, arithmetic retry, and recommended human escalation substantively support the semantic links without invented speaker disagreement."
+      ],
+      "limitations": [
+        "No PDF/image preprocessing, provider call, receipt benchmark, or image-quality experiment executed; images and ground-truth annotations not inspected.",
+        "Receipt evaluator read in bounded excerpts covering lines 1-541 and 572-685, not reload/list-runs/CLI branches.",
+        "Schema/evaluator contract mismatch and unimplemented grayscale step prevent operational-reliability claims; internal arithmetic agreement is not ground-truth visual accuracy.",
+        "Existing ledger has only one excerpt per source, so claim verification used direct raw-file reading rather than treating quote coverage as complete."
+      ],
+      "source_episode_contexts": [
+        "aitw-015",
+        "aitw-035"
+      ],
+      "citation_evidence_check": {
+        "source_count": 5,
+        "quotes_checked": 5,
+        "failures": []
+      }
+    }
+  ],
+  "summary": {
+    "reviewed_count": 10,
+    "expected_count": 10,
+    "status": "reviewed",
+    "reviewed_at": "2026-10-12T01:20:38.437120-07:00",
+    "outcome": "All ten historical concept pages were reviewed against cited original artifacts. No factual corrections were required; existing IDs, taxonomy, citation numbers, and pages were preserved.",
+    "wiki_page_count_at_validation": 99,
+    "distinct_original_source_files": 65,
+    "frontmatter_source_objects": 68,
+    "typed_relationships_checked": 57,
+    "ledger_quotes_checked_against_originals": 222,
+    "common_read_context": [
+      {
+        "path": "SCHEMA.md",
+        "scope": "full schema"
+      },
+      {
+        "path": "data/manifest.json",
+        "scope": "JSON parsed for all cited source identities, published status, event dates, URLs, and source hashes"
+      },
+      {
+        "path": "scripts/verify.py",
+        "lines": [
+          100,
+          126
+        ],
+        "scope": "audit discovery and coverage rules"
+      },
+      {
+        "path": "wiki/",
+        "scope": "frontmatter IDs parsed across all 99 pages for link-target validation, not full-page review outside concepts"
+      }
+    ],
+    "verification": {
+      "all_required_frontmatter_fields_valid": true,
+      "all_typed_targets_and_wikilinks_resolve": true,
+      "relationship_types_in_schema": true,
+      "citation_ids_and_urls_match_existing_ledgers_and_frontmatter": true,
+      "source_paths_and_urls_match_manifest": true,
+      "manifest_source_hashes_match": true,
+      "all_concepts_have_at_least_two_distinct_published_episode_contexts": true,
+      "upcoming_evidence_count": 0,
+      "all_pages_distinguish_editorial_recommendations": true,
+      "all_pages_include_dated_evolution_and_evidence_limits": true,
+      "source_artifact_execution_or_new_performance_measurements": false,
+      "strict_citation_evidence_verifier": "All ten sources.py verify commands exited 0 with --strict --evidence using the existing per-concept ledgers.",
+      "external_link_validation_scope": "Pinned source URLs checked against captured manifest and local source hashes; live remote HTTP availability was not checked."
+    },
+    "page_checks": [
+      {
+        "id": "agent-security",
+        "source_objects": 5,
+        "published_episode_contexts": 2,
+        "typed_relationships": 5,
+        "inline_citation_ids": 5,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "context-engineering",
+        "source_objects": 4,
+        "published_episode_contexts": 2,
+        "typed_relationships": 5,
+        "inline_citation_ids": 4,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "human-approval",
+        "source_objects": 8,
+        "published_episode_contexts": 2,
+        "typed_relationships": 5,
+        "inline_citation_ids": 8,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "memory-systems",
+        "source_objects": 6,
+        "published_episode_contexts": 3,
+        "typed_relationships": 7,
+        "inline_citation_ids": 6,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "model-selection",
+        "source_objects": 8,
+        "published_episode_contexts": 3,
+        "typed_relationships": 6,
+        "inline_citation_ids": 8,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "multimodal-systems",
+        "source_objects": 5,
+        "published_episode_contexts": 2,
+        "typed_relationships": 6,
+        "inline_citation_ids": 5,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "structured-output",
+        "source_objects": 6,
+        "published_episode_contexts": 3,
+        "typed_relationships": 6,
+        "inline_citation_ids": 6,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "tool-boundaries",
+        "source_objects": 5,
+        "published_episode_contexts": 2,
+        "typed_relationships": 5,
+        "inline_citation_ids": 5,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "verification-gates",
+        "source_objects": 9,
+        "published_episode_contexts": 3,
+        "typed_relationships": 6,
+        "inline_citation_ids": 9,
+        "wikilinks_valid": true
+      },
+      {
+        "id": "workflow-state",
+        "source_objects": 12,
+        "published_episode_contexts": 3,
+        "typed_relationships": 6,
+        "inline_citation_ids": 12,
+        "wikilinks_valid": true
+      }
+    ],
+    "files_created": [
+      "audit/concepts.json"
+    ],
+    "concept_pages_modified": [],
+    "unresolved_factual_issues": [],
+    "retained_source_limitations": [
+      "Context journal comparison is unfinished; proposed plan criteria are unchecked.",
+      "Memory preprocessing fails open on redaction exceptions and does not establish a complete decay scheduler.",
+      "Approval HTTP example is unfinished, its approval predicate omits refunds, and refund success is only stored text.",
+      "In-memory runtime/event bus do not prove restart recovery; late replan preserves an older search plan.",
+      "Receipt schema omits attributes accessed by evaluator; grayscale conversion is disabled; arithmetic checks do not compare ground truth.",
+      "Security constraints, SDK tests, and model-swap mechanics do not establish general safety or new measured performance."
+    ],
+    "integration_note": "The requested audit/concepts.json is separate from corpus batch review loading, which currently reads batch-*.json and audit/entries. No build, global index, graph, or coverage artifact was modified in this scoped review."
+  }
+}

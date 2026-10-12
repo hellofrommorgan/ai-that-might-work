@@ -1,0 +1,425 @@
+[
+  {
+    "id": "aitw-009",
+    "page": "wiki/episodes/2025-06-10-cracking-the-prompting-interview.md",
+    "evidence_level": "recovered-captions",
+    "read_files": [
+      "raw/captions/2025-06-10-cracking-the-prompting-interview.txt",
+      "raw/upstream/2025-06-10-cracking-the-prompting-interview/README.md",
+      "raw/upstream/2025-06-10-cracking-the-prompting-interview/baml_src/codegen.baml",
+      "raw/upstream/2025-06-10-cracking-the-prompting-interview/baml_src/diarization.baml",
+      "raw/upstream/2025-06-10-cracking-the-prompting-interview/baml_src/labels.baml",
+      "raw/upstream/2025-06-10-cracking-the-prompting-interview/baml_src/plan.baml",
+      "raw/upstream/2025-06-10-cracking-the-prompting-interview/meta.md"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Citations select indexed content while application code owns URL mapping.",
+        "evidence": "[1] 03:54-14:16; [5] Answer.citations and prompt loop."
+      },
+      {
+        "claim": "Diarization assumes separated dialogue turns and uses context plus an OTHER label.",
+        "evidence": "[1] 20:20-30:19; [4] transcript:string[], context, speaker union."
+      },
+      {
+        "claim": "Person assertion accepts either first_name or last_name, not necessarily both.",
+        "evidence": "[6] Person @@assert({{ first_name || last_name }})."
+      },
+      {
+        "claim": "Code-generation formatting and parser benefits are attributed speaker claims, not measured comparative results.",
+        "evidence": "[1] 47:19-59:17; [3] fenced-code description."
+      },
+      {
+        "claim": "Evaluation-set advice and sentence-span proposal appear in the full closing material.",
+        "evidence": "[1] 46:47-47:16 and 01:22:13-01:23:15."
+      }
+    ],
+    "limitations": [
+      "Recovered automatic captions contain recognition errors and uncertain speaker boundaries.",
+      "No controlled quality or cost benchmark was reproduced.",
+      "Authored examples were read, not executed."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/captions/2025-06-10-cracking-the-prompting-interview.txt",
+      "complete_captured_file": true,
+      "line_ranges": [
+        [
+          1,
+          500
+        ],
+        [
+          501,
+          1000
+        ],
+        [
+          1001,
+          1500
+        ],
+        [
+          1501,
+          1900
+        ],
+        [
+          1901,
+          2112
+        ]
+      ]
+    }
+  },
+  {
+    "id": "aitw-021",
+    "page": "wiki/episodes/2025-09-02-voice-agent-supervisor-threading.md",
+    "evidence_level": "recovered-captions",
+    "read_files": [
+      "raw/captions/2025-09-02-voice-agent-supervisor-threading.txt",
+      "raw/upstream/2025-09-02-voice-agent-supervisor-threading/README.md",
+      "raw/upstream/2025-09-02-voice-agent-supervisor-threading/baml_src/clients.baml",
+      "raw/upstream/2025-09-02-voice-agent-supervisor-threading/baml_src/functions.baml",
+      "raw/upstream/2025-09-02-voice-agent-supervisor-threading/meta.md",
+      "raw/upstream/2025-09-02-voice-agent-supervisor-threading/voice_agent.py"
+    ],
+    "claims_checked": [
+      {
+        "claim": "The recovered caption duration disagrees with the README duration.",
+        "evidence": "[8] final timestamp 00:54:42; [9] video annotation 1h30m."
+      },
+      {
+        "claim": "Supervisor prompt checks last assistant response, but code takes its snapshot before appending the current response.",
+        "evidence": "[11] CheckCompliance instruction; [13] handle_turn snapshot and final append."
+      },
+      {
+        "claim": "Committed models are gpt-oss-120b and gpt-5.",
+        "evidence": "[10] SmallModel and SupervisorModel options."
+      },
+      {
+        "claim": "Supervisor failure is fail-open and late-handler corrections do not update conversation.",
+        "evidence": "[13] run_compliance_check exception and handle_supervisor_result."
+      },
+      {
+        "claim": "The presenters disclose a buggy demo and an untested TTS path.",
+        "evidence": "[8] 38:08-39:10."
+      }
+    ],
+    "limitations": [
+      "Automatic caption duration is 54:42 while README advertises 1h30m.",
+      "Live demo discloses review-timing bugs and untested TTS.",
+      "Current assistant text is absent from the initial review snapshot.",
+      "Late corrections are not appended to history; supervisor errors default to ON_TRACK.",
+      "No audio or provider calls executed."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/captions/2025-09-02-voice-agent-supervisor-threading.txt",
+      "complete_captured_file": true,
+      "line_ranges": [
+        [
+          1,
+          500
+        ],
+        [
+          501,
+          950
+        ],
+        [
+          951,
+          1350
+        ],
+        [
+          1351,
+          1513
+        ]
+      ]
+    }
+  },
+  {
+    "id": "aitw-032",
+    "page": "wiki/episodes/2025-11-18-building-an-animation-pipeline.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2025-11-18-building-an-animation-pipeline/transcript.md",
+      "raw/upstream/2025-11-18-building-an-animation-pipeline/README.md",
+      "raw/upstream/2025-11-18-building-an-animation-pipeline/meta.md"
+    ],
+    "claims_checked": [
+      {
+        "claim": "The initial workflow exports a WebM, asks for review, and subsequently reports upload.",
+        "evidence": "[14] 10:39-17:37."
+      },
+      {
+        "claim": "Semantic ordering extension is not the demonstrated success of the initial export.",
+        "evidence": "[14] 18:14-24:31 and 41:39-43:17."
+      },
+      {
+        "claim": "Programs should summarize and write JSON, rather than a model editing the whole drawing.",
+        "evidence": "[14] 23:34."
+      },
+      {
+        "claim": "The captured transcript ends mid-closing turn at 53:52.",
+        "evidence": "[14] final three lines."
+      },
+      {
+        "claim": "No exporter or slash-command authored code is included in this episode capture.",
+        "evidence": "Batch source inventory has only README, meta, transcript."
+      }
+    ],
+    "limitations": [
+      "Committed transcript ends mid-closing turn.",
+      "Captured directory has no exporter, slash-command, or private upload implementation.",
+      "Semantic reordering attempt missed intended interaction.",
+      "Font-loading issue acknowledged; no exported artifact reproduced."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2025-11-18-building-an-animation-pipeline/transcript.md",
+      "complete_captured_file": true,
+      "line_ranges": [
+        [
+          1,
+          320
+        ],
+        [
+          321,
+          640
+        ],
+        [
+          641,
+          909
+        ]
+      ]
+    }
+  },
+  {
+    "id": "aitw-044",
+    "page": "wiki/episodes/2026-02-10-agentic-backpressure-deep-dive.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/00c-collect-and-check.ts",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/01-hello-world.test.ts",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02b-the-fix.test.ts",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/04-structured-output.test.ts",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/05-hooks-and-side-effects.test.ts",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/README.md",
+      "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/meta.md"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Learning tests verify black-box contracts before plan-dependent implementation.",
+        "evidence": "[17] 13:30-17:50 and 39:56."
+      },
+      {
+        "claim": "Allowed-tools whitelist expectation is deliberately represented as a failing hypothesis.",
+        "evidence": "[20] opening question, expected tools, and assertions; [17] 30:42-32:19 discussion."
+      },
+      {
+        "claim": "DisallowedTools example tests selected tool removal but not a whole security guarantee.",
+        "evidence": "[21] tool-list assertions."
+      },
+      {
+        "claim": "Zod checks structured output and hook logging checks systemMessage visibility.",
+        "evidence": "[22] PizzaOrderSchema.parse; [23] eventsWithMessage assertion."
+      },
+      {
+        "claim": "Seven passing V2 learning tests are a recorded report, not a run by this compiler.",
+        "evidence": "[17] 39:03-39:40."
+      }
+    ],
+    "limitations": [
+      "SDK expectations are historical and version-specific.",
+      "Learning tests include a deliberately false whitelist hypothesis.",
+      "Selected tool removal is not a complete security or sandbox proof.",
+      "No live SDK or provider calls executed.",
+      "Design-level problems can still require human judgment."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "complete_captured_file": true,
+      "line_ranges": [
+        [
+          1,
+          320
+        ],
+        [
+          321,
+          560
+        ],
+        [
+          561,
+          793
+        ]
+      ]
+    }
+  },
+  {
+    "id": "aitw-055",
+    "page": "wiki/episodes/2026-04-28-no-vibes-design-docs.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "raw/upstream/2026-04-28-no-vibes-design-docs/README.md",
+      "raw/upstream/2026-04-28-no-vibes-design-docs/meta.md"
+    ],
+    "claims_checked": [
+      {
+        "claim": "BEP review and export synchronize human-facing UI and agent-facing Markdown.",
+        "evidence": "[26] 05:13-14:12."
+      },
+      {
+        "claim": "The shown synchronization CLI was uncommitted and its diff display needed work.",
+        "evidence": "[26] 09:xx-11:56."
+      },
+      {
+        "claim": "Concurrency choices are work-in-progress proposal decisions, not verified released behavior.",
+        "evidence": "[26] 03:04-04:30, 15:02-23:11, and 29:51-32:10."
+      },
+      {
+        "claim": "Rewrite separates design decisions from prior art, and reduces scope.",
+        "evidence": "[26] 24:38-29:23 and 35:33-37:44."
+      },
+      {
+        "claim": "The internal huddle recording used for rewrite was incomplete.",
+        "evidence": "[26] 24:09 mentions Granola breaking."
+      }
+    ],
+    "limitations": [
+      "Concurrency document is a proposal, not proof of implemented language semantics.",
+      "No dashboard, CLI, exported BEP, or concurrency code captured.",
+      "CLI diff defect and incomplete internal meeting transcript acknowledged.",
+      "One-shot implementation and document-size changes remain speaker reports."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "complete_captured_file": true,
+      "line_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          440
+        ],
+        [
+          441,
+          660
+        ],
+        [
+          661,
+          736
+        ]
+      ]
+    }
+  },
+  {
+    "id": "aitw-067",
+    "page": "wiki/episodes/2026-07-28-your-model-is-already-obsolete.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/README.md",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/baml_src/expense.baml",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/corpus.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/differ.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/models.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/optimize.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/meta.md",
+      "raw/upstream/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Demo labels are not all hand-checked and migration decisions remain task-specific.",
+        "evidence": "[29] 34:09 and 41:45."
+      },
+      {
+        "claim": "Gate requires all dimension checks and refuses empty reports or unknown prices.",
+        "evidence": "[35] gate and _cost_check; [40] corresponding tests."
+      },
+      {
+        "claim": "Budget defaults are 0.0 accuracy drop, 1.2 cost multiple, 1.5 latency multiple.",
+        "evidence": "[32] Budget dataclass."
+      },
+      {
+        "claim": "Differential agreement covers category, total, tax, n_items and can preserve incumbent errors.",
+        "evidence": "[34] _comparable and module caution."
+      },
+      {
+        "claim": "Runtime client overrides differ from optimizer file-based client swapping.",
+        "evidence": "[38] ClientRegistry; [37] client_pinned_to."
+      },
+      {
+        "claim": "Literal authored CORPUS has 30 Case records and default run repeats are 3.",
+        "evidence": "[33] AST count of CORPUS list; [38] DEFAULT_REPEATS."
+      },
+      {
+        "claim": "Optimizer improvement was not established for this case.",
+        "evidence": "[29] 45:27 states it did not work for his specific case."
+      }
+    ],
+    "limitations": [
+      "Generated demonstration labels were not all hand-verified.",
+      "Small policy-based corpus cannot establish broad model superiority.",
+      "Differential agreement preserves shared errors and compares only selected fields.",
+      "Aggregate transcript cache differs from per-case runner data.",
+      "Historical model availability, prices, and speed rankings were not reverified.",
+      "No paid model runs or optimizer improvement reproduced."
+    ],
+    "review_status": "reviewed",
+    "transcript_read": {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "complete_captured_file": true,
+      "line_ranges": [
+        [
+          1,
+          340
+        ],
+        [
+          341,
+          640
+        ],
+        [
+          641,
+          966
+        ]
+      ]
+    }
+  },
+  {
+    "id": "aitw-079",
+    "page": "wiki/episodes/2026-10-20-building-evals-on-production-data.md",
+    "evidence_level": "metadata-only",
+    "read_files": [
+      "raw/upstream/2026-10-20-building-evals-on-production-data/meta.md"
+    ],
+    "claims_checked": [
+      {
+        "claim": "Scheduled 2026-10-20T18:00:00Z, upcoming as of 2026-10-11.",
+        "evidence": "[41] eventDate."
+      },
+      {
+        "claim": "Only planned production-data evaluation scope can be inferred.",
+        "evidence": "[41] description."
+      },
+      {
+        "claim": "Playlist does not provide an episode-specific completed recording.",
+        "evidence": "[41] media URL is a YouTube playlist; batch video_url null."
+      },
+      {
+        "claim": "No complete-session findings, transcript, captions, README, or code exist in this capture.",
+        "evidence": "Batch source inventory contains only meta.md; recovery ledger marks not-eligible."
+      }
+    ],
+    "limitations": [
+      "Upcoming entry has no episode-specific recording or transcript.",
+      "Only metadata captured; no findings or mechanisms may be attributed.",
+      "Planned speakers and agenda are not proof of eventual attendance or content."
+    ],
+    "review_status": "reviewed"
+  }
+]

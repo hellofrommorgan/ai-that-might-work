@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/README.md",
+      "title": "aitw-008 2025-06-03 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- Webhook integration for non-blocking human approvals\n- Testing strategies for async agent workflows\n\n## Key Takeaways\n\n- Two types of human interaction - deterministic (code enforces human approval) and non-deterministic (agent chooses to contact a human)\n- approver might not be the person interacting with the chatbot\n- State management is key to building agents that can pause/resume for human interaction",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- Two types of human interaction - deterministic (code enforces human approval) and non-deterministic (agent chooses to contact a human)\n- approver might not be the person interacting with the chatbot\n- State management is key to building agents that can pause/resume for human interaction\n- Separate concerns of inner loop (agent) and outer loop (human interaction)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- approver might not be the person interacting with the chatbot\n- State management is key to building agents that can pause/resume for human interaction\n- Separate concerns of inner loop (agent) and outer loop (human interaction)\n\n## Whiteboards\n\n### inner vs outer loop\n\n![image](https://github.com/user-attachments/assets/3f3269f1-e177-473f-a4bc-7802255447dc)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/baml_src/agent.baml",
+      "title": "aitw-008 2025-06-03 baml_src/agent.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "message to send to the user about the work that was done. \n  \"#)\n}\nclass ProcessRefund {\n  intent \"process_refund\" \n  order_id string\n  amount int | float\n  reason string\n}\n\ntype HumanTools = ClarificationRequest | DoneForNow \ntype CalculatorTools = AddTool | SubtractTool | MultiplyTool | DivideTool\ntype CustomerSupportTools = ProcessRefund\n\nfunction DetermineNextStep(",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "intent \"done_for_now\"\n\n  message string @description(#\"\n    message to send to the user about the work that was done. \n  \"#)\n}\nclass ProcessRefund {\n  intent \"process_refund\" \n  order_id string\n  amount int | float\n  reason string\n}\n\ntype HumanTools = ClarificationRequest | DoneForNow \ntype CalculatorTools = AddTool | SubtractTool | MultiplyTool | DivideTool",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "its for the jeans they're too big and baggy what is this gen z nonsense?\n\n        they were $200\n      </user_input>\n    \"#\n  }\n}\n\n\n\n\ntest ProcessRefundDenied {\n  functions [DetermineNextStep]\n  args {\n    thread #\"\n      <user_input>\n      i need a refund for oreder 123541 for $200 the jeans are too big and baggy what is this gen z nonsense this is not fashion",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "title": "aitw-008 2025-06-03 src/agent.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// case \"request_approval_from_manager\":\n                // response to human, return the thread\n                return thread;\n            case \"divide\":\n            case \"process_refund\":\n                // divide and process_refund is scary, return it for human approval\n                return thread;\n            case \"add\":",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "// response to human, return the thread\n                return thread;\n            case \"divide\":\n            case \"process_refund\":\n                // divide and process_refund is scary, return it for human approval\n                return thread;\n            case \"add\":\n            case \"subtract\":\n            case \"multiply\":\n                thread = await handleNextStep(nextStep, thread);",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "return ['request_more_information', 'done_for_now'].includes(lastEvent.data.intent);\n    }\n\n    awaitingHumanApproval(): boolean {\n        const lastEvent = this.events[this.events.length - 1];\n        return lastEvent.data.intent === 'divide';\n    }\n\n    lastEvent(): Event {\n        return this.events[this.events.length - 1];\n    }\n}\n\nexport type CalculatorTool = AddTool | SubtractTool | MultiplyTool | DivideTool;",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "case \"process_refund\":\n            thread.events.push({\n                \"type\": \"tool_response\",\n                \"data\": \"refund processed successfully\"\n            });\n            return thread;\n    }\n}\n\nexport async function agentLoop(thread: Thread): Promise<Thread> {\n    while (true) {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "export async function agentLoop(thread: Thread): Promise<Thread> {\n    while (true) {\n        const nextStep = await b.DetermineNextStep(thread.serializeForLLM());\n\n        console.log(\"nextStep\", nextStep);\n\n        thread.events.push({\n            \"type\": \"tool_call\",\n            \"data\": nextStep\n        });\n\n        switch (nextStep.intent) {\n            case \"done_for_now\":\n            case \"request_more_information\":\n            // case \"request_approval_from_manager\":\n                // response to human, return the thread\n                return thread;\n            case \"divide\":\n            case \"process_refund\":\n                // divide and process_refund is scary, return it for human approval\n                return thread;\n            case \"add\":\n            case \"subtract\":\n            case \"multiply\":\n                thread = await handleNextStep(nextStep, thread);\n        }\n    }\n}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/state.ts",
+      "title": "aitw-008 2025-06-03 src/state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const data = await fs.readFile(filePath, 'utf8').catch(() => null);\n        if (!data) return undefined;\n        return new Thread(JSON.parse(data).events);\n    }\n\n    async update(id: string, thread: Thread): Promise<void> {\n        const filePath = path.join(this.threadsDir, `${id}.json`);",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "const filePath = path.join(this.threadsDir, `${id}.json`);\n        const txtPath = path.join(this.threadsDir, `${id}.txt`);\n        await Promise.all([\n            fs.writeFile(filePath, JSON.stringify(thread, null, 2)),\n            fs.writeFile(txtPath, thread.serializeForLLM())\n        ]);\n        return id;\n    }\n    \n    async get(id: string): Promise<Thread | undefined> {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "export class FileSystemThreadStore implements ThreadStore {\n    private threadsDir: string;\n    \n    constructor() {\n        this.threadsDir = path.join(process.cwd(), '.threads');\n    }\n    \n    async create(thread: Thread): Promise<string> {\n        await fs.mkdir(this.threadsDir, { recursive: true });",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "async get(id: string): Promise<Thread | undefined> {\n        const filePath = path.join(this.threadsDir, `${id}.json`);\n        const data = await fs.readFile(filePath, 'utf8').catch(() => null);\n        if (!data) return undefined;\n        return new Thread(JSON.parse(data).events);\n    }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/server.ts",
+      "title": "aitw-008 2025-06-03 src/server.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "notFound(res);\n                return;\n            }\n            break;\n    }\n\n\n    /* handle the response event */\n    if (body.type === \"function_call.completed\" && body.event.status?.approved) {\n        // run the function call and add the result to the thread\n        thread = await handleNextStep(thread.lastEvent().data, thread);",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "thread = new Thread([{type: \"conversation.created\", data: body.event.user_message}]);\n            break;\n        case \"human_contact.completed\":\n        case \"function_call.completed\":\n            threadId = body.event.spec.state?.thread_id;\n            if (!threadId) {\n                notFound(res);\n                return;\n            }\n            thread = await store.get(threadId);",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "console.log(`created human contact \"${lastEvent.data.message}\"`);\n                break;\n            case \"process_refund\":  // example, add more tools here\n                const approval = await askManager(lastEvent);\n                if (approval.approved) {\n                    \n            case \"divide\":\n                const intent = lastEvent.data.intent;",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "/* handle the response event */\n    if (body.type === \"function_call.completed\" && body.event.status?.approved) {\n        // run the function call and add the result to the thread\n        thread = await handleNextStep(thread.lastEvent().data, thread);\n    } else if (body.type === \"function_call.completed\" && !body.event.status?.approved) {\n        // add the denial to the thread\n        thread.events.push({\n            type: \"human_response\", \n            data: `user denied operation ${thread.lastEvent().data.intent} with feedback: ${body.event.status?.comment}`\n        });\n    } else if (body.type === \"human_contact.completed\") {\n        // add the human response to the thread\n        thread.events.push({\n            type: \"human_response\",\n            data: {\n                msg: body.event.status.response,\n            }\n        });\n    }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "title": "aitw-019 2025-08-19 runtime.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "self.runtime.status = \"running\"\n            self.runtime.emit(\"start\", f\"Research: {self.initial_query}\")\n\n            # Phase 1: Planning\n            if self._boundary_check():\n                self._finish(\"cancelled\")\n                return\n            self.runtime.phase_index = 1\n            self.runtime.emit(\"phase\", \"Planning searches...\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.runtime.phase_index = 2\n            self.runtime.emit(\"phase\", f\"Running {len(search_plan.searches)} searches...\")\n            search_results = loop.run_until_complete(mgr._perform_searches(search_plan))\n\n            # Phase 3: Write report\n            if self._boundary_check():\n                self._finish(\"cancelled\")\n                return",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Merge instructions by appending to the working query\n            merged = \"\\n\".join(new_instructions)\n            if saw_replan:\n                # Replace the query semantics on replan\n                self.current_query = merged\n                self.runtime.emit(\"replan\", f\"Replanned with new query:\")\n                self.runtime.emit(\"replan_query\", self.current_query)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.events.append(ProgressEvent(time.monotonic(), event_type, message))\n            self.events_cv.notify_all()\n\n    def queue_message(self, msg: Message) -> None:\n        if msg.kind == \"cancel\":\n            self.cancel_event.set()\n        else:\n            self.message_queue.put(msg)\n            self.new_msg_event.set()\n\n\nclass RuntimeAwareResearchManager(ResearchManager):",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.runtime.status = status\n        self.runtime.emit(\"done\", status)\n\n\n# Registry helpers for single-process usage\nclass InMemoryAgentSystem:\n    def __init__(self) -> None:\n        self._convos: dict[str, ConversationRuntime] = {}\n        self._threads: dict[str, AgentThread] = {}",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "def _boundary_check(self) -> bool:\n        \"\"\"Return True if should stop (cancelled). Drain and apply messages otherwise.\"\"\"\n        if self.runtime.cancel_event.is_set() or self._stopped.is_set():\n            return True\n\n        # Drain queue non-blocking and coalesce info/replan\n        new_instructions: list[str] = []\n        saw_replan = False\n        while True:\n            try:\n                msg = self.runtime.message_queue.get_nowait()\n            except Empty:\n                break\n            if msg.kind == \"cancel\":\n                self.runtime.cancel_event.set()\n            elif msg.kind == \"replan\":\n                saw_replan = True\n                if msg.text:\n                    new_instructions.append(msg.text)\n            else:  # info\n                if msg.text:\n                    new_instructions.append(msg.text)\n\n        if self.runtime.cancel_event.is_set():\n            return True\n\n        if new_instructions:\n            # Merge instructions by appending to the working query\n            merged = \"\\n\".join(new_instructions)\n            if saw_replan:\n                # Replace the query semantics on replan\n                self.current_query = merged\n                self.runtime.emit(\"replan\", f\"Replanned with new query:\")\n                self.runtime.emit(\"replan_query\", self.current_query)\n            else:\n                # Augment current query context\n                self.current_query = f\"{self.current_query}\\n\\nAdditional instructions:\\n{merged}\"\n                self.runtime.emit(\"info_merge\", \"Merged additional instructions into context\")\n\n        # Clear the \"new message\" edge trigger if no more pending\n        if self.runtime.message_queue.empty():\n            self.runtime.new_msg_event.clear()\n\n        return False",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "class InMemoryAgentSystem:\n    def __init__(self) -> None:\n        self._convos: dict[str, ConversationRuntime] = {}\n        self._threads: dict[str, AgentThread] = {}\n        self._lock = threading.RLock()\n\n    def start(self, convo_id: str, query: str) -> ConversationRuntime:\n        with self._lock:\n            if convo_id in self._threads and self._threads[convo_id].is_alive():\n                raise RuntimeError(f\"Conversation '{convo_id}' already running\")\n            runtime = ConversationRuntime(convo_id)\n            thread = AgentThread(runtime, query)\n            self._convos[convo_id] = runtime\n            self._threads[convo_id] = thread\n            thread.start()\n            return runtime\n\n    def queue(self, convo_id: str, msg: Message) -> None:\n        runtime = self._require_runtime(convo_id)\n        runtime.queue_message(msg)\n\n    def cancel(self, convo_id: str) -> None:\n        runtime = self._require_runtime(convo_id)\n        runtime.queue_message(Message(kind=\"cancel\"))\n\n    def get_runtime(self, convo_id: str) -> ConversationRuntime:\n        return self._require_runtime(convo_id)\n\n    def is_done(self, convo_id: str) -> bool:\n        rt = self._require_runtime(convo_id)\n        return rt.status in {\"done\", \"cancelled\"}\n\n    def _require_runtime(self, convo_id: str) -> ConversationRuntime:\n        with self._lock:\n            if convo_id not in self._convos:\n                raise KeyError(f\"Unknown conversation '{convo_id}'\")\n            return self._convos[convo_id]",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/manager.py",
+      "title": "aitw-019 2025-08-19 manager.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "async def _perform_searches(self, search_plan: WebSearchPlan) -> list[str]:\n        num_completed = 0\n        total = len(search_plan.searches)\n        tasks = [asyncio.create_task(self._search(item)) for item in search_plan.searches]\n        results = []\n        for task in asyncio.as_completed(tasks):\n            item, result = await task\n            if result is not None:",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "tasks = [asyncio.create_task(self._search(item)) for item in search_plan.searches]\n        results = []\n        for task in asyncio.as_completed(tasks):\n            item, result = await task\n            if result is not None:\n                results.append(result)\n                self._print_success(f\"{item.query}\")",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/research.baml",
+      "title": "aitw-019 2025-08-19 baml_src/research.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "searches WebSearchItem[] @description(\"A list of web searches to perform to best answer the query.\")\n}\n\n// Writer output type\nclass ReportData {\n  short_summary string         @description(\"A short 2-3 sentence summary of the findings.\")\n  markdown_report string       @description(\"The final report in markdown format.\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "the user is allergic to dogs\n    \"#\n  }\n}\n\n\n// Writer: generate a detailed report from the query and search summaries\nfunction WriteResearchReport(query: string, summaries: string[]) -> ReportData {\n  client CustomGPT4o\n  prompt #\"\n    You are a senior researcher tasked with writing a cohesive report for a research query.",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/transcriber/transcribe.py",
+      "title": "src/transcriber/transcribe.py",
+      "accessed": "2026-10-12"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/segment.py",
+      "title": "src/talk_segmenter/segment.py",
+      "accessed": "2026-10-12"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/talk_segmenter/transcript_splitter.py",
+      "title": "src/talk_segmenter/transcript_splitter.py",
+      "accessed": "2026-10-12"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-11-unconf-sf/src/generate_xposts.py",
+      "title": "src/generate_xposts.py",
+      "accessed": "2026-10-12"
+    }
+  ]
+}

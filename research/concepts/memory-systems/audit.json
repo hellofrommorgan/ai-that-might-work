@@ -1,0 +1,378 @@
+{
+  "id": "memory-systems",
+  "date": "2026-10-11",
+  "page": "wiki/concepts/memory-systems.md",
+  "ledger": "research/concepts/memory-systems/ledger.json",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2025-07-08-context-engineering/README.md",
+    "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+    "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+    "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+    "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+    "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+    "raw/upstream/2025-07-15-decaying-resolution-memory/explore_redis.py",
+    "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/redact_pii.baml"
+  ],
+  "read_verification": [
+    {
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "read_in_full": true,
+      "sha256": "3c62fb9d061b8e024bdb211df510bc67e42cc64d1301cc5069de534eed7eb81a",
+      "lines": 60,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "read_in_full": true,
+      "sha256": "9ccb750b7efb3a7c8deec1e451af16234ba12ad0492d9e5657cd5a1d662e3258",
+      "lines": 48,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "read_in_full": true,
+      "sha256": "f36b8db3ac9267718646b0ea3eae2af933e3d2578bf06a1309ec4f55f107545f",
+      "lines": 203,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+      "read_in_full": true,
+      "sha256": "59e46c404ce70936eb2e1c867d81571cbff8b3b5ea61ccc7fffec0651722b72c",
+      "lines": 47,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+      "read_in_full": true,
+      "sha256": "b62f3f29429965cb2391cb56ef9fb9b602d48268e920788141974a3cb67ad5ea",
+      "lines": 80,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "read_in_full": true,
+      "sha256": "2253b5013c1bcc2cc94dff9bf3f76bfe68c066d33224e84672eb8ff1f622b1b4",
+      "lines": 229,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/explore_redis.py",
+      "read_in_full": true,
+      "sha256": "84d50d2df799a6e6a6a80e67085cd9af3a0cd5bcedbcbbe3a34a0120d5d0c42a",
+      "lines": 195,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/redact_pii.baml",
+      "read_in_full": true,
+      "sha256": "5252017875cf2cbac770f0d7dd05866b452ab9646b6392a965ff81f4ad66cba1",
+      "lines": 38,
+      "matches_manifest_hash": true
+    }
+  ],
+  "claim_checks": [
+    {
+      "claim": "Lossy recall and user-scoped operations",
+      "source_ids": [
+        1
+      ],
+      "finding": "README lines 22 through 30 describe lossy memory, current-user tool scopes, history-aware summarization, and deterministic injection.",
+      "status": "supported"
+    },
+    {
+      "claim": "Recent detail and older summaries",
+      "source_ids": [
+        2
+      ],
+      "finding": "README lines 12 through 14 define decaying resolution. Production-ready wording is attributed, not independently accepted.",
+      "status": "supported"
+    },
+    {
+      "claim": "Redis export and TTL inspection",
+      "source_ids": [
+        3
+      ],
+      "finding": "Code scans thread_* and exports string, list, and hash values. TTL is inspected without an implemented decay policy.",
+      "status": "supported"
+    },
+    {
+      "claim": "Date extraction contract",
+      "source_ids": [
+        4
+      ],
+      "finding": "ExtractDate returns Dates or NotFound and requests YYYY-MM-DD strings.",
+      "status": "supported"
+    },
+    {
+      "claim": "Concurrent redaction with fail-open privacy risk",
+      "source_ids": [
+        5
+      ],
+      "finding": "Code uses 1000-character chunks, gathers calls, sorts by original order, and returns the original text on an exception.",
+      "status": "supported"
+    },
+    {
+      "claim": "Bounded in-process workflow state",
+      "source_ids": [
+        6
+      ],
+      "finding": "Runtime declares a default 500-event deque, message queue, query merge/replan, and single-process in-memory registry.",
+      "status": "supported"
+    },
+    {
+      "claim": "Lossy personalization versus exact control state",
+      "source_ids": [
+        1,
+        6
+      ],
+      "finding": "Editorial inference distinguishes summary retention from exact run control. No speaker dispute or restart recovery is claimed.",
+      "status": "editorial-inference"
+    },
+    {
+      "claim": "Incomplete decay implementation evidence",
+      "source_ids": [
+        2,
+        3,
+        5
+      ],
+      "finding": "Inspected files establish preparation steps but no complete decay schedule or verified performance benchmark.",
+      "status": "supported"
+    }
+  ],
+  "verbatim_evidence": [
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "Don't try to make your agent remember everything. Implement a summarization strategy like Decaying Resolution Memory (DRM) to create a focused, scalable memory that surfaces what's important over time.",
+      "lines": [
+        22,
+        22
+      ]
+    },
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "When creating summarization tasks, provide the model with the existing memory context. This allows it to understand what is 'notable' in the new information relative to the entire history.",
+      "lines": [
+        28,
+        28
+      ]
+    },
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-07-08-context-engineering/README.md",
+      "quote": "Give your agent semantically meaningful, human-like tools (e.g., 'check_calendar', 'search_inbox') instead of a generic 'retrieve_memory' function. Sandbox these tools to the current user to improve security and simplify the agent's task.",
+      "lines": [
+        24,
+        24
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "quote": "The key insight of DRM is that not all memories need the same resolution over time. Recent events stay detailed, while older events naturally compress into higher-level summaries.",
+      "lines": [
+        12,
+        12
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "quote": "The implementation focuses on practical concerns: storage efficiency, retrieval speed, and maintaining semantic coherence across different time resolutions",
+      "lines": [
+        32,
+        32
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "quote": "cursor, batch = r.scan(cursor, match=\"thread_*\", count=100)",
+      "lines": [
+        34,
+        34
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "quote": "                # Get all items for analysis\n                items = r.lrange(key, 0, -1)\n                print(f\"📋 Items:\")\n                for idx, item in enumerate(items[:5]):  # Show first 5\n                    try:",
+      "lines": [
+        93,
+        97
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "quote": "        elif key_type == 'hash':\n            fields = r.hgetall(key)\n            print(f\"\\n🗂️ Hash Fields ({len(fields)}):\")\n            for field, value in fields.items():\n                print(f\"  - {field}: {value[:100]}...\" if len(value) > 100 else f\"  - {field}: {value}\")",
+      "lines": [
+        83,
+        87
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "quote": "def export_threads_to_files(r: redis.Redis, output_dir: str = \"raw\"):",
+      "lines": [
+        120,
+        120
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/examine_threads.py",
+      "quote": "        # Check TTL\n        ttl = r.ttl(key)\n        if ttl > 0:\n            print(f\"\\n⏰ TTL: {ttl} seconds ({ttl // 3600} hours, {(ttl % 3600) // 60} minutes)\")\n        elif ttl == -1:",
+      "lines": [
+        107,
+        111
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+      "quote": "function ExtractDate(text: string) -> Dates | NotFound {",
+      "lines": [
+        12,
+        12
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/baml_src/extract_date.baml",
+      "quote": "Extract the date from the following text in YYYY-MM-DD format.",
+      "lines": [
+        16,
+        16
+      ]
+    },
+    {
+      "source_id": 5,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+      "quote": "\nCHUNK_SIZE = 1000\n\nasync def redact_pii_in_text(text: str) -> str:\n    \"\"\"Use BAML RedactPII to redact sensitive information asynchronously\"\"\"",
+      "lines": [
+        8,
+        12
+      ]
+    },
+    {
+      "source_id": 5,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+      "quote": "return text  # Return original if error",
+      "lines": [
+        19,
+        19
+      ]
+    },
+    {
+      "source_id": 5,
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/redact_pii.py",
+      "quote": "        # Sort by original chunk order\n        redacted_results.sort(key=lambda x: x[0])\n        redacted_content = ''.join([r[1] for r in redacted_results])\n\n        output_path.parent.mkdir(exist_ok=True)",
+      "lines": [
+        47,
+        51
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "quote": "        self.message_queue: Queue[Message] = Queue()\n        self.events: Deque[ProgressEvent] = deque(maxlen=max_events)\n        self.events_cv = threading.Condition()\n        self.lock = threading.RLock()\n        self.cancel_event = threading.Event()",
+      "lines": [
+        30,
+        34
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "quote": "def __init__(self, convo_id: str, max_events: int = 500) -> None:",
+      "lines": [
+        28,
+        28
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "quote": "                # Replace the query semantics on replan\n                self.current_query = merged\n                self.runtime.emit(\"replan\", f\"Replanned with new query:\")\n                self.runtime.emit(\"replan_query\", self.current_query)\n            else:",
+      "lines": [
+        170,
+        174
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "quote": "# Registry helpers for single-process usage\nclass InMemoryAgentSystem:\n    def __init__(self) -> None:\n        self._convos: dict[str, ConversationRuntime] = {}\n        self._threads: dict[str, AgentThread] = {}",
+      "lines": [
+        190,
+        194
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "quote": "# Registry helpers for single-process usage",
+      "lines": [
+        190,
+        190
+      ]
+    }
+  ],
+  "limits": [
+    "Authored July notes, export code, and preprocessing code do not establish a complete decaying-resolution scheduler.",
+    "No verified recall benchmark, decay interval, storage saving, or production deployment is demonstrated by the inspected files.",
+    "No Redis connection or model-dependent redaction run was performed.",
+    "Redaction returns original text on an error, so its fail-open branch is not a privacy guarantee.",
+    "The August registry is single-process and in memory, with no demonstrated restart-safe recovery.",
+    "Full site build and global navigation updates belong to the parent and were not run by this slice worker."
+  ],
+  "checks": {
+    "markdown_render": {"engine": "marked", "rendered": true, "html_characters": 6318, "editorial_synthesis_and_sources_headings_present": true},
+    "link_target_files_not_yet_present": ["aitw-013", "aitw-014", "aitw-019", "durable-agents"],
+    "integration_note": "All targets are allowed ids. Missing compiled episode and design pages are outside this worker scope and must be resolved by parent before the full build.",
+    "body_word_count": 565,
+    "body_prose_lines": 34,
+    "every_prose_line_has_citation": true,
+    "wikilinks": [
+      "aitw-013",
+      "aitw-014",
+      "aitw-019",
+      "context-engineering",
+      "durable-agents",
+      "tool-boundaries",
+      "workflow-state"
+    ],
+    "source_file_count": 6,
+    "published_episode_ids": [
+      "aitw-013",
+      "aitw-014",
+      "aitw-019"
+    ],
+    "source_hashes_match_manifest": true,
+    "source_pairs_match_manifest": true,
+    "urls_pinned_to_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+    "frontmatter_valid": true,
+    "tags_valid": true,
+    "relationships_valid": true,
+    "strict_evidence_verification": {
+      "exit_code": 0,
+      "stdout": "info: stats: 48 prose sentence(s), 41 with declared provenance (85%) — 41 cited, 0 marked [unverified] (a sentence may be both); 6 distinct source(s) cited, 6 in ledger (6 with evidence quotes)\ncitations OK",
+      "stderr": ""
+    }
+  },
+  "principles_applied": [
+    {
+      "principle": "principle-prove-it-works",
+      "decision": "Parse and inspect each written page, verify citations with the ledger, and compare source hashes against the manifest."
+    },
+    {
+      "principle": "principle-sequence-verifiable-units",
+      "decision": "Complete and verify one page before advancing to the next page."
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "id": "autonomous-agents",
+  "guide": "wiki/designs/autonomous-agents.md",
+  "review_status": "reviewed",
+  "reviewed_at": "2026-10-12",
+  "as_of": "2026-10-11",
+  "review_scope": "Source-grounded review of the complete guide, focused SDK and engineering passages with surrounding context, complete cited authored code, reviewed published episode pages, and selected original transcript passages. No complete-transcript review or live SDK execution is claimed.",
+  "guide_sha256": "6da13776bd570297c622ae132b2ad2b55b569624961afe55f482ccc92c29c8d9",
+  "read_files": [
+    {"path": "SCHEMA.md", "full_read": true, "line_ranges": [[1, 19]]},
+    {"path": "wiki/designs/autonomous-agents.md", "full_read": true, "line_ranges": [[1, 351]], "method": "Complete original guide read; three factual scope clarifications and updated date applied by targeted patch. Final hashes and structure checked programmatically."},
+    {"path": "research/autonomous-agents/captures.json", "full_read": true, "line_ranges": [[1, 112]]},
+    {"path": "research/autonomous-agents/evidence.json", "full_read": false, "line_ranges": [[1, 439]], "method": "read_file returned the entire line span but truncated long quote lines. Parsed the complete JSON and compared all 38 quote strings to their stated original-source line ranges; the original passages supporting guide claims were read separately."},
+    {"path": "research/autonomous-agents/citations.json", "full_read": false, "line_ranges": [[1, 233]], "method": "read_file truncated long quote lines. Parsed the complete JSON; all 19 ledger quotes match the corresponding captures using the grounded-citations script's quote_in_evidence function."},
+    {"path": "research/autonomous-agents/01-running_agents-2026-10-11.md", "full_read": false, "line_ranges": [[317, 416], [740, 869]], "purpose": "Runner loop, final output, turn limits, error handlers, and the distinction between approval snapshots and durable orchestration integrations."},
+    {"path": "research/autonomous-agents/02-human_in_the_loop-2026-10-11.md", "full_read": false, "line_ranges": [[225, 415]], "purpose": "Approval opt-in, run-wide interruptions, sticky decisions, RunState serialization, authenticated server-owned approval, atomic consumption, side-effect recovery, and versioning."},
+    {"path": "research/autonomous-agents/03-overview-2026-10-11.md", "full_read": false, "line_ranges": [[105, 162]], "purpose": "Agent SDK versus Client SDK, CLI, and hosted Managed Agents."},
+    {"path": "research/autonomous-agents/04-permissions-2026-10-11.md", "full_read": false, "line_ranges": [[1, 200], [245, 307]], "purpose": "Permission evaluation order, allow versus deny, callback bypass, exceptions, modes, and subagent inheritance."},
+    {"path": "research/autonomous-agents/05-typescript-2026-10-11.md", "full_read": false, "line_ranges": [[480, 544], [643, 664], [1740, 1809], [5689, 5804]], "purpose": "maxTurns, abortController, maxBudgetUsd, persistence, interrupt receipts, sandbox defaults and scope. Startup-failure section was read as additional context but supplies no guide claim."},
+    {"path": "research/autonomous-agents/06-secure-deployment-2026-10-11.md", "full_read": false, "line_ranges": [[1, 270]], "purpose": "Permissions are not sandboxing; independent isolation, proxy-held credentials, network limits, TLS caveats, and custom-tool boundaries."},
+    {"path": "research/autonomous-agents/07-building-effective-agents-2026-10-11.md", "full_read": false, "line_ranges": [[9, 48]], "purpose": "Publication date, subsequent tooling caveat, workflow/agent distinction, and simplest adequate implementation."},
+    {"path": "research/autonomous-agents/08-effective-context-engineering-for-ai-agents-2026-10-11.md", "full_read": false, "line_ranges": [[9, 129]], "purpose": "Publication date, compaction, external notes, context selection, and task-specific subagent discussion."},
+    {"path": "research/autonomous-agents/09-effective-harnesses-for-long-running-agents-2026-10-11.md", "full_read": false, "line_ranges": [[9, 118]], "purpose": "Publication date, compaction insufficiency in the reported coding experiment, incremental artifacts, and end-to-end tests."},
+    {"path": "research/autonomous-agents/10-demystifying-evals-for-ai-agents-2026-10-11.md", "full_read": false, "line_ranges": [[9, 68], [270, 313]], "purpose": "Transcript versus final environment outcome, repeated trials, deterministic graders, judge calibration, stable environments, and resistance to bypass."},
+    {"path": "research/autonomous-agents/11-managed-agents-2026-10-11.md", "full_read": true, "line_ranges": [[1, 93]]},
+    {"path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts", "full_read": true, "line_ranges": [[1, 99]]},
+    {"path": "raw/upstream/2025-08-19-interruptible-agents/README.md", "full_read": true, "line_ranges": [[1, 47]]},
+    {"path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py", "full_read": true, "line_ranges": [[1, 229]]},
+    {"path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md", "full_read": false, "line_ranges": [[60, 234], [315, 414], [1055, 1119]], "purpose": "Smaller adaptive loops inside ordinary control flow, the makefile recollection, structured phase handoffs, and closing recommendations."},
+    {"path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts", "full_read": true, "line_ranges": [[1, 353]]},
+    {"path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/utils.ts", "full_read": true, "line_ranges": [[1, 106]], "purpose": "Confirmed that closing the input queue resolves its readers with null, supporting the static EXIT-path analysis."},
+    {"path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt", "full_read": false, "line_ranges": [[428, 492], [615, 721]], "purpose": "Learning-test advocacy, intentional allowedTools hypothesis, deterministic feedback, model-judge caveats, and human review of architectural rules."},
+    {"path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts", "full_read": true, "line_ranges": [[1, 67]]},
+    {"path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt", "full_read": false, "line_ranges": [[110, 184], [535, 664]], "purpose": "Structured-output claim and challenge, background-supervisor proposal, buffering and token disclosure race, and speculative provider explanations."},
+    {"path": "wiki/episodes/2025-04-22-twelve-factor-agents.md", "full_read": true, "line_ranges": [[1, 140]]},
+    {"path": "wiki/episodes/2025-08-19-interruptible-agents.md", "full_read": true, "line_ranges": [[1, 121]]},
+    {"path": "wiki/episodes/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks.md", "full_read": true, "line_ranges": [[1, 123]]},
+    {"path": "wiki/episodes/2026-02-10-agentic-backpressure-deep-dive.md", "full_read": true, "line_ranges": [[1, 141]]},
+    {"path": "wiki/episodes/2026-03-17-prompt-injections-guardrails.md", "full_read": true, "line_ranges": [[1, 116]]},
+    {"path": "raw/captions/2025-04-22-twelve-factor-agents.txt", "full_read": false, "line_ranges": [[55, 82], [380, 404]], "purpose": "Recovery context only. Incremental integration and explicit non-rejection of frameworks; guide citation [12] remains grounded in original code, not these captions."},
+    {"path": "raw/captions/2025-08-19-interruptible-agents.txt", "full_read": false, "line_ranges": [[660, 840], [1450, 1516]], "purpose": "Recovery context only. Competing interruption policies, framework tradeoffs, and admitted missing phase rewind; guide citations [13][14] remain README and code evidence."},
+    {"path": "data/manifest.json", "full_read": false, "line_ranges": [[304, 338], [4311, 4345], [7215, 7249], [7593, 7627], [8334, 8368]], "method": "Read the five cited episode identities and dates. Parsed the complete JSON for their exact page paths, publication status, source URLs, and raw-file hash checks."},
+    {"path": "data/transcript-recovery.json", "full_read": false, "line_ranges": [[39, 55], [219, 235]], "method": "Inspected recovery entries for the two early episodes; verified their complete caption-file hashes programmatically without claiming complete caption reads."},
+    {"path": "audit/batch-03.json", "full_read": false, "line_ranges": [[1, 170]], "purpose": "Prior review context for aitw-004 and recovery provenance. The guide's facts were checked against original code and passages rather than accepted from this review."},
+    {"path": "audit/batch-08.json", "full_read": false, "line_ranges": [[25, 154]], "purpose": "Prior aitw-019 review context. Its stale no-transcript limitation was not adopted."},
+    {"path": "audit/batch-06.json", "full_read": false, "line_ranges": [[110, 229]], "purpose": "Confirmed reviewed status and prior scope for aitw-040."},
+    {"path": "audit/batch-10.json", "full_read": false, "line_ranges": [[190, 309]], "purpose": "Confirmed reviewed status and deliberate false hypothesis for aitw-044."},
+    {"path": "audit/design-durable-agents.json", "full_read": false, "line_ranges": [[1, 300]], "purpose": "Existing audit-format context only; its read claims were not inherited."},
+    {"path": "scripts/verify.py", "full_read": false, "line_ranges": [[1, 165], [130, 182]], "method": "Read the original complete 165-line verifier and then the changed recovery-check section during parallel repository work. Ran the actual verifier read-only."}
+  ],
+  "claims_checked": [
+    {
+      "claim": "Anthropic distinguishes predefined workflows from dynamically directed agents and recommends the simplest adequate implementation; the 2024 article's retrieved body warns of later tooling changes.",
+      "guide_lines": [231, 234],
+      "citations": [7],
+      "evidence": [{"path": "research/autonomous-agents/07-building-effective-agents-2026-10-11.md", "line_ranges": [[17, 40]]}],
+      "result": "supported",
+      "qualification": "The changed-body caveat is a 2026-10-11 observation, not evidence that today's SDK was present in the original 2024 article. Autonomy-selection criteria are explicitly editorial recommendations."
+    },
+    {
+      "claim": "OpenAI Runner loops through model calls, handoffs, and tools until classified final output; max_turns raises MaxTurnsExceeded unless handled and None disables that limit.",
+      "guide_lines": [238, 240],
+      "citations": [1],
+      "evidence": [{"path": "research/autonomous-agents/01-running_agents-2026-10-11.md", "line_ranges": [[338, 363], [807, 821], [829, 854]]}],
+      "result": "supported",
+      "qualification": "Final output classification is not artifact verification. Error handlers may return a controlled fallback; approvals and cancellation may stop a run before final output. The guide makes no universal completion guarantee."
+    },
+    {
+      "claim": "Claude Agent SDK embeds Claude Code tools, loop, and context management in Python or TypeScript, with maxTurns, abortController, and a query-local estimated maxBudgetUsd.",
+      "guide_lines": [241, 243],
+      "citations": [3, 5],
+      "evidence": [{"path": "research/autonomous-agents/03-overview-2026-10-11.md", "line_ranges": [[113, 143]]}, {"path": "research/autonomous-agents/05-typescript-2026-10-11.md", "line_ranges": [[490, 526]]}],
+      "result": "supported",
+      "qualification": "The Agent SDK, Client SDK, and hosted Managed Agents are different products. maxBudgetUsd can overshoot and excludes restored totals. The shared child/resume budget ledger in the guide is a recommendation, not an SDK capability demonstrated here."
+    },
+    {
+      "claim": "Claude allowedTools pre-approves listed tools rather than removing other tools; earlier approvals can bypass canUseTool, while PreToolUse hooks run first.",
+      "guide_lines": [245, 248],
+      "citations": [4],
+      "evidence": [{"path": "research/autonomous-agents/04-permissions-2026-10-11.md", "line_ranges": [[11, 111]]}],
+      "result": "supported",
+      "qualification": "The guide uses 'can bypass', not an unconditional statement. Ask rules, network-path reads, critical-path removal, plan mode, and user-interaction tools have exceptions. dontAsk is not tool removal; disallowedTools bare names remove definitions. Permissions alone do not establish a filesystem/network security boundary."
+    },
+    {
+      "claim": "OpenAI supports run-wide approval interruptions and serialized RunState; local ShellTool and ApplyPatchTool approval is opt-in.",
+      "guide_lines": [247, 248],
+      "citations": [2],
+      "evidence": [{"path": "research/autonomous-agents/02-human_in_the_loop-2026-10-11.md", "line_ranges": [[228, 282], [374, 397]]}],
+      "result": "supported",
+      "qualification": "An on_approval callback alone does not enable approval. Hosted shell and computer safety checks differ. A serialized paused run is not by itself restart-safe orchestration or exactly-once tool execution."
+    },
+    {
+      "claim": "The Managed Agents engineering account separates independently replaceable agent execution, sandbox tools, and durable session storage.",
+      "guide_lines": [252, 252],
+      "citations": [11],
+      "evidence": [{"path": "research/autonomous-agents/11-managed-agents-2026-10-11.md", "line_ranges": [[17, 63]]}],
+      "result": "supported",
+      "qualification": "This is Anthropic's engineering account, not independent production measurement. Deterministic coordinator ownership, typed records, idempotency reservation, and verification-gated success are explicit recommendations, not claims that the hosted service implements this exact reference design."
+    },
+    {
+      "claim": "Compaction and external notes help maintain task context, but compaction alone did not prevent unfinished work and premature completion in the reported long-running coding experiment.",
+      "guide_lines": [278, 281],
+      "citations": [8, 9],
+      "evidence": [{"path": "research/autonomous-agents/08-effective-context-engineering-for-ai-agents-2026-10-11.md", "line_ranges": [[93, 119]]}, {"path": "research/autonomous-agents/09-effective-harnesses-for-long-running-agents-2026-10-11.md", "line_ranges": [[25, 44], [75, 91]]}],
+      "result": "supported",
+      "qualification": "The coding failure is an attributed experiment, not a universal property of every model. Prompt summaries and memory notes are distinct from authoritative workflow state and a durable event log."
+    },
+    {
+      "claim": "Claude's security guide recommends an external credential-injection proxy and distinguishes permission checking from sandbox isolation.",
+      "guide_lines": [283, 283],
+      "citations": [6],
+      "evidence": [{"path": "research/autonomous-agents/06-secure-deployment-2026-10-11.md", "line_ranges": [[21, 60], [97, 101], [210, 268]]}],
+      "result": "supported",
+      "qualification": "Executor-wide restrictions and secrets exclusion are recommendations. SDK sandbox options primarily cover command execution; network settings do not restrict WebFetch, and documented unsandboxed exceptions and TLS/domain-fronting limits remain. No blanket containment guarantee is inferred."
+    },
+    {
+      "claim": "OpenAI requires trusted server-owned approval state, authenticated and authorized reviewers, validation of pending decisions, atomic consumption before resume, and warns that deserialization does not authenticate snapshots.",
+      "guide_lines": [285, 287],
+      "citations": [2],
+      "evidence": [{"path": "research/autonomous-agents/02-human_in_the_loop-2026-10-11.md", "line_ranges": [[382, 415]]}],
+      "result": "supported",
+      "qualification": "The guide's action hash, resource version, expiry, and explicit owner-delegation requirements are editorial policy choices. Snapshot integrity does not encrypt secrets or make the example a deployable HTTP service."
+    },
+    {
+      "claim": "The 2025-04-22 calculator agent has while(true), model-selected terminal intents, and no iteration cap in that function.",
+      "guide_lines": [293, 293],
+      "citations": [12],
+      "evidence": [{"path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts", "line_ranges": [[34, 97]]}],
+      "result": "supported by complete static code inspection",
+      "qualification": "This is a claim about the named function, not every caller or the entire twelve-factor methodology. Recovered caption context explicitly says not to abandon frameworks; the guide does not attribute framework rejection to this episode."
+    },
+    {
+      "claim": "The 2025-08-19 README argues against frameworks, while the captured runtime checks cancellation between planning, searching, and writing rather than interrupting active phase calls.",
+      "guide_lines": [294, 294],
+      "citations": [13, 14],
+      "evidence": [{"path": "raw/upstream/2025-08-19-interruptible-agents/README.md", "line_ranges": [[20, 31]]}, {"path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py", "line_ranges": [[44, 49], [74, 183], [190, 229]]}],
+      "result": "supported by complete README and runtime inspection",
+      "qualification": "The README's slogan is attributed to that artifact, not generalized to all speech. There is no boundary check after the active writing call before done. Cancellation is cooperative; state is in memory, with no demonstrated restart recovery or rollback."
+    },
+    {
+      "claim": "The 2026-01-13 discussion favors ordinary control flow around smaller SDK loops while preserving adaptive recovery from unexpected errors.",
+      "guide_lines": [296, 296],
+      "citations": [15],
+      "evidence": [{"path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md", "line_ranges": [[68, 160], [341, 380], [1083, 1100]]}],
+      "result": "supported as speaker argument",
+      "qualification": "The makefile story at 213-222 is Dex's recollection, not an independently verified timed experiment. The guide does not adopt the claimed time savings or illustrative accuracy curves as measurements."
+    },
+    {
+      "claim": "The JSON planning example can return after EXIT and advance without independently requiring outline approval.",
+      "guide_lines": [297, 297],
+      "citations": [16],
+      "evidence": [{"path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/structured-planning-with-json.ts", "line_ranges": [[105, 142], [215, 247], [267, 298], [328, 336]]}, {"path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/src/utils.ts", "line_ranges": [[83, 106]]}],
+      "result": "supported by complete static control-flow inspection",
+      "qualification": "The approval boolean comes from structured model output. Empty input or EXIT closes the queue and the latest existing output can return. main passes it to step3 without checking the boolean. This is not a claim that an SDK execution was reproduced. JSON/JSONL logging also does not supply a restart loader."
+    },
+    {
+      "claim": "The 2026-02-10 discussion advocates executable learning tests and deterministic feedback; its intentionally naive allowedTools test contradicts the current documented allow-rule contract.",
+      "guide_lines": [298, 299],
+      "citations": [17, 18, 4],
+      "evidence": [{"path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt", "line_ranges": [[453, 479], [639, 651], [703, 709]]}, {"path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/02-wrong-assumptions.test.ts", "line_ranges": [[1, 13], [34, 65]]}, {"path": "research/autonomous-agents/04-permissions-2026-10-11.md", "line_ranges": [[74, 111]]}],
+      "result": "supported; deliberate teaching hypothesis clarified in the guide",
+      "qualification": "The authored failing expectation is not a recommendation to rely on allowedTools as a whitelist. Dex's statement that the assertion fails is a historical speaker report; no provider call was rerun. Tool-list checks do not prove read-only resource access or sandboxing."
+    },
+    {
+      "claim": "The 2026-03-17 discussion claims correctly used structured output prevents injection, Dex challenges it with a structured exfiltration call, and the later background-guardrail proposal accepts possible token escape before cancellation.",
+      "guide_lines": [301, 304],
+      "citations": [19],
+      "evidence": [{"path": "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt", "line_ranges": [[148, 157], [535, 562], [586, 648]]}],
+      "result": "supported as attributed discussion and unresolved tension",
+      "qualification": "The transcript establishes the argument and challenge, not a general schema-based injection-prevention proof. Dex's exfiltration example is a recollection, not independently corroborated here. Starting a background check is not completed validation, and deleting UI text does not recall bytes already sent. Synchronous sensitive-effect checks remain an editorial recommendation."
+    },
+    {
+      "claim": "The cited Anthropic sequence progresses from context compaction and notes in 2025-09-29, to incremental coding artifacts and end-to-end checks in 2025-11-26, to separate durable session history in 2026-04-08.",
+      "guide_lines": [306, 309],
+      "citations": [8, 9, 11],
+      "evidence": [{"path": "research/autonomous-agents/08-effective-context-engineering-for-ai-agents-2026-10-11.md", "line_ranges": [[17, 17], [93, 119]]}, {"path": "research/autonomous-agents/09-effective-harnesses-for-long-running-agents-2026-10-11.md", "line_ranges": [[17, 17], [75, 103]]}, {"path": "research/autonomous-agents/11-managed-agents-2026-10-11.md", "line_ranges": [[17, 17], [55, 63]]}],
+      "result": "supported",
+      "qualification": "This is a dated source evolution, not a compatibility or reliability benchmark. The guide's negative guarantee statement was narrowed to the cited discussions rather than implying an exhaustive independent review of every episode."
+    },
+    {
+      "claim": "Evaluation guidance separates transcript claims from final environment outcomes and recommends graders resistant to bypass.",
+      "guide_lines": [325, 325],
+      "citations": [10],
+      "evidence": [{"path": "research/autonomous-agents/10-demystifying-evals-for-ai-agents-2026-10-11.md", "line_ranges": [[39, 48], [286, 302]]}],
+      "result": "supported",
+      "qualification": "Deterministic checks, human calibration, multiple trials, and stable environments have direct source support. Protected acceptance checks and the exact release tests are recommendations, not tested properties of an implementation."
+    },
+    {
+      "claim": "The reference records, coordinator-owned authorization, shared budgets, idempotency and receipt reconciliation, cancellation-not-rollback, independent verification, failure modes, and release checks are explicit recommendations.",
+      "guide_lines": [234, 329],
+      "citations": [],
+      "evidence": [{"path": "wiki/designs/autonomous-agents.md", "line_ranges": [[227, 329]]}],
+      "result": "editorial provenance checked",
+      "qualification": "Sixteen Recommendation. markers separate proposed design choices from sourced contracts and episode arguments. No acceptance check, durable replay, sandbox, approval service, or production reliability test was executed."
+    }
+  ],
+  "captures": [
+    {"citation": 1, "path": "research/autonomous-agents/01-running_agents-2026-10-11.md", "sha256": "308d4f561d5b2d3dfeff4be27c580467ae4e138c90704340c577a24ca5f042ae", "hash_matches": true},
+    {"citation": 2, "path": "research/autonomous-agents/02-human_in_the_loop-2026-10-11.md", "sha256": "de55f33f92289e13e1dcfc85a37f6e5e7865d7e86640ca77ab3155fe7e930303", "hash_matches": true},
+    {"citation": 3, "path": "research/autonomous-agents/03-overview-2026-10-11.md", "sha256": "93d93ca385828ddcf18f4c70a85ea780ee3d37b526f52645a130a8de5ba0bfa8", "hash_matches": true},
+    {"citation": 4, "path": "research/autonomous-agents/04-permissions-2026-10-11.md", "sha256": "b99b74785edf4a25e5512fd499f1ffa3a29a73c6d0fb9451ae8b7268f2bc83da", "hash_matches": true},
+    {"citation": 5, "path": "research/autonomous-agents/05-typescript-2026-10-11.md", "sha256": "af75f80fa1986fa090643b09493253da36f04386c57a4a1b3e8b9d513274862a", "hash_matches": true},
+    {"citation": 6, "path": "research/autonomous-agents/06-secure-deployment-2026-10-11.md", "sha256": "d13f575a060bb6bebb8c424c8ccaeac7a3bd0f9cf08bc42b8d335940a54e764b", "hash_matches": true},
+    {"citation": 7, "path": "research/autonomous-agents/07-building-effective-agents-2026-10-11.md", "sha256": "231a844e1f6b34cb0c6240873840be16f948c103e5fb0cfe1ced2fd22e4992c5", "hash_matches": true},
+    {"citation": 8, "path": "research/autonomous-agents/08-effective-context-engineering-for-ai-agents-2026-10-11.md", "sha256": "12fa78c009a258a4a0fbe516c5ea97a28fb64d8cc607d735e07916c9ea22bb8e", "hash_matches": true},
+    {"citation": 9, "path": "research/autonomous-agents/09-effective-harnesses-for-long-running-agents-2026-10-11.md", "sha256": "29682ed657209cf8f317c0efde671efdc006ca965af7519158f55b1d92978b24", "hash_matches": true},
+    {"citation": 10, "path": "research/autonomous-agents/10-demystifying-evals-for-ai-agents-2026-10-11.md", "sha256": "60948e52d1d4219c9691d931d9e6b72b36aee2147c74d0b5e51e1a41fcce437d", "hash_matches": true},
+    {"citation": 11, "path": "research/autonomous-agents/11-managed-agents-2026-10-11.md", "sha256": "36372cddd0abdb21d8a4fe13612d0364beca067de202443dff1b27f4a8d56992", "hash_matches": true}
+  ],
+  "verification": {
+    "checked_at": "2026-10-12T01:20:16.416902-07:00",
+    "capture_hashes": "PASS. All 11 retrieved capture files match captures.json and evidence.json SHA-256 values.",
+    "raw_hashes": "PASS. All eight cited pinned original episode artifacts match evidence.json and the manifest source-file hashes.",
+    "recovered_caption_hashes": "PASS. Both context-only recovered caption files match data/transcript-recovery.json; only recorded ranges were read.",
+    "evidence_quotes": "PASS. All 38 evidence.json quotes equal the complete original text at their stated line ranges.",
+    "ledger_quotes": "PASS. All 19 citation-ledger quotes match their corresponding original files using grounded-citations quote_in_evidence.",
+    "citation_command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/autonomous-agents/citations.json verify wiki/designs/autonomous-agents.md --strict --evidence",
+    "citation_result": "Exit 0, citations OK. 19 distinct cited sources, 19 ledger entries, all with evidence quotes. Reported coverage is 37 of 152 prose sentences, 24%; this is a mechanical citation count, not an accuracy score. Recommendations are explicitly labeled rather than presented as retrieved claims.",
+    "metadata": "PASS. Required frontmatter fields, exact canonical id, design type, current status, medium confidence, original creation/as-of dates, actual update date, and valid tags checked.",
+    "links_and_paths": "PASS. All 19 source paths resolve inside the repository, source order matches evidence.json, normalized frontmatter and Sources URLs match the ledger, all wikilinks resolve, typed relationship targets exist, and no upcoming target supplies design evidence.",
+    "episode_dates_and_status": "PASS. aitw-004, aitw-019, aitw-040, aitw-044, and aitw-049 match their exact manifest dates and are published records.",
+    "recommendations": "PASS. Decision boundary, typed records, bounded loop, policy and budget ownership, cancellation/recovery rules, failure modes, release checks, and deployment revalidation are explicitly recommendations.",
+    "repository_verifier_command": "python3 scripts/verify.py",
+    "repository_verifier_exit_code": 1,
+    "repository_verifier_result": {
+      "entries": 83,
+      "pages": 99,
+      "reviewed": 83,
+      "errors": [
+        "aitw-030 reviewed audit omits its available transcript.",
+        "aitw-030 page omits its available transcript source.",
+        "Computed atlas coverage disagrees for reviewed."
+      ],
+      "result": "FAIL"
+    },
+    "repository_verifier_scope": "The verifier's reported failures concern another episode and stale built coverage, not this guide's checks. No build, index, graph, coverage, log, other audit, commit, push, or deployment writes were authorized or performed.",
+    "original_worker_metadata_sha256": {
+      "research/autonomous-agents/captures.json": "f9ee5dcf3ead067d3041d289628919ed430df400e33de94b692ce6ccb0d029d9",
+      "research/autonomous-agents/evidence.json": "5aca11bc6211f76cec2bddf279ecef01065e32d37cbe80a71541927ca9788370",
+      "research/autonomous-agents/citations.json": "3b205a64882e610585c3b08b9acaf131be9e4547b45882870ae38e65327bad04"
+    }
+  },
+  "corrections": [
+    "Updated guide metadata updated to the actual review date, 2026-10-12; retained the original 2026-10-11 as-of capture date.",
+    "Clarified that the allowedTools learning test deliberately asserts the naive hypothesis rather than implying that its author recommends the false contract.",
+    "Narrowed the no-universal-reliability-guarantee statement to the cited episode discussions, avoiding a false implication of exhaustive episode review.",
+    "Replaced the obsolete assertion that early episodes lack transcripts with the exact scope of this guide's early-episode citations, which remain code and README evidence. Recovered captions now exist but the guide does not claim to have used them as citations."
+  ],
+  "limits": [
+    "All SDK contracts are checked against the preserved 2026-10-11 text, not refreshed live sites, installed package versions, or executed APIs. Captured hashes establish local integrity, not independent authenticity of the original retrieval or its complete flag.",
+    "Only recorded source sections were read. No full transcript read, video viewing, whiteboard inspection, complete TypeScript-reference review, or complete recovered-caption review is claimed.",
+    "No SDK calls, learning tests, cancellation races, crash/restart trials, side-effect reconciliation, sandbox probes, human-approval service, or deployment acceptance checks were executed. Static control-flow inspection cannot establish runtime reliability.",
+    "Permission and sandbox controls have different scopes. allowedTools is not a whitelist; dontAsk is not tool removal; canUseTool is not necessarily invoked. Sandbox defaults, exceptions, WebFetch scope, proxy TLS limitations, and transitive custom-tool permissions require deployment-specific tests.",
+    "RunState durability means an application can store and restore execution state. It does not authenticate snapshots or prove distributed replay safety, effect deduplication, exactly-once actions, or cumulative budgets. Application-owned storage, concurrency, and receipt reconciliation remain design obligations.",
+    "abortController and query interrupt controls do not establish rollback. The historical runtime observes cancellation at phase boundaries and can finish an active final write despite a cancellation flag. No interruption-latency measurement or remote-operation cancellation guarantee is inferred.",
+    "Anthropic's engineering experiments and Managed Agents architecture are vendor reports. The guide preserves their attribution and does not adopt unrelated performance figures or universal reliability claims.",
+    "Dex's makefile account, historical assertion-failure account, and structured-exfiltration example are speaker recollections or reports, not independently reproduced experiments. Speculation about provider internals and sub-10-millisecond classifiers is excluded from guide facts.",
+    "The prompt-injection transcript supports disagreement and disclosure-race concerns, not proof that valid structured output blocks all attacks. The background supervisor discussed there is not a captured production implementation or validated benchmark.",
+    "The canonical manifest retains original notes-and-code classifications for the early episodes while the recovery ledger and reviewed pages include newer captions. This audit keeps those records distinct and does not change immutable worker research or source material.",
+    "The preserved citation ledger stores one quote per source; evidence.json contains additional passages. The CLI evidence gate verifies evidence presence and URL mapping, not sentence-level entailment. Claim support was separately inspected in the source passages recorded above.",
+    "The repository changed concurrently during review, including verifier recovery checks. The observed repository-wide failure is recorded verbatim rather than presented as a green build. Build/index/graph/coverage/log regeneration and unrelated aitw-030 remediation remain outside this worker's ownership."
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "sources": [
+    {
+      "episode": "aitw-005",
+      "path": "raw/upstream/2025-05-13-designing-evals/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/README.md",
+      "sha256": "5a48969d0b523641f108b006a2ffa29557dd296bb489af268c6b6ef80dd20eb9",
+      "bytes": 2382,
+      "citation_registration": "[9] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/README.md"
+    },
+    {
+      "episode": "aitw-005",
+      "path": "raw/upstream/2025-05-13-designing-evals/hello.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py",
+      "sha256": "12a74ba18d8fe7e0ead5911dcf2407f1fde2a4dd7259bacd3fac6bb5c9ebd2a4",
+      "bytes": 918,
+      "citation_registration": "[10] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/hello.py"
+    },
+    {
+      "episode": "aitw-005",
+      "path": "raw/upstream/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/lessonplan.baml",
+      "sha256": "c6fcbb5f508269212a210e656dd8e95a7c6e6b878960697bb27a275ec9a3f1b5",
+      "bytes": 2025,
+      "citation_registration": "[11] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-13-designing-evals/baml_src/lessonplan.baml"
+    },
+    {
+      "episode": "aitw-024",
+      "path": "raw/upstream/2025-09-23-evals-for-classification/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/README.md",
+      "sha256": "b7635b67040a3f8f94b0f46f5155f24d773c2ad19fae5e07155e6dfed2abb717",
+      "bytes": 14829,
+      "citation_registration": "[12] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/README.md"
+    },
+    {
+      "episode": "aitw-024",
+      "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/correctness.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/correctness.py",
+      "sha256": "c01d9a9bad93c8ac08be0fd49c078c5a53ee9ab7341c104508a8bc863e4936de",
+      "bytes": 7113,
+      "citation_registration": "[13] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/correctness.py"
+    },
+    {
+      "episode": "aitw-024",
+      "path": "raw/upstream/2025-09-23-evals-for-classification/tests/data/test_cases.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/data/test_cases.py",
+      "sha256": "a56f7dfdaed221c25278cec1d53b087e9fa8f3532b22cce0272310987aa252d1",
+      "bytes": 12309,
+      "citation_registration": "[14] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/data/test_cases.py"
+    },
+    {
+      "episode": "aitw-024",
+      "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+      "sha256": "8e90eaceb5edb6d911dac29c429bd8d6604bd5ce0589baa9ea5abec5eb08c918",
+      "bytes": 18758,
+      "citation_registration": "[15] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py"
+    },
+    {
+      "episode": "aitw-016",
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/README.md",
+      "sha256": "ae6f267663a253038414483fdbbc4e6d1f3b7d1a98a95e343e4ceeb41447036b",
+      "bytes": 2799,
+      "citation_registration": "[16] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/README.md"
+    },
+    {
+      "episode": "aitw-016",
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "sha256": "3a72991bfeb68383b4cc39c925191a3849a5c66b460704f702be4ce8bceccb06",
+      "bytes": 15893,
+      "citation_registration": "[17] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-29-eval-many-models-same-prompt/streamlit_app.py"
+    },
+    {
+      "episode": "aitw-035",
+      "path": "raw/upstream/2025-12-02-multimodal-evals/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/README.md",
+      "sha256": "4d83baa75b7850e44e1b96d2a2e698a078e23f81f47b1ce7253f0172c671f797",
+      "bytes": 7508,
+      "citation_registration": "[18] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/README.md"
+    },
+    {
+      "episode": "aitw-035",
+      "path": "raw/upstream/2025-12-02-multimodal-evals/transcript.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/transcript.md",
+      "sha256": "bc77964c4e225a1085b7442d898de95bd0b589416bded94a7b070f8b5c13e60f",
+      "bytes": 71812,
+      "citation_registration": "[19] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/transcript.md"
+    },
+    {
+      "episode": "aitw-035",
+      "path": "raw/upstream/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/receipt_evaluator.py",
+      "sha256": "8635b151ba752864a98dcb5288ae65afe6b2450b3ed016649fcac1cc9f4e6a6a",
+      "bytes": 43259,
+      "citation_registration": "[20] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/receipt_evaluator.py"
+    },
+    {
+      "episode": "aitw-035",
+      "path": "raw/upstream/2025-12-02-multimodal-evals/src/test_evaluator.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/test_evaluator.py",
+      "sha256": "e6683a137c87e031f6d2289a16afd33a8e4bad70971c510c7ad40cc1b3df6cdd",
+      "bytes": 6790,
+      "citation_registration": "[21] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-02-multimodal-evals/src/test_evaluator.py"
+    },
+    {
+      "episode": "aitw-065",
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/README.md",
+      "sha256": "3a014215bee0ae87efe79de97367bf8f5c3f20cafd6fd9f0523719a55480b55a",
+      "bytes": 3426,
+      "citation_registration": "[22] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/README.md"
+    },
+    {
+      "episode": "aitw-065",
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "sha256": "59ab3db97ee00ad0acc8e959b3d18498c8b590cb4588a33ab8e304801e52172a",
+      "bytes": 58037,
+      "citation_registration": "[23] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt"
+    },
+    {
+      "episode": "aitw-068",
+      "path": "raw/upstream/2026-08-04-slop-code-bench/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/README.md",
+      "sha256": "258b310e9de69139966fe37bbc31bf06fcd3da86a22df1455be558c4705363d3",
+      "bytes": 6716,
+      "citation_registration": "[24] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/README.md"
+    },
+    {
+      "episode": "aitw-068",
+      "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/transcript.txt",
+      "sha256": "89343f9226567cc9b0303be8d8b0f276335d0662ede686664954bd0f6279ecf3",
+      "bytes": 65100,
+      "citation_registration": "[25] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/transcript.txt"
+    },
+    {
+      "episode": "aitw-070",
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+      "sha256": "f4a60e849847ffdc5af86256b3ebfa53e01c1c229c035b77b54974dae0cdfc57",
+      "bytes": 4019,
+      "citation_registration": "[26] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/README.md"
+    },
+    {
+      "episode": "aitw-070",
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "sha256": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5",
+      "bytes": 70416,
+      "citation_registration": "[27] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt"
+    },
+    {
+      "episode": "aitw-067",
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/README.md",
+      "sha256": "b7d1743fd6be81ac8d17bb24d8940b55768542b52f1558b17341c5c985cf64cb",
+      "bytes": 6690,
+      "citation_registration": "[28] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/README.md"
+    },
+    {
+      "episode": "aitw-067",
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/transcript.txt",
+      "sha256": "7ba41a5ac79b784a0c53e4ed6026ae13ba1f15fcd56984891510ffeba81509f6",
+      "bytes": 62480,
+      "citation_registration": "[29] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/transcript.txt"
+    },
+    {
+      "episode": "aitw-067",
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "sha256": "6acaa63836c2b9d1413b226c6dda3b1a5fabf3f09dbe09188a11875e768292d9",
+      "bytes": 3490,
+      "citation_registration": "[30] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/gate.py"
+    },
+    {
+      "episode": "aitw-067",
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "sha256": "53419ff57deb79acb2bb55ecedf261532131fe3c5341fc29f4b829b1610eeffb",
+      "bytes": 4222,
+      "citation_registration": "[31] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/runner.py"
+    },
+    {
+      "episode": "aitw-067",
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/config.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/config.py",
+      "sha256": "b472c80833f504e9c7b433127512a3200b713f2cdddd11cf5d52156cd88531ed",
+      "bytes": 1261,
+      "citation_registration": "[32] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/harness/config.py"
+    },
+    {
+      "episode": "aitw-067",
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py",
+      "sha256": "b1011a2d1bdef68f2bf79d1f114392703b1161623acf9d7fee17adc15c7681f1",
+      "bytes": 9075,
+      "citation_registration": "[33] https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-28-your-model-is-already-obsolete/tests/test_gate.py"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "aitw-015",
+  "page": "wiki/episodes/2025-07-22-multimodality.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "data/transcript-recovery.json",
+    "raw/captions/2025-07-22-multimodality.txt",
+    "raw/upstream/2025-07-22-multimodality/README.md",
+    "raw/upstream/2025-07-22-multimodality/meta.md",
+    "raw/upstream/2025-07-22-multimodality/main.py",
+    "raw/upstream/2025-07-22-multimodality/data/psuedocode.py",
+    "raw/upstream/2025-07-22-multimodality/baml_src/resume.baml",
+    "raw/upstream/2025-07-22-multimodality/baml_src/clients.baml",
+    "raw/upstream/2025-07-22-multimodality/pyproject.toml",
+    "raw/upstream/2025-07-22-multimodality/socials.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity, historical date, and exact preserved short recording URL.",
+      "evidence": "meta.md L2-L18, programmatically selected manifest/index entry aitw-015.",
+      "result": "Supported; actual page creation/update date is 2026-10-12."
+    },
+    {
+      "claim": "Complete recovered caption file read, with partial-session limitation.",
+      "evidence": "Captions L1-L333 read in contiguous chunks 1-280 and 281-333. First lines begin with ongoing deduplication discussion; final timestamp is 00:11:52. Recovery manifest confirms 333 segments.",
+      "result": "Entire recovered file reviewed, but no claim to have the earlier missing session content."
+    },
+    {
+      "claim": "Raw-PDF failure and staged filtering/cropping are retrospective episode reports.",
+      "evidence": "Captions L29-L49, 00:00:57-00:01:34.",
+      "result": "Supported as recap. The failed initial input and intermediate extraction outputs are not directly captured in this transcript fragment."
+    },
+    {
+      "claim": "Main program produces page rasters and common-region inspection artifacts.",
+      "evidence": "main.py L70-L150, especially ImageChops.difference and saved outputs L117-L136.",
+      "result": "Supported by static inspection. Pixel sameness is not a semantic header/footer guarantee."
+    },
+    {
+      "claim": "BAML classification and extraction schemas exist, but main does not run the documented complete extraction pipeline.",
+      "evidence": "resume.baml L2-L55; main.py L138-L162.",
+      "result": "Supported. take_page helper is not called from main; transaction extraction and runtime reconciliation are not implemented there."
+    },
+    {
+      "claim": "Continuation/deduplication code is pseudocode, and crop location conflicts with README advice.",
+      "evidence": "data/psuedocode.py L3-L28 uses non-Python annotations and unresolved helper functions; L21-L23 crops from y=0 through 75% page height. README.md L47-L48 recommends bottom of previous page.",
+      "result": "Supported. No runnable or verified deduplication implementation inferred."
+    },
+    {
+      "claim": "Speaker proposes LLM deduplication for overlapping page context.",
+      "evidence": "Captions L6-L28, 00:00:08-00:00:54.",
+      "result": "Supported as proposal/description, not as independently measured deduplication correctness."
+    },
+    {
+      "claim": "Vendor specialization, cached treatment, drift checks, and human review are proposed.",
+      "evidence": "Captions L175-L219, 00:06:18-00:07:53.",
+      "result": "Supported as recommendations. Episode percentages and timing examples are not treated as measured pipeline outcomes."
+    },
+    {
+      "claim": "Legal-clause decomposition explicitly references the policy-to-prompts episode.",
+      "evidence": "Captions L235-L286, especially L249-L258; entry-index.json identifies aitw-006.",
+      "result": "Supported relationship to aitw-006, not an invented technical dependency."
+    },
+    {
+      "claim": "OCR discussion contains experience reports rather than a controlled benchmark.",
+      "evidence": "Captions L304-L331, 00:10:53-00:11:48.",
+      "result": "Audience member reports OCR-plus-PDF usefulness; speaker reports better direct-model input in encountered companies. Neither establishes general superiority."
+    },
+    {
+      "claim": "Runtime transaction-total checks are documented advice, not captured implementation.",
+      "evidence": "README.md L50-L61 and L65-L70; main.py L138-L162 and resume.baml L2-L55 contain no reconciliation loop.",
+      "result": "Source distinction preserved; no validated extraction accuracy claimed."
+    },
+    {
+      "claim": "Referenced sample inputs are missing in the immutable capture.",
+      "evidence": "Programmatic existence checks returned false for example.pdf, data/page_0.png, and data/page_1.png under this episode directory; references appear in main.py L139 and resume.baml L24-L40, L60-L65.",
+      "result": "Supported within capture. No model calls or upstream pipeline execution performed."
+    },
+    {
+      "claim": "Page and audit satisfy targeted structural and citation checks.",
+      "evidence": "Python returned PASS: 562 body words, six sources matching exact captured manifest URLs, six valid linked IDs matching relationship targets, reviewed transcript audit, and 333 recovered caption lines. Citation ledger verification returned citations OK.",
+      "result": "Supported by real execution. All read-file paths resolve; required JSON frontmatter fields, dates, types, relationship types, inline citation identifiers, and Sources mapping passed. Aggregate build remains parent-owned."
+    }
+  ],
+  "limitations": [
+    "The recovered caption file is complete as captured but covers only a fragment beginning mid-discussion and ending at 00:11:52. Earlier demonstrations cannot be independently reconstructed from that file.",
+    "Captions contain recognition errors; video visuals and whiteboard images were not separately inspected.",
+    "README technical-implementation claims are broader than the captured runnable main path; pseudocode is explicitly distinguished from authored executable logic.",
+    "Referenced sample PDF and raster images are absent from the capture; upstream preprocessing and model calls were not executed.",
+    "No representative extraction accuracy, OCR benchmark, deduplication score, or measured throughput is available.",
+    "Provider preprocessing/tokenization descriptions and experience reports remain historical, not current API guarantees.",
+    "Only this episode page and audit are worker-owned. Aggregate manifest/index/build/coverage integration remains parent-owned."
+  ],
+  "review_status": "reviewed"
+}

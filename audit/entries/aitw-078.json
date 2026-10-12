@@ -1,0 +1,25 @@
+{
+  "id": "aitw-078",
+  "page": "wiki/episodes/2026-10-13-software-factory-debate.md",
+  "evidence_level": "metadata-only",
+  "read_files": [
+    "raw/upstream/2026-10-13-software-factory-debate/meta.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Announcement date and debate format appear in meta.md.",
+      "evidence": "raw/upstream/2026-10-13-software-factory-debate/meta.md",
+      "result": "supported by directly inspected source"
+    },
+    {
+      "claim": "The preserved media URL is a playlist, not an individual recording.",
+      "evidence": "raw/upstream/2026-10-13-software-factory-debate/meta.md",
+      "result": "supported by directly inspected source"
+    }
+  ],
+  "limitations": [
+    "Upcoming relative to the pinned October 11 cutoff. No claims about actual speech or outcomes."
+  ],
+  "review_status": "reviewed",
+  "reviewed_at": "2026-10-12"
+}

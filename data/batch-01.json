@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "aitw-002",
+    "slug": "2025-04-07-reasoning-models-vs-prompts",
+    "title": "S01E02 \u2013 Reasoning Models vs Reasoning Prompts",
+    "date": "2025-04-08",
+    "kind": "episode",
+    "number": 2,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "Models can reason but you can also reason within a prompt. Which technique wins out when and why? We'll find out by adding reasoning to an existing movie chat agent.",
+    "video_url": "https://youtu.be/D-pcKduKdYM",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/README.md",
+        "sha256": "d62acebaf7f54f7877cbacf3b9681c2744a4fc546bc6f21522c1370df9e7df2e",
+        "bytes": 1853
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/baml_src/chat_with_graph.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/baml_src/chat_with_graph.baml",
+        "sha256": "7f21e91e4c5256e490707e3d4dd2d1c8df99d9fe8f74dc55de343d7c9dcbf42f",
+        "bytes": 10161
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/baml_src/generators.baml",
+        "sha256": "eea7749f6c7cdefd4b27815bd1e7922765f223e8b98e73239dcc3eb451559445",
+        "bytes": 798
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/baml_src/resume.baml",
+        "sha256": "55cf4cb304ad3658ec5e0c9f03ee1bfbe621cbcd7b59fc272c03a857f09bb558",
+        "bytes": 904
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/meta.md",
+        "sha256": "cd738176e18031d0b96598f793d86aa039c6027312d8ebe09361e2230281d730",
+        "bytes": 586
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/next.config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/next.config.ts",
+        "sha256": "a5725708a233bd043693043206d97055792f6719d5a0653190f524d48a7c9125",
+        "bytes": 204
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/actions/chat.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/actions/chat.ts",
+        "sha256": "2062cb51e61d3995b8dcc2caa4627793e927944b1f19a8d4abf158d217e63cae",
+        "bytes": 4595
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/app/layout.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/app/layout.tsx",
+        "sha256": "459c76d374a45ad1bf415dfe28a388b7061b9689a6b16e16c7acbfd464cf4055",
+        "bytes": 713
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/app/page.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/app/page.tsx",
+        "sha256": "9513d093c56d4693ffa785b786c746f74ca3333bdd504cc87d7d3d344bb63ec6",
+        "bytes": 202
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/components/App.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/components/App.tsx",
+        "sha256": "3f7d80920b519d29e2181ab7e92a29c7ef2a60604dfd08938498b863aab06e63",
+        "bytes": 10949
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/lib/fakeResponse.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/lib/fakeResponse.ts",
+        "sha256": "28ff7321ba5bdbbbe4153837072c9c93d52d968df870913b8008f88f691bd218",
+        "bytes": 1531
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/lib/graphSchema.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/lib/graphSchema.ts",
+        "sha256": "dac22e30a134f3ce2a3d2eeff15ed0704de54facaf0762feaf4e0b7c4fbdce95",
+        "bytes": 8172
+      },
+      {
+        "path": "raw/upstream/2025-04-07-reasoning-models-vs-prompts/src/lib/neo4j.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-07-reasoning-models-vs-prompts/src/lib/neo4j.ts",
+        "sha256": "b94b96d414afae73fc6bc14e6c5cde372ee8d710560d2d4d921c4a75422248ae",
+        "bytes": 794
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-04-07-reasoning-models-vs-prompts.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-012",
+    "slug": "2025-07-01-ai-content-pipeline-2",
+    "title": "S02E08 \u2013 Boosting AI Output Quality",
+    "date": "2025-07-01",
+    "kind": "episode",
+    "number": 8,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "This week's session was a bit meta! We explored 'Boosting AI Output Quality' by building the very AI pipeline that generated this email from our Zoom recording. The real breakthrough: separating extraction from polishing for high-quality AI generation.",
+    "video_url": "https://www.youtube.com/watch?v=HsElHU44xJ0",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-code-reviewer.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-code-reviewer.md",
+        "sha256": "400450368910912d591d13fdd688d4ae8a78effc88221ec775f75fbc5d26738a",
+        "bytes": 9042
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-developer.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-developer.md",
+        "sha256": "3127b4a9fbbd600e119da7ada2a8edd136929a427793af59e3245b6f6a480730",
+        "bytes": 7781
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-merger.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-merger.md",
+        "sha256": "219dfc58d26c44ea079f5a2ec2d9dfba1942f26287224b2fb90c59b8d3a7bfa6",
+        "bytes": 3416
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-multiplan-manager.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-multiplan-manager.md",
+        "sha256": "5466683a3d329a073e75019778cb350af9d696dd61792434e273790492bacf8e",
+        "bytes": 5420
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-rebaser.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/.multiclaude/personas/agent-rebaser.md",
+        "sha256": "efd2504a7657b149a8ff6231590a37ad37acf53514c93124206deab8326b19d8",
+        "bytes": 11968
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/CLAUDE.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/CLAUDE.md",
+        "sha256": "d34007c61377073121a5c7c55a9486e17c50d55fdfd3bc6d68f918cdd84812b0",
+        "bytes": 2898
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/README.md",
+        "sha256": "c183ba67fcb793c705b6992a2f3a27896bec33da96cf5a60f0f3ac607c1d7edd",
+        "bytes": 2253
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/architecture.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/architecture.md",
+        "sha256": "6eba6c46ac2ddc7d3fa6187d2f8843cdb263135a1df55d34b208d1bfdbf9ad1d",
+        "bytes": 13822
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/CLAUDE.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/CLAUDE.md",
+        "sha256": "e083c7bb970bc2d093d555a800d1f2edbac7c6f552f7eff063e25f4aa6c4af40",
+        "bytes": 155
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/README.md",
+        "sha256": "7be428ad52978f32b57d0add345285a11a9393714b0d803b109a83970cea35fe",
+        "bytes": 4769
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/auth.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/auth.py",
+        "sha256": "aa28b3321c7895497ede4ed7bf21c4e51210b5bce69d906a8e6a0bdbf433a573",
+        "bytes": 5661
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/clients.baml",
+        "sha256": "79b25aa0802059f246a5e626e0ce74b2ac0ea31c7123d68caa1c487d15129510",
+        "bytes": 1839
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/content_generation.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/content_generation.baml",
+        "sha256": "8904044fd9358297190cf2b0a8a2032d7bcce99e1a60fea0410b6a9f0e1a158d",
+        "bytes": 17430
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/email_test.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/email_test.baml",
+        "sha256": "d15f10d261dab898700a759e2bf91a7b67a652551695cf883562a216b3df6d1b",
+        "bytes": 135620
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/generators.baml",
+        "sha256": "9c2b7bbe8efb9aeef87c4302032db06007b1047df127b55fade641c729dcb331",
+        "bytes": 1399
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/models.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/models.baml",
+        "sha256": "ae3bfda3bfe4fb42f9b10b290c72d7c67ec76f56b6b22ab3cbdaecd2f84cc556",
+        "bytes": 302
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/summarize.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/summarize.baml",
+        "sha256": "17528134b1b32d5a261474bd68ac4b1926f51094fe787f3bceace4cafdde1312",
+        "bytes": 1625
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_src/summarize_test.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_src/summarize_test.baml",
+        "sha256": "fd72c0e9813cbc3884ace64b114d99bef870b0c3842445a52da7d3c64636543c",
+        "bytes": 129162
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/baml_wrapper.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/baml_wrapper.py",
+        "sha256": "874f9dbe48549bc108d786b54dc7e545122dd787a19f1c0fe68b7e2b3c97573d",
+        "bytes": 117
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/database.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/database.py",
+        "sha256": "5398914fbaccfecc6eb7715f245939ac9c41246a7e3d7abd7b791f12d5d42dcf",
+        "bytes": 10439
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/github_pr_service.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/github_pr_service.py",
+        "sha256": "252a1e028d97314a4d46b13278db5888aa1dd792d03ca943695949e994161657",
+        "bytes": 15572
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/hello.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/hello.py",
+        "sha256": "38434d2ec1e9b257c89ec1b44127ea1cea36b816de80920426a04c61cca0b4db",
+        "bytes": 85
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/luma_client.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/luma_client.py",
+        "sha256": "ef11d4a1af7cec3cb469a28d593d04009bbce4564c91216ba4d3ab17396c0f7d",
+        "bytes": 18420
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/main.py",
+        "sha256": "27bcea6bd0f85cb88fbdc0f981f2092760e3b40626257e50c6ed6d3916a60f58",
+        "bytes": 39499
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/migrations/add_github_pr_fields.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/migrations/add_github_pr_fields.sql",
+        "sha256": "abff9159963d9f849cc292cf71567ba30d4cb1bee046c19663e82648ba04b970",
+        "bytes": 281
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/migrations/add_processing_stage.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/migrations/add_processing_stage.sql",
+        "sha256": "44de2fb5aab6329d491d609e4cbd92a20693c78e03046ec74977e02b870d4482",
+        "bytes": 732
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/migrations/add_structured_content.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/migrations/add_structured_content.sql",
+        "sha256": "043550c7f30349e7072e81a0c243988c22715912c92ebed316c847bfc4bd61e2",
+        "bytes": 722
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/migrations/add_summary_json.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/migrations/add_summary_json.sql",
+        "sha256": "b814bcd0f21e1fc44a78f2ad9f28dac4f5744219b4c77c1bf4232fc28242cf3c",
+        "bytes": 257
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/models.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/models.py",
+        "sha256": "3021e0d3575c40f3788d1c9e360f0e001179104fc9066648623fde28a401c289",
+        "bytes": 3648
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/oauth_setup.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/oauth_setup.py",
+        "sha256": "c3b23e17c0d182278be3254cf5f222c1f838d74f75caab08fd0c6ed5b2408c97",
+        "bytes": 10419
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/oauth_setup_claude.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/oauth_setup_claude.py",
+        "sha256": "b5f872f4b49ac4671f396daf0f92388786fbfe4709579bc4a9836db96a3859a2",
+        "bytes": 13194
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/pyproject.toml",
+        "sha256": "7806da4fa0ad0a834a6cd295e140b03127c3887cfe1140dc68458d9bb26da916",
+        "bytes": 720
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/run_migration.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/run_migration.py",
+        "sha256": "e3303ced0d92d8424f6a211dc1b82bb1a14f6c66a61b14934a6b815123870659",
+        "bytes": 2097
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/schema.sql",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/schema.sql",
+        "sha256": "85b43ce0730a2bed876f72244b02d6a77d938329717448e996632294740dc565",
+        "bytes": 2387
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/setup_supabase.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/setup_supabase.py",
+        "sha256": "5e8d0b87600e3c540014e926e975be8a0c77592ac091350c8e50dd347ca0091a",
+        "bytes": 2110
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/test_zoom_recordings.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/test_zoom_recordings.py",
+        "sha256": "d75b2be35a652834a051592f5a7904a0260cea7ebf8b7f49274ca52bba75d11e",
+        "bytes": 1289
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/video_processor.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/video_processor.py",
+        "sha256": "944692154a3c0ca48fda8b230b55ce136bcdc9f4d2e2782b065c2d76cbb7e4c8",
+        "bytes": 12281
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/backend/zoom_client.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/backend/zoom_client.py",
+        "sha256": "838c9cfe88249621b57db7c43cb0f2d2b0e13002b890b3ca4646dd8797a9d8d3",
+        "bytes": 11020
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/cursed.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/cursed.md",
+        "sha256": "3be7cea7ac7b910cb871134ab6e48bdc82a5a7bd6d4575f40b9600c95bfa5b0f",
+        "bytes": 493
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/docs/oauth-setup.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/docs/oauth-setup.md",
+        "sha256": "5c9166d69243941a7decffbb9de276f53261c037f0268972efaeaf1a0429be77",
+        "bytes": 3704
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/README.md",
+        "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f",
+        "bytes": 1450
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/next.config.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/next.config.ts",
+        "sha256": "ee4aad8a27920296645ffe56dc3f6538032585cee03d138ea9aca617dcd04480",
+        "bytes": 274
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/app/layout.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/app/layout.tsx",
+        "sha256": "82205baec16608113bc5da538a75c37bbfd68e9f87ac477ae06cb944adf7eb5b",
+        "bytes": 985
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/app/page.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/app/page.tsx",
+        "sha256": "ce01fa89981f2d0f803d1a6b722bf26031de14a2b7e6f2a8f905f123f8adab65",
+        "bytes": 4631
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/app/videos/[id]/page.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/app/videos/[id]/page.tsx",
+        "sha256": "1e9ba46f1db1a71f9f67446586bf76cce0ea1370d13ee59adeea77246bba6571",
+        "bytes": 25081
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/TranscriptViewer.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/TranscriptViewer.tsx",
+        "sha256": "0ae845fd3583f46f74e76fa4ca5e5a210efed547ea1e9706dbada04ca22b7340",
+        "bytes": 2896
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/VideoImportForm.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/VideoImportForm.tsx",
+        "sha256": "15ef943caf0c2350bc532dc34530db9f5c6614688717ebadea1ae57f82d9387c",
+        "bytes": 2563
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/VideoList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/VideoList.tsx",
+        "sha256": "98c33c71292f7a310db775c006c5f08dba623e951826fec397be509dd794ca68",
+        "bytes": 4740
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ZoomRecordingsList.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ZoomRecordingsList.tsx",
+        "sha256": "cc4f903eb4e2a7621d8944e2886432dff5c18c23ecf5e5a7d475425f6bad40cf",
+        "bytes": 7106
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/github/CreateGitHubPRButton.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/github/CreateGitHubPRButton.tsx",
+        "sha256": "329c48d895eb23670f9bafe769d5108e63478a8b1bc063a26a204501bb39502b",
+        "bytes": 7010
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/home/video-list.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/home/video-list.tsx",
+        "sha256": "ef67fd3f8fc5206ff94b915f1806e19270562001ab7ebd7821a1a7b554eb0f58",
+        "bytes": 5824
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/home/zoom-recordings-list.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/home/zoom-recordings-list.tsx",
+        "sha256": "891d02c0d08b52cfcc84b83e1e4de9093979a813d01ba49cf298459d9429c38a",
+        "bytes": 10231
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/empty-state.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/empty-state.tsx",
+        "sha256": "172d6f39b05fa3ec27dc6b86b6eedb5efae44d4c0b257219132b1eb1bcffacba",
+        "bytes": 826
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/error-message.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/error-message.tsx",
+        "sha256": "5bbec17fb1ddb4b5cbafe28c1d24c402c9d298b7a7af317aa535444a0f80ac11",
+        "bytes": 993
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/loading-indicator.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/loading-indicator.tsx",
+        "sha256": "3c42da7cac9bdd8b5a26227dbc303902430f994de06913bb2c995514a2687576",
+        "bytes": 1146
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/utils.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/utils.tsx",
+        "sha256": "28a8650ca89302676c16fbb12915c560c272ad95502950279a0842535811b9c5",
+        "bytes": 1041
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/youtube-embed.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/shared/youtube-embed.tsx",
+        "sha256": "bd6f64c5c3778c0361af55dce16fddc92baa367adb20d2ecbaf774b75b09f81c",
+        "bytes": 1713
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/theme-provider.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/theme-provider.tsx",
+        "sha256": "4f3db6b8fdfcf0c5b2d7c60d7ed468f5d17f252285e38279ea7b534e3a993a41",
+        "bytes": 304
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/alert.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/alert.tsx",
+        "sha256": "5ca3673f39af52c8565b1124600848db6a9691aea7e13554751ba8d216da3d6c",
+        "bytes": 1682
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/badge.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/badge.tsx",
+        "sha256": "e02f3025d004103309e191c088fe5ae33d39d26c64001e9916ca8d1f6fa58ee3",
+        "bytes": 1645
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/button.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/button.tsx",
+        "sha256": "405ae74bac958b99cc5c3fdcb077b0a259e8044614b9f6077d030666442a7f44",
+        "bytes": 2383
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/card.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/card.tsx",
+        "sha256": "aacc7c2cd09fe253ce2dd03605125968927b478956dab9576018b3f34fbcbc53",
+        "bytes": 1896
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/dialog.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/dialog.tsx",
+        "sha256": "4ef303c45c297a6c466eecbe62775e1d6b6fd234b7763f327b07ce223ed8da2e",
+        "bytes": 4020
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/input.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/input.tsx",
+        "sha256": "113b8ac42b565aa11a16f7c5b49e47e9950cd9fe8a266092a3a848de1ae0ce6f",
+        "bytes": 817
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/label.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/label.tsx",
+        "sha256": "44891134f5fba9119af61cd621676350397a1cb6c1ebe61652ce85feaa765527",
+        "bytes": 734
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/scroll-area.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/scroll-area.tsx",
+        "sha256": "80d25c3655a6b401f830e89ac15458c1fc53dddf9aef65573cfd807c81ee0ad1",
+        "bytes": 1658
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/separator.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/separator.tsx",
+        "sha256": "3c50db0b41f866ade2655a52988b28bb70bb720b863e22173512aca637f13641",
+        "bytes": 711
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/sonner.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/sonner.tsx",
+        "sha256": "a62cd60f6c42c13acefef2b049be3a00d343f6dc9047a018131fbb5321e3272d",
+        "bytes": 576
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/tabs.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/tabs.tsx",
+        "sha256": "f70a126fcc66ba3f4ae26f516c3769d416517630d03116399c5fcf1441c6d88f",
+        "bytes": 1985
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/textarea.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/textarea.tsx",
+        "sha256": "f9dcf6c0b46dea75bb98d6c455eeab2bcc27e5960761dc638373afdf8883de99",
+        "bytes": 769
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/tooltip.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/ui/tooltip.tsx",
+        "sha256": "1e1f54d5d6d7a573e7e50d18bb7dcccb79add265cc77f991b27f5b6677e89607",
+        "bytes": 1153
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/draft-editor.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/draft-editor.tsx",
+        "sha256": "f8474594da8f810e8ec29436cb3e205daa320df6b51fca3a2f6752b98d37f71d",
+        "bytes": 14852
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/email-preview.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/email-preview.tsx",
+        "sha256": "6c3ecac66fb5147fe04b8edebd9e9b56b3e21f01b03045bfc17bce6132311d78",
+        "bytes": 8385
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/linkedin-preview.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/linkedin-preview.tsx",
+        "sha256": "db8e788636acb7b48741ad73a1e0086d2bf71e8ebfb05bb6b946dc004ed6dbff",
+        "bytes": 11124
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/transcript-viewer.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/transcript-viewer.tsx",
+        "sha256": "b9423cdeb5b40f5719dae29363949b7006b422257833d98dc526959e7af05367",
+        "bytes": 3884
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/x-preview.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/video/x-preview.tsx",
+        "sha256": "740302e000aa2168d2d42bcfd58812f453a957dda153e99e6dd166bbefc355e3",
+        "bytes": 13026
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/components/zoom/zoom-recordings-list.tsx",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/components/zoom/zoom-recordings-list.tsx",
+        "sha256": "894e19d4caf5841d455f7eaad3aefceb5ed1d69b245951c3dc581fda8bf63d03",
+        "bytes": 10462
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/lib/api.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/lib/api.ts",
+        "sha256": "a81fe364948393a155c6197b4beeff8c28f78c9b51bc8672efde322a644b680c",
+        "bytes": 3192
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/lib/apiClient.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/lib/apiClient.ts",
+        "sha256": "7a124ae71b9461a87821e8ff6e63612d5abc0c6d538421056cf7429238a78d3e",
+        "bytes": 5456
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/lib/supabase.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/lib/supabase.ts",
+        "sha256": "561c850c5c9bed3ce9266a1f9bddb2cbb5c7ad8ee91e0ed9fa50bb2b27533a3b",
+        "bytes": 1903
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/frontend/src/lib/utils.ts",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/frontend/src/lib/utils.ts",
+        "sha256": "e6c21639bbd45e2d809f067f38cfbb8119490e835c2fdd7ef2698910df9de724",
+        "bytes": 1406
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/meta.md",
+        "sha256": "4c0647a3005c5f97cbdafa22d1347d39f585f1708436428796407358f26fa4c5",
+        "bytes": 690
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/recap-and-next.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/recap-and-next.md",
+        "sha256": "c51ca8de351bbe7c36383f7fdeb5c7d0e77d4c14b8f7dec1d3e0a6156b41c618",
+        "bytes": 1110
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/specs/github-pr-integration-plan.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/specs/github-pr-integration-plan.md",
+        "sha256": "f79a7c43e15067b7a4b6727a0b53a87be5b6ceb189287810ae0f74c279ce5983",
+        "bytes": 22656
+      },
+      {
+        "path": "raw/upstream/2025-07-01-ai-content-pipeline-2/specs/luma-docs.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-01-ai-content-pipeline-2/specs/luma-docs.md",
+        "sha256": "b1770a9a8d630867e7ade6a1ad1d1c48ad86d28cb462dcff1459af2fa72f6893",
+        "bytes": 190
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-07-01-ai-content-pipeline-2.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-024",
+    "slug": "2025-09-23-evals-for-classification",
+    "title": "Evals for Classification",
+    "date": "2025-09-23",
+    "kind": "episode",
+    "number": 24,
+    "status": "published",
+    "evidence_level": "notes-and-code",
+    "description": "In this episode of AI That Works, hosts Vaibhav Gupta and Dex, along with guest Kevin Gregory, explore the intricacies of building AI systems that are ready for production. They discuss the concept of dynamic UIs, the challenges of large-scale classification, and the importance of user experience in AI applications. The conversation delves into the use of LLMs for enhancing classification systems, the evaluation and tuning of these systems, and the subjective nature of what constitutes a 'correct' classification. The episode emphasizes the need for engineers to focus on accuracy and user experience while navigating the complexities of AI engineering. The speakers also discuss model upgrades, user feedback, and the importance of building effective user interfaces, emphasizing iterative development and rapid prototyping for chatbot performance evaluation.",
+    "video_url": "https://youtu.be/5Fy0hBzyduU",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/README.md",
+        "sha256": "b7635b67040a3f8f94b0f46f5155f24d773c2ad19fae5e07155e6dfed2abb717",
+        "bytes": 14829
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/data/categories.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/data/categories.txt",
+        "sha256": "7ed5a696513295a9051af58f52a3939c909a418e72dd7e3b4eb754fd95248773",
+        "bytes": 1289
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/data/categories_full.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/data/categories_full.txt",
+        "sha256": "e21ac5cfc3e0b7fdec3ecba84221b105ee0acd98f5236bc21ab280d8a48067e2",
+        "bytes": 69098
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/meta.md",
+        "sha256": "5b9650fd78c14acc26f0a1311dca97c9fe1b0c5304751ed71e6528d8e0147b29",
+        "bytes": 1265
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/pyproject.toml",
+        "sha256": "e11e7f9da9932caa3baa9aa11d26146dfddbad442b782161b979463cff641129",
+        "bytes": 1060
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/scripts/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/scripts/README.md",
+        "sha256": "e065e39a65eaff7e893a118c5f682d9a3453c05f60bb0d0c6aa8227a5a99fb50",
+        "bytes": 4082
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/scripts/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/scripts/__init__.py",
+        "sha256": "af499407853683bd1196bf843f7634c93b4e6ba0dd2957043bc88730a1ca3934",
+        "bytes": 67
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/scripts/build_vector_store.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/scripts/build_vector_store.py",
+        "sha256": "71412b70c70ff5ea2ffc1edb2f11d5cf1ea3de633565f1d15e93463b58b93430",
+        "bytes": 5294
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/README.md",
+        "sha256": "5f2ac3a09695d02f654fe34a6597f8250bce8ca0d139294aef9d05f67405d129",
+        "bytes": 2238
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/__init__.py",
+        "sha256": "24ccfaae8d51b885cc819fdbd3d3431b71a97aad243e5fe307690861b2f1b9e6",
+        "bytes": 57
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/baml_src/clients.baml",
+        "sha256": "d65e130c9512b74499d478a2f52ee2c79c6b7ff5bb66bed7cdf02775d6d0862a",
+        "bytes": 1481
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/baml_src/expand_user_query.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/baml_src/expand_user_query.baml",
+        "sha256": "f9062d66e25a1dd897024f90a9a8d81185b0bd1741eb5bbd54e0a28310fc45f4",
+        "bytes": 458
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/baml_src/generators.baml",
+        "sha256": "616de7cc18123192f2b404cb72a33187061bc2dce6dfb1fe9a1e0660a8d7a1ec",
+        "bytes": 800
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/baml_src/pick_best_category.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/baml_src/pick_best_category.baml",
+        "sha256": "e1b9e6c25b41978e413874aac2c2eca631eeb60005b880aa0938ad19057614f8",
+        "bytes": 1024
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/__init__.py",
+        "sha256": "1ef960ac7ef78e927ec18f1da2d8d0265448df2743458b806e169bdd67721623",
+        "bytes": 67
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/embeddings.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/embeddings.py",
+        "sha256": "d47606f6ba6988a248f76dca70c8e1d4c3b28974e19e07d4a6a8519e7f408ec5",
+        "bytes": 3431
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/expander.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/expander.py",
+        "sha256": "fc09e8d52ea18176380bf3eb2899c53a3a1429f4ad2588748672544fe73d853a",
+        "bytes": 341
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/narrowing.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/narrowing.py",
+        "sha256": "2ca3e30e665abaa3c75d23d2a02cb69c9020baa55d8e2eb3e2c2e3c59761ae13",
+        "bytes": 14560
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/pipeline.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/pipeline.py",
+        "sha256": "5cf3a893f3be30216421988d70ba7c7f0e35694c8afa0960a7aa2ab0a7ddaf6c",
+        "bytes": 4768
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/selection.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/selection.py",
+        "sha256": "967a607f41ffd5bf0ceb883551fa0aada13cbbcd4419efeb4f04da6afe494972",
+        "bytes": 1659
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/classification/vector_store.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/classification/vector_store.py",
+        "sha256": "5ffc475b0b1c5b279602a5b10c4d24492f09d7a980693d27fb4fc1b70bef9f50",
+        "bytes": 7965
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/config/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/config/__init__.py",
+        "sha256": "72b2de7fe97eb373e3e66cc3af23bb3a4f0b58a0519b1f7bab255a46539ef62e",
+        "bytes": 95
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/config/settings.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/config/settings.py",
+        "sha256": "b4b7e8324bcc684299d22d36ca2a7b39c872b764e958d357e46ec6a9d774996d",
+        "bytes": 1026
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/data/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/data/__init__.py",
+        "sha256": "78f677cc9316e60734a97f78f26b3ddb88b9534ccdaed6c1a5ade234a786a1e1",
+        "bytes": 57
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/data/category_loader.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/data/category_loader.py",
+        "sha256": "0c385186efb1320959282e065c9cf1740e14ea3ae6a91d0c5ca03da0f136f844",
+        "bytes": 2455
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/data/models.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/data/models.py",
+        "sha256": "b5232c486446bc8d7ddba779513d30591ac49f6c89593e6fb53a4265e342df4e",
+        "bytes": 1883
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/main.py",
+        "sha256": "e5a9721e581c64a74128373a577e18ad32d5095060bc9e30988e07b1a0aa5e30",
+        "bytes": 889
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/__init__.py",
+        "sha256": "6ba50e6789a076acf5a080b43de96e2a623e4f4e393515b43fdcf9b2f4623374",
+        "bytes": 21
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/constants.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/constants.py",
+        "sha256": "7150f9db6a11043477d7216ca4c7475f6b562e3d1450b026d917eab7d968d497",
+        "bytes": 703
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/correctness.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/correctness.py",
+        "sha256": "c01d9a9bad93c8ac08be0fd49c078c5a53ee9ab7341c104508a8bc863e4936de",
+        "bytes": 7113
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/enums.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/enums.py",
+        "sha256": "2217ec1d6adc72aed21d092421b5685963b4079c4854204574d511b29d2d8cdf",
+        "bytes": 212
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/src/shared/logger.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/src/shared/logger.py",
+        "sha256": "be25ebcd02372b009f4c08e1607d534e0bda66e3c53c8428a326f22fd0771151",
+        "bytes": 4941
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/README.md",
+        "sha256": "a32496bf52f4fac220974caa331b3155d0624b0a991bbba4244cf1d8bee1b535",
+        "bytes": 11945
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/__init__.py",
+        "sha256": "1b77914f4289937c6a27dda32a047c0feadfe2fc2eb20b5e9ce2bfe5d35558c6",
+        "bytes": 62
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/data/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/data/__init__.py",
+        "sha256": "96c89096f06e7680794d40a7579945b91365b6c6988673b26bf1a40017a07c53",
+        "bytes": 25
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/data/test_cases.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/data/test_cases.py",
+        "sha256": "a56f7dfdaed221c25278cec1d53b087e9fa8f3532b22cce0272310987aa252d1",
+        "bytes": 12309
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/__init__.py",
+        "sha256": "f0eac9bf2fddb4f013d18f46f31d60e447b60be56f3dc53bfcda618f715e938c",
+        "bytes": 33
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_narrowing_accuracy.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_narrowing_accuracy.py",
+        "sha256": "1ddbbe46b978213ad2b9ee927e96700001b9d2a5c43c76682cc65eb24a455c8d",
+        "bytes": 14463
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_pipeline_accuracy.py",
+        "sha256": "8e90eaceb5edb6d911dac29c429bd8d6604bd5ce0589baa9ea5abec5eb08c918",
+        "bytes": 18758
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/integration/test_selection_accuracy.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/integration/test_selection_accuracy.py",
+        "sha256": "966ca82fad4233e1dd819762be84ef85852088cfd627ab8228aac93488627eb2",
+        "bytes": 11531
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/run_tests.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/run_tests.py",
+        "sha256": "76f9058f87b7a766aa42529f5be8a8c9faf250f7a1817db1f2f06ccd25a2d22f",
+        "bytes": 6550
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/unit/classification/embeddings_test.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/unit/classification/embeddings_test.py",
+        "sha256": "d87b64303b6be89a6f8fa5f187119d080d8a0a19c0be75c7db702b4f210c7b29",
+        "bytes": 20367
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/unit/classification/narrowing_test.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/unit/classification/narrowing_test.py",
+        "sha256": "d104c7bc5b591c0489fed1ff7bbd47bf8ccf322fea1d5f1847854e01b94b5202",
+        "bytes": 17310
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/unit/classification/pipeline_test.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/unit/classification/pipeline_test.py",
+        "sha256": "4f03ef934a6332a2ad8a0d5058e85c1cc6dae42148277362d489a1980bbf4bce",
+        "bytes": 20419
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/unit/classification/selection_test.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/unit/classification/selection_test.py",
+        "sha256": "2ff95384023e6ac4e9d3f20724cb8ccb48cd6deae9839c70404ca652556bbf98",
+        "bytes": 24143
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/tests/unit/classification/vector_store_test.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/tests/unit/classification/vector_store_test.py",
+        "sha256": "18a01e51f5ccf70a72de943b8aecca159bf0ea8e0ac05d9e827eb6913c22ceb4",
+        "bytes": 58260
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/ui/__init__.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/ui/__init__.py",
+        "sha256": "2c0f6c19493ec59ca5d3c1b720032338e0f3b003096f65e27d035b1ccdaea588",
+        "bytes": 206
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/ui/analysis.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/ui/analysis.py",
+        "sha256": "292fc334e0da06db6bd024db8af0b92c107b838bea66c8ebaaa8d22c168a3cf9",
+        "bytes": 6555
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/ui/app.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/ui/app.py",
+        "sha256": "9a8742028a4cefb43b1cfb495960308e5dc6d7189d538dfe93e8e8fb1f6fc82b",
+        "bytes": 9455
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/ui/components.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/ui/components.py",
+        "sha256": "c6147b0c4c6b8188053b0ba03543d2d212f1feeca7514c5fc8a7013298b08c8e",
+        "bytes": 19944
+      },
+      {
+        "path": "raw/upstream/2025-09-23-evals-for-classification/ui/data_operations.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-09-23-evals-for-classification/ui/data_operations.py",
+        "sha256": "eb51e1698b5bd54eb736d7c1636934d111c0efa05957830e0659a7a66cde9eaf",
+        "bytes": 7799
+      }
+    ],
+    "transcripts": [],
+    "page": "wiki/episodes/2025-09-23-evals-for-classification.md",
+    "review_status": "pending",
+    "transcript_recovery": "pending"
+  },
+  {
+    "id": "aitw-034",
+    "slug": "2025-12-09-git-worktrees",
+    "title": "Git Worktrees for AI Coding Agents",
+    "date": "2025-12-09",
+    "kind": "episode",
+    "number": 34,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "Since ~ May 2025, there's been a ton of buzz around AI coding agents, parallelizing workflows,\nand it's not stopping any time soon. On this episode we'll go deep on the tech that can help\nyou push the limits of these tools, including:\n- Crash course on Git Worktrees\n- File and Spec Management, tradeoffs in hardlinks vs symlinks\n- tmux as a building block for collaborative agent workflows",
+    "video_url": "https://www.youtube.com/watch?v=OpM-G3WNH4g",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees",
+    "source_files": [
+      {
+        "path": "raw/upstream/2025-12-09-git-worktrees/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees/README.md",
+        "sha256": "b1b3450f630e5a59b143c77d45b15fb1de4c9d099dcc41a835a1e3a407e46d4d",
+        "bytes": 2089
+      },
+      {
+        "path": "raw/upstream/2025-12-09-git-worktrees/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees/meta.md",
+        "sha256": "b7196ede5c6a04aa5418b8055565db63525cfd92c500f9d603f9f836a0ef681c",
+        "bytes": 822
+      },
+      {
+        "path": "raw/upstream/2025-12-09-git-worktrees/transcript.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-12-09-git-worktrees/transcript.md",
+        "sha256": "c60cb09254a443d201c664393a1b5fff77c76cb9dfc73812d160ef954563d700",
+        "bytes": 61523
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2025-12-09-git-worktrees/transcript.md"
+    ],
+    "page": "wiki/episodes/2025-12-09-git-worktrees.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-047",
+    "slug": "2026-03-03-pii-redaction-and-sensitive-data-scrubbing",
+    "title": "PII Redaction and Sensitive Data Scrubbing",
+    "date": "2026-03-03",
+    "kind": "episode",
+    "number": 47,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "When building generative AI systems, one of the biggest risks companies face is the LLM accidentally exposing PII or PHI to an end user that isn't cleared to see it. This week on the podcast, we'll cover how to fix this problem. We'll discuss what prompting techniques you can use, and more importantly, we'll discuss how you can build evals to get comfortable with shipping these systems to users.",
+    "video_url": "https://www.youtube.com/watch?v=Ql2gLHWuX7M",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/README.md",
+        "sha256": "12845c91059cbf12a0a7e93e58f766792cbade7a63a8d8f937525324527946f0",
+        "bytes": 2652
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/clients.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/clients.baml",
+        "sha256": "65bc89bc0f9e3e6943b8afb6f56bb270e513c0b5f8e8dbc25097353156d604df",
+        "bytes": 3193
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/generators.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/generators.baml",
+        "sha256": "23df652daaa7ce1dac52d8a11287ca82bd254b82b7f4ac8bf2df81cf3ab118c2",
+        "bytes": 814
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+        "sha256": "f6986e4bc49908d8f6947c5e02cf9a9d1b4115fa03f4d0fcb108f3528bebbf4d",
+        "bytes": 1408
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+        "sha256": "0e9001e6db5d0de29a8bf1869bfc6bb32e7da632044080cc8058cc027a0c2552",
+        "bytes": 11650
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/resume.baml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/resume.baml",
+        "sha256": "d00edf41b0449ac504c1dadf37c329726f75cef6f628bfc1e3048c55ac67532f",
+        "bytes": 948
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/email.md",
+        "sha256": "0750b58e7b55b7922cb89f649af2dca02215cf4584acb3ae12f41d252050298d",
+        "bytes": 3126
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/main.py",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/main.py",
+        "sha256": "878d320102367666b6b5b393cefcd62bec04bac1a0e017617409746dafaf8b43",
+        "bytes": 131
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/meta.md",
+        "sha256": "815ef4c7481161e59f492e71b0a81c9aed83d28729abe29ffb5bcd7cec9b62bb",
+        "bytes": 864
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/pyproject.toml",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/pyproject.toml",
+        "sha256": "bda65bc68526ce105004ad953f0f26d95417753a35b79b81786105a6e4ed0ac7",
+        "bytes": 224
+      },
+      {
+        "path": "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt",
+        "sha256": "7cba8a99aee8688a46542403066c75fab8ba30b588b782d631fd0297be5b15b5",
+        "bytes": 74081
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-03-03-pii-redaction-and-sensitive-data-scrubbing.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-058",
+    "slug": "2026-05-19-feature-flag-everything",
+    "title": "How AI Agents Can Safely Ship Code to Production",
+    "date": "2026-05-19",
+    "kind": "episode",
+    "number": 58,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "This week, the top headline is vibe coders realizing that they can use feature flags to ship experimental (read: slop) features to production without impacting all customers.\n\nShipping code is a lot harder when everything is changing all the time. Feature flags can be a good technique to test various things, but how do you set that up? Do you feature flag new models? New prompts? New harnesses? We'll dive into details here and see where feature flags improve your product delivery vs. just giving you an excuse to ship more slop.",
+    "video_url": "https://www.youtube.com/watch?v=gRqb7R4Pcrs",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-05-19-feature-flag-everything/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything/README.md",
+        "sha256": "b0055b8c1191d192cc4110b3b23c2d8d492cb0d07016680e2dfa21bba07032a4",
+        "bytes": 857
+      },
+      {
+        "path": "raw/upstream/2026-05-19-feature-flag-everything/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything/meta.md",
+        "sha256": "9a4f87640081341400cae37372f35a78c580616d3842072886f410a19d1726e2",
+        "bytes": 998
+      },
+      {
+        "path": "raw/upstream/2026-05-19-feature-flag-everything/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-05-19-feature-flag-everything/transcript.txt",
+        "sha256": "25189479eed95c1d6c4eb963e5e876530ce20d885a394fe7d6cd9d9d117f7417",
+        "bytes": 42604
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-05-19-feature-flag-everything/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-05-19-feature-flag-everything.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  },
+  {
+    "id": "aitw-070",
+    "slug": "2026-08-18-syncs-and-ab-testing-200-agents",
+    "title": "syncs and A/B testing 200 agents",
+    "date": "2026-08-18",
+    "kind": "episode",
+    "number": 70,
+    "status": "published",
+    "evidence_level": "transcript",
+    "description": "We've got a special two-part episode for you this week! We brought on two guests to tackle two massive technical challenges in production AI:\n\nWhat actually happens when you spin up 200 agents in parallel to run real A/B tests?\n\nHow do you cleanly sync data all the way from raw state, through your agent layer, down to the frontend?\n\nTune in for practical takeaways on scaling agent infrastructure that works.",
+    "video_url": "https://www.youtube.com/watch?v=GF7dnSlCM4U",
+    "source_url": "https://github.com/ai-that-works/ai-that-works/tree/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents",
+    "source_files": [
+      {
+        "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/README.md",
+        "sha256": "f4a60e849847ffdc5af86256b3ebfa53e01c1c229c035b77b54974dae0cdfc57",
+        "bytes": 4019
+      },
+      {
+        "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/email.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/email.md",
+        "sha256": "856225a3a17eefddc4fd9d820c54610f130a04b3218c0ee6fdd260372321456d",
+        "bytes": 4536
+      },
+      {
+        "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/meta.md",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/meta.md",
+        "sha256": "49dd433843df67adf5ecd18c4738cd0a0e581321923ca3a9a712095b48cfac2b",
+        "bytes": 1367
+      },
+      {
+        "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+        "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+        "sha256": "9541ec6507234516cfb7c08e80ecf3ad8e9ccbfb16981820714429756d20dfa5",
+        "bytes": 70416
+      }
+    ],
+    "transcripts": [
+      "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt"
+    ],
+    "page": "wiki/episodes/2026-08-18-syncs-and-ab-testing-200-agents.md",
+    "review_status": "pending",
+    "transcript_recovery": "not-needed"
+  }
+]

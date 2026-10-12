@@ -1,0 +1,363 @@
+{
+  "as_of": "2026-10-11",
+  "transcript_review": {
+    "2026-06-23-software-factory-for-agent-tools": {
+      "id": "aitw-063",
+      "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          225
+        ],
+        [
+          226,
+          450
+        ],
+        [
+          451,
+          664
+        ]
+      ]
+    },
+    "2026-08-25-software-factory-design-patterns": {
+      "id": "aitw-071",
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          240
+        ],
+        [
+          241,
+          520
+        ],
+        [
+          521,
+          800
+        ],
+        [
+          801,
+          1060
+        ],
+        [
+          1061,
+          1282
+        ]
+      ]
+    },
+    "2026-09-08-hands-on-software-factories": {
+      "id": "aitw-073",
+      "path": "raw/upstream/2026-09-08-hands-on-software-factories/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          240
+        ],
+        [
+          241,
+          480
+        ],
+        [
+          481,
+          701
+        ]
+      ]
+    },
+    "2026-08-18-syncs-and-ab-testing-200-agents": {
+      "id": "aitw-070",
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          260
+        ],
+        [
+          261,
+          520
+        ],
+        [
+          521,
+          780
+        ],
+        [
+          781,
+          1009
+        ]
+      ]
+    },
+    "2026-07-14-sota-coding-agent-benchmarks": {
+      "id": "aitw-065",
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          270
+        ],
+        [
+          271,
+          540
+        ],
+        [
+          541,
+          788
+        ]
+      ]
+    },
+    "2026-08-04-slop-code-bench": {
+      "id": "aitw-068",
+      "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          914
+        ]
+      ]
+    },
+    "2026-04-28-no-vibes-design-docs": {
+      "id": "aitw-055",
+      "path": "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          250
+        ],
+        [
+          251,
+          500
+        ],
+        [
+          501,
+          736
+        ]
+      ]
+    },
+    "2026-02-10-agentic-backpressure-deep-dive": {
+      "id": "aitw-044",
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          270
+        ],
+        [
+          271,
+          540
+        ],
+        [
+          541,
+          793
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "citation": 3,
+      "lines": [
+        82,
+        91
+      ],
+      "finding": "Human ticket redrafting and code review are explicit in the demonstrated June workflow."
+    },
+    {
+      "citation": 3,
+      "lines": [
+        361,
+        387
+      ],
+      "finding": "Separate PR repair agents respond to CI and CodeRabbit, bounded retry loops, human merge, and ready-to-merge versus needs-human labels."
+    },
+    {
+      "citation": 3,
+      "lines": [
+        554,
+        589
+      ],
+      "finding": "Authors track cost, turns, success, and friction for skill variants."
+    },
+    {
+      "citation": 7,
+      "lines": [
+        402,
+        442
+      ],
+      "finding": "Compute, developer environment, CLI execution, and outer loops are separated."
+    },
+    {
+      "citation": 7,
+      "lines": [
+        459,
+        496
+      ],
+      "finding": "Repair iteration cap and human merge remain. Agentic merge-queue babysitting is described as being added, not proven."
+    },
+    {
+      "citation": 7,
+      "lines": [
+        612,
+        635
+      ],
+      "finding": "Direct MacBook execution relies on authors trust judgment. Full automation is not their goal. Do not recommend this as isolation."
+    },
+    {
+      "citation": 7,
+      "lines": [
+        654,
+        681
+      ],
+      "finding": "Shared services and kernel/toolchain mismatch are environment-fidelity friction."
+    },
+    {
+      "citation": 7,
+      "lines": [
+        739,
+        769
+      ],
+      "finding": "Orchestration includes permissions, audits, traces, scheduling, and spend; identity belongs to developer environment in Vaibhav framing."
+    },
+    {
+      "citation": 7,
+      "lines": [
+        329,
+        349
+      ],
+      "finding": "Classifier accuracy is not yet known; hoped-for correctness is not a measured result."
+    },
+    {
+      "citation": 8,
+      "lines": [
+        168,
+        237
+      ],
+      "finding": "Tyler emphasizes plans and human understanding, retains final human review, and reviews postmortems weekly. Cole says verification varies with application and regulatory needs."
+    },
+    {
+      "citation": 8,
+      "lines": [
+        405,
+        477
+      ],
+      "finding": "Cole attributes main setup difficulty to reproducing developer environment and providing test login. Login bypass is an episode suggestion, not a production recommendation."
+    },
+    {
+      "citation": 8,
+      "lines": [
+        579,
+        648
+      ],
+      "finding": "Progressive scope for PM contributions, migrations as a process-risk boundary, and work-in-progress bottleneck warning."
+    },
+    {
+      "citation": 6,
+      "lines": [
+        141,
+        294
+      ],
+      "finding": "Reported iterative seat-manager experiment shows design-quality concerns despite passing generated tests. No local independent rerun."
+    },
+    {
+      "citation": 6,
+      "lines": [
+        872,
+        909
+      ],
+      "finding": "Authors distinguish cancellation acknowledgment from optimistic UI changes."
+    },
+    {
+      "citation": 4,
+      "lines": [
+        174,
+        208
+      ],
+      "finding": "Hosts criticize one-shot benchmark tests as inadequate for long-term maintainability."
+    },
+    {
+      "citation": 4,
+      "lines": [
+        496,
+        539
+      ],
+      "finding": "Host describes test-patch reset and pre-patch test failure as benchmark design. Treat as episode account, not independently verified benchmark spec."
+    },
+    {
+      "citation": 4,
+      "lines": [
+        595,
+        673
+      ],
+      "finding": "Long-term architectural harm has delayed feedback and generic LLM code-quality judging is challenged."
+    },
+    {
+      "citation": 5,
+      "lines": [
+        149,
+        196
+      ],
+      "finding": "Strict checkpoint passes include previous regressions. Host explicitly says a single provider run is not statistically significant."
+    },
+    {
+      "citation": 5,
+      "lines": [
+        317,
+        387
+      ],
+      "finding": "Plan-first benefit is discussed with an explicit skim-only caveat, and design conversation is distinguished from generic plan mode."
+    },
+    {
+      "citation": 5,
+      "lines": [
+        639,
+        716
+      ],
+      "finding": "Smaller-model handoff and linter feedback benchmark experiments are proposed, not demonstrated improvement."
+    },
+    {
+      "citation": 2,
+      "lines": [
+        252,
+        342
+      ],
+      "finding": "Design rewrite enumerates decisions, examples, scope exclusions, and versioned documents for team review."
+    },
+    {
+      "citation": 2,
+      "lines": [
+        550,
+        592
+      ],
+      "finding": "Authors stress making human assumptions explicit and inviting challenge rather than asking model to accept a premise."
+    },
+    {
+      "citation": 1,
+      "lines": [
+        150,
+        253
+      ],
+      "finding": "Learning tests probe closed-source dependencies before plan and implementation, instead of trusting option names."
+    },
+    {
+      "citation": 1,
+      "lines": [
+        639,
+        675
+      ],
+      "finding": "Hosts prefer deterministic checks to steerable generic judges and retain review for high-impact policy files."
+    }
+  ]
+}

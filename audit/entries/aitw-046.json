@@ -1,0 +1,77 @@
+{
+  "id": "aitw-046",
+  "page": "wiki/episodes/2026-02-24-no-vibes-february.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "wiki/episodes/2026-02-24-no-vibes-february.md",
+    "raw/upstream/2026-02-24-no-vibes-february/email.md",
+    "raw/upstream/2026-02-24-no-vibes-february/meta.md",
+    "raw/upstream/2026-02-24-no-vibes-february/transcript.txt",
+    "raw/upstream/2026-02-24-no-vibes-february/README.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity and date; message queuing is the intended Riptide feature, not completed work.",
+      "evidence": "meta.md lines 2-7; transcript lines 18-31, 594-642; email.md line 3 contradicts completion.",
+      "result": "supported; shipping claim rejected"
+    },
+    {
+      "claim": "Learning test is requested against the real SDK; Dex later reports observed state-machine output.",
+      "evidence": "transcript lines 80-109 and 228-229.",
+      "result": "supported as recorded workflow and speaker report, not independently reproduced SDK behavior"
+    },
+    {
+      "claim": "Separate table and unified send with interruption preference are live design choices.",
+      "evidence": "transcript lines 248-282, 360-405.",
+      "result": "supported as design only"
+    },
+    {
+      "claim": "Vertical sequencing places an inspectable database row before SDK delivery.",
+      "evidence": "transcript lines 548-583.",
+      "result": "supported as proposed implementation order, not demonstrated end-to-end delivery"
+    },
+    {
+      "claim": "Large refactor anecdote includes subsequent review bugs and multiple commits.",
+      "evidence": "transcript lines 330-358 and 580-583.",
+      "result": "supported with correction to one-shot rhetoric retained"
+    },
+    {
+      "claim": "No FIFO, restart durability, measured speedup or implementation completion established; recommendations and relationship classifications remain editorial.",
+      "evidence": "full transcript lines 1-642; SCHEMA.md lines 9-15.",
+      "result": "appropriate limits retained"
+    }
+  ],
+  "limitations": [
+    "Full committed transcript reviewed. It includes transcription errors.",
+    "Riptide is private at the time; separate SDK test source, exact output, design document and implementation artifacts are not captured. No SDK or code executed in this re-review.",
+    "README/email overstate built feature and end-to-end delivery; the page correctly follows the recording and preserves the contradiction.",
+    "Learning-test success, refactor scale and later review are speaker reports; no independent runtime, PR or video-frame verification.",
+    "No restart-safe queue guarantee, FIFO proof or controlled speedup evidence."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/upstream/2026-02-24-no-vibes-february/transcript.txt",
+    "lines": 642,
+    "ranges": [
+      [
+        1,
+        200
+      ],
+      [
+        201,
+        400
+      ],
+      [
+        401,
+        600
+      ],
+      [
+        601,
+        642
+      ]
+    ]
+  }
+}

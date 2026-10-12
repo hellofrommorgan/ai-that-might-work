@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/meta.md",
+      "title": "meta.md",
+      "accessed": "2026-10-12"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/IMPLEMENTATION_PLAN.md",
+      "title": "dex-ralph-demo/IMPLEMENTATION_PLAN.md",
+      "accessed": "2026-10-12"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-10-12-unconference-sf/dex-ralph-demo/loop.sh",
+      "title": "dex-ralph-demo/loop.sh",
+      "accessed": "2026-10-12"
+    }
+  ]
+}

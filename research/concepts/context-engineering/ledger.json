@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-08-context-engineering/README.md",
+      "title": "S02E09 – Building AI with Memory & Context (README.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Treat RAG, memory, and prompts as a single, unified context engineering problem. Think about how to best assemble all necessary information into the final set of tokens for the model.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "When creating summarization tasks, provide the model with the existing memory context. This allows it to understand what is 'notable' in the new information relative to the entire history.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "For tasks where you know the agent will always need certain information (e.g., today's date, user profile), fetch it deterministically and inject it into the context yourself. Don't rely on the agent to ask for it every time.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Avoid solving complex, deterministic problems like timezone conversions inside a prompt. Handle that logic in your application code and provide the model with a normalized, simple format to work with.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/README.md",
+      "title": "S02E13 – Context Engineering for Coding Agents (README.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "**Use intentional compaction:** Actively manage and shrink your context to keep the agent focused on what's most important.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "**Phase 1 - Research:** Understanding the problem and how the system works today, including filenames.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "**Review markdown docs to catch problems BEFORE implementation:** Review the research and plan the agent creates to foster mental alignment and ensure it's on the right track.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/journal.md",
+      "title": "S02E13 – Context Engineering for Coding Agents (journal.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "was produced badly, it decided, among other things, that there was no bug and that the issue should be closed.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "It failed, it fixated on the previous bad research, and told us we were wrong",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "at this point I realized I was on a baml branch that handn't been updated in 6+ months, so I threw both research docs out",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Step 7 with no research finished more quickly, and its plan",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-05-advanced-context-engineering-for-coding-agents/thoughts/shared/plans/baml-test-assertion-validation-with-research.md",
+      "title": "S02E13 – Context Engineering for Coding Agents (thoughts/shared/plans/baml-test-assertion-validation-with-research.md)",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Changing the parser grammar (it correctly accepts both syntaxes)",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Add semantic validation to reject `@assert` and `@check` attributes on test fields with a clear error message. Follow the established pattern used for type alias attribute restrictions.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "No false positives for valid @@assert usage",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

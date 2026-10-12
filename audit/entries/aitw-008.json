@@ -1,0 +1,39 @@
+{
+  "id": "aitw-008",
+  "page": "wiki/episodes/2025-06-03-humans-as-tools-async.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "wiki/episodes/2025-06-03-humans-as-tools-async.md",
+    "raw/captions/2025-06-03-humans-as-tools-async.txt",
+    "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+    "raw/upstream/2025-06-03-humans-as-tools-async/baml_src/agent.baml",
+    "raw/upstream/2025-06-03-humans-as-tools-async/meta.md",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/cli.ts",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/server.ts",
+    "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts"
+  ],
+  "claims_checked": [
+    "The email calculator demo executes addition immediately and gates division on approval; denial feedback can produce a revised request requiring fresh approval.",
+    "The CLI and typed agent code separate safe tool execution from clarification, completion, division, and refund exits.",
+    "The refund example contacts a separate manager over email or Slack, but its effect is a success message, not a money transfer.",
+    "JSON thread persistence and callback thread IDs support the explained save-and-resume architecture; the CLI manager adapter instead waits by polling.",
+    "The rejected refund trace becomes a BAML assertion for requesting more information.",
+    "A live prompt experiment requiring ten customer reasons fails to produce ten reasons; the hosts suggest deterministic validation and remove the requirement.",
+    "Duplicate blocks and type errors are corrected during the live refund-tool edit; the captured server.ts separately retains an unfinished refund branch.",
+    "Prompt-injection resistance is a speaker claim about the guarded path, not a full security guarantee; natural-language approval classification can fail."
+  ],
+  "limitations": [
+    "Automatic captions contain recognition errors and do not independently verify screen contents.",
+    "No captured application code, BAML tests, or external approval integration was executed during this re-review.",
+    "No measured reliability, authenticated callback handling, replay protection, transactional persistence, exactly-once effects, or comprehensive crash-recovery test is established.",
+    "The captured server.ts has an unfinished if (approval.approved) branch; a recorded successful demo does not validate this exact committed snapshot.",
+    "The page's numbered citations and existing source URLs and typed relationships were preserved."
+  ],
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-06-03-humans-as-tools-async.txt",
+    "lines": 1958,
+    "ranges": [[1, 500], [501, 1000], [1001, 1500], [1501, 1958]]
+  }
+}

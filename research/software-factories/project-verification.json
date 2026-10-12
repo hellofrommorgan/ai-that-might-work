@@ -1,0 +1,42 @@
+{
+  "command": "python3 scripts/verify.py",
+  "exit_code": 1,
+  "report": {
+    "entries": 83,
+    "pages": 87,
+    "reviewed": 42,
+    "errors": [
+      "evals has no numbered evidence citations.",
+      "aitw-003 has fewer than 150 words.",
+      "Missing corpus page aitw-006.",
+      "Missing corpus page aitw-015.",
+      "Missing corpus page aitw-025.",
+      "Missing corpus page aitw-031.",
+      "Missing corpus page aitw-036.",
+      "Missing corpus page aitw-041.",
+      "Missing corpus page aitw-043.",
+      "Missing corpus page aitw-048.",
+      "Missing corpus page aitw-054.",
+      "Missing corpus page aitw-064.",
+      "Missing corpus page aitw-066.",
+      "Missing corpus page aitw-076.",
+      "multimodal-systems has a broken wikilink: aitw-015",
+      "multimodal-systems has a malformed, unsupported, or dangling relationship: {'target': 'aitw-015', 'type': 'discusses', 'evidence': '[1][2][3] PDF preprocessing and visual extraction are distinct authored stages.'}",
+      "structured-output has a broken wikilink: aitw-025",
+      "structured-output has a malformed, unsupported, or dangling relationship: {'target': 'aitw-025', 'type': 'implements', 'evidence': '[5][6] Generated BAML schemas are constructed before execution.'}",
+      "durable-agents has a broken wikilink: aitw-041",
+      "durable-agents has a malformed, unsupported, or dangling relationship: {'target': 'aitw-041', 'type': 'supports', 'evidence': '[9] The complete transcript distinguishes database rollback from external sends and proposes per-thread coordination.'}",
+      "observability has a broken wikilink: aitw-064",
+      "observability has a malformed, unsupported, or dangling relationship: {'target': 'aitw-064', 'type': 'supports', 'evidence': '[6] Rich execution traces and observed limits of agent incident summaries.'}",
+      "aitw-067 has a broken wikilink: aitw-036",
+      "aitw-067 has a broken wikilink: aitw-006",
+      "aitw-067 has a malformed, unsupported, or dangling relationship: {'target': 'aitw-036', 'type': 'depends-on', 'evidence': '[30] prior optimizer episode named in README.'}",
+      "aitw-067 has a malformed, unsupported, or dangling relationship: {'target': 'aitw-006', 'type': 'depends-on', 'evidence': '[30] policy-to-prompt episode named in README.'}",
+      "Audit coverage mismatch, missing ['aitw-001', 'aitw-003', 'aitw-006', 'aitw-008', 'aitw-010', 'aitw-011', 'aitw-013', 'aitw-015', 'aitw-018', 'aitw-020', 'aitw-022', 'aitw-023', 'aitw-025', 'aitw-029', 'aitw-031', 'aitw-033', 'aitw-035', 'aitw-036', 'aitw-038', 'aitw-041', 'aitw-043', 'aitw-045', 'aitw-046', 'aitw-048', 'aitw-050', 'aitw-054', 'aitw-056', 'aitw-057', 'aitw-059', 'aitw-061', 'aitw-064', 'aitw-066', 'aitw-068', 'aitw-069', 'aitw-071', 'aitw-073', 'aitw-076', 'aitw-078', 'aitw-unconference-sf', 'aitw-workshop-nyc', 'extra-2026-04-11-unconf-sf'], extra [].",
+      "Design evals has fewer than 700 words.",
+      "Built atlas is absent."
+    ],
+    "result": "FAIL"
+  },
+  "scope": "Read-only repository verification snapshot. Other concurrent owners may still be editing. No build was run because it writes outside this task ownership."
+}

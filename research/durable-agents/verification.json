@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "content_and_provenance_result": "PASS",
+  "wiki_integration_result": "PASS",
+  "guide": "wiki/designs/durable-agents.md",
+  "word_count_excluding_frontmatter_and_sources": 1486,
+  "capture_hashes_verified": 17,
+  "sources": 17,
+  "verbatim_evidence_quotes_checked": 95,
+  "relationships": 12,
+  "requested_episodes_accounted_for": 7,
+  "available_transcripts_read_completely": 3,
+  "errors": [],
+  "content_errors": [],
+  "integration_errors": [],
+  "limits": [
+    "Structural and provenance validation, not workflow-runtime fault injection."
+  ]
+}

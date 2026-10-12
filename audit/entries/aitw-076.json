@@ -1,0 +1,97 @@
+{
+  "id": "aitw-076",
+  "page": "wiki/episodes/2026-09-29-gtm-engineering.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-09-29-gtm-engineering/transcript.txt",
+    "raw/upstream/2026-09-29-gtm-engineering/README.md",
+    "raw/upstream/2026-09-29-gtm-engineering/email.md",
+    "raw/upstream/2026-09-29-gtm-engineering/meta.md",
+    "wiki/concepts/model-selection.md",
+    "wiki/concepts/tool-boundaries.md",
+    "wiki/concepts/verification-gates.md",
+    "wiki/concepts/context-engineering.md",
+    "wiki/concepts/structured-output.md",
+    "wiki/designs/evals.md"
+  ],
+  "transcript_review": {
+    "path": "raw/upstream/2026-09-29-gtm-engineering/transcript.txt",
+    "total_lines": 719,
+    "read_ranges": [[1, 240], [241, 480], [481, 719]],
+    "complete": true
+  },
+  "claims_checked": [
+    {
+      "claim": "The episode is aitw-076, dated September 29, 2026, with John Kutay describing internal growth and GTM AI engineering at Rippling.",
+      "evidence": "data/manifest.json aitw-076 record; meta.md lines 2-3, 13-22; transcript.txt lines 21-29.",
+      "result": "supported"
+    },
+    {
+      "claim": "The use case places warehouse analysis inside campaign planning, using email performance and job-title segments to recommend copy.",
+      "evidence": "transcript.txt lines 99-122; README.md line 23 and email.md line 7.",
+      "result": "supported as John's example and attributed operational account, not measured conversion improvement"
+    },
+    {
+      "claim": "Predefined SQL executed in deterministic code supplies retrieval context before the move to an agent-written text-to-SQL loop.",
+      "evidence": "transcript.txt lines 276-306 and 338-360.",
+      "result": "supported as reported system evolution; no source code captured"
+    },
+    {
+      "claim": "A question can cause roughly five to twenty SQL queries, straining the warehouse compared with prepared BI workloads.",
+      "evidence": "transcript.txt lines 389-421.",
+      "result": "supported as an approximate speaker-reported range, not measured throughput or latency"
+    },
+    {
+      "claim": "SQLGlot parses queries in the agent path, while indexing and aggregation work happens separately; humans decide which prepared datasets to build.",
+      "evidence": "transcript.txt lines 429-480 and 485-507.",
+      "result": "supported as reported validation and workload management; no query-planner integration or complete security guarantee inferred"
+    },
+    {
+      "claim": "Jev underperformed on the answer-sufficiency rubric but worked well for a separate classification workload incorporated into their internal system.",
+      "evidence": "transcript.txt lines 518-544.",
+      "result": "supported as John's internal test account; implementation caveat preserved and exact cost or score claims omitted"
+    },
+    {
+      "claim": "Evals run in CI before major agent changes; user feedback can expose benchmark shortcomings.",
+      "evidence": "transcript.txt lines 569-590.",
+      "result": "supported as reported engineering practice; the near-equal feedback/test split is explicitly conceptual"
+    },
+    {
+      "claim": "John reports a request-triage-to-PR pipeline but declines to call it a software factory yet; a unified GTM app is an aspiration.",
+      "evidence": "transcript.txt lines 624-627 and 652-666.",
+      "result": "supported; PR creation is not conflated with merged, deployed or independently verified changes"
+    },
+    {
+      "claim": "Email automation does not cover every communication; account executives can send their own emails, and SDRs write with analysis assistance.",
+      "evidence": "transcript.txt lines 629-650.",
+      "result": "supported; interviewer phrasing about every inbound and outbound email is not adopted as fact"
+    },
+    {
+      "claim": "John distinguishes rarely observed fabricated hallucinations from remaining inaccurate or unintended output.",
+      "evidence": "transcript.txt lines 674-687; README.md lines 19 and 28; email.md line 19.",
+      "result": "supported as a limited speaker observation, not a generalized claim that models no longer hallucinate"
+    },
+    {
+      "claim": "The captured directory provides notes and transcript, not runnable session code, separate diagrams or the referenced blog.",
+      "evidence": "data/manifest.json aitw-076 source_files; directory file discovery; README.md lines 9-11 and 37; transcript.txt lines 368-375 and 509-516.",
+      "result": "supported as capture scope; no invented blog URL or diagram contents supplied"
+    },
+    {
+      "claim": "Six canonical links classify the discussed concerns and the applicability section gives editorial recommendations.",
+      "evidence": "SCHEMA.md lines 9-15; transcript.txt lines 276-306, 429-507, 518-590 and 624-627.",
+      "result": "editorial classifications and recommendations, not claims of verified system behavior"
+    }
+  ],
+  "limitations": [
+    "Complete committed transcript reviewed in bounded contiguous chunks. It contains transcription errors and references to uncaptured screen-shared material.",
+    "Production behavior, warehouse load and model comparisons are speaker reports. No internal Rippling source code, service, benchmark dataset or CI run was available for independent verification.",
+    "The transcript alternates Kubernetes and ECS terminology. Deployment orchestration details are omitted rather than resolved by guessing.",
+    "No exact validation rules, query permission policy, numerical evaluation scores, measured conversion impact, cost values or workload measurements are established.",
+    "No blog URL was visible in captured evidence. The referenced blog, provider announcement and current Jev/provider behavior were not independently researched.",
+    "The hallucination discussion describes one guarded internal system with remaining errors. It is not a provider-wide reliability result.",
+    "No claim that all Rippling email is automated or that request-generated PRs merged and deployed is made. Editorial advice remains separate from episode claims."
+  ],
+  "review_status": "reviewed"
+}

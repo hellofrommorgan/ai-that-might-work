@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/README.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/baml_src/agent.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/baml_src/clients.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/baml_src/generators.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/baml_src/tool_calculator.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/cli.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/index.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/server.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/state.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 12,
+      "url": "https://youtu.be/NMhH5_ju3-I",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/.claude/commands/ctx.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/.claude/commands/daily_review.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/COMPANY.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/README.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/company/dailies/2025-08-26-daily-review.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/company/journal.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/dailies/2025-08-25.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/dailies/2025-08-26-daily-review.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/email.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/running_investor_updates.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/sops/daily-review-sop.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/sops/investor-updates.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/thoughts/shared/research/2025-08-26_09-29-35_humanlayer-self-structure.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/tools/pull-metrics.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 30,
+      "url": "https://youtu.be/NJcph4j9sNg",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/README.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/baml_src/clients.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/baml_src/date-time.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/baml_src/generators.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/baml_src/resume.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/main.py",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-11-dates-and-times/pyproject.toml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 39,
+      "url": "https://www.youtube.com/watch?v=l7txtbgCFGU",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/README.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/clients.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 42,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/generate_schema.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 43,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/generators.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 44,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/resume.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 45,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/transcript.baml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 46,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/email.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 47,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/main.py",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 48,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 49,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/pyproject.toml",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 50,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/transcript.txt",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 51,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-03-prompting-is-becoming-a-product-surface/whiteboards.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 52,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-21-harness-engineering-without-the-hype/README.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 53,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-21-harness-engineering-without-the-hype/email.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 54,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-21-harness-engineering-without-the-hype/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 55,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-21-harness-engineering-without-the-hype/trasncript.txt",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 56,
+      "url": "https://www.youtube.com/watch?v=gX9WpYY61xA",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 57,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-21-no-vibes-july/README.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 58,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-21-no-vibes-july/email.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 59,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-21-no-vibes-july/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 60,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-21-no-vibes-july/transcript.txt",
+      "title": "",
+      "accessed": "2026-10-11"
+    },
+    {
+      "id": 61,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-10-13-software-factory-debate/meta.md",
+      "title": "",
+      "accessed": "2026-10-11"
+    }
+  ]
+}

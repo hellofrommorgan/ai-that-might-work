@@ -1,0 +1,39 @@
+{
+  "id": "extra-2026-04-11-unconf-sf",
+  "page": "wiki/episodes/2026-04-11-unconf-sf.md",
+  "evidence_level": "metadata-only",
+  "read_files": [
+    "raw/upstream/2026-04-11-unconf-sf/src/transcriber/transcribe.py",
+    "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/segment.py",
+    "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/transcript_splitter.py",
+    "raw/upstream/2026-04-11-unconf-sf/src/generate_xposts.py"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The transcriber composes extraction, chunking, Whisper and writing components.",
+      "evidence": "raw/upstream/2026-04-11-unconf-sf/src/transcriber/transcribe.py",
+      "result": "supported by directly inspected source"
+    },
+    {
+      "claim": "The segmenter checks input and API prerequisites.",
+      "evidence": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/segment.py",
+      "result": "supported by directly inspected source"
+    },
+    {
+      "claim": "The splitter validates anchors and slices sorted offsets.",
+      "evidence": "raw/upstream/2026-04-11-unconf-sf/src/talk_segmenter/transcript_splitter.py",
+      "result": "supported by directly inspected source"
+    },
+    {
+      "claim": "Post generation operates on eight approved selections with diarization overrides.",
+      "evidence": "raw/upstream/2026-04-11-unconf-sf/src/generate_xposts.py",
+      "result": "supported by directly inspected source"
+    }
+  ],
+  "limitations": [
+    "No event recording or complete transcript. Four authored files reviewed; other captured helpers and generated posts unread.",
+    "Pipeline was inspected, not executed."
+  ],
+  "review_status": "reviewed",
+  "reviewed_at": "2026-10-12"
+}

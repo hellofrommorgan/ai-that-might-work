@@ -1,0 +1,80 @@
+{
+  "id": "aitw-036",
+  "page": "wiki/episodes/2025-12-16-prompt-optimizer.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "data/entry-index.json",
+    "data/manifest.json",
+    "raw/upstream/2025-12-16-prompt-optimizer/README.md",
+    "raw/upstream/2025-12-16-prompt-optimizer/meta.md",
+    "raw/upstream/2025-12-16-prompt-optimizer/transcript.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity and date are aitw-036, Building a Prompt Optimizer, December 16, 2025, with Greg from BAML.",
+      "evidence": "Selected entry-index and manifest records; meta.md lines 2-9; README.md lines 1-17; transcript.md lines 75-82.",
+      "result": "Supported. Wiki creation and update dates are the actual review date, October 12, 2026."
+    },
+    {
+      "claim": "Optimization depends on automated feedback and compares candidate tradeoffs using LLM proposals, combinations, and reflection.",
+      "evidence": "transcript.md lines 34-41, 150-157, 234-288.",
+      "result": "Supported as the speakers' explanation. Their diagram corrections are retained; no executable algorithm or exact conformance is claimed."
+    },
+    {
+      "claim": "The deliberately broken subject-and-age example omits input and output-format instructions, then the presenters report a first candidate passing their tests.",
+      "evidence": "transcript.md lines 301-322 and 330-349.",
+      "result": "Supported as a small live demonstration, not a benchmark or generalization result."
+    },
+    {
+      "claim": "Optimizer context includes function source and reachable argument/output types rather than every repository type.",
+      "evidence": "transcript.md lines 355-371 and 434-456.",
+      "result": "Supported as the demonstrated implementation description; implementation code is absent from the captured episode directory."
+    },
+    {
+      "claim": "Shared instructions and types can over-specialize and should be evaluated across consumers.",
+      "evidence": "transcript.md lines 90-119; README.md line 23.",
+      "result": "Supported as discussion and a decision boundary, not a demonstrated multi-prompt optimization result."
+    },
+    {
+      "claim": "Test source and detailed failure information improve the feedback available to the optimizer; assertions and named soft checks supply metrics.",
+      "evidence": "transcript.md lines 492-500 and 613-635.",
+      "result": "Supported as implementation experience and described metric mechanism, not an independently measured improvement."
+    },
+    {
+      "claim": "The optimizer exposes its own prompts and configurable models; structured results support the viewer and history.",
+      "evidence": "transcript.md lines 351-353, 378-399, 525-539, 581-604.",
+      "result": "Supported as demonstrated and described behavior. No external product defaults are inferred."
+    },
+    {
+      "claim": "Candidate acceptance triggers AST-based replacement, quitting preserves the original, and generated-client contracts stay fixed while descriptions and aliases may change.",
+      "evidence": "transcript.md lines 727-734.",
+      "result": "Supported as described behavior. Candidate replacement was not independently executed in this review."
+    },
+    {
+      "claim": "The demonstration includes broken scrollbars, a check namespace error, increased token use, and a possible age-check bug before a shorter passing candidate.",
+      "evidence": "transcript.md lines 339-341, 661-695.",
+      "result": "Supported; failures retained rather than presenting an uninterrupted success story."
+    },
+    {
+      "claim": "The tool is beta, release timing is inconsistent, stopping behavior is qualified, exact conformance is disclaimed, and whole-workflow optimization is future work.",
+      "evidence": "transcript.md lines 25-30, 330-349, 563-604, 689, 719-722, 764-794.",
+      "result": "Supported limitations; no production-readiness, release-date, stopping-rule, or long-horizon capability assertion is made."
+    },
+    {
+      "claim": "Unrepresentative sample points can cause overfitting despite strong test metrics, and developer inspection remains useful.",
+      "evidence": "transcript.md lines 703-719.",
+      "result": "Supported speaker argument; held-out cases and acceptance policy are explicitly editorial recommendations."
+    }
+  ],
+  "limitations": [
+    "Read the complete 824-line transcript in contiguous medium chunks 1-160, 161-330, 331-500, 501-670, and 671-824. Speech-to-text errors remain, including the algorithm name recorded as JEPA; no unsupported correction was made.",
+    "Read all three captured episode files. Programmatic manifest lookup supplied pinned path-to-URL mappings; manifest and index were inspected selectively, not dumped wholesale.",
+    "No optimizer source code is captured in this episode directory. No BAML optimizer, external implementation, video, whiteboard, paper, or linked documentation was executed or independently inspected.",
+    "Demo test success, model choices, implementation timeline, and release statements remain speaker evidence. No universal accuracy, efficiency, algorithm-conformance, or production-readiness claim is asserted.",
+    "Recommendations and verification-gates support are explicitly editorial classifications, not claims of demonstrated acceptance policy.",
+    "Only the assigned page and per-entry audit were written in the repository. Shared build outputs, index, graph, logs, and deployment were left to the parent workflow."
+  ],
+  "review_status": "reviewed"
+}

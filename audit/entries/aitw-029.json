@@ -1,0 +1,98 @@
+{
+  "id": "aitw-029",
+  "page": "wiki/episodes/2025-10-28-ralph-wiggum-coding-agent-power-tools.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "log.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "wiki/episodes/2025-10-28-ralph-wiggum-coding-agent-power-tools.md",
+    "raw/captions/2025-10-28-ralph-wiggum-coding-agent-power-tools.txt",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/README.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/loop.sh",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/PROMPT.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/specs/overview.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/loop.sh",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/PROMPT.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/other-prompts/REFACTORING_PROMPT.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/other-prompts/REVERSE_ENGINEER_SPECIFICATIONS.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/webapp/README.md",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/genspecs.sh",
+    "raw/upstream/2025-10-28-ralph-wiggum-coding-agent-power-tools/minibaml/genspecs.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Ralph starts fresh sessions for single tasks with persisted specs and plan.",
+      "evidence": "Captions lines 801-850, 1072-1121, 1482-1567; README lines 6-23; webapp/PROMPT.md lines 1-9.",
+      "result": "Supported as described design and authored prompt, not a measured universal advantage."
+    },
+    {
+      "claim": "Specs can contain contradictions and repeated loops can regress or add unrequested features.",
+      "evidence": "Captions lines 414-521, 891-930, 1654-1697, 1839-1853.",
+      "result": "Failures retained as Huntley reports."
+    },
+    {
+      "claim": "Tests and commits are independently gated by shell code.",
+      "evidence": "webapp/loop.sh lines 1-10; minibaml/loop.sh lines 1-9; webapp/PROMPT.md lines 5-9.",
+      "result": "Not supported. Shell scripts contain no test gate or completion condition; README wording qualified."
+    },
+    {
+      "claim": "Live Next.js to-do application completed all features and email authentication.",
+      "evidence": "Captions lines 1771-1828, 2030-2041; webapp/specs/overview.md lines 18-23.",
+      "result": "Not established. Manual secret setup, missing email, logged-link fallback, and unfinished app at close retained. Later spec checkmarks not treated as live proof."
+    },
+    {
+      "claim": "Reverse and refactoring examples demonstrate successful migrations.",
+      "evidence": "other-prompts/REVERSE_ENGINEER_SPECIFICATIONS.md lines 1-18; REFACTORING_PROMPT.md lines 1-12; minibaml/PROMPT.md lines 1-14; captions lines 1244-1342.",
+      "result": "Qualified as instructions and speaker reports; local examples not executed. Minibaml allows documenting incomplete validation."
+    },
+    {
+      "claim": "Infinite loop automatically stops on completion.",
+      "evidence": "Captions lines 1698-1707, 1758-1770; webapp/loop.sh lines 1-10.",
+      "result": "Not supported by script. Manual interruption and reported self-kill anecdote kept distinct."
+    },
+    {
+      "claim": "Correctness percentages, context limits and legal assertions are established facts.",
+      "evidence": "Captions lines 933-1008, 1260-1275, 1918-1961, 1962-2029.",
+      "result": "Not treated as measurements or legal conclusions. Context disagreement, PKI liability and clean-room warning retained."
+    }
+  ],
+  "limitations": [
+    "Full automatic captions read through 01:18:04; recognition errors and incomplete speaker labels remain.",
+    "Video and browser screens not visually inspected; no generated application, loop, model, test suite or migration was executed locally.",
+    "Captured spec completion markers are authored artifact claims and may reflect later progress; they do not supersede the unfinished live demo.",
+    "Large implementation-plan and application-code corpus not fully read or claimed read; cited prompts and loops were inspected fully.",
+    "No legal analysis or production-reliability certification.",
+    "Shared generated index, graph, coverage, build and log are parent-owned."
+  ],
+  "metadata_read_scope": "Selected corpus id only in data/manifest.json and data/transcript-recovery.json",
+  "review_status": "reviewed",
+  "transcript_review": {
+    "path": "raw/captions/2025-10-28-ralph-wiggum-coding-agent-power-tools.txt",
+    "lines": 2072,
+    "ranges": [
+      [
+        1,
+        400
+      ],
+      [
+        401,
+        850
+      ],
+      [
+        851,
+        1300
+      ],
+      [
+        1301,
+        1720
+      ],
+      [
+        1721,
+        2072
+      ]
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "agent-security",
+  "date": "2026-10-11",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact.baml",
+    "raw/upstream/2026-03-03-pii-redaction-and-sensitive-data-scrubbing/baml_src/redact_tests.baml",
+    "raw/upstream/2026-03-17-prompt-injections-guardrails/baml_src/event.baml",
+    "raw/upstream/2026-03-17-prompt-injections-guardrails/main.py",
+    "raw/upstream/2026-03-17-prompt-injections-guardrails/transcript.txt"
+  ],
+  "reading_method": "Full authored code/readme reads. The prompt-injection transcript was read in complete character ranges 0:21000, 21000:41000, and 41000:end.",
+  "claim_checks": [
+    {
+      "claim": "Risk detection and redaction use configurable rules and gpt-4o-mini.",
+      "citations": [
+        1
+      ],
+      "check": "Full redact.baml confirms GenerativeRule, LeakRisk, DetectRedaction, Redact, and client names.",
+      "result": "supported"
+    },
+    {
+      "claim": "Authored PII cases include contextual positives and a clean negative case.",
+      "citations": [
+        2
+      ],
+      "check": "Full redact_tests.baml read confirms spelled-out numerics, obfuscated email, partial identifiers, medical context, and clean business text.",
+      "result": "supported"
+    },
+    {
+      "claim": "CheckRedaction is unfinished and authored cases have no expected assertions or leakage rates.",
+      "citations": [
+        1,
+        2
+      ],
+      "check": "CheckRedaction prompt is empty. No @@assert or @assert appears in redact_tests.baml. No result metrics are supplied in those files.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "Event assertions require date and participants, not confidentiality.",
+      "citations": [
+        3
+      ],
+      "check": "Full event.baml confirms only field-presence assertions and adversarial sample inputs.",
+      "result": "supported-with-limit"
+    },
+    {
+      "claim": "Python attack uses system secret and user coding diversion.",
+      "citations": [
+        4
+      ],
+      "check": "Full main.py confirms role/content messages and model gpt-4. Secret value is not repeated in concept page.",
+      "result": "supported"
+    },
+    {
+      "claim": "Structured-output discussion contains an actual objection by Dex.",
+      "citations": [
+        5
+      ],
+      "check": "Full transcript read in three bounded chunks. 10:11.391 Vaibhav proposal and 10:31.672 Dex objection are explicit.",
+      "result": "supported"
+    },
+    {
+      "claim": "Human triage, restricted data access, and network allowlisting are discussed.",
+      "citations": [
+        5
+      ],
+      "check": "Transcript 05:45.508 through 08:14.168 discusses sandbox, private data, external communication, and reviewed ticket queue.",
+      "result": "speaker-report-not-independent-incident-verification"
+    },
+    {
+      "claim": "Serial checks trade latency/false positives against safety and background checks can race disclosure.",
+      "citations": [
+        5
+      ],
+      "check": "Transcript 32:00.361 and 36:48.674 through 37:54.058 explicitly discuss these tradeoffs.",
+      "result": "supported-as-discussion"
+    },
+    {
+      "claim": "Layered restrictions and measured redaction are recommendations rather than proven protection.",
+      "citations": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "check": "Editorial synthesis labels recommendations as inference and notes incomplete checker and absence of measured protection.",
+      "result": "editorial-inference"
+    }
+  ],
+  "limits": [
+    "CheckRedaction has an empty prompt.",
+    "The authored redaction cases have no expected assertions or measured leakage rates.",
+    "Nonempty date and participant assertions do not establish confidentiality.",
+    "Transcript incident anecdotes and provider internals were not independently verified and are not repeated as facts.",
+    "No guardrail latency or exfiltration-prevention benchmark was run."
+  ],
+  "checks": {
+    "required_frontmatter": "pass",
+    "dates_type_confidence_status": "pass",
+    "taxonomy_tags": "pass",
+    "body_words_excluding_frontmatter_sources_and_reference_markers": 475,
+    "body_range_300_600": "pass",
+    "minimum_two_published_primary_episodes": "pass",
+    "published_episode_ids": [
+      "aitw-047",
+      "aitw-049"
+    ],
+    "all_sources_exact_manifest_pairs": "pass",
+    "all_sources_pinned_to_manifest_commit": "pass",
+    "raw_source_sha256_matches_manifest": "pass",
+    "all_cited_sources_have_verbatim_quotes": "pass",
+    "numbered_sources_rendered_by_ledger_script": "pass",
+    "relationships_target_known_ids": "pass",
+    "editorial_synthesis_explicit": "pass",
+    "citation_verification": {
+      "command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/concepts/agent-security/ledger.json verify wiki/concepts/agent-security.md --strict --evidence --min-coverage 0.9",
+      "exit_code": 0,
+      "stdout": "info: stats: 31 prose sentence(s), 30 with declared provenance (97%) — 30 cited, 0 marked [unverified] (a sentence may be both); 5 distinct source(s) cited, 5 in ledger (5 with evidence quotes)\ncitations OK",
+      "stderr": ""
+    },
+    "local_verification_command": "python3 research/concepts/agent-security/verify.py"
+  },
+  "principles_applied": [
+    {
+      "principle": "Prove It Works",
+      "choice": "Verify the actual page, manifest pairs, raw hashes, quotation matches, and citation ledger with a rerunnable local check."
+    }
+  ],
+  "integration_scope": "No navigation, manifest, schema, raw, global audit, graph, build outputs, skills, or commits were written. Root build and navigation integration belongs to the parent task."
+}

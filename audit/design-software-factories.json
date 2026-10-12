@@ -1,0 +1,571 @@
+{
+  "id": "design-software-factories",
+  "status": "completed",
+  "as_of": "2026-10-11",
+  "guide": "wiki/designs/software-factories.md",
+  "method": "Saved a valid minimal draft before transcript review, continued the existing citation ledger, read all eight required transcripts in bounded chunks, then refined the guide and checked every attributed factual claim against captures. Recommendations remain explicit editorial synthesis.",
+  "read_files": [
+    "SCHEMA.md",
+    "PRODUCT.md",
+    "data/entry-index.json",
+    "data/manifest.json",
+    "package.json",
+    "scripts/verify.py",
+    "wiki/concepts/verification-gates.md",
+    "wiki/concepts/workflow-state.md",
+    "research/software-factories/ledger.json",
+    "research/software-factories/captures.json",
+    "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+    "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt",
+    "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+    "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+    "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+    "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+    "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt",
+    "raw/upstream/2026-09-08-hands-on-software-factories/transcript.txt",
+    "research/software-factories/strongdm-factory-2026-10-11.md",
+    "research/software-factories/temporal-activities-2026-10-11.md",
+    "research/software-factories/github-agent-firewall-2026-10-11.md",
+    "research/software-factories/slsa-requirements-2026-10-11.md",
+    "research/software-factories/slsa-build-requirements-2026-10-11.md",
+    "wiki/designs/software-factories.md",
+    "audit/design-software-factories.json",
+    "research/software-factories/transcript-review.json"
+  ],
+  "external_tooling_read": [
+    "/Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py"
+  ],
+  "transcript_review": [
+    {
+      "id": "aitw-063",
+      "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          225
+        ],
+        [
+          226,
+          450
+        ],
+        [
+          451,
+          664
+        ]
+      ]
+    },
+    {
+      "id": "aitw-071",
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          240
+        ],
+        [
+          241,
+          520
+        ],
+        [
+          521,
+          800
+        ],
+        [
+          801,
+          1060
+        ],
+        [
+          1061,
+          1282
+        ]
+      ]
+    },
+    {
+      "id": "aitw-073",
+      "path": "raw/upstream/2026-09-08-hands-on-software-factories/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          240
+        ],
+        [
+          241,
+          480
+        ],
+        [
+          481,
+          701
+        ]
+      ]
+    },
+    {
+      "id": "aitw-070",
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          260
+        ],
+        [
+          261,
+          520
+        ],
+        [
+          521,
+          780
+        ],
+        [
+          781,
+          1009
+        ]
+      ]
+    },
+    {
+      "id": "aitw-065",
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          270
+        ],
+        [
+          271,
+          540
+        ],
+        [
+          541,
+          788
+        ]
+      ]
+    },
+    {
+      "id": "aitw-068",
+      "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          914
+        ]
+      ]
+    },
+    {
+      "id": "aitw-055",
+      "path": "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          250
+        ],
+        [
+          251,
+          500
+        ],
+        [
+          501,
+          736
+        ]
+      ]
+    },
+    {
+      "id": "aitw-044",
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "complete": true,
+      "chunks": [
+        [
+          1,
+          270
+        ],
+        [
+          271,
+          540
+        ],
+        [
+          541,
+          793
+        ]
+      ]
+    }
+  ],
+  "captured_sources": [
+    {
+      "citation_id": 9,
+      "url": "https://factory.strongdm.ai/",
+      "title": "StrongDM Software Factory",
+      "retrieved_at": "2026-10-12T05:07:00.528473+00:00",
+      "path": "research/software-factories/strongdm-factory-2026-10-11.md",
+      "sha256": "7ba6e8a9559c3161b65ac7d0865b80e33ed64eee441c783adfec15e6817ffe81",
+      "capture": "complete web_extract content; no truncation",
+      "bytes": 7509
+    },
+    {
+      "citation_id": 10,
+      "url": "https://docs.temporal.io/activity-definition",
+      "title": "Activity Definition | Temporal Documentation",
+      "retrieved_at": "2026-10-12T05:07:00.763951+00:00",
+      "path": "research/software-factories/temporal-activities-2026-10-11.md",
+      "sha256": "290e2d2324104d327cba05b9ecb624e10d80497a63362fb18deaf26b8ef2e89d",
+      "capture": "complete web_extract content; no truncation",
+      "bytes": 13139
+    },
+    {
+      "citation_id": 11,
+      "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall",
+      "title": "Customizing or disabling the firewall for GitHub Copilot",
+      "retrieved_at": "2026-10-12T05:07:01.080683+00:00",
+      "path": "research/software-factories/github-agent-firewall-2026-10-11.md",
+      "sha256": "ae5b1526b616cdb6fa7b8a5f4b73c913886438f8e0323aeed52cf5d3da92d3d9",
+      "capture": "complete web_extract content; no truncation",
+      "bytes": 17822
+    },
+    {
+      "citation_id": 12,
+      "url": "https://slsa.dev/spec/v1.2/requirements",
+      "title": "SLSA \u2022 Requirements",
+      "retrieved_at": "2026-10-12T05:07:01.348209+00:00",
+      "path": "research/software-factories/slsa-requirements-2026-10-11.md",
+      "sha256": "72167f1d42178e691799bfe1e700a3ae49a8bafe538aa6d1926d2a7ee4864773",
+      "capture": "complete web_extract content; no truncation",
+      "bytes": 1059
+    },
+    {
+      "citation_id": 13,
+      "url": "https://slsa.dev/spec/v1.2/build-requirements",
+      "title": "SLSA \u2022 Build: Requirements for producing artifacts",
+      "retrieved_at": "2026-10-12T07:21:06.088166+00:00",
+      "path": "research/software-factories/slsa-build-requirements-2026-10-11.md",
+      "sha256": "56c9d20c6deb4dc49dc78704b1acee12529f79b20f4ce2f121fa44161a2b7fae",
+      "capture": "complete web_extract content; no truncation",
+      "bytes": 14939,
+      "note": "Followed the existing requirements index to resolve missing detailed build-track evidence."
+    }
+  ],
+  "reused_capture_ids": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "appended_capture_ids": [
+    13
+  ],
+  "claims_checked": [
+    {
+      "claim": "February advocates learning tests before implementation and prefers deterministic checks to generic model judgment.",
+      "kind": "episode-claim",
+      "citations": [
+        1
+      ],
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "line_ranges": [
+        [
+          191,
+          253
+        ],
+        [
+          639,
+          675
+        ]
+      ],
+      "result": "confirmed speaker account, not independently executed"
+    },
+    {
+      "claim": "April enumerates decisions, examples, exclusions, and versioned discussions for team review.",
+      "kind": "episode-claim",
+      "citations": [
+        2
+      ],
+      "path": "raw/upstream/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "line_ranges": [
+        [
+          252,
+          342
+        ],
+        [
+          462,
+          490
+        ]
+      ],
+      "result": "confirmed speaker account"
+    },
+    {
+      "claim": "June uses ticket redraft, PR repair, CI feedback, bounded retries, and human merge.",
+      "kind": "episode-claim",
+      "citations": [
+        3
+      ],
+      "path": "raw/upstream/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+      "line_ranges": [
+        [
+          82,
+          91
+        ],
+        [
+          361,
+          387
+        ]
+      ],
+      "result": "confirmed speaker account"
+    },
+    {
+      "claim": "July criticizes one-shot benchmarks as incomplete evidence of maintainability.",
+      "kind": "episode-claim",
+      "citations": [
+        4
+      ],
+      "path": "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "line_ranges": [
+        [
+          174,
+          208
+        ],
+        [
+          639,
+          673
+        ]
+      ],
+      "result": "confirmed argument, not independent benchmark specification"
+    },
+    {
+      "claim": "August SlopCodeBench account tests sequential checkpoint regressions and caveats single provider runs.",
+      "kind": "episode-claim",
+      "citations": [
+        5
+      ],
+      "path": "raw/upstream/2026-08-04-slop-code-bench/transcript.txt",
+      "line_ranges": [
+        [
+          149,
+          196
+        ]
+      ],
+      "result": "confirmed account; no reported numbers adopted as thresholds"
+    },
+    {
+      "claim": "Reported seat-manager experiment identifies problematic data structures despite passing generated tests.",
+      "kind": "episode-claim",
+      "citations": [
+        6
+      ],
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "line_ranges": [
+        [
+          141,
+          294
+        ]
+      ],
+      "result": "confirmed speaker account; not rerun and no general failure rate inferred"
+    },
+    {
+      "claim": "Cancellation acknowledgment differs from optimistic UI state.",
+      "kind": "episode-claim",
+      "citations": [
+        6
+      ],
+      "path": "raw/upstream/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "line_ranges": [
+        [
+          872,
+          909
+        ]
+      ],
+      "result": "confirmed speaker distinction"
+    },
+    {
+      "claim": "Design-pattern episode separates compute, developer environment, execution, and orchestration and reports direct MacBook execution.",
+      "kind": "episode-claim",
+      "citations": [
+        7
+      ],
+      "path": "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt",
+      "line_ranges": [
+        [
+          402,
+          442
+        ],
+        [
+          612,
+          615
+        ],
+        [
+          654,
+          769
+        ]
+      ],
+      "result": "confirmed account; direct machine execution not treated as isolation"
+    },
+    {
+      "claim": "Hands-on builders stress reproducible verification environments, human plan understanding, and postmortems, while retaining final review.",
+      "kind": "episode-claim",
+      "citations": [
+        8
+      ],
+      "path": "raw/upstream/2026-09-08-hands-on-software-factories/transcript.txt",
+      "line_ranges": [
+        [
+          168,
+          237
+        ],
+        [
+          405,
+          477
+        ],
+        [
+          635,
+          648
+        ]
+      ],
+      "result": "confirmed account; no healthcare compliance or revenue causality claim adopted"
+    },
+    {
+      "claim": "StrongDM disallows human coding and review in its account and describes external scenarios and digital twins.",
+      "kind": "vendor-account",
+      "citations": [
+        9
+      ],
+      "path": "research/software-factories/strongdm-factory-2026-10-11.md",
+      "line_ranges": [
+        [
+          11,
+          24
+        ],
+        [
+          50,
+          75
+        ]
+      ],
+      "result": "verified against capture; outcome and performance not independently validated"
+    },
+    {
+      "claim": "Temporal Activities can execute again after an effect but before completion reporting.",
+      "kind": "documented-fact",
+      "citations": [
+        10
+      ],
+      "path": "research/software-factories/temporal-activities-2026-10-11.md",
+      "line_ranges": [
+        [
+          57,
+          106
+        ]
+      ],
+      "result": "verified documentation; no exactly-once external effects inferred"
+    },
+    {
+      "claim": "Copilot agent firewall is not comprehensive and excludes direct coverage of MCP and setup processes.",
+      "kind": "documented-fact",
+      "citations": [
+        11
+      ],
+      "path": "research/software-factories/github-agent-firewall-2026-10-11.md",
+      "line_ranges": [
+        [
+          10,
+          31
+        ]
+      ],
+      "result": "verified documentation"
+    },
+    {
+      "claim": "Original SLSA requirements capture links tracks but lacks detailed build requirements.",
+      "kind": "documented-fact",
+      "citations": [
+        12
+      ],
+      "path": "research/software-factories/slsa-requirements-2026-10-11.md",
+      "line_ranges": [
+        [
+          9,
+          14
+        ]
+      ],
+      "result": "verified limitation; followed build-track link and appended citation 13"
+    },
+    {
+      "claim": "SLSA build requirements separate provenance integrity and isolation and exclude signing secrets from user-defined build steps at stronger levels.",
+      "kind": "documented-fact",
+      "citations": [
+        13
+      ],
+      "path": "research/software-factories/slsa-build-requirements-2026-10-11.md",
+      "evidence_sections": [
+        "Build Platform / Provenance generation / Provenance is Unforgeable",
+        "Build Platform / Isolation strength / Isolated"
+      ],
+      "result": "verified documentation; no compliance claim"
+    },
+    {
+      "claim": "Six-stage architecture, fencing, isolated credentials, separate authority, canary, rollback, budget controls, and acceptance checks are recommendations.",
+      "kind": "editorial-recommendation",
+      "citations": [],
+      "result": "explicitly labeled; not attributed to every source or presented as measured benefit"
+    }
+  ],
+  "word_count": {
+    "method": "Whitespace-delimited Markdown body, excluding JSON frontmatter; Sources counted separately.",
+    "body": 1252,
+    "body_including_sources": 1392
+  },
+  "verification": {
+    "citation_evidence": {
+      "command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/software-factories/ledger.json verify wiki/designs/software-factories.md --evidence",
+      "result": "PASS",
+      "source_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "targeted_artifact": {
+      "command": "python3 research/software-factories/verify-guide.py",
+      "result": "PASS",
+      "exit_code": 0,
+      "report_path": "research/software-factories/verification.json",
+      "checks": {"result": "PASS", "body_words": 1252, "body_and_sources_words": 1392, "cited_sources": 13, "verified_research_captures": 5, "full_transcripts": 8, "relationships": 13, "errors": []}
+    },
+    "project_snapshot": {
+      "command": "python3 scripts/verify.py",
+      "result": "FAIL",
+      "exit_code": 1,
+      "error_count": 29,
+      "software_factories_errors": [],
+      "report_path": "research/software-factories/project-verification.json"
+    },
+    "build": "Not run; would write dist and generated indexes outside permitted ownership."
+  },
+  "limits": [
+    "The October 13 software factory debate, aitw-078, is upcoming and is not evidence.",
+    "No factory, benchmark, episode code, or model-dependent workflow was independently executed.",
+    "The reported August experiment and benchmark figures are not generalized measurements or release thresholds.",
+    "StrongDM is a vendor self-report, including its policy and claimed outcomes; no independent production reliability validation.",
+    "No claim of SLSA compliance. Existing SLSA index capture alone was insufficient for detailed build claims.",
+    "Original captures record a failed SWE-bench FAQ request. No FAQ-derived factual claims were used.",
+    "Sources are current captures as of the requested local date, not a guarantee of future API behavior.",
+    "Full repository verification currently fails for unrelated missing pages, incomplete other design guides, audit coverage, broken links outside this page, and an absent built atlas.",
+    "No commit, push, deployment, build, or edits outside the permitted guide, audit, and research directory."
+  ]
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "aitw-007",
+    "page": "wiki/episodes/2025-05-27-mcp-with-10000-tools.md",
+    "evidence_level": "notes-and-code",
+    "read_files": [
+      "raw/upstream/2025-05-27-mcp-with-10000-tools/README.md",
+      "raw/upstream/2025-05-27-mcp-with-10000-tools/meta.md",
+      "raw/upstream/2025-05-27-mcp-with-10000-tools/tools.py",
+      "raw/upstream/2025-05-27-mcp-with-10000-tools/parse_json_schema.py"
+    ],
+    "claims_checked": [
+      "Metadata ID and date [2].",
+      "README inventory count is attributed and not independently verified [1].",
+      "Schema conversion, required tool identity, local-only references, and silent skips [4].",
+      "First-100 candidate limit, embeddings, cosine ranking, top-ten union, and printed-only action [3].",
+      "Recommendations and evaluation requirements remain editorial."
+    ],
+    "limitations": [
+      "No captured transcript; notes and selected authored Python only.",
+      "Documented inventory was not captured in assigned source_files, and corpus counts were not independently checked.",
+      "Prototype was not run; no routing accuracy, full-inventory retrieval, or MCP execution result is available."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-019",
+    "page": "wiki/episodes/2025-08-19-interruptible-agents.md",
+    "evidence_level": "notes-and-code",
+    "read_files": [
+      "raw/upstream/2025-08-19-interruptible-agents/README.md",
+      "raw/upstream/2025-08-19-interruptible-agents/meta.md",
+      "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+      "raw/upstream/2025-08-19-interruptible-agents/hello.py",
+      "raw/upstream/2025-08-19-interruptible-agents/baml_src/research.baml"
+    ],
+    "claims_checked": [
+      "Metadata ID and date [6].",
+      "Architecture comparison is attributed to README rather than absent speech [5].",
+      "Three research phases and concurrent search handling [8].",
+      "Threaded input/rendering, boundary-only cancellation, coalesced steering, unchanged phase sequence, and in-memory registry [7][9].",
+      "BAML search-plan and report fields [10].",
+      "Durability and approval contrasts are editorial."
+    ],
+    "limitations": [
+      "No captured transcript; notes and selected authored code only.",
+      "Runtime was not run and cancellation latency was not measured.",
+      "Boundary-only steering does not demonstrate immediate request cancellation, re-executed planning, persistence, or authorization."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-030",
+    "page": "wiki/episodes/2025-11-05-event-driven-agents.md",
+    "evidence_level": "notes-and-code",
+    "read_files": [
+      "raw/upstream/2025-11-05-event-driven-agents/README.md",
+      "raw/upstream/2025-11-05-event-driven-agents/meta.md",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/events.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/utils/interruptible.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-executor.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+      "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts"
+    ],
+    "claims_checked": [
+      "Metadata date November 4 differs from preserved November 5 slug [12].",
+      "README event-history argument is distinguished from nonpersistent PubSub [11][14].",
+      "Typed event union and message queue/completion behavior [13][15].",
+      "Reducer runtime IDs/timestamps limit deterministic replay interpretation [15].",
+      "Interrupt accounting and tagged operation outcomes [16][17].",
+      "Approval-triggered command start, lifecycle states, and direct eval [30][31][32].",
+      "Sandbox, authenticated approval, production, race-freedom, and recovery guarantees are not claimed."
+    ],
+    "limitations": [
+      "No captured transcript; notes and selected authored TypeScript only.",
+      "Metadata date and slug date disagree and are preserved.",
+      "Only selected code was reviewed; Bun tests were not run.",
+      "Durable log/replay, authenticated approval, arbitrary-code containment, race-freedom, and process recovery are not demonstrated."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-042",
+    "page": "wiki/episodes/2026-01-27-no-vibes-allowed.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-01-27-no-vibes-allowed/README.md",
+      "raw/upstream/2026-01-27-no-vibes-allowed/meta.md",
+      "raw/upstream/2026-01-27-no-vibes-allowed/transcript.txt"
+    ],
+    "claims_checked": [
+      "Metadata ID and date [19].",
+      "Complete transcript read, lines 1-1731 [20].",
+      "Staged questions/research/design/outline/plan workflow and fresh-context objective research [20].",
+      "WebAssembly task, handles versus JSON, and human corrections [20].",
+      "Testable phases and divergent preferences for detailed plan review [20].",
+      "Cargo Stow and CodSpeed controls are speaker reports; magnitude-based review is a proposal [20].",
+      "Question handoff failure, broken links, parallel edit conflict, and final architectural correction [20].",
+      "On-stream task remained unfinished and future merge promises are not treated as results [20]."
+    ],
+    "limitations": [
+      "Transcript contains transcription errors in names and technical identifiers; paraphrases avoid relying on ambiguous spellings.",
+      "Referenced implementation/design artifacts and prior performance results were not independently verified.",
+      "Live task ends before implementation completion; promised later merge is not evidence."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-053",
+    "page": "wiki/episodes/2026-04-14-agentic-coding-for-frontend-apps.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/meta.md",
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/transcript.txt",
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/DataTable.tsx",
+      "raw/upstream/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/DataTableWired.tsx"
+    ],
+    "claims_checked": [
+      "Metadata ID and date [22].",
+      "Complete transcript read, lines 1-975 [23].",
+      "Preview-before-wiring workflow and fixture-driven visual reproduction [23].",
+      "DataTable presentation props and wrapper-owned fetching/state/sorting [24][25].",
+      "Screenshot use is distinguished from proposed automatic convergence and unproven CLI PNG export [21][23].",
+      "Version correction is historical rather than current version guidance [23].",
+      "Migration styling problem, existing array rendering issue, and shared-component import check [23].",
+      "Reported key exposure/rotation and uncertainty about real redaction versus fixture data [23].",
+      "No universal Figma replacement, automatic accessibility assurance, or executed application result is claimed."
+    ],
+    "limitations": [
+      "Transcript contains transcription errors; visual appearance is reported through transcript rather than independently viewed recording.",
+      "Only two selected React files were reviewed; application and visual tests were not run.",
+      "Automatic visual convergence and CLI PNG export were not demonstrated, despite stronger README language.",
+      "Credential redaction behavior remains uncertain in the transcript."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-065",
+    "page": "wiki/episodes/2026-07-14-sota-coding-agent-benchmarks.md",
+    "evidence_level": "transcript",
+    "read_files": [
+      "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/README.md",
+      "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/meta.md",
+      "raw/upstream/2026-07-14-sota-coding-agent-benchmarks/transcript.txt"
+    ],
+    "claims_checked": [
+      "Metadata ID and date [27].",
+      "Complete transcript read, lines 1-788 [28].",
+      "Named benchmark descriptions and critiques are speaker-attributed, not independently audited [28].",
+      "Functional/regression/judge and pre-patch agent-test checks [28].",
+      "README mutation-testing shorthand is narrowed to the transcript-supported pre-patch check [26][28].",
+      "Adaptability, delayed architectural consequences, delivery outcomes, and rule-specific feedback [28].",
+      "Sequential-ticket benchmark remains a proposal [28].",
+      "No current leaderboard winner, numerical advantage, or benchmark execution is claimed."
+    ],
+    "limitations": [
+      "Benchmark mechanisms are the speakers' descriptions; external benchmark repositories and leaderboard numbers were not audited.",
+      "Transcript contains transcription errors in benchmark/model names.",
+      "Sequential feature-ticket benchmark is a proposal, not a result; no benchmark was run."
+    ],
+    "review_status": "reviewed"
+  },
+  {
+    "id": "aitw-077",
+    "page": "wiki/episodes/2026-10-06-building-a-memory-pipeline.md",
+    "evidence_level": "metadata-only",
+    "read_files": [
+      "raw/upstream/2026-10-06-building-a-memory-pipeline/meta.md"
+    ],
+    "claims_checked": [
+      "Metadata ID, title, and event date [29].",
+      "Description is an announced intention, not delivered speech or implementation evidence [29].",
+      "Media link is a playlist rather than episode-specific video [29].",
+      "Batch contains metadata only and no transcript or authored implementation.",
+      "Evidence-gap status, low confidence, editorial navigation, and recommendation boundary are explicit."
+    ],
+    "limitations": [
+      "Only one metadata file is captured.",
+      "No transcript, episode-specific video, implementation, evaluation, or delivered-session result is available.",
+      "Playlist and announcement cannot support speech, design efficacy, or implementation claims."
+    ],
+    "review_status": "reviewed"
+  }
+]

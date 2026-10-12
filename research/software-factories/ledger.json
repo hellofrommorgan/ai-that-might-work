@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "title": "aitw-044 Agentic Backpressure Deep Dive",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "But that generally, in my opinion, is not good enough because it's easy to read the docs and misread them. They're very long. It's a lot of context. Like, like subtle things can be missed. And so what we do is exactly what you said, which is we'll actually build what I call a learning test. And this is kind of the core of the episode is basically like, I want to understand how these fields actually work. The best way to do that is you would create a, what we call learning test. And this was invented. I forget who mentioned this first.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-28-no-vibes-design-docs/transcript.txt",
+      "title": "aitw-055 No Vibes Allowed - Building Design Docs with AI",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "We have so many design decisions that we have to make that even someone reading the BEP doesn't have the full context. And I think I paste it in the transfer. At some point I do paste in the conversation. And I basically just forced the model to go ahead and just sprint out an outline of how it should rewrite the BEP. And this BEP, I want to say the summary, the motivation, the simplest form, the design decisions, and this time it outlines all actual syntax decisions that we make, like are future shareable?",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-06-23-software-factory-for-agent-tools/transcript.txt",
+      "title": "aitw-063 Software Factory for Agent Tools",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "And then eventually, when everything is green, then we say it needs a human. Like then a human actually needs to hit the merge button. We are not yet confident enough in agents to be able to auto-merge on an agent drafting a PR. Sadly, that is not true. And that sort of needs human state. It's things that are done, and it's also things that kind of just like hit a wall, too. So it's like either it needs a human to just approve the PR, or it needs a human to kind of look at, okay, let's see what went wrong in the agent. And so recently it's been more and more approved PR.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "title": "aitw-065 SOTA Coding Agent Benchmarks",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Opus and and and codex and and and all these models are kind of checked against. And again, like it's important to know that like verifiers are different from training, and we'll get into how the training works as well. But it's like the first thesis is like the benchmarks cannot evaluate whether this loop will produce slop. They can evaluate whether an agent can solve a one-off ticket and and like make the test pass, but they cannot evaluate like long-term, is the code getting worse in terms of maintainability.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-04-slop-code-bench/transcript.txt",
+      "title": "aitw-068 SlopCodeBench",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "They're both great providers. We only did one run. Like this is not statistically significant. you should use both of them. Thanks to both of them for sponsoring the inference. I had actually kept the modal one a secret, just in case I didn't want to say which provider it was, in case one of them did way worse, I would rather like give them that feedback in private. But they were both like in the same arena.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-18-syncs-and-ab-testing-200-agents/transcript.txt",
+      "title": "aitw-070 syncs and A/B testing 200 agents",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Yeah. Yeah. so this is not something you can really catch in CI. The tests were green the entire time. I had all of them write tests. Like they all passed, I guess. this yeah, you you can't really Yeah. There's no way to catch this. So the options to prevent it are either one, know your know like your representation, all your features ahead of time.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-08-25-software-factory-design-patterns/transcript.txt",
+      "title": "aitw-071 Software Factory Design Patterns",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "cool. The last piece here is I think the most interesting and underserved piece. I'll take the pitch part of this out, but is basically the control plane, the orchestration layer. and so like basically the idea here is like you wanna be able to dispatch new work. You wanna be able to see what's you wanna be able to look at the session traces, you wanna be able to look at the plans and architecture docs that are being made. You wanna be able to like schedule things to run every night or on a cron or in response to webhooks.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-09-08-hands-on-software-factories/transcript.txt",
+      "title": "aitw-073 Software Factories: Hands on with Real Builders",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "factory and we let it do its thing. And if everything goes well, you just merge that sucker in right away. however, if there's anything wrong with what came out here, then so we basically will still do a human review at the end of every you know every PR or every feature. but ideally we look at that and we say great. but if there's any issues, then a post mortem is generated that we then create a GitHub issue for.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://factory.strongdm.ai",
+      "title": "StrongDM Software Factory",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "We built a **Software Factory** : non-interactive development where specs + scenarios drive agents that write code, run harnesses, and converge without human review.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://docs.temporal.io/activity-definition",
+      "title": "Activity Definition | Temporal Documentation",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Idempotence for Activities is also important due to a particular edge case inherent in distributed computing. Consider a scenario in which a Worker polls the Temporal Service, accepts the Activity Task, and begins executing the Activity. The Activity function completes successfully, but the Worker crashes just before it notifies the Temporal Service. In this case, the Event History won’t reflect the successful completion of the Task, so the Activity will be retried. If the Activity is not idempotent, this could have negative consequences, such as duplicate charges in a payment processing scenario.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall",
+      "title": "Customizing or disabling the firewall for GitHub Copilot",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "* **Only applies to processes started by the agent**: The firewall only applies to processes started by the agent via its Bash tool. It does not apply directly to Model Context Protocol (MCP) server processes or processes started in configured Copilot setup steps. Other agent processes can still make network requests while an MCP server is in use, and these requests are subject to the firewall.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://slsa.dev/spec/v1.2/requirements",
+      "title": "SLSA • Requirements",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "own set of requirements. Follow the links below to find the requirements for",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "SLSA is composed of [multiple tracks](https://slsa.dev/spec/v1.2/about) . Each track has its\nown set of requirements. Follow the links below to find the requirements for\neach track.",
+          "added": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://slsa.dev/spec/v1.2/build-requirements",
+      "title": "SLSA Build: Requirements for producing artifacts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "* Such secret material MUST NOT be accessible to the environment running",
+          "added": "2026-10-12"
+        },
+        {
+          "text": "* Such secret material MUST NOT be accessible to the environment running\n  the user-defined build steps.",
+          "added": "2026-10-12"
+        }
+      ]
+    }
+  ]
+}

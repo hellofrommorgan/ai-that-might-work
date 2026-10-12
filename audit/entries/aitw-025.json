@@ -1,0 +1,90 @@
+{
+  "id": "aitw-025",
+  "page": "wiki/episodes/2025-09-30-dyanmic-schemas.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "README.md",
+    "data/manifest.json",
+    "data/entry-index.json",
+    "raw/captions/2025-09-30-dyanmic-schemas.txt",
+    "raw/upstream/2025-09-30-dyanmic-schemas/README.md",
+    "raw/upstream/2025-09-30-dyanmic-schemas/meta.md",
+    "raw/upstream/2025-09-30-dyanmic-schemas/backend/server.py",
+    "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/generate_baml.baml",
+    "raw/upstream/2025-09-30-dyanmic-schemas/baml_src/execute_baml.baml",
+    "raw/upstream/2025-09-30-dyanmic-schemas/frontend/app/page.tsx"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Episode identity and historical date are aitw-025 and September 30, 2025.",
+      "evidence": "Selected manifest entry; meta.md lines 2-15.",
+      "result": "Supported; page creation and update dates use actual October 12, 2026 date."
+    },
+    {
+      "claim": "Two calls separate schema and root-type generation from data extraction; the working renderer is predefined.",
+      "evidence": "Captions lines 104-189, 246-263, 504-553, and 589-624; README.md lines 13-19.",
+      "result": "Supported; custom generated React component is not claimed as delivered."
+    },
+    {
+      "claim": "The phone demo includes apparently invented notification details.",
+      "evidence": "Captions lines 134-155 at 00:04:25-00:05:09.",
+      "result": "Supported as speakers' observed concern, not independent image inspection."
+    },
+    {
+      "claim": "other_code separates unwanted logic from usable interface declarations.",
+      "evidence": "Captions lines 901-967 at 00:28:12-00:30:06; generate_baml.baml lines 2-18.",
+      "result": "Supported as Vaibhav's explanation and captured schema structure."
+    },
+    {
+      "claim": "The compact BAML versus JSON Schema comparison does not establish a controlled accuracy gain.",
+      "evidence": "Captions lines 800-827 and 1539-1599.",
+      "result": "Speaker preference preserved; token and accuracy figures omitted as unreproduced measurements."
+    },
+    {
+      "claim": "TypeBuilder validates declarations, adds the dynamic data field, and runs extraction with the builder.",
+      "evidence": "backend/server.py lines 94-114; execute_baml.baml lines 2-15; captions lines 1300-1399.",
+      "result": "Supported by authored code; no runtime execution or factual correctness guarantee asserted."
+    },
+    {
+      "claim": "Streaming messages distinguish partial, final, and error; frontend envelope types differ from AnyObject extraction data.",
+      "evidence": "backend/server.py lines 119-131; frontend/app/page.tsx lines 15-20, 48-58, and 87-94; captions lines 1137-1208.",
+      "result": "Supported by authored code and spoken walkthrough."
+    },
+    {
+      "claim": "PDF uploads become page images.",
+      "evidence": "backend/server.py lines 158-162.",
+      "result": "Supported code path; not run locally."
+    },
+    {
+      "claim": "Human review, persisted schemas, semantic cache, and schema drift queues are proposed extensions.",
+      "evidence": "Captions lines 289-310, 633-697, and 1601-1661.",
+      "result": "Supported proposals; distinct from implemented demo."
+    },
+    {
+      "claim": "The generated React component step is deferred.",
+      "evidence": "Captions lines 1663-1678 at 00:51:30-00:51:50.",
+      "result": "Supported; retains unfinished-demo boundary."
+    },
+    {
+      "claim": "Captured transcript duration differs from the README label.",
+      "evidence": "Caption final line 1923 ends 01:00:30; README.md line 6 labels 1h27m.",
+      "result": "Discrepancy disclosed; no claim of unseen recording coverage."
+    },
+    {
+      "claim": "Recommendation and relationships concern schema review, structured output, and downstream context.",
+      "evidence": "Captions lines 289-310, 438-451, 1601-1661; known design and concept IDs inspected.",
+      "result": "Editorial applicability labeled explicitly rather than asserted as demonstrated practice."
+    }
+  ],
+  "limitations": [
+    "Complete recovered transcript read in contiguous chunks 1-350, 351-700, 701-1050, 1051-1400, 1401-1700, and 1701-1923.",
+    "Recovered captions end at 01:00:30 but README advertises 1h27m; capture completeness does not verify coverage beyond the captured ending.",
+    "Speech-to-text errors remain, including inconsistent spellings of BAML and names; no exact quotations used.",
+    "README whiteboard image and original video were not visually inspected; notification concern remains attributed to speakers.",
+    "Authored backend, frontend page, and BAML prompts read in full but not executed; no accuracy, latency, token, or reliability benchmark reproduced.",
+    "MCP/RFC discussion in closing audience segment was read but not used as evidence for the dynamic-schema implementation.",
+    "Shared manifest/index/build/log regeneration is outside this worker's file ownership; only assigned page and audit are repository writes."
+  ],
+  "review_status": "reviewed"
+}

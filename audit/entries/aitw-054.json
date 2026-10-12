@@ -1,0 +1,71 @@
+{
+  "id": "aitw-054",
+  "page": "wiki/episodes/2026-04-21-harness-engineering-without-the-hype.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "data/transcript-recovery.json",
+    "raw/captions/2026-04-21-harness-engineering-without-the-hype.txt",
+    "raw/upstream/2026-04-21-harness-engineering-without-the-hype/README.md",
+    "raw/upstream/2026-04-21-harness-engineering-without-the-hype/email.md",
+    "raw/upstream/2026-04-21-harness-engineering-without-the-hype/meta.md",
+    "wiki/episodes/2025-10-28-ralph-wiggum-coding-agent-power-tools.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Exact episode identity, historical date, recording setting, and recovered source URL.",
+      "evidence": "Programmatically selected manifest and recovery entries aitw-054; meta.md L2-L16; README.md L6-L10; captions L69-L95.",
+      "result": "Supported. Page creation and update use the actual local date 2026-10-12."
+    },
+    {
+      "claim": "Complete recovered transcript review rather than opening-only sampling.",
+      "evidence": "Caption lines 1-1799 read contiguously in bounded chunks 1-450, 451-900, 901-1350, 1351-1799, covering 00:00:00-00:56:54.",
+      "result": "Complete, including later eval-design disagreement, overfitting warning, deployment analogy, and closing learning advice."
+    },
+    {
+      "claim": "Agent loop and packaged runtime responsibilities are distinct despite disputed terminology.",
+      "evidence": "Captions L144-L441, 00:04:22-00:14:01; L608-L656, 00:19:14-00:21:04.",
+      "result": "Supported as discussion of messages, tool calls, execution, compaction, instruction loading, permissions, and environment. No consensus definition is asserted."
+    },
+    {
+      "claim": "Model/tool compatibility is illustrated by patch versus string-replacement editing, with custom training and familiar-tool adaptation as alternatives.",
+      "evidence": "Captions L486-L572, 00:15:27-00:18:17; L768-L800, 00:24:30-00:25:32.",
+      "result": "Supported as speaker claims and design arguments, not reproduced training or universal model capability findings."
+    },
+    {
+      "claim": "Nested loops motivate a disagreement between rapid use of packaged agents and exhausting a single loop first.",
+      "evidence": "Captions L573-L767, 00:18:18-00:24:28; L825-L994, 00:26:22-00:31:34.",
+      "result": "Supported. Notes and email flatten some speaker disagreement; page avoids attributing their compressed formulation to unanimous agreement."
+    },
+    {
+      "claim": "Evals can persist through model changes, but choosing metrics and durable invariants remains difficult.",
+      "evidence": "Captions L1126-L1169, 00:35:23-00:36:54; L1309-L1453, 00:41:25-00:45:52.",
+      "result": "Supported as contrasting positions on replaceable implementation and difficult system design. No enduring-performance percentage is claimed."
+    },
+    {
+      "claim": "Production-derived examples and human inspection are proposed checks against memorizing an eval set.",
+      "evidence": "Captions L1569-L1669, 00:49:50-00:52:47.",
+      "result": "Supported. Case-specific auto-research prompts and release-metric anecdotes are reported observations, not independently reproduced systems."
+    },
+    {
+      "claim": "Closing learning advice includes tool-calling fundamentals, modularity, experimentation, and sharing discoveries.",
+      "evidence": "Captions L1699-L1799, 00:53:39-00:56:54.",
+      "result": "Supported; no career-success guarantee or unmeasured proficiency claim is repeated."
+    },
+    {
+      "claim": "Relationships and numbered references use real canonical IDs and captured source URLs.",
+      "evidence": "SCHEMA.md L9-L15; selected manifest record aitw-029; canonical page frontmatter IDs; README.md L14; sources [1]-[2].",
+      "result": "Targets autonomous-agents, context-engineering, tool-boundaries, evals, and aitw-029 are real. Implementation guidance is explicitly editorial."
+    }
+  ],
+  "limitations": [
+    "Recovered captions contain recognition errors and unreliable speaker labels; exact visual diagrams and audio were not independently inspected.",
+    "The captured notes and email compress disagreement and contain inconsistent attribution. Page avoids assigning contested paraphrases to named speakers.",
+    "No model training, compatibility test, runtime implementation, benchmark, or independent reproduction was executed.",
+    "Team-size estimates, illustrated accuracy targets, and claimed percentage advantages are not measured outcomes and are not adopted as factual results.",
+    "Recovery metadata identifies the transcript reviewed. The separate misspelled upstream trasncript.txt was not used as additional independent evidence.",
+    "Ownership is limited to this page and audit. Manifest, index, graph, coverage, and build integration remain parent-owned."
+  ],
+  "review_status": "reviewed"
+}

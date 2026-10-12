@@ -1,0 +1,498 @@
+{
+  "id": "model-selection",
+  "date": "2026-10-11",
+  "page": "wiki/concepts/model-selection.md",
+  "ledger": "research/concepts/model-selection/ledger.json",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+    "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+    "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+    "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+    "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+    "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+    "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+    "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/clients.baml",
+    "raw/upstream/2026-07-28-your-model-is-already-obsolete/README.md",
+    "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/report.py"
+  ],
+  "read_verification": [
+    {
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+      "read_in_full": true,
+      "sha256": "d5819853fa88f27a2088691c148d3e60022436dc2b6042957cda065522bac4f6",
+      "lines": 77,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "read_in_full": true,
+      "sha256": "f34e24e98ffa00172f2c0266af8cb569b4855bf520aea8ff728fcdcc1c468148",
+      "lines": 133,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+      "read_in_full": true,
+      "sha256": "ae6f267663a253038414483fdbbc4e6d1f3b7d1a98a95e343e4ceeb41447036b",
+      "lines": 54,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+      "read_in_full": true,
+      "sha256": "28b7efafe730ebeeac5f24ed7136622f58235a12c855b9d28bc798ef6575c892",
+      "lines": 36,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "read_in_full": true,
+      "sha256": "3a72991bfeb68383b4cc39c925191a3849a5c66b460704f702be4ce8bceccb06",
+      "lines": 386,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "read_in_full": true,
+      "sha256": "6acaa63836c2b9d1413b226c6dda3b1a5fabf3f09dbe09188a11875e768292d9",
+      "lines": 103,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "read_in_full": true,
+      "sha256": "075ebd26ec0f7164211545d8a54e35067c30899461fdcb3ff0239768238e4763",
+      "lines": 71,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "read_in_full": true,
+      "sha256": "53419ff57deb79acb2bb55ecedf261532131fe3c5341fc29f4b829b1610eeffb",
+      "lines": 120,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/clients.baml",
+      "read_in_full": true,
+      "sha256": "b9e238573b0ffcc760ca6df7f1d7a4636cc88a7f86abf87acdf8a96ed533d3c1",
+      "lines": 85,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/README.md",
+      "read_in_full": true,
+      "sha256": "b7d1743fd6be81ac8d17bb24d8940b55768542b52f1558b17341c5c985cf64cb",
+      "lines": 131,
+      "matches_manifest_hash": true
+    },
+    {
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/report.py",
+      "read_in_full": true,
+      "sha256": "cdbb1b2daa80c0b860cece25aa590964eb98e81aded1bce75a3ad9ca8cc1fc62",
+      "lines": 78,
+      "matches_manifest_hash": true
+    }
+  ],
+  "claim_checks": [
+    {
+      "claim": "Task-specific quality, cost, and latency tradeoffs",
+      "source_ids": [
+        3
+      ],
+      "finding": "README lines 28 through 38 recommend application benchmarks and acknowledge sacrificing some accuracy for user-facing speed.",
+      "status": "supported"
+    },
+    {
+      "claim": "Operation-specific model assignment",
+      "source_ids": [
+        1,
+        2
+      ],
+      "finding": "April notes recommend expanding smaller-model coverage. BAML assigns FindImports to Llama8b and GenerateDiff to CustomGPT4o.",
+      "status": "supported"
+    },
+    {
+      "claim": "Same-function multi-model runner",
+      "source_ids": [
+        4
+      ],
+      "finding": "main.py creates a ClientRegistry, overrides its primary client, calls DraftEmail, and saves results by test and model.",
+      "status": "supported"
+    },
+    {
+      "claim": "Side-by-side human output inspection",
+      "source_ids": [
+        5
+      ],
+      "finding": "streamlit_app.py loads saved outputs and compares selected models. Text-pattern highlighting is not an accuracy score.",
+      "status": "supported"
+    },
+    {
+      "claim": "Incumbent-relative all-checks gate",
+      "source_ids": [
+        6
+      ],
+      "finding": "gate.py compares accuracy drop and relative p95 latency and cost. Empty reports raise ValueError and unverified prices fail the cost check.",
+      "status": "supported"
+    },
+    {
+      "claim": "Explicit default and cost-down tolerances",
+      "source_ids": [
+        7
+      ],
+      "finding": "Budget defaults are 0.0 accuracy drop, 1.2 cost multiple, and 1.5 latency multiple. COST_DOWN requires cost multiple 0.5 with latency multiple 2.0.",
+      "status": "supported"
+    },
+    {
+      "claim": "Repeated deterministic scoring",
+      "source_ids": [
+        8
+      ],
+      "finding": "runner.py declares DEFAULT_REPEATS=3 and compares labeled cases against deterministic gold-output checks.",
+      "status": "supported"
+    },
+    {
+      "claim": "Different accuracy-speed decision budgets",
+      "source_ids": [
+        3,
+        7
+      ],
+      "finding": "Editorial comparison distinguishes July 2025 preference flexibility from the later zero-regression default without inventing a speaker dispute.",
+      "status": "editorial-inference"
+    },
+    {
+      "claim": "Decision boundary and corpus coverage",
+      "source_ids": [
+        2,
+        3,
+        6
+      ],
+      "finding": "Editorial recommendations separate per-operation model choice, fixed-prompt comparison, and explicit acceptance checks.",
+      "status": "editorial-inference"
+    },
+    {
+      "claim": "Pure gate behavior verification",
+      "source_ids": [
+        6,
+        7
+      ],
+      "finding": "Seven explicit constructed fixture checks passed against the upstream gate module. No live model measurements were produced.",
+      "status": "supported"
+    }
+  ],
+  "verbatim_evidence": [
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+      "quote": "Start with big expensive models, improve coverage with smaller models over time",
+      "lines": [
+        29,
+        29
+      ]
+    },
+    {
+      "source_id": 1,
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/README.md",
+      "quote": "A BAML-based project that shows how to use small models to generate and modify code.",
+      "lines": [
+        47,
+        47
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "quote": "function FindImports(code: string) -> string[] {\n    client Llama8b",
+      "lines": [
+        22,
+        23
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "quote": "function GenerateDiff(instructions: string, file_name: string, current_code: string) -> Diff[] {\n    client CustomGPT4o",
+      "lines": [
+        34,
+        35
+      ]
+    },
+    {
+      "source_id": 2,
+      "path": "raw/upstream/2025-04-15-code-generation-small-models/agent/baml_src/generate_diff.baml",
+      "quote": "Keep diffs small. can use mutliple diffs for the same file",
+      "lines": [
+        41,
+        41
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+      "quote": "A slightly \"less accurate\" but significantly faster model can often provide a better user experience.",
+      "lines": [
+        30,
+        30
+      ]
+    },
+    {
+      "source_id": 3,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/README.md",
+      "quote": "Model vs Model for the same prompt/task. Task vs Task for the same model/prompt. Prompt vs Prompt for the same task/model.",
+      "lines": [
+        32,
+        32
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+      "quote": "    cr = ClientRegistry()\n    cr.set_primary(model)\n    try:\n        result = await b.DraftEmail(summary, structure, baml_options={ \"cr\": cr })\n        unescaped_model = model.replace(\"/\", \"_\")",
+      "lines": [
+        15,
+        19
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+      "quote": "result = await b.DraftEmail(summary, structure, baml_options={ \"cr\": cr })",
+      "lines": [
+        18,
+        18
+      ]
+    },
+    {
+      "source_id": 4,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/main.py",
+      "quote": "tasks = [run_unit_test(test_name, model) for test_name in [\"EmailStructure\", \"Burningguineafowl\"] for model in models]",
+      "lines": [
+        30,
+        30
+      ]
+    },
+    {
+      "source_id": 5,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "quote": "\ndef load_results():\n    \"\"\"Load all results from the results directory with structure {test}/{model}.json\"\"\"\n    results_dir = Path(\"results\")\n    results = {}",
+      "lines": [
+        159,
+        163
+      ]
+    },
+    {
+      "source_id": 5,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "quote": "        show_raw_json = st.checkbox(\"Show Raw JSON\", value=False)\n        comparison_mode = st.checkbox(\"Comparison Mode\", value=True)\n        highlight_llm = st.checkbox(\"Highlight LLM Patterns\", value=True, help=\"Highlight em-dashes, hyperbolic language, and other LLM-characteristic patterns\")\n        \n        if highlight_llm:",
+      "lines": [
+        229,
+        233
+      ]
+    },
+    {
+      "source_id": 5,
+      "path": "raw/upstream/2025-07-29-eval-many-models-same-prompt/streamlit_app.py",
+      "quote": "                                with st.expander(\"View Body\", expanded=False):\n                                    display_text_with_llm_detection(data['body'], highlight_llm)\n                            \n                            if 'we_covered' in data:\n                                st.write(\"**We Covered:**\")",
+      "lines": [
+        324,
+        328
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "quote": "if candidate.cost_per_call is None or baseline.cost_per_call is None:",
+      "lines": [
+        42,
+        42
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "quote": "if not baseline.results or not candidate.results:",
+      "lines": [
+        65,
+        65
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "quote": "            name=\"accuracy\",\n            ok=drop <= budget.max_accuracy_drop,\n            # Report the delta from the CANDIDATE's point of view, so \"+\"\n            # always means better. `drop` is baseline-minus-candidate and\n            # inverting it here avoids a minus sign that reads as a",
+      "lines": [
+        77,
+        81
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "quote": "            name=\"latency\",\n            ok=latency_ratio <= budget.max_latency_multiple,\n            detail=(\n                f\"p95 {candidate.p95_latency_ms:.0f}ms vs \"\n                f\"{baseline.p95_latency_ms:.0f}ms \"",
+      "lines": [
+        93,
+        97
+      ]
+    },
+    {
+      "source_id": 6,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/gate.py",
+      "quote": "return GateResult(passed=all(c.ok for c in checks), checks=checks)",
+      "lines": [
+        103,
+        103
+      ]
+    },
+    {
+      "source_id": 7,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "quote": "    #: points. 0.0 means \"no regression at all\".\n    max_accuracy_drop: float = 0.0\n\n    #: Cost per call may be at most this multiple of the incumbent's.\n    max_cost_multiple: float = 1.2",
+      "lines": [
+        25,
+        29
+      ]
+    },
+    {
+      "source_id": 7,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "quote": "    #: Cost per call may be at most this multiple of the incumbent's.\n    max_cost_multiple: float = 1.2\n\n    #: p95 latency may be at most this multiple of the incumbent's.\n    max_latency_multiple: float = 1.5",
+      "lines": [
+        28,
+        32
+      ]
+    },
+    {
+      "source_id": 7,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "quote": "    #: p95 latency may be at most this multiple of the incumbent's.\n    max_latency_multiple: float = 1.5\n\n    def to_optimizer_weights(self) -> str:\n        \"\"\"Render as `baml-cli optimize --weight` argument.",
+      "lines": [
+        31,
+        35
+      ]
+    },
+    {
+      "source_id": 7,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "quote": "    max_accuracy_drop=0.0,\n    max_cost_multiple=0.5,\n    max_latency_multiple=2.0,\n)",
+      "lines": [
+        68,
+        71
+      ]
+    },
+    {
+      "source_id": 7,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/budget.py",
+      "quote": "    max_cost_multiple=0.5,\n    max_latency_multiple=2.0,\n)",
+      "lines": [
+        69,
+        71
+      ]
+    },
+    {
+      "source_id": 8,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "quote": "Validators are deterministic — pure Python comparisons against gold.",
+      "lines": [
+        11,
+        11
+      ]
+    },
+    {
+      "source_id": 8,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "quote": "#: produced two wrong conclusions during design. Always repeat.\nDEFAULT_REPEATS = 3\n\n\ndef validate(expense, case: Case) -> tuple[str, ...]:",
+      "lines": [
+        29,
+        33
+      ]
+    },
+    {
+      "source_id": 8,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "quote": "    registry = ClientRegistry()\n    registry.set_primary(client)\n    collector = Collector(name=client)\n\n    started = time.perf_counter()",
+      "lines": [
+        62,
+        66
+      ]
+    },
+    {
+      "source_id": 8,
+      "path": "raw/upstream/2026-07-28-your-model-is-already-obsolete/harness/runner.py",
+      "quote": "        for case in (cases or CORPUS)\n        for _ in range(repeats)\n    ]\n    # Prices stay `None` when unverified. Do NOT coerce to 0.0 — see the\n    # note on Report.usd_per_1m_prompt.",
+      "lines": [
+        110,
+        114
+      ]
+    }
+  ],
+  "limits": [
+    "Authored notes and captured code establish mechanisms, not a current model ranking or verified present-day price list.",
+    "No live provider calls were made. The pure gate probe uses explicit constructed fixtures and is not an accuracy or latency benchmark.",
+    "The July 2025 runner persists outputs and reports call success, not instrumented task accuracy, cost, or latency.",
+    "The full 2026 episode transcript was not used as evidence. The page cites authored gate, budget, and runner code.",
+    "Corpus representativeness is not established by the inspected runner and acceptance gate.",
+    "Full site build and global navigation updates belong to the parent and were not run by this slice worker."
+  ],
+  "checks": {
+    "markdown_render": {"engine": "marked", "rendered": true, "html_characters": 7005, "editorial_synthesis_and_sources_headings_present": true},
+    "link_target_files_not_yet_present": ["aitw-003", "aitw-016", "aitw-067", "evals"],
+    "integration_note": "All targets are allowed ids. Missing compiled episode and design pages are outside this worker scope and must be resolved by parent before the full build.",
+    "body_word_count": 577,
+    "body_prose_lines": 33,
+    "every_prose_line_has_citation": true,
+    "wikilinks": [
+      "aitw-003",
+      "aitw-016",
+      "aitw-067",
+      "context-engineering",
+      "evals",
+      "verification-gates"
+    ],
+    "source_file_count": 8,
+    "published_episode_ids": [
+      "aitw-003",
+      "aitw-016",
+      "aitw-067"
+    ],
+    "source_hashes_match_manifest": true,
+    "source_pairs_match_manifest": true,
+    "urls_pinned_to_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+    "frontmatter_valid": true,
+    "tags_valid": true,
+    "relationships_valid": true,
+    "strict_evidence_verification": {
+      "exit_code": 0,
+      "stdout": "info: stats: 43 prose sentence(s), 39 with declared provenance (91%) — 39 cited, 0 marked [unverified] (a sentence may be both); 8 distinct source(s) cited, 8 in ledger (8 with evidence quotes)\ncitations OK",
+      "stderr": ""
+    },
+    "pure_gate_probe": {
+      "exit_code": 0,
+      "evidence": {
+        "probe": "upstream pure gate behavior on explicit constructed fixtures, not live model metrics",
+        "cases": {
+          "equal_candidate_passes_default": true,
+          "accuracy_regression_rejected": true,
+          "cost_over_budget_rejected": true,
+          "latency_over_budget_rejected": true,
+          "unverified_price_rejected": true,
+          "half_cost_twice_latency_passes_cost_down": true,
+          "empty_report_rejected": true
+        },
+        "passed": 7
+      }
+    }
+  },
+  "principles_applied": [
+    {
+      "principle": "principle-prove-it-works",
+      "decision": "Parse and inspect each written page, verify citations with the ledger, and compare source hashes against the manifest."
+    },
+    {
+      "principle": "principle-sequence-verifiable-units",
+      "decision": "Complete and verify one page before advancing to the next page."
+    }
+  ]
+}

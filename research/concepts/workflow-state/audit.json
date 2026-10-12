@@ -1,0 +1,645 @@
+{
+  "id": "workflow-state",
+  "page": "wiki/concepts/workflow-state.md",
+  "upstream_commit": "738a9c18b0302737d5d354d9988f34482966cce6",
+  "read_files": [
+    "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+    "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+    "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+    "raw/upstream/2025-08-19-interruptible-agents/README.md",
+    "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+    "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+    "raw/upstream/2025-11-05-event-driven-agents/README.md",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/events.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/interrupt-state.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+    "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts"
+  ],
+  "read_details": [
+    {
+      "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+      "episode_id": "aitw-004",
+      "published": true,
+      "read_complete": true,
+      "lines": 23,
+      "sha256": "3e15f1aed9630fde5a0fbc9f7aa3416655422fcc1cafba75b4dc7e4812e89b60",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+      "episode_id": "aitw-004",
+      "published": true,
+      "read_complete": true,
+      "lines": 99,
+      "sha256": "5aa2166abab0cb62c71f7bb0d294b53bfc4238d21a09c6ec376bd590da349432",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+      "episode_id": "aitw-004",
+      "published": true,
+      "read_complete": true,
+      "lines": 71,
+      "sha256": "705dbc29fd5fc5ed3612d97dfddfd457b3b0020b49c54c7a119c2eb5785acc01",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+      "episode_id": "aitw-019",
+      "published": true,
+      "read_complete": true,
+      "lines": 47,
+      "sha256": "a3b425100f07f64d9918070222a38edd15eee58056fdae0ca0ad8e13c451e610",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "episode_id": "aitw-019",
+      "published": true,
+      "read_complete": true,
+      "lines": 229,
+      "sha256": "2253b5013c1bcc2cc94dff9bf3f76bfe68c066d33224e84672eb8ff1f622b1b4",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/manager.py",
+      "episode_id": "aitw-019",
+      "published": true,
+      "read_complete": true,
+      "lines": 87,
+      "sha256": "68f003a40fe6a4b42a34871a98378b42645e46d50144e0b6939aa2107ec66eeb",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 177,
+      "sha256": "d15b4d4ad9acbcb1a1c542edba52cdcddf7839c8aa7eeec92d29d862cb7d128c",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/events.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 70,
+      "sha256": "c556fc26dab52d2c85d811d9e89128b87e0be6a93a09b884fa8d0d572b321b98",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 86,
+      "sha256": "9c84fdc1993b7b5256a8d30a4e86650cb5498995f7d47eedb716fc4331567744",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 51,
+      "sha256": "9018cb481d89440ebf2ff90b47f43f6453a437d5b27687f8cdd8765564b26b44",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 40,
+      "sha256": "feb035df1c56db970021ef007ac4cf4d3f29d2d1c7b5200bf4ecb2062e781e43",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/interrupt-state.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 32,
+      "sha256": "cefb50ec5b15b36fd5691e30ab40d21a6261fc9cd18a2fa18b22b2ea812f5f93",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 42,
+      "sha256": "8e1805db54a4aa08e4becb50568f01c81a6a3e3e28a146d0e197685c7a0762ed",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 237,
+      "sha256": "304099d44da1d7ab12afa44a2ab0e925a0f6638c239147c6254959786cc89eaa",
+      "hash_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+      "episode_id": "aitw-030",
+      "published": true,
+      "read_complete": true,
+      "lines": 54,
+      "sha256": "9e24d1c66983482596faecf4bef8e026600e29b318aa49d31cb6ceb10354564c",
+      "hash_verified": true
+    }
+  ],
+  "claim_checks": [
+    {
+      "number": 1,
+      "claim": "Workflow state records agent history, active work, and inputs that can affect the next action.[2][5][7]",
+      "classification": "editorial",
+      "check": "Definition aggregates conversation, phase, and event-derived execution state.",
+      "references": [
+        2,
+        5,
+        7
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 2,
+      "claim": "The archive develops separate representations for conversation history, execution progress, and approval or interruption control, rather than treating all state as [[memory-systems]].[2][5][8]",
+      "classification": "synthesis",
+      "check": "State types distinguish history, execution controls, and approval status.",
+      "references": [
+        2,
+        5,
+        8
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 3,
+      "claim": "On 2025-04-22, [[aitw-004]] represented a conversation as a `Thread` containing an array of events.[2]",
+      "classification": "supported",
+      "check": "Thread stores Event array. Date comes from manifest.",
+      "references": [
+        2
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 4,
+      "claim": "The agent serializes those events into text for the model, appends each proposed tool call, and appends calculator results after execution.[2]",
+      "classification": "supported",
+      "check": "Thread serializer and agent loop append tool calls and calculator responses.",
+      "references": [
+        2
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 5,
+      "claim": "The loop returns on `done_for_now` or `request_more_information`, so a pause is an explicit next-step intent.[2]",
+      "classification": "supported",
+      "check": "Loop returns on done_for_now or request_more_information.",
+      "references": [
+        2
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 6,
+      "claim": "An Express endpoint attaches a response URL to a clarification request, and the response endpoint appends a human response before calling the loop again.[3]",
+      "classification": "supported",
+      "check": "Server supplies response_url and appends human_response before resuming.",
+      "references": [
+        3
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 7,
+      "claim": "`ThreadStore` assigns a UUID and keeps the thread in a process-local `Map`, with a comment suggesting Redis, SQLite, or Postgres as replacements.[1]",
+      "classification": "supported",
+      "check": "ThreadStore creates UUID keys in local Map and comments name storage alternatives.",
+      "references": [
+        1
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 8,
+      "claim": "On 2025-08-19, [[aitw-019]] described a choice between checking input between steps and using threads for concurrent interaction.[4]",
+      "classification": "supported",
+      "check": "August README states main-loop versus concurrent-thread responsiveness tradeoff.",
+      "references": [
+        4
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/README.md"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 9,
+      "claim": "Its runtime stores a message queue, progress events, cancellation signals, a phase index, and a status separately.[5]",
+      "classification": "supported",
+      "check": "Runtime fields separately contain queue, deque, signals, phase_index, and status.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 10,
+      "claim": "The agent thread checks boundaries before planning, searching, and report writing, then drains queued information or replacement instructions.[5]",
+      "classification": "supported",
+      "check": "AgentThread boundary checks precede planning, searches, and report writing.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 11,
+      "claim": "A replan message replaces `current_query`, but the captured control flow does not return to planning after it has already produced `search_plan`.[5]",
+      "classification": "code-derived",
+      "check": "Replan replaces current_query but does not jump back to the prior planning phase.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 12,
+      "claim": "Thus a late replacement can change the report query while the searches still follow the earlier plan.[5]",
+      "classification": "code-derived",
+      "check": "Existing search_plan is passed into _perform_searches after late replacement.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 13,
+      "claim": "This limitation comes from code inspection, not a demonstrated replanning guarantee.[5]",
+      "classification": "limit",
+      "check": "Limitation is attributed to inspected control flow, not successful demonstration.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 14,
+      "claim": "By 2025-11-04, [[aitw-030]] advocated events with separate projections for the UI and the model, including queued inputs that the model must not see until active.[6]",
+      "classification": "supported",
+      "check": "November README specifies UI and model projections, with queued messages excluded until active. Date uses manifest 2025-11-04 despite 2025-11-05 folder.",
+      "references": [
+        6
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/README.md"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 15,
+      "claim": "The message reducer keeps incoming user messages in `queuedUserMessages` during streaming and flushes them on response completion.[7]",
+      "classification": "supported",
+      "check": "Messages reducer queues during streaming and flushes on llm_response_completed.",
+      "references": [
+        7
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 16,
+      "claim": "The model-memory service derives its input from `messages`, not the queued collection.[12]",
+      "classification": "supported",
+      "check": "LLMMemoryState maps messagesStateValue.messages, not queuedUserMessages.",
+      "references": [
+        12
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 17,
+      "claim": "Command state records requested, approved, rejected, completed, or failed outcomes, and the command service emits `command_started` after an approval event.[8][10]",
+      "classification": "supported",
+      "check": "Command reducer has listed statuses. CommandState emits command_started after approval.",
+      "references": [
+        8,
+        10
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/command-state.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 18,
+      "claim": "The interrupt reducer compares requested and completed counts to determine whether cleanup remains pending.[9]",
+      "classification": "supported",
+      "check": "Interrupt reducer calculates isPending from requested and completed counts.",
+      "references": [
+        9
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 19,
+      "claim": "The April pause-and-resume design has less coordination machinery than the November projections, but it does not model streaming queues or interruption cleanup.[2][3][7]",
+      "classification": "tension",
+      "check": "April loop has no streaming queue or cleanup fields, unlike November reducer.",
+      "references": [
+        2,
+        3,
+        7
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 20,
+      "claim": "August's thread permits input to arrive during a phase, yet the code applies cancellation and changes only at its boundary checks.[5]",
+      "classification": "code-derived",
+      "check": "Input collection runs concurrently, but AgentThread checks controls only at phase boundaries.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 21,
+      "claim": "Responsiveness of input collection therefore differs from interruption of work already running.[5]",
+      "classification": "synthesis",
+      "check": "Arrival of input and cancellation of already-running work are distinct.",
+      "references": [
+        5
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 22,
+      "claim": "November's README describes deterministic replay, while the message reducer generates identifiers and reads the current time during some transitions.[6][7]",
+      "classification": "tension",
+      "check": "README replay determinism contrasts with reducer generateId and Date.now calls.",
+      "references": [
+        6,
+        7
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/README.md",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 23,
+      "claim": "Exact replay needs an additional policy for those nondeterministic values, an editorial inference from the implementation.[7]",
+      "classification": "editorial",
+      "check": "Exact deterministic replay needs policy for generated IDs and times.",
+      "references": [
+        7
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 24,
+      "claim": "These recommendations are editorial inference, not cross-episode agreement.[2][5][6]",
+      "classification": "editorial",
+      "check": "Section explicitly distinguishes inference from cross-episode agreement.",
+      "references": [
+        2,
+        5,
+        6
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-11-05-event-driven-agents/README.md"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 25,
+      "claim": "Use a thread record for clarification workflows, and explicit event-derived state when queued inputs, approvals, and cancellation can overlap.[3][7][9]",
+      "classification": "recommendation",
+      "check": "Thread versus projected-event selection follows observed clarification and overlapping-state mechanisms.",
+      "references": [
+        3,
+        7,
+        9
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/server.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 26,
+      "claim": "Keep [[human-approval]] separate from execution completion, and use [[verification-gates]] to test that a late instruction changes the intended downstream work.[5][8]",
+      "classification": "recommendation",
+      "check": "Separate approval from completion and test late-instruction downstream effects.",
+      "references": [
+        5,
+        8
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts"
+      ],
+      "verdict": "explicit-editorial-inference"
+    },
+    {
+      "number": 27,
+      "claim": "For [[durable-agents]], distinguish an event architecture from durable storage because the April store and November event bus are both in memory.[1][11]",
+      "classification": "code-derived",
+      "check": "April Map and November PubSub are in-memory, so architecture is not storage durability.",
+      "references": [
+        1,
+        11
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts"
+      ],
+      "verdict": "supported-with-stated-limits"
+    },
+    {
+      "number": 28,
+      "claim": "The November bus uses bounded publish-subscribe delivery, not a demonstrated persisted event log.[11]",
+      "classification": "supported",
+      "check": "Bounded PubSub event bus contains no persisted log.",
+      "references": [
+        11
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "number": 29,
+      "claim": "These artifacts do not establish recovery after process failure or exactly-once side effects, and this compilation did not execute their model-dependent workflows.[1][5][11]",
+      "classification": "limit",
+      "check": "Inspected sources do not prove process recovery or exactly-once effects. Compilation did not run model workflows.",
+      "references": [
+        1,
+        5,
+        11
+      ],
+      "evidence_files": [
+        "raw/upstream/2025-04-22-twelve-factor-agents/final/src/state.ts",
+        "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+        "raw/upstream/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts"
+      ],
+      "verdict": "supported-with-stated-limits"
+    }
+  ],
+  "limits": [
+    "Code and authored READMEs were read in full. No episode transcript or pending wiki page was used as substantive evidence.",
+    "Model-dependent workflows were not executed. Control-flow findings are labeled code-derived or editorial inference.",
+    "August replan changes current_query without rerunning an already-created search_plan. Cancellation and message handling occur at phase boundaries.",
+    "November deterministic-replay prose is qualified because reducer transitions generate identifiers and read the current time.",
+    "The April Map and November bounded PubSub do not demonstrate persistence, crash recovery, or exactly-once side effects.",
+    "Manifest date 2025-11-04 is used for aitw-030, whose source folder contains 2025-11-05.",
+    "Navigation, manifest, build output, and global audit are outside this slice and remain the coordinator responsibility."
+  ],
+  "page_sha256": "414dccaf6c3dad92f458e401f71081fd482c5fa7496841d18c55e99913e4b57f",
+  "ledger_sha256": "8598b4a8f6081ad7daba84fb2cc43ece5fb8145a86a066d659c7eb521c38030d",
+  "checks": {
+    "frontmatter": {
+      "passed": true,
+      "method": "JSON parse and required fields, enums, dates, taxonomy, relationship validation in validate.py"
+    },
+    "body_length": {
+      "passed": true,
+      "whitespace_words": 532,
+      "regex_words": 597
+    },
+    "primary_sources": {
+      "passed": true,
+      "method": "Full read of captured raw/upstream authored sources from three published episodes; no upcoming, metadata-only, or pending wiki episode evidence",
+      "episodes": [
+        "aitw-004",
+        "aitw-019",
+        "aitw-030"
+      ]
+    },
+    "source_integrity": {
+      "passed": true,
+      "method": "Manifest path and URL equality, commit pin, SHA-256 verification of every read source"
+    },
+    "citations": {
+      "passed": true,
+      "command": [
+        "python3",
+        "/Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/morgan/Developer/ai-that-might-work/research/concepts/workflow-state/ledger.json",
+        "verify",
+        "/Users/morgan/Developer/ai-that-might-work/wiki/concepts/workflow-state.md",
+        "--strict",
+        "--evidence",
+        "--min-coverage",
+        "0.9"
+      ],
+      "exit_code": 0,
+      "output": "info: stats: 36 prose sentence(s), 35 with declared provenance (97%) \u2014 35 cited, 0 marked [unverified] (a sentence may be both); 12 distinct source(s) cited, 12 in ledger (12 with evidence quotes)\ncitations OK"
+    },
+    "claim_coverage": {
+      "passed": true,
+      "count": 29,
+      "method": "Every substantive body sentence has one to three numbered references, manually checked against the raw file and recorded here"
+    },
+    "editorial_marking": {
+      "passed": true,
+      "method": "Editorial synthesis labels recommendations as inference; code limitations do not imply presenter disputes"
+    },
+    "scope": {
+      "passed": true,
+      "method": "Writes confined to the assigned concept pages and their research/concepts directories. No navigation, raw, schema, manifest, skills, or commits changed."
+    }
+  },
+  "principles_applied": [
+    {
+      "name": "Prove It Works",
+      "choice": "Validated actual pages, ledger entries, source hashes, and strict evidence checks."
+    },
+    {
+      "name": "Build the Lever",
+      "choice": "Saved a local validate.py per page for rerunnable metadata, citation, word-count, source, and audit checks."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "aitw-043",
+  "page": "wiki/episodes/2026-02-03-prompting-is-becoming-a-product-surface.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/README.md",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/meta.md",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/whiteboards.md",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/email.md",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/transcript.txt",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/main.py",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/generate_schema.baml",
+    "raw/upstream/2026-02-03-prompting-is-becoming-a-product-surface/baml_src/transcript.baml",
+    "wiki/episodes/2026-02-10-agentic-backpressure-deep-dive.md",
+    "wiki/concepts/structured-output.md",
+    "wiki/concepts/context-engineering.md",
+    "audit/entries/aitw-036.json"
+  ],
+  "claims_checked": [
+    {
+      "claim": "Identity is aitw-043 and episode date is February 3, 2026; review dates are October 12, 2026.",
+      "evidence": "Selected manifest record; meta.md lines 2-20; live date command.",
+      "result": "Supported. Publication date is separate from compilation dates."
+    },
+    {
+      "claim": "Domain-friendly choices map to dynamic extraction fields; bullet-list structure and short-phrase guidance affect output.",
+      "evidence": "transcript.txt lines 24-93, 104-118, 129-179; main.py lines 40-58.",
+      "result": "Supported as speaker demonstration and authored mapping, without a quantified quality gain."
+    },
+    {
+      "claim": "Schema generation, extraction, and rendering are separate, and the static patient name remains alongside dynamic fields.",
+      "evidence": "generate_schema.baml lines 2-29; transcript.baml lines 1-27; main.py lines 5-59; transcript.txt lines 230-299.",
+      "result": "Supported. The captured application is a console example, not an implemented interactive UI."
+    },
+    {
+      "claim": "UpdateSchema exists but the main caller does not invoke it.",
+      "evidence": "generate_schema.baml lines 39-53; complete main.py lines 1-101.",
+      "result": "Supported by authored source. No update UI or persistence is claimed."
+    },
+    {
+      "claim": "Reuse of saved schemas, deriving templates from prior notes, and change-review UI are proposals.",
+      "evidence": "transcript.txt lines 404-430; main.py lines 33-59.",
+      "result": "Supported as discussion, not completed product behavior."
+    },
+    {
+      "claim": "Defaults for absent height and weight, order concerns, and live fixes limit the demonstration.",
+      "evidence": "transcript.txt lines 181-184, 270-280, 318-404.",
+      "result": "Supported; these failures are retained rather than presenting uninterrupted success."
+    },
+    {
+      "claim": "The committed caller mixes object and dictionary access and concatenates an optional description.",
+      "evidence": "main.py lines 43-49; generate_schema.baml lines 7-15.",
+      "result": "Supported static observation. No execution or guaranteed failure on a specific generated schema is asserted."
+    },
+    {
+      "claim": "Parser rejection is not factual validation or general injection prevention; the demo includes hallucination and prompt revision.",
+      "evidence": "transcript.txt lines 484-512; transcript.baml lines 13-55.",
+      "result": "Supported scope limitation. Multimodal signatures are not independent provider compatibility evidence."
+    },
+    {
+      "claim": "Recommendations and canonical concept relationships are editorial classifications.",
+      "evidence": "Transcript separation at lines 278-299, domain-specific argument at lines 436-438, and parser discussion at lines 484-512.",
+      "result": "Explicitly labelled editorial; no clinical validation or security guarantee is implied."
+    }
+  ],
+  "limitations": [
+    "Read the entire 544-line committed transcript in contiguous bounded chunks 1-180, 181-360, and 361-544; speech-to-text errors and the interrupted opening remain.",
+    "Read relevant authored notes, schema definitions, and the complete main.py and transcript.baml examples. Manifest access selected only the two assigned records and source mappings.",
+    "whiteboards.md contains image URLs only. Images, video, external docs, and linked social posts were not inspected; no visual claims are made.",
+    "Did not execute BAML or provider calls. Reported demonstrations are historical speaker evidence, not fresh validation. Clinical correctness, missing-value handling, injection resistance, and broad multimodal compatibility remain unverified.",
+    "Only the assigned page and audit were written. Manifest, shared indexes, graph, build outputs, logs, and deployment remain the parent workflow responsibility."
+  ],
+  "review_status": "reviewed"
+}

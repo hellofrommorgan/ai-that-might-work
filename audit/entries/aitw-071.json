@@ -1,0 +1,92 @@
+{
+  "id": "aitw-071",
+  "page": "wiki/episodes/2026-08-25-software-factory-design-patterns.md",
+  "evidence_level": "transcript",
+  "read_files": [
+    "SCHEMA.md",
+    "data/manifest.json",
+    "raw/upstream/2026-08-25-software-factory-design-patterns/README.md",
+    "raw/upstream/2026-08-25-software-factory-design-patterns/meta.md",
+    "raw/upstream/2026-08-25-software-factory-design-patterns/transcript.txt",
+    "raw/upstream/2026-08-25-software-factory-design-patterns/email.md"
+  ],
+  "claims_checked": [
+    {
+      "claim": "The episode is dated August 25, 2026 and covers four software-factory layers: compute, development environment, coding-agent harness, and orchestration.",
+      "evidence": "meta.md:2-5,13,20-22; README.md:3,25-31; transcript.txt:402-442,595-604,1265-1268.",
+      "result": "supported; the four-layer description is the speakers' design framing, not a universal empirical finding"
+    },
+    {
+      "claim": "Boundary reports MacBook/Mac mini workers, preinstalled toolchains, headless Claude Code/Codex sessions, and JSONL logs.",
+      "evidence": "transcript.txt:408-451, 23:29-24:52.",
+      "result": "supported as a speaker report; no implementation files were captured to independently verify the architecture"
+    },
+    {
+      "claim": "Worker REST APIs receive requests from a hosted dispatcher with a database and Slack, Linear, and GitHub integrations.",
+      "evidence": "transcript.txt:527-596, 27:38-29:59.",
+      "result": "supported as a speaker report; the unspecified networking application is not named in the page"
+    },
+    {
+      "claim": "Development environment concerns include runtimes, web previews, shared services, identity provisioning, keys, and scopes.",
+      "evidence": "transcript.txt:655-681,730-737,759-769, 34:09-42:18.",
+      "result": "supported; ownership is attributed to Dex as an argument and qualified by application complexity"
+    },
+    {
+      "claim": "CodeRabbit feedback is handled by a bounded loop with a three-iteration example before human escalation, and humans approve merging.",
+      "evidence": "transcript.txt:459-481, 25:04-25:51.",
+      "result": "supported; three iterations is the reported example rather than a measured optimal limit"
+    },
+    {
+      "claim": "Keeping approved changes synchronized with main until merge is an addition under construction.",
+      "evidence": "transcript.txt:474-496, 25:37-26:20.",
+      "result": "supported as planned/in-progress work; page does not claim a verified deployed merge queue"
+    },
+    {
+      "claim": "The speakers identify missing lifecycle-hook coverage in ACP/AG-UI and differences across harnesses, and argue for composable interfaces and a swappable harness.",
+      "evidence": "transcript.txt:924-960,1019-1026,1046-1056, 51:46-59:27.",
+      "result": "supported as historical speaker observations and design intent; no present-day protocol verification claimed"
+    },
+    {
+      "claim": "Persistent environments are accepted at the speakers' scale, while disposable provisioned environments are a preferred direction.",
+      "evidence": "transcript.txt:780-821, 43:00-45:14.",
+      "result": "supported; page avoids inventing a scaling threshold or reporting the speakers' workload as a benchmark"
+    },
+    {
+      "claim": "Dex describes one canonical coordination location for multi-repository work and discusses the cost of cloning every repository into an ephemeral environment.",
+      "evidence": "transcript.txt:841-871, 46:56-48:19.",
+      "result": "supported; neither symlinks nor submodules are described as required"
+    },
+    {
+      "claim": "The proposed issue-difficulty classifier's accuracy is unknown, and the desired degree of automation is not a measured result.",
+      "evidence": "transcript.txt:329-347,623-635, 19:04-32:52.",
+      "result": "supported; aspirational percentages were not imported as measured metrics"
+    },
+    {
+      "claim": "Running directly on trusted MacBooks is the speaker's trust assumption, not demonstrated security assurance.",
+      "evidence": "transcript.txt:612-615, 31:14.",
+      "result": "supported report; security adequacy is deliberately not endorsed"
+    },
+    {
+      "claim": "The closing dynamic-code-generation demo fails after API/version changes.",
+      "evidence": "transcript.txt:1178-1202, 01:07:26-01:08:13.",
+      "result": "supported; no working extensibility demo or independently diagnosed root cause claimed"
+    },
+    {
+      "claim": "Environment tests, lifecycle specifications, escalation limits, and explicit merge approval are editorial recommendations rather than demonstrated episode results.",
+      "evidence": "Editorial interpretation of transcript.txt:459-496,655-681,759-769,924-960,1019-1026.",
+      "result": "clearly labeled editorial applicability; not represented as a validated portable implementation or reliability guarantee"
+    }
+  ],
+  "limitations": [
+    "The complete 1,282-line transcript was read in six non-overlapping chunks. It contains transcription errors, so no exact speaker quotations were used.",
+    "The manifest read was limited to the aitw-071 entry. README.md, meta.md, and email.md were read in full.",
+    "The captured episode directory contains only README.md, meta.md, transcript.txt, and email.md. No authored implementation code was available there.",
+    "The linked whiteboard and video were not inspected, and external implementation repositories were not fetched.",
+    "Architecture, model preferences, and trust assumptions remain speaker reports, not independently verified production or security findings.",
+    "Proposed classifier accuracy and automation percentages are not measured results. Merge babysitting is described as in-progress work.",
+    "Protocol limitations are historical observations in this episode, not claims about current ACP or AG-UI capabilities.",
+    "The dynamic-code-generation demo fails. The transcript reports API/version changes but does not establish an independently diagnosed root cause.",
+    "The email recap's traceability/yield rhetoric was not imported as a transcript quotation or quantitative result."
+  ],
+  "review_status": "reviewed"
+}

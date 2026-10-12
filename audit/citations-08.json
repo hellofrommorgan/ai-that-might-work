@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/README.md",
+      "title": "S02E03 – 12-factor agents: selecting from thousands of MCP tools / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "This session explores how to efficiently select and use the right tools from thousands of available MCP (Model Context Protocol) tools. We'll cover strategies for tool discovery, selection, and integration in production AI agents.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "- `tools.json` - Contains metadata for 10,674 tools from 1,285 MCP servers",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/meta.md",
+      "title": "S02E03 – 12-factor agents: selecting from thousands of MCP tools / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-007\ntitle: \"S02E03 – 12-factor agents: selecting from thousands of MCP tools\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://lu.ma/te6afvz2\neventDate: 2025-05-27T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/tools.py",
+      "title": "S02E03 – 12-factor agents: selecting from thousands of MCP tools / tools.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "async def load_tools(query: str, tool_file_path: str) -> TypeBuilder:\n    tb = TypeBuilder()\n    tools = parse_tools(tool_file_path, tb)\n    tool_types = list(tools.values())[:100]\n    tool_options = tb.union(await _narrow_down_categories(query, tool_types))\n    tb.Actions.add_property(\"tools\", tool_options)\n    return tb",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "max_matches = 10\n    matches = sorted(best_matches, key=lambda x: x[1], reverse=True)[:max_matches]\n    return [match[0] for match in matches]",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "else:\n            assert action.model_extra \n            tool: Dict[str, Any] = action.model_extra[\"tools\"]\n            tool_name = tool.pop(TOOL_NAME_KEY)\n            tool_args = tool\n            print(f\"I'd like to call tool: {tool_name}\")\n            print(f\"{json.dumps(tool_args, indent=2)}\")\n            break",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-05-27-mcp-with-10000-tools/parse_json_schema.py",
+      "title": "S02E03 – 12-factor agents: selecting from thousands of MCP tools / parse_json_schema.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "def parse_tools(scheme_file_path: str, tb: TypeBuilder) -> Dict[str, tuple[FieldType, Dict[str, Any]]]:\n    with open(scheme_file_path, \"r\") as f:\n        schema = json.load(f)\n    loaded_tools = {}\n    for server, tools in schema[\"servers\"].items():\n        for tool in tools:\n            input_schema = tool[\"inputSchema\"]\n            input_schema[\"title\"] = f\"{server}/{tool['name']}\"\n            if \"properties\" in input_schema:\n                input_schema[\"properties\"][TOOL_NAME_KEY] = {\n                    \"type\": \"string\",\n                    \"enum\": [f\"{server}/{tool['name']}\"],\n                    \"description\": tool.get(\"description\", None),\n                }\n                # make properties.tool_name required\n                if \"required\" not in input_schema:\n                    input_schema[\"required\"] = []\n                input_schema[\"required\"].append(TOOL_NAME_KEY)\n                try:\n                    tp = parse_json_schema(input_schema, tb)\n                    loaded_tools[f\"{server}/{tool['name']}\"] = (tp, tool)\n                except Exception as e:\n                    pass\n    return loaded_tools",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+      "title": "S02E15 – Interruptible Agents / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Architecture Matters (Threading vs. Loop):** Building this isn't magic. We dove into two main architectures: a simpler main loop that checks for user input between steps, and a more complex multi-threaded model that allows for true simultaneous operation. The choice depends entirely on your application's needs for responsiveness and complexity.\n\n## The One Thing to Remember\n\n> Don't use a framework. The nuances that you build by choosing an architecture is what gives your agent its identity. Own your own identity.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/meta.md",
+      "title": "S02E15 – Interruptible Agents / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-019\ntitle: S02E15 – Interruptible Agents",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://lu.ma/6rf28j8w\neventDate: 2025-08-19T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "title": "S02E15 – Interruptible Agents / runtime.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "def _boundary_check(self) -> bool:\n        \"\"\"Return True if should stop (cancelled). Drain and apply messages otherwise.\"\"\"\n        if self.runtime.cancel_event.is_set() or self._stopped.is_set():\n            return True",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if new_instructions:\n            # Merge instructions by appending to the working query\n            merged = \"\\n\".join(new_instructions)\n            if saw_replan:\n                # Replace the query semantics on replan\n                self.current_query = merged\n                self.runtime.emit(\"replan\", f\"Replanned with new query:\")\n                self.runtime.emit(\"replan_query\", self.current_query)\n            else:\n                # Augment current query context\n                self.current_query = f\"{self.current_query}\\n\\nAdditional instructions:\\n{merged}\"\n                self.runtime.emit(\"info_merge\", \"Merged additional instructions into context\")",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "# Registry helpers for single-process usage\nclass InMemoryAgentSystem:\n    def __init__(self) -> None:\n        self._convos: dict[str, ConversationRuntime] = {}\n        self._threads: dict[str, AgentThread] = {}\n        self._lock = threading.RLock()",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/manager.py",
+      "title": "S02E15 – Interruptible Agents / manager.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "async def _perform_searches(self, search_plan: WebSearchPlan) -> list[str]:\n        num_completed = 0\n        total = len(search_plan.searches)\n        tasks = [asyncio.create_task(self._search(item)) for item in search_plan.searches]\n        results = []\n        for task in asyncio.as_completed(tasks):\n            item, result = await task\n            if result is not None:\n                results.append(result)\n                self._print_success(f\"{item.query}\")\n            else:\n                self._print_error(f\"{item.query}\")\n            num_completed += 1\n            self._print_progress(num_completed, total)\n        return results\n\n    async def _search(self, item: WebSearchItem) -> tuple[WebSearchItem, str | None]:\n        try:\n            summary = await summarize_search_term(term=item.query, reason=item.reason)\n            return item, summary\n        except Exception:\n            return item, None",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/hello.py",
+      "title": "S02E15 – Interruptible Agents / hello.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "# Input loop for interruptions\n    print(\"Type: 'info <text>', 'replan <text>', or 'cancel'. Press Enter to send.\")\n    while not system.is_done(convo_id):\n        try:\n            line = await asyncio.get_event_loop().run_in_executor(None, input, \"> \")\n        except (EOFError, KeyboardInterrupt):\n            system.cancel(convo_id)\n            break\n        line = line.strip()\n        if not line:\n            continue\n        if line.lower() == \"cancel\":\n            system.cancel(convo_id)\n            continue\n        if line.startswith(\"replan \"):\n            system.queue(convo_id, Message(kind=\"replan\", text=line[len(\"replan \"):].strip()))\n        elif line.startswith(\"info \"):\n            system.queue(convo_id, Message(kind=\"info\", text=line[len(\"info \"):].strip()))\n        else:\n            # default to info\n            system.queue(convo_id, Message(kind=\"info\", text=line))",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/baml_src/research.baml",
+      "title": "S02E15 – Interruptible Agents / baml_src/research.baml",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "class WebSearchItem {\n  reason string @description(\"Your reasoning for why this search is important to the query.\")\n  query string  @description(\"The search term to use for the web search.\")\n}\n\nclass WebSearchPlan {\n  searches WebSearchItem[] @description(\"A list of web searches to perform to best answer the query.\")\n}\n\n// Writer output type\nclass ReportData {\n  short_summary string         @description(\"A short 2-3 sentence summary of the findings.\")\n  markdown_report string       @description(\"The final report in markdown format.\")\n  follow_up_questions string[] @description(\"Suggested topics to research further.\")\n}",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/README.md",
+      "title": "Event-driven agentic loops / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Vaibhav and Anders peel back how SageKit’s chat agent handles real-time approvals, queued follow-ups, and user interrupts without race conditions. The core insight: treat the backend like a game server. Every interaction is an append-only event, and each consumer—LLM loop, UI, persistence—receives a projection that suits its contract. We walk through the architecture, wire up a Bun/Effect-TS prototype, and show how an event log makes queuing, cancellation, and tooling far easier to reason about (and test).\n\n## Why Event-Sourced Agents\n\n- Linear agent loops crumble once you need interrupts, approvals, or queued inputs; events give you a single truth you can replay.\n- Different surfaces want different stories: the UI should show pending approvals, while the LLM should never see queued user messages until they are active.\n- Testing becomes deterministic—replay the same event log and assert the derived state without standing up the UI or the model.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/meta.md",
+      "title": "Event-driven agentic loops / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-030\ntitle: \"Event-driven agentic loops\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://luma.com/event-driven-agents\neventDate: 2025-11-04T18:00:00.000Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/events.ts",
+      "title": "Event-driven agentic loops / demo/src/events.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export type Event =\n  | { type: 'user_message'; content: string; timestamp: number }\n  | { type: 'execution_approved'; commandId: string }\n  | { type: 'execution_rejected'; commandId: string; reason: string }\n  | { type: 'interrupt_requested'; reason: string }\n  | { type: 'llm_response_started'; streamId: string }\n  | { type: 'llm_text_chunk'; streamId: string; text: string }\n  | { type: 'llm_thinking'; content: string }\n  | { type: 'llm_parse_error'; error: { message: string; raw?: string } }\n  | { type: 'llm_response_completed'; streamId: string; usage: BamlUsage }\n  | { type: 'llm_stream_interrupted'; streamId: string }\n  | { type: 'command_requested'; commandId: string; command: 'eval'; params: { code: string; description?: string } }\n  | { type: 'command_started'; commandId: string }\n  | { type: 'command_completed'; commandId: string; result: string }\n  | { type: 'command_failed'; commandId: string; error: string }\n  | { type: 'interrupt_cleanup_completed' }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+      "title": "Event-driven agentic loops / demo/src/services/event-bus.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export class EventBus extends Effect.Service<EventBus>()('EventBus', {\n  scoped: Effect.gen(function* () {\n    const pubsub = yield* PubSub.bounded<Event>(1000)\n\n    return {\n      publish: (event: Event) =>\n        pipe(\n          PubSub.publish(pubsub, event),\n          Effect.tap(() =>\n            Effect.sync(() => console.log('[EventBus]', event.type))\n          )",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+      "title": "Event-driven agentic loops / demo/src/reducers/messages-reducer.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "case 'user_message': {\n      console.log('[MessagesState] Processing user_message')\n\n      if (state.isStreaming || state.streamingMessageIndex !== null) {\n        // QUEUE THE MESSAGE - don't add to main messages yet\n        console.log('[MessagesState] Queuing message (streaming in progress)')\n        return {\n          ...state,\n          queuedUserMessages: [\n            ...state.queuedUserMessages,\n            {\n              id: generateId(),\n              content: event.content,\n              timestamp: event.timestamp\n            }\n          ]\n        }\n      } else {\n        // Add to messages normally\n        console.log('[MessagesState] Adding message to history')\n        return addMessage(state, {\n          id: generateId(),\n          role: 'user',\n          type: 'text',\n          content: event.content,\n          timestamp: event.timestamp\n        })",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "case 'llm_response_completed': {\n      console.log('[MessagesState] Processing llm_response_completed')\n\n      // Flush queued messages to main messages\n      const queuedAsMessages: Message[] = state.queuedUserMessages.map(q => ({\n        id: q.id,\n        role: 'user' as const,\n        type: 'text' as const,\n        content: q.content,\n        timestamp: q.timestamp\n      }))\n\n      const updatedMessages = [...state.messages, ...queuedAsMessages]\n      const trimmed = updatedMessages.slice(-state.maxMessages)\n\n      console.log('[MessagesState] Flushed', queuedAsMessages.length, 'queued messages')\n\n      return withTokenEstimate({\n        ...state,\n        messages: trimmed,\n        queuedUserMessages: [],\n        streamingMessageIndex: null,\n        isStreaming: false\n      })",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+      "title": "Event-driven agentic loops / demo/src/reducers/interrupt-reducer.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "reduce: (state, event) => {\n    switch (event.type) {\n      case 'interrupt_requested': {\n        const newRequested = state.requestedCount + 1\n        console.log('[InterruptState] Interrupt requested, count:', newRequested)\n        return {\n          ...state,\n          requestedCount: newRequested,\n          isPending: newRequested > state.completedCount\n        }\n      }\n\n      case 'interrupt_cleanup_completed': {\n        const newCompleted = state.completedCount + 1\n        console.log('[InterruptState] Interrupt cleanup completed, count:', newCompleted)\n        return {\n          requestedCount: state.requestedCount,\n          completedCount: newCompleted,\n          isPending: state.requestedCount > newCompleted,\n          currentStreamId: null\n        }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/utils/interruptible.ts",
+      "title": "Event-driven agentic loops / demo/src/utils/interruptible.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export function makeInterruptible<A, E, R>(\n  operation: Effect.Effect<A, E, R>,\n  eventBus: EventBus\n): Effect.Effect<InterruptibleResult<A, E>, never, R | Scope.Scope> {\n  return Effect.gen(function* () {\n    const interruptSignal = yield* createInterruptSignal(eventBus)\n\n    // Race the operation with interrupt signal\n    // Both sides return InterruptibleResult, so race always succeeds\n    const result = yield* Effect.race(\n      operation.pipe(\n        Effect.match({\n          onFailure: (error): InterruptibleResult<A, E> => ({ _tag: 'Failed', error }),\n          onSuccess: (value): InterruptibleResult<A, E> => ({ _tag: 'Completed', value })\n        })\n      ),\n      Deferred.await(interruptSignal).pipe(\n        Effect.as<InterruptibleResult<A, E>>({ _tag: 'Interrupted' })\n      )\n    )\n\n    return result",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/README.md",
+      "title": "No Vibes Allowed / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "> We received great feedback from our previous live coding sessions, so this week we are bringing it back by live streaming while we add more features to BAML. We have discussed a lot of topics over the past several months, and we will be digging into how to put many of these concepts into practice as we build out actual features in the product.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/meta.md",
+      "title": "No Vibes Allowed / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-042\ntitle: \"No Vibes Allowed\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://luma.com/no-vibes-allowed-jan-26\neventDate: 2026-01-27T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-27-no-vibes-allowed/transcript.txt",
+      "title": "No Vibes Allowed / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "do a very lightweight exploration of the code base, and then generate not a research document, but a set of objective questions. And so now, instead of just research, there's like two phases, right? You take the ticket and you build the questions, and then when we feed the questions to the next fresh context window, we're context engineering it in a way we do not want the researcher to have any intuition about what we're building, because these models will always bake in a bunch of implementation details, which is basically like,\n\nthe model picking the next most likely token rather than like pulling the human into the loop to like review and identify and like iterate on this stuff. Does that make sense?",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "and then do the database layer, then the services layer, then the API layer, then the UI layer. And it's like, you can't actually test anything until it's done. And the last thing you want is to be at the end of 2000 lines of code and it's not working and you don't know where and the agent, like it's basically takes a lot more context. And so if you could order the steps in such a way that there is either like ideally like a unit or integration testable approach that the model can verify that it's working in between the steps.\n\nThat's awesome or at the very least like you want to you want to set the order of the steps so that you can the same way you would do if you were coding like you wouldn't sit there and write a thousand lines of code you would write like 50 lines of code and then run a test suite or check something you would write another hundred lines of code and then you would like run a CLI to check if it was working like you Like you can still organize these things in terms of feedback loops and there will always be problems that like you can't like end to end integration tests like obviously if the model can check its own work that's the best because you don't have to\n\nsit there and check stuff, but structuring your plans in such a way that you'll be able to validate it along the way. For easy stuff, not necessary. You just tell the model, go rip the whole plan. But if you're going to be, you want to be in the loop and make sure it's correct as you go, then this is a really powerful thing. And this is basically like, it's not the whole plan. If you've used an RPI plan, it can be a thousand or 2000 lines of markdown.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "I'm probably going to have to, I think we're nearing two hours. I don't think this will finish and I'm going to close my laptop and then this research task will take too long. This is like a little bit more fundamental thing that I missed earlier.\n\nDex (01:35:55.043)\nOkay, cool. will, Vibov will ship this at some point and we will link the PR in yeah, we'll link the PR in the show.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/README.md",
+      "title": "Agentic Coding for Frontend Apps / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Storybook is unit testing for your UI.** The same reason you write a unit test instead of spinning up a whole app to check one function applies here. When Dex needed to fix a to-do card that looked wrong in the \"deleting\" state, he didn't click through the app to recreate it — he opened the story, set `is_deleting: true` in the props, and iterated right there. Same component, 20 different states, zero app spinning up.\n- **Separate pure components from wired components and life gets a lot easier.** Pure components just take props and render; wired components handle fetching, state, and hooks. Keeping them separate means the agent only has to think about one thing at a time, and your Storybook only has to model props — not mock API calls, manage auth, or fake a database. The rule: if a component fetches data it's wired, if it only renders data it's pure, and only the pure ones go in Storybook.\n- **Storybook beats Figma for agentic workflows.** Figma always has a translation step — the designer approves the mockup, then someone turns it into React. With Storybook the mockup *is* the React component, so when your team says \"approved\" it's already implemented in your design system. The frontend engineer's job becomes just wiring up the data instead of translating designs into code.\n- **A browser agent plus Storybook gives you a fully automated visual iteration loop.** You can get Storybook to output a PNG from the CLI, and Dex uses a browser agent skill to screenshot Storybook components and feed them back to Claude. The pattern: write the story, screenshot it, have Claude iterate until it looks right, screenshot again — no human in the loop for pure visual changes.\n- **Frontend and backend need different workflows.** For backend code, reading the plan is enough to know if it's right; for frontend code, you have to see it. Storybook gives you a place to see every state your UI can be in without recreating it in production, which lets you apply the same tight agentic loop to UI that you've been using for everything else.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/meta.md",
+      "title": "Agentic Coding for Frontend Apps / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "title: \"Agentic Coding for Frontend Apps\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://luma.com/agentic-front-end-coding\neventDate: 2026-04-14T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/transcript.txt",
+      "title": "Agentic Coding for Frontend Apps / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "Yeah, I we use this iterate on UIs all the time. We use it to fix bugs in UIs all the time. That's how our storybook gets so big is every time we hit an issue or something looked bad, we would just like, okay, Claude, I need you to like reproduce this state with props in storybook and then we'll figure out how to address it.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And you could do it incrementally, right? You could just do like Bootstrap Storybook and you get like a couple of those like Hello World stories just like with some buttons and then you could say like, cool, take this component and add it to Storybook and like split it into Wired versus Pure or if it's already Pure, can just do it that. You could just say like, okay, put this Pure component in Storybook. You generally don't wanna have your like stateful components that are making API calls and stuff in Storybook. That's not what it's for at all. But yeah, let's see what this comes up with.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Yes, if you really wanted to scale stuff and prevent regression, then snapshot testing is a way to test your business logic and make sure your layouts haven't changed. But I think the problem with snapshot testing is it's only as good as the data set that you create. So you have to be pretty rigorous about, when something breaks and fails in production or whatever it is, then you've got to pull in that data and make a new snapshot test out of it so that people don't accidentally break it in the future.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Dex (56:44.642)\nYep. So just make sure that it's... Make sure it's actually importing your shared components and not just vibing out a bunch of shit in storybook that doesn't actually impact your app. That's the one thing I've seen Claude do sometimes.\n\nVaibhav (57:05.318)\nIt looks like it made this and it looks like it made stories.\n\nDex (57:09.262)\nYep. So just go, I would just go, yeah, okay. So you modified result display. I would just look in result display.stories.tsx and make sure it's like importing your actual shared component. But I'm, I have high confidence that it's happening properly. So yeah, the structure of this is an interesting file. So you create like versions of it. But it looks like these all come off of, yeah, story type of result display. So it is importing it and using it. Great.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/pure/DataTable.tsx",
+      "title": "Agentic Coding for Frontend Apps / 03-wired-vs-pure/src/components/pure/DataTable.tsx",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export interface DataTableProps<T extends Record<string, unknown>> {\n  data: T[]\n  columns: Column<T>[]\n  isLoading: boolean\n  emptyMessage?: string\n  sortColumn?: string\n  sortDirection?: 'asc' | 'desc'\n  onSort?: (column: string) => void\n}\n\nexport function DataTable<T extends Record<string, unknown>>({\n  data,\n  columns,\n  isLoading,\n  emptyMessage = 'No data available',\n  sortColumn,\n  sortDirection,\n  onSort,\n}: DataTableProps<T>) {",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-04-14-agentic-coding-for-frontend-apps/03-wired-vs-pure/src/components/wired/DataTableWired.tsx",
+      "title": "Agentic Coding for Frontend Apps / 03-wired-vs-pure/src/components/wired/DataTableWired.tsx",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "export function DataTableWired() {\n  const [data, setData] = useState<User[]>([])\n  const [isLoading, setIsLoading] = useState(true)\n  const [error, setError] = useState<string | null>(null)\n  const [sortColumn, setSortColumn] = useState<string>('name')\n  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc')\n\n  const fetchData = useCallback(async () => {\n    setIsLoading(true)\n    setError(null)\n    try {\n      const res = await fetch('http://localhost:3035/api/users?q=')\n      if (!res.ok) throw new Error(`Server error: ${res.status}`)\n      const users: User[] = await res.json()\n      setData(users)\n    } catch (e) {\n      setError(e instanceof Error ? e.message : 'Failed to fetch')\n    } finally {\n      setIsLoading(false)\n    }\n  }, [])\n\n  useEffect(() => {\n    fetchData()\n  }, [fetchData])",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/README.md",
+      "title": "SOTA Coding Agent Benchmarks / README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "- **Benchmarks measure \"did it pass the test,\" not \"did it write good code.\"** A model that wraps everything in unnecessary try/catch blocks or does a weird double typecast to force a test green pays no penalty. You could write a linter to catch one specific case like that, but not a general one, since sometimes that same \"ugly\" code is actually correct.\n- **A viral benchmark can measure almost the wrong thing.** One benchmark anonymizes an open-source binary and tells the model to \"mimic this program, one to one,\" with zero other context, which is why models score close to zero on it. But software isn't about mimicking a binary; it's about solving the problem users actually have and adapting as that problem changes.\n- **The newest benchmarks add a judge model and mutation testing, not just pass/fail.** Frontier Code has an \"adjudicator\" model compare the agent's code to a human-written golden patch, plus a separate quality judge, and it strips out the agent's code changes to check whether the agent's own tests still fail against the old code, catching test suites that don't actually test anything.\n- **No benchmark can catch the bug that shows up six months later.** The damage from a bad architectural pattern doesn't show up when the code ships; it shows up after three other features get built on the same bad pattern. Training a verifier to catch that would require scoring decisions months before their consequences happen, across millions of runs, which nobody has built.\n- **Models are getting much better at one-off tickets and much slower to improve at maintaining a codebase over time**, because that's the only thing current benchmarks can score. The practical move is finding where a small amount of human judgment can reshape a problem so it looks, to the model, like the one-shot ticket it's already great at solving.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/meta.md",
+      "title": "SOTA Coding Agent Benchmarks / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-065\ntitle: \"SOTA Coding Agent Benchmarks\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://luma.com/sota-benchmarks\neventDate: 2026-07-14T18:00:00Z",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-07-14-sota-coding-agent-benchmarks/transcript.txt",
+      "title": "SOTA Coding Agent Benchmarks / transcript.txt",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "dex (30:23.131)\nIs like in real software like you've done, you've basically like you're you're figuring out the problems as you go. Whereas all these benchmarks, because there's no human loop, because we're not changing the prop we're not evolving the problem as the model is working, it already knows the end state. So it doesn't have to make its code base like adaptable to changes. Does that make sense?",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "dex (35:45.971)\nAnd then they have a very cool thing, which is like we haven't talked about mutation testing on this show before. but we also have a like did do the new tests fail on the pre-patch code? so the agent writes code and it writes tests. we actually ignore the agent's tests for these things because we don't want the model changing the test to make the stuff pass. And so when the when these verifiers run, we actually like\n\nVaibhav (36:04.824)\nMm.\n\ndex (36:15.75)\nzero out any changes the model made to the tests. But then for this step specifically, we actually take its tests and run it without the code that it changed. And we see do those tests fail? Because otherwise the model's just writing tests that test nothing. And that contributes to the score as well. So I we've spoken a lot. Sorry, go ahead.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "And things like this are getting better. Like we've identified this is a pattern that causes problems. We've identified that like, okay, we can try to verify or or or train models on various like quality heuristics that can be like pars and understood in a limited scope. But this whole idea, so this is like if I was gonna build a benchmark, I'd build a benchmark where the model had, you know, a roadmap of twenty features to build, but it didn't know about each sequential. It just got one ticket at a time and had to evolve the code base over time without knowing what's coming next.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-10-06-building-a-memory-pipeline/meta.md",
+      "title": "Building a Memory Pipeline / meta.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "guid: aitw-077\ntitle: \"Building a Memory Pipeline\"\ndescription: |\n  We've discussed how to build memory supervisors and memory pipelines before, but in this episode we're going to dive into real code and make it happen with real problems and real constraints.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "event_link: https://luma.com/memory-pipeline\neventDate: 2026-10-06T18:00:00Z\nmedia:\n  url: https://www.youtube.com/playlist?list=PLi60mUelRAbFqfgymVfZttlkIyt0XHZjt\n  type: video/youtube",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/command-executor.ts",
+      "title": "Event-driven agentic loops / demo/src/services/command-executor.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// Simple eval executor - just evaluates TS/JS code\nfunction evalCode(code: string): Effect.Effect<string, Error> {\n  return Effect.gen(function* () {\n    console.log('[evalCode] Running:', code.slice(0, 50))\n    try {\n      const result = eval(code)\n      console.log('[evalCode] Success:', result)\n      return String(result)\n    } catch (error) {\n      const errorMsg = error instanceof Error ? error.message : String(error)\n      console.log('[evalCode] Caught eval error, creating Effect.fail with:', errorMsg)\n      const failEffect = Effect.fail(new Error(errorMsg))\n      console.log('[evalCode] About to yield failEffect')\n      return yield* failEffect",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+      "title": "Event-driven agentic loops / demo/src/reducers/command-reducer.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "case 'execution_approved': {\n        const command = state.commands.get(event.commandId)\n        if (!command) return state\n        return {\n          commands: new Map(state.commands).set(event.commandId, {\n            ...command,\n            status: 'approved'\n          })\n        }\n      }\n\n      case 'execution_rejected': {\n        const command = state.commands.get(event.commandId)\n        if (!command) return state\n        return {\n          commands: new Map(state.commands).set(event.commandId, {\n            ...command,\n            status: 'rejected'\n          })\n        }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+      "title": "Event-driven agentic loops / demo/src/services/command-state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "// Side effect: publish command_started after approval\n        if (event.type === 'execution_approved') {\n          yield* eventBus.publish({\n            type: 'command_started',\n            commandId: event.commandId\n          })\n        }",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://www.youtube.com/watch?v=P5wRLKF4bt8",
+      "title": "S02E03 – 12-factor agents: selecting from thousands of MCP tools / recovered English captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:16:30 able to have what we call these probes\n00:16:32 across the way where we want to be we\n00:16:34 want to have probes in two different\n00:16:35 sections of the system. We have these\n00:16:38 probes over here that\n00:16:40 says did the did my system that narrows\n00:16:43 a tool narrow to at least one of the\n00:16:45 right tools that I need? That's question\n00:16:47 number one.\n00:16:48 If it did, I'm good. I don't need to\n00:16:50 change this part of the system. Then the\n00:16:52 next question I ask is now given this\n00:16:54 narrower set of tools, did the model\n00:16:56 pick the right set of\n00:16:59 tools. That's another question I can go\n00:17:01 ask. And for both of these systems, I\n00:17:04 just ask a simple yes no question. Based\n00:17:06 on which one is wrong, I update that\n00:17:08 part of the system. And do we want to",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:52:56 tools. The problem again that I think a\n00:52:59 lot of people run into is the problem\n00:53:00 that we run into when we do\n00:53:02 classification. Most people make the\n00:53:05 mistake of saying that hey, I'm going to\n00:53:07 use this embed this description as the\n00:53:09 thing that I pass into LM and also the\n00:53:11 thing for embeddings. That is a mistake.\n00:53:14 Just like in classification, remember\n00:53:16 what we did and when we did a\n00:53:17 classification doc and I'll pull up that\n00:53:19 doc again.\n00:53:22 Um, hello. There's the screenshots are\n00:53:25 in the repo. Exactly. That's I'll just\n00:53:27 pull it up on here.\n00:53:33 Uh, because I think that's going to be a\n00:53:35 better way to just look at it. And we\n00:53:37 look at classification and we look at\n00:53:39 this like we did not send the same\n00:53:42 description to the prompt as we did for\n00:53:44 the embedding system and we should not\n00:53:47 do that because different different\n00:53:50 models have different behaviors. So the\n00:53:53 fact of being able to go ahead and we\n00:53:56 can say that hey the description for\n00:53:57 this category for the embedding text is\n00:54:00 different than the description that goes\n00:54:01 into LM to help select the right\n00:54:03 category is also true for LLMs. The\n00:54:06 description that I use here for this\n00:54:08 tool is likely not the best description\n00:54:10 for actually passing into an embedding",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "01:12:24 Oh, he gave up.\n01:12:26 I have no idea how far in I got. There's\n01:12:28 50 cents of open AI credits down the\n01:12:30 drain.\n01:12:32 Okay, this might be faster. Doing a\n01:12:33 thousand network calls. Um, I realized\n01:12:36 10,000 was probably too ambitious. Um,\n01:12:38 I'm going to do less. I'm gonna do 100.\n01:12:41 Um, I'm going to only select the top\n01:12:43 like the 10\n01:12:46 matches. This will likely be a lot\n01:12:48 faster. Um, and really what I should\n01:12:50 have done is hosted a local embedding\n01:12:51 model and just run that. And now you can\n01:12:53 see exactly what happened. So I said\n01:12:55 what? And this is kind of cool. I said\n01:12:56 database stuff and it started building\n01:12:57 Superbase into my tooling system.\n01:13:01 Right. And actually it said notion API\n01:13:04 get page which is probably right. It\n01:13:07 picked the superbase MCP server uh\n01:13:09 restore page database create a new\n01:13:11 database archive page and everything\n01:13:13 else. You can see that some of these are\n01:13:14 totally\n01:13:15 wrong. Um but we can go do this. Um and\n01:13:18 it actually asked me a really useful\n01:13:20 question. Yes. But I want you to\n01:13:25 navigate the\n01:13:28 browser to\n01:13:30 then find the database ID. And now\n01:13:35 hopefully it'll come up with browser use\n01:13:36 in the prompt when it does this. And\n01:13:38 that's exactly what it just picked one.\n01:13:40 Yep. Right. Not only did it do that,\n01:13:42 actually list it out and picked browser\n01:13:43 base as a thing. Can we can we see the\n01:13:45 list of tools that made it in like the\n01:13:47 top the top 10, top K or whatever? Yeah,\n01:13:49 there you go. and it was able to go pick\n01:13:52 that through because I'm only passing\n01:13:53 the last message and it basically just\n01:13:55 works. I think that's the whole point of\n01:13:57 these systems. Um, but if they didn't\n01:14:00 work, then what I would do is I'd likely\n01:14:02 like likely have to somehow modify the\n01:14:04 object that I'm embedding in some way so\n01:14:05 the right thing did get selected. That\n01:14:08 I'm I'm glad I ran that with a shorter\n01:14:09 tool because then we actually got to see\n01:14:10 it working into I think that was a great\n01:14:12 call. Um, sick. But the principles are\n01:14:15 all the same.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://youtu.be/2ivXNdHJpxk",
+      "title": "S02E15 – Interruptible Agents / recovered English captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:21:17 >> Oh okay. So now the logic for whether\n00:21:19 the state is is at a point. You can have\n00:21:21 different types of rules for when can a\n00:21:23 message be injected. And so this method\n00:21:25 can look at the current state look at\n00:21:27 the ceued messages. And if there's\n00:21:29 different types of cued messages, this\n00:21:31 method is in charge of saying, \"Okay,\n00:21:34 cool. This message we can pull in. This\n00:21:36 message we can't get for whatever\n00:21:37 reason, but we're going to give you the\n00:21:38 new state hydrated with any cued\n00:21:40 messages that are eligible to be\n00:21:42 injected at this time.\"\n00:21:43 >> Exactly.\n00:21:45 >> And then you got to do a little bit\n00:21:47 more. We're not done yet. The last thing\n00:21:49 we have to do is we have to emit a new\n00:21:50 event.\n00:21:53 >> We have to tell the user that we added\n00:21:55 their message to the stream.\n00:21:57 >> Exactly.\n00:22:11 tell UI about message about update.\n00:22:16 >> Yeah, because that that would change the\n00:22:18 kind of display of it to be less like\n00:22:20 this message is cued and more to like\n00:22:23 this message is now sent and is being\n00:22:24 like acknowledged and processed by the\n00:22:26 agent.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:37:59 Given that architecture, I want to\n00:38:00 figure out how the terminal is going to\n00:38:02 interface with let's say a similar kind\n00:38:07 of agent where the main function can\n00:38:09 actually query and cue requests coming\n00:38:12 in from the CLI. But the research\n00:38:15 manager can still run in the background\n00:38:16 and be able to be interrupted with any\n00:38:19 new messages that come at any specific\n00:38:23 phase in its thing. I don't need the\n00:38:25 individual phases to be interrupted, but\n00:38:27 in between the actual phases, I want\n00:38:29 them to be interrupted.\n00:38:32 Cool. Um,\n00:38:35 don't implement. Just tell me what I\n00:38:39 should do in theory.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:55:04 >> I'll pause here. Uh we'll push out all\n00:55:06 this code. Um I'm actually surprised\n00:55:08 that it works. We clearly can do a lot\n00:55:10 better here because it doesn't actually\n00:55:12 reset the state in case I tell it to\n00:55:14 reset. So really, if I interrupt it,\n00:55:16 what it should be doing is it should be\n00:55:17 going back to phase one. If I interrupt\n00:55:20 in phase two, if I interrupt in the\n00:55:22 middle of phase three, it should go back\n00:55:23 to phase two or possibly even phase one.\n00:55:26 So I could do a little bit better there.\n00:55:29 >> Or I could if it's interrupted, I can\n00:55:31 ask a model how it should be\n00:55:34 interrupted. But at least for now, I\n00:55:37 think this shows the principles behind\n00:55:38 what you could go do.\n00:55:40 >> Yeah. And I think modeling this as like\n00:55:42 a formal state machine architecture,\n00:55:44 I've found that especially coding agents\n00:55:46 are quite good at working in that world\n00:55:48 where the boundaries and the transitions\n00:55:49 are like clearly enforced by the by the\n00:55:52 like structures and the interfaces that\n00:55:53 you build.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://www.youtube.com/watch?v=_VB9TT1Vus4",
+      "title": "Event-driven agentic loops / recovered English captions",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "00:06:18 Okay. So, let me extend the plan there.\n00:06:21 So, okay. So, just to be clear, yeah, we\n00:06:24 don't um basically over the past couple\n00:06:27 days, I was rethinking how sort of the\n00:06:30 events should work in the chat and like\n00:06:32 how we should best enable like stopping\n00:06:34 and interruption and queuing messages\n00:06:36 and stuff like that.\n00:06:37 >> So, this is um not actually in our\n00:06:40 production chat app yet, but I have like\n00:06:42 another demo that's just like I\n00:06:44 basically used when I was prototyping\n00:06:46 the new\n00:06:46 >> Yeah.\n00:06:47 >> sort of architecture. Um, but this is\n00:06:49 just sort of a general idea of like the\n00:06:50 types of flows that you have in sort of\n00:06:52 a very interactive chat app. So it's\n00:06:54 like you have, you know, back and forth\n00:06:55 messages, you have, you know, plan\n00:06:56 approvals and stuff like that. You know,\n00:06:58 a lot of the same stuff that you have in\n00:07:00 like interfaces like cloud code and that\n00:07:02 kind of thing.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:21:48 and then it became very unwieldy to like\n00:21:51 maintain both like these events that are\n00:21:54 like the source of truth for like what\n00:21:56 happened and then also like a separate\n00:21:58 state which is like we have to keep it\n00:22:01 synchronized with like what happened and\n00:22:03 then so basically\n00:22:06 um what I wanted to do instead was just\n00:22:08 like okay what if everything is just\n00:22:11 basically a pure function of the events\n00:22:13 that actually occurred. Um, and so like\n00:22:16 you can have like representations of\n00:22:19 state in this model where you sort of\n00:22:20 centralize around events still, but\n00:22:22 they're just like\n00:22:24 functions of that event.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "00:44:33 >> Right? So in this like demo code,\n00:44:36 there's it's just all in memory, right?\n00:44:38 But it's it's very easy to\n00:44:40 >> can you show the data structure that\n00:44:41 keeps everything in memory because I\n00:44:43 think that would also make it a lot more\n00:44:44 clear.\n00:44:46 >> Yeah. I mean effect doing some magic.\n00:44:50 >> So it's it's effect doing some magic.\n00:44:53 Okay.\n00:44:53 >> So, it's it's all being basically it's\n00:44:55 all persisted in memory basically in the\n00:44:59 like the stream buffers and that kind of\n00:45:01 thing. Um, from my limited understanding\n00:45:04 of effect at least I think that I think\n00:45:06 that's where it lives.\n00:45:08 >> Right. But\n00:45:09 >> but if you were to save in a database,\n00:45:11 can you show the pointing code when you\n00:45:12 would do this? I suspect it's an event\n00:45:14 bus,\n00:45:15 >> right? Yeah. So, you could do this. Um,\n00:45:19 >> I suspect if someone publishes a new\n00:45:22 event, I suspect you do it on publish.\n00:45:25 >> So, you could do it on publish, right?\n00:45:27 But it's like it depends on the\n00:45:28 frequency of persistence that you want\n00:45:30 and and sometimes, right, you don't want\n00:45:31 to persist everything right away because\n00:45:32 it's like you could have sort of invalid\n00:45:34 states like you imagine like\n00:45:36 >> um if someone's just interrupted an LM\n00:45:38 in the middle of a bunch of stuff, like\n00:45:40 it's like, oh, do you want to persist it\n00:45:42 there or do you want to wait for like\n00:45:43 the LM to finish its turn? or like if an\n00:45:46 LM is like in the middle of streaming\n00:45:48 like it doesn't really make sense to\n00:45:49 persist it on every chunk right so it's\n00:45:51 like you have to decide like when does\n00:45:52 it make sense to persist it um but\n00:45:55 basically yeah you could have\n00:45:59 um one way to do it was just like you\n00:46:00 just have a subscriber to um all the\n00:46:03 events right and you just have like",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

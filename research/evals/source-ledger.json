@@ -1,0 +1,95 @@
+{
+  "as_of": "2026-10-12T05:06:40.690903+00:00",
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "title": "Demystifying evals for AI agents \\ Anthropic",
+      "path": "research/evals/2026-10-12-01-demystifying-evals-for-ai-agents.md",
+      "retrieved_at": "2026-10-12T05:06:40.690903+00:00",
+      "sha256": "60948e52d1d4219c9691d931d9e6b72b36aee2147c74d0b5e51e1a41fcce437d",
+      "bytes": 42980,
+      "citation_registration": "[1] https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "capture": "complete extracted text"
+    },
+    {
+      "url": "https://arxiv.org/html/2406.12045v1",
+      "title": "\ud835\udf0f-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "path": "research/evals/2026-10-12-02-2406.12045v1.md",
+      "retrieved_at": "2026-10-12T05:06:40.690903+00:00",
+      "sha256": "872be88eeec01a9b7de45f8b031817b8ccd10b51eb74a11bc989eb8f3f436e60",
+      "bytes": 144845,
+      "citation_registration": "[2] https://arxiv.org/html/2406.12045v1",
+      "capture": "full extract file"
+    },
+    {
+      "url": "https://arxiv.org/html/2404.07972v2",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "path": "research/evals/2026-10-12-03-2404.07972v2.md",
+      "retrieved_at": "2026-10-12T05:06:40.690903+00:00",
+      "sha256": "10393829f084744cab2e7cbbd107e6780b316ded77e6a0460d6f6f81d9f3c533",
+      "bytes": 135529,
+      "citation_registration": "[3] https://arxiv.org/html/2404.07972v2",
+      "capture": "full extract file"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "title": "Quantifying infrastructure noise in agentic coding evals \\ Anthropic",
+      "path": "research/evals/2026-10-12-04-infrastructure-noise.md",
+      "retrieved_at": "2026-10-12T05:06:40.690903+00:00",
+      "sha256": "8d61129c2fa4b9c44c79a5215f4540ecb9de7d2eefe538977e1dc5465c78bbad",
+      "bytes": 12894,
+      "citation_registration": "[4] https://www.anthropic.com/engineering/infrastructure-noise",
+      "capture": "complete extracted text"
+    },
+    {
+      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities | OpenAI",
+      "path": "research/evals/2026-10-12-05-why-we-no-longer-evaluate-swe-bench-verified.md",
+      "retrieved_at": "2026-10-12T05:06:40.690903+00:00",
+      "sha256": "a095f969123d88bc5b5c3a009f27e6896cf1dcf81186e8e721bcbd92175574df",
+      "bytes": 25565,
+      "citation_registration": "[5] https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified",
+      "capture": "complete extracted text"
+    },
+    {
+      "url": "https://arxiv.org/html/2306.05685v3",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "path": "research/evals/2026-10-12-06-judge-calibration.md",
+      "retrieved_at": "2026-10-12T05:09:49.975680+00:00",
+      "sha256": "f4b4832d921c4a9081bcacc9ddcae6803014a78c6d0b20a6873c82547aef97a5",
+      "bytes": 68748,
+      "citation_registration": "[6] https://arxiv.org/html/2306.05685v3",
+      "capture": "complete extracted text"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "title": "Evaluation best practices",
+      "path": "research/evals/2026-10-12-07-evaluation-best-practices.md",
+      "retrieved_at": "2026-10-12T05:09:49.975680+00:00",
+      "sha256": "026dd78697a7723597e36744ed7790fa5f0e43b8bdaeb0ba2ae0854a84adc438",
+      "bytes": 23362,
+      "citation_registration": "[7] https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "capture": "complete extracted text"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/agent-evals",
+      "title": "Evaluate agent workflows",
+      "path": "research/evals/2026-10-12-08-agent-evals.md",
+      "retrieved_at": "2026-10-12T05:09:49.975680+00:00",
+      "sha256": "55804edbdfb1df0df3eca148783b7c832f2e4ff00e0718ca385b10489792e887",
+      "bytes": 2874,
+      "citation_registration": "[8] https://developers.openai.com/api/docs/guides/agent-evals",
+      "capture": "complete extracted text"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "title": "Deprecations",
+      "path": "research/evals/2026-10-12-09-openai-deprecations.md",
+      "retrieved_at": "2026-10-12T07:40:16.918919+00:00",
+      "sha256": "7bff70f4be40fadc4c7d118a2a76fcf920420463b57e17d8a7de9e43f93848de",
+      "bytes": 39338,
+      "citation_registration": "[9] https://developers.openai.com/api/docs/deprecations",
+      "capture": "complete cached extraction file"
+    }
+  ]
+}

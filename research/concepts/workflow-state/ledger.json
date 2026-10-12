@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/state.ts",
+      "title": "aitw-004 final/src/state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "private threads: Map<string, Thread> = new Map();",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "// e.g. redis, sqlite, postgres, etc",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "const id = crypto.randomUUID();\n        this.threads.set(id, thread);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/agent.ts",
+      "title": "aitw-004 final/src/agent.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "events: Event[] = [];",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "return this.events.map(e => this.serializeOneEvent(e)).join(\"\\n\");",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "case \"done_for_now\":\n            case \"request_more_information\":",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "thread.events.push({\n            \"type\": \"tool_call\",\n            \"data\": nextStep\n        });",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "thread = await handleNextStep(nextStep, thread);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-04-22-twelve-factor-agents/final/src/server.ts",
+      "title": "aitw-004 final/src/server.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "lastEvent.data.response_url = `/thread/${threadId}/response`;",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "type: \"human_response\",\n        data: req.body.message",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "thread.events.push({\n        type: \"human_response\",\n        data: req.body.message\n    });\n    \n    const result = await agentLoop(thread);",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+      "title": "aitw-019 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "a simpler main loop that checks for user input between steps, and a more complex multi-threaded model that allows for true simultaneous operation.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "title": "aitw-019 runtime.py",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "self.message_queue: Queue[Message] = Queue()",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.phase_index: int = 0\n        self.status: str = \"idle\"",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "search_plan = loop.run_until_complete(mgr._plan_searches(self.current_query))",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.current_query = merged",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "report = loop.run_until_complete(mgr._write_report(self.current_query, search_results))",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if self.runtime.cancel_event.is_set() or self._stopped.is_set():\n            return True",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "if saw_replan:\n                # Replace the query semantics on replan\n                self.current_query = merged",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "self.runtime.phase_index = 2\n            self.runtime.emit(\"phase\", f\"Running {len(search_plan.searches)} searches...\")\n            search_results = loop.run_until_complete(mgr._perform_searches(search_plan))",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/README.md",
+      "title": "aitw-030 README.md",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "the UI should show pending approvals, while the LLM should never see queued user messages until they are active.",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "Testing becomes deterministic—replay the same event log and assert the derived state without standing up the UI or the model.",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/messages-reducer.ts",
+      "title": "aitw-030 demo/src/reducers/messages-reducer.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if (state.isStreaming || state.streamingMessageIndex !== null) {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "case 'llm_response_completed': {",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "id: generateId(),\n              content: event.content,",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "timestamp: Date.now()\n      }",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "queuedUserMessages: [\n            ...state.queuedUserMessages,",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "const queuedAsMessages: Message[] = state.queuedUserMessages.map(q => ({",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "messages: trimmed,\n        queuedUserMessages: [],",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/command-reducer.ts",
+      "title": "aitw-030 demo/src/reducers/command-reducer.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "status: 'requested'\n        }",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "status: 'approved'\n          })",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "status: 'completed',\n            result: event.result",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/reducers/interrupt-reducer.ts",
+      "title": "aitw-030 demo/src/reducers/interrupt-reducer.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "requestedCount: number\n  completedCount: number\n  isPending: boolean",
+          "added": "2026-10-11"
+        },
+        {
+          "text": "isPending: newRequested > state.completedCount",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/command-state.ts",
+      "title": "aitw-030 demo/src/services/command-state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "if (event.type === 'execution_approved') {\n          yield* eventBus.publish({\n            type: 'command_started',",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/event-bus.ts",
+      "title": "aitw-030 demo/src/services/event-bus.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const pubsub = yield* PubSub.bounded<Event>(1000)",
+          "added": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/demo/src/services/llm-memory-state.ts",
+      "title": "aitw-030 demo/src/services/llm-memory-state.ts",
+      "accessed": "2026-10-11",
+      "quotes": [
+        {
+          "text": "const llmMessages: LLMMessage[] = messagesStateValue.messages.map(msg => {",
+          "added": "2026-10-11"
+        }
+      ]
+    }
+  ]
+}

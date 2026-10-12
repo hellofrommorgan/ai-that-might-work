@@ -1,0 +1,871 @@
+{
+  "id": "design-durable-agents",
+  "status": "complete-verified",
+  "as_of": "2026-10-11",
+  "guide": "wiki/designs/durable-agents.md",
+  "read_files": [
+    {
+      "path": "SCHEMA.md",
+      "full_read": true
+    },
+    {
+      "path": "PRODUCT.md",
+      "full_read": true
+    },
+    {
+      "path": "data/entry-index.json",
+      "full_read": true,
+      "method": "Parsed the complete JSON programmatically to select all seven requested entries."
+    },
+    {
+      "path": "research/durable-agents/source-captures.json",
+      "full_read": true
+    },
+    {
+      "path": "research/durable-agents/ledger.json",
+      "full_read": true
+    },
+    {
+      "path": "wiki/concepts/workflow-state.md",
+      "full_read": true
+    },
+    {
+      "path": "wiki/concepts/human-approval.md",
+      "full_read": true
+    },
+    {
+      "path": "scripts/verify.py",
+      "full_read": true
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+      "full_read": true,
+      "lines": 70
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "full_read": true,
+      "lines": 128
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+      "full_read": true,
+      "lines": 49
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "full_read": true,
+      "lines": 48
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+      "full_read": true,
+      "lines": 47
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "full_read": true,
+      "lines": 229
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+      "full_read": true,
+      "lines": 177
+    },
+    {
+      "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "full_read": true,
+      "lines": 1119,
+      "line_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          600
+        ],
+        [
+          601,
+          800
+        ],
+        [
+          801,
+          1000
+        ],
+        [
+          1001,
+          1119
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+      "full_read": true,
+      "lines": 1148,
+      "line_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          600
+        ],
+        [
+          601,
+          800
+        ],
+        [
+          801,
+          1000
+        ],
+        [
+          1001,
+          1148
+        ]
+      ]
+    },
+    {
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "full_read": true,
+      "lines": 793,
+      "line_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          600
+        ],
+        [
+          601,
+          793
+        ]
+      ]
+    },
+    {
+      "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+      "full_read": true,
+      "lines": 1062,
+      "line_ranges": [
+        [
+          1,
+          370
+        ],
+        [
+          371,
+          720
+        ],
+        [
+          721,
+          1062
+        ]
+      ]
+    },
+    {
+      "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+      "full_read": true,
+      "lines": 817,
+      "line_ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          550
+        ],
+        [
+          551,
+          817
+        ]
+      ]
+    },
+    {
+      "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+      "full_read": true,
+      "lines": 149
+    },
+    {
+      "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+      "full_read": true,
+      "lines": 111
+    },
+    {
+      "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+      "full_read": true,
+      "lines": 182
+    },
+    {
+      "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+      "full_read": true,
+      "lines": 98
+    },
+    {
+      "path": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+      "full_read": true,
+      "lines": 122
+    },
+    {
+      "path": "wiki/designs/autonomous-agents.md",
+      "full_read": false,
+      "line_ranges": [
+        [
+          1,
+          260
+        ]
+      ],
+      "purpose": "Style and exact relationship identity context only."
+    },
+    {
+      "path": "research/durable-agents/verify-guide.py",
+      "full_read": true,
+      "purpose": "Re-runnable structural and provenance validator."
+    },
+    {
+      "path": "wiki/designs/durable-agents.md",
+      "full_read": true,
+      "purpose": "Final content review and validation."
+    }
+  ],
+  "episode_coverage": [
+    {
+      "id": "aitw-008",
+      "slug": "2025-06-03-humans-as-tools-async",
+      "status": "published",
+      "indexed_transcripts": [],
+      "review_result": "No indexed transcript. Read complete relevant captured notes and code without invented speaker claims."
+    },
+    {
+      "id": "aitw-014",
+      "slug": "2025-07-15-decaying-resolution-memory",
+      "status": "published",
+      "indexed_transcripts": [],
+      "review_result": "No indexed transcript. Read complete relevant captured notes and code without invented speaker claims."
+    },
+    {
+      "id": "aitw-019",
+      "slug": "2025-08-19-interruptible-agents",
+      "status": "published",
+      "indexed_transcripts": [],
+      "review_result": "No indexed transcript. Read complete relevant captured notes and code without invented speaker claims."
+    },
+    {
+      "id": "aitw-030",
+      "slug": "2025-11-05-event-driven-agents",
+      "status": "published",
+      "indexed_transcripts": [],
+      "review_result": "No indexed transcript. Read complete relevant captured notes and code without invented speaker claims."
+    },
+    {
+      "id": "aitw-040",
+      "slug": "2026-01-13-applying-12-factor-principles-to-coding-agent-sdks",
+      "status": "published",
+      "indexed_transcripts": [
+        "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md"
+      ],
+      "review_result": "Complete transcript read in contiguous chunks."
+    },
+    {
+      "id": "aitw-041",
+      "slug": "2026-01-20-email-is-all-you-need",
+      "status": "published",
+      "indexed_transcripts": [
+        "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt"
+      ],
+      "review_result": "Complete transcript read in contiguous chunks."
+    },
+    {
+      "id": "aitw-044",
+      "slug": "2026-02-10-agentic-backpressure-deep-dive",
+      "status": "published",
+      "indexed_transcripts": [
+        "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt"
+      ],
+      "review_result": "Complete transcript read in contiguous chunks."
+    }
+  ],
+  "captured_sources": [
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/README.md",
+      "sha256": "e9c2fa57e7b7431b4e210b10b8119e7e06260beb937393376a258fab6a742e1a",
+      "bytes": 2238,
+      "episode_id": "aitw-008",
+      "episode_date": "2025-06-03",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 1,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "sha256": "586bd9152e9d2d26bea42914280838e9f207511a8a0cd7fb6456156347800176",
+      "bytes": 3803,
+      "episode_id": "aitw-008",
+      "episode_date": "2025-06-03",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 2,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-06-03-humans-as-tools-async/src/state.ts",
+      "sha256": "693292236f7ade9c1dc10bd54fbe149c07af0a6d02909c5ebae73b48bcb5f6b7",
+      "bytes": 1851,
+      "episode_id": "aitw-008",
+      "episode_date": "2025-06-03",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 3,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-07-15-decaying-resolution-memory/README.md",
+      "sha256": "9ccb750b7efb3a7c8deec1e451af16234ba12ad0492d9e5657cd5a1d662e3258",
+      "bytes": 2683,
+      "episode_id": "aitw-014",
+      "episode_date": "2025-07-15",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 4,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/README.md",
+      "sha256": "a3b425100f07f64d9918070222a38edd15eee58056fdae0ca0ad8e13c451e610",
+      "bytes": 2809,
+      "episode_id": "aitw-019",
+      "episode_date": "2025-08-19",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 5,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-08-19-interruptible-agents/runtime.py",
+      "sha256": "2253b5013c1bcc2cc94dff9bf3f76bfe68c066d33224e84672eb8ff1f622b1b4",
+      "bytes": 8444,
+      "episode_id": "aitw-019",
+      "episode_date": "2025-08-19",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 6,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2025-11-05-event-driven-agents/README.md",
+      "sha256": "d15b4d4ad9acbcb1a1c542edba52cdcddf7839c8aa7eeec92d29d862cb7d128c",
+      "bytes": 7355,
+      "episode_id": "aitw-030",
+      "episode_date": "2025-11-04",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 7,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "sha256": "9efa44f4d6992aa2732577f30ba2eb900c3282a14d21e0528e80e2ee3585f578",
+      "bytes": 82236,
+      "episode_id": "aitw-040",
+      "episode_date": "2026-01-13",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 8,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-01-20-email-is-all-you-need/transcript.txt",
+      "sha256": "2c02a7c09d5fff6f2e10bef06287788e730c603e49890b2ec702a005046793ff",
+      "bytes": 72954,
+      "episode_id": "aitw-041",
+      "episode_date": "2026-01-20",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 9,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "url": "https://github.com/ai-that-works/ai-that-works/blob/738a9c18b0302737d5d354d9988f34482966cce6/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "sha256": "3eddcf46ee9775c47e577389d25e530e4cdf1550b8fc549c98419facf7016676",
+      "bytes": 64263,
+      "episode_id": "aitw-044",
+      "episode_date": "2026-02-10",
+      "kind": "episode",
+      "full_read": true,
+      "citation_id": 10,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "title": "Interrupts",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:18:01.917927+00:00",
+      "sha256": "0e7d9cf501c82df692f6ac99916730734025e472c464d47a82f364677640b7c4",
+      "bytes": 47310,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 11,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+      "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+      "title": "Checkpointers",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:18:02.623098+00:00",
+      "sha256": "f45567afb5367d8ba0eaaf74ff4653889af11e48e29533f228ce94821cbca86e",
+      "bytes": 46196,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 12,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+      "url": "https://docs.restate.dev/foundations/key-concepts",
+      "title": "Key Concepts",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:18:03.018001+00:00",
+      "sha256": "91ccafd93856ca45622e1c8fcd13e86804e7c5c1d76d9acce6bbd9f1ca3bb13e",
+      "bytes": 9069,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 13,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/temporal-workflows-2026-10-11.md",
+      "url": "https://docs.temporal.io/workflows",
+      "title": "Temporal Workflow | Temporal Documentation",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:08.702825+00:00",
+      "sha256": "ba3c325b4f2322cfb79b6f45c11b32eb034bde6ad2eda02a37418374bee1c907",
+      "bytes": 6619,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 14,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+      "url": "https://docs.temporal.io/activity-definition",
+      "title": "Activity Definition | Temporal Documentation",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:09.155527+00:00",
+      "sha256": "290e2d2324104d327cba05b9ecb624e10d80497a63362fb18deaf26b8ef2e89d",
+      "bytes": 13139,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 15,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+      "url": "https://docs.restate.dev/develop/ts/durable-steps",
+      "title": "Durable Steps",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:09.570760+00:00",
+      "sha256": "fe16dff074e984597f2927bc65b1112f40d88f799284639aaee163c620064092",
+      "bytes": 3941,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 16,
+      "sha256_verified": true,
+      "bytes_verified": true
+    },
+    {
+      "path": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "title": "Persistence",
+      "kind": "primary-documentation",
+      "retrieved_at": "2026-10-12T05:25:09.985349+00:00",
+      "sha256": "2506a1b2d7b4bd8ed2ef7f0d1d1779a4fe66ce6c58c329852a24053543dc3a9f",
+      "bytes": 5290,
+      "full_text_captured": true,
+      "publisher_date": null,
+      "citation_id": 17,
+      "sha256_verified": true,
+      "bytes_verified": true
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "June notes distinguish code-enforced approval from model-chosen human contact and separate inner and outer loops.",
+      "citation_id": 1,
+      "source": "raw/upstream/2025-06-03-humans-as-tools-async/README.md",
+      "result": "episode-notes",
+      "evidence_lines": [
+        20,
+        23
+      ]
+    },
+    {
+      "claim": "The June agent stops before division or refund, but the refund branch only records a success string.",
+      "citation_id": 2,
+      "source": "raw/upstream/2025-06-03-humans-as-tools-async/src/agent.ts",
+      "result": "episode-code-inspection",
+      "evidence_lines": [
+        43,
+        45,
+        90,
+        91,
+        92,
+        93,
+        116,
+        117,
+        119
+      ]
+    },
+    {
+      "claim": "The filesystem thread store saves events and reconstructs a thread from stored events.",
+      "citation_id": 3,
+      "source": "raw/upstream/2025-06-03-humans-as-tools-async/src/state.ts",
+      "result": "episode-code-inspection",
+      "evidence_lines": [
+        27,
+        28,
+        29,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "claim": "The July notes describe older memory compressed into summaries.",
+      "citation_id": 4,
+      "source": "raw/upstream/2025-07-15-decaying-resolution-memory/README.md",
+      "result": "episode-notes, not production validation",
+      "evidence_lines": [
+        12,
+        31
+      ]
+    },
+    {
+      "claim": "The August notes advise choosing a simple loop or threading and reject framework use.",
+      "citation_id": 5,
+      "source": "raw/upstream/2025-08-19-interruptible-agents/README.md",
+      "result": "episode-notes, not current universal advice",
+      "evidence_lines": [
+        20,
+        24,
+        29
+      ]
+    },
+    {
+      "claim": "August cancellation is cooperative at phase boundaries, and the registry is in memory.",
+      "citation_id": 6,
+      "source": "raw/upstream/2025-08-19-interruptible-agents/runtime.py",
+      "result": "episode-code-inspection",
+      "evidence_lines": [
+        97,
+        109,
+        117,
+        140,
+        142,
+        191,
+        193
+      ]
+    },
+    {
+      "claim": "November notes advocate events and separate projections. Notes do not establish persisted crash recovery.",
+      "citation_id": 7,
+      "source": "raw/upstream/2025-11-05-event-driven-agents/README.md",
+      "result": "episode-notes with evidence limit",
+      "evidence_lines": [
+        3,
+        15,
+        16,
+        17,
+        23,
+        25,
+        27
+      ]
+    },
+    {
+      "claim": "January 13 transcript argues for code-owned control flow and smaller structured stages.",
+      "citation_id": 8,
+      "source": "raw/upstream/2026-01-13-applying-12-factor-principles-to-coding-agent-sdks/transcript.md",
+      "result": "complete-transcript claim",
+      "evidence_lines": [
+        348,
+        350,
+        380,
+        1086
+      ]
+    },
+    {
+      "claim": "January 20 transcript proposes per-thread queues and pre-write verification, and distinguishes database rollback from external sends.",
+      "citation_id": 9,
+      "source": "raw/upstream/2026-01-20-email-is-all-you-need/transcript.txt",
+      "result": "complete-transcript design discussion, not crash test",
+      "evidence_lines": [
+        839,
+        880,
+        920,
+        974,
+        980,
+        994,
+        1021
+      ]
+    },
+    {
+      "claim": "February transcript proposes learning tests to verify external dependency contracts before implementation.",
+      "citation_id": 10,
+      "source": "raw/upstream/2026-02-10-agentic-backpressure-deep-dive/transcript.txt",
+      "result": "complete-transcript claim",
+      "evidence_lines": [
+        241,
+        243,
+        363,
+        584,
+        590,
+        650
+      ]
+    },
+    {
+      "claim": "LangGraph interrupts persist waits, resume with the same thread_id, rerun the interrupted node, and match multiple resume values by index.",
+      "citation_id": 11,
+      "source": "research/durable-agents/langgraph-interrupts-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        25,
+        91,
+        93,
+        750,
+        868
+      ]
+    },
+    {
+      "claim": "LangGraph checkpoints at super-step boundaries, saves successful pending writes, has sync/async/exit durability differences, and time-travel replay executes later nodes including external calls.",
+      "citation_id": 12,
+      "source": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        9,
+        33,
+        249,
+        276,
+        277,
+        278,
+        344
+      ]
+    },
+    {
+      "claim": "LangGraph optionally encrypts checkpointed state.",
+      "citation_id": 12,
+      "source": "research/durable-agents/langgraph-checkpointers-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        9,
+        33,
+        249,
+        276,
+        277,
+        278,
+        344
+      ]
+    },
+    {
+      "claim": "Restate journals operations and results and can suspend FaaS handlers while waiting for user input.",
+      "citation_id": 13,
+      "source": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        38,
+        48,
+        134,
+        136
+      ]
+    },
+    {
+      "claim": "Restate invocation exactly-once wording is attributed as a vendor-scoped claim, not external-side-effect proof.",
+      "citation_id": 13,
+      "source": "research/durable-agents/restate-key-concepts-2026-10-11.md",
+      "result": "scoped vendor claim",
+      "evidence_lines": [
+        38,
+        48,
+        134,
+        136
+      ]
+    },
+    {
+      "claim": "Temporal replays ordered event history with deterministic decisions and reuses recorded Activity results. External calls include LLM invocations.",
+      "citation_id": 14,
+      "source": "research/durable-agents/temporal-workflows-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        47,
+        64,
+        68,
+        69,
+        83,
+        85,
+        87,
+        90
+      ]
+    },
+    {
+      "claim": "Temporal may retry an Activity after a crash before completion reporting. A called service enforces idempotency keys.",
+      "citation_id": 15,
+      "source": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        67,
+        89,
+        91,
+        95,
+        104,
+        106,
+        155
+      ]
+    },
+    {
+      "claim": "Temporal observes completion exactly once but allows multiple executions. Run-ID plus Activity-ID keys cover retries within an execution.",
+      "citation_id": 15,
+      "source": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+      "result": "scoped vendor claim",
+      "evidence_lines": [
+        67,
+        89,
+        91,
+        95,
+        104,
+        106,
+        155
+      ]
+    },
+    {
+      "claim": "Temporal documents timeouts and heartbeats for activity failure detection.",
+      "citation_id": 15,
+      "source": "research/durable-agents/temporal-activity-definition-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        67,
+        89,
+        91,
+        95,
+        104,
+        106,
+        155
+      ]
+    },
+    {
+      "claim": "Restate wraps nondeterministic operations in ctx.run and supplies deterministic time and random helpers.",
+      "citation_id": 16,
+      "source": "research/durable-agents/restate-durable-steps-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        9,
+        13,
+        27,
+        55,
+        67,
+        91
+      ]
+    },
+    {
+      "claim": "LangGraph RAM checkpointers lose state on process restart.",
+      "citation_id": 17,
+      "source": "research/durable-agents/langgraph-persistence-2026-10-11.md",
+      "result": "documented",
+      "evidence_lines": [
+        25,
+        26,
+        80
+      ]
+    }
+  ],
+  "editorial_recommendations": [
+    "Goal/run/step/operation identities and stable keys across business-operation restarts.",
+    "Versioned event log, optimistic concurrency, checkpoints, and prompt-memory separation.",
+    "Proposal-bound authenticated approvals, persisted waits, expiry, authorization rechecks, and cooperative cancellation.",
+    "Expiring worker leases, heartbeats, fencing, at-least-once execution, and stale-worker reconciliation.",
+    "Transactional outbox, provider idempotency scope/retention checks, and external-outcome reconciliation.",
+    "Replay-safe decisions, diagnostic write isolation, explicit forks, old-history upgrade testing, and pinned versions.",
+    "Tenant isolation, secret exclusion, encrypted artifact references, and deletion/retention policies.",
+    "Fault-injection acceptance checks and simple-loop/job-queue/workflow-engine decision boundary."
+  ],
+  "limits": [
+    "Four of seven requested episodes have no indexed transcript. They supply notes or code evidence only.",
+    "No upcoming episodes support the design. Source README next-session notices and transcript promotional endings are not treated as evidence.",
+    "Archived demos and workflow engines were not executed or benchmarked. Proposed acceptance checks remain unexecuted.",
+    "Capture hash verification proves integrity relative to the prior capture index, not a fresh live-site or production guarantee.",
+    "The seven official captures have null publisher dates. Retrieval timestamps are 2026-10-12 UTC, corresponding to 2026-10-11 PDT.",
+    "Provider-specific idempotency scope, key retention, lookup behavior, and version-migration contracts still require implementation-level evidence.",
+    "Global build/index/graph/coverage/log updates are left to the parent because write ownership excludes those paths. No commit, push, or deployment."
+  ],
+  "verification": {
+    "result": "PASS",
+    "source_integrity": "17/17 captured files matched SHA256 and byte lengths before citation and in the final validator.",
+    "citation_evidence": "17 numbered sources and 95 file-and-line-bound verbatim evidence quotations verified.",
+    "guide_words_excluding_frontmatter_and_sources": 1486,
+    "guide_words_including_sources_whitespace": 1478,
+    "checks": [
+      {
+        "command": "python3 research/durable-agents/verify-guide.py",
+        "exit_code": 0,
+        "stdout": "{\n  \"result\": \"PASS\",\n  \"content_and_provenance_result\": \"PASS\",\n  \"wiki_integration_result\": \"PASS\",\n  \"guide\": \"wiki/designs/durable-agents.md\",\n  \"word_count_excluding_frontmatter_and_sources\": 1486,\n  \"capture_hashes_verified\": 17,\n  \"sources\": 17,\n  \"verbatim_evidence_quotes_checked\": 95,\n  \"relationships\": 12,\n  \"requested_episodes_accounted_for\": 7,\n  \"available_transcripts_read_completely\": 3,\n  \"errors\": [],\n  \"content_errors\": [],\n  \"integration_errors\": [],\n  \"limits\": [\n    \"Structural and provenance validation, not workflow-runtime fault injection.\"\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 /Users/morgan/.hermes/skills/research/grounded-citations/scripts/sources.py --ledger research/durable-agents/ledger.json verify wiki/designs/durable-agents.md --evidence",
+        "exit_code": 0,
+        "stdout": "info: stats: 166 prose sentence(s), 56 with declared provenance (34%) — 56 cited, 0 marked [unverified] (a sentence may be both); 17 distinct source(s) cited, 17 in ledger (17 with evidence quotes)\ncitations OK\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 scripts/verify.py",
+        "exit_code": 1,
+        "stdout": "{\n  \"entries\": 83,\n  \"pages\": 95,\n  \"reviewed\": 42,\n  \"errors\": [\n    \"evals has no numbered evidence citations.\",\n    \"aitw-003 has fewer than 150 words.\",\n    \"aitw-041 has undefined numbered citations ['1', '2', '3', '4'].\",\n    \"Missing corpus page aitw-048.\",\n    \"Missing corpus page aitw-064.\",\n    \"Missing corpus page aitw-066.\",\n    \"Missing corpus page aitw-076.\",\n    \"observability has a broken wikilink: aitw-064\",\n    \"observability has a malformed, unsupported, or dangling relationship: {'target': 'aitw-064', 'type': 'supports', 'evidence': '[6] Rich execution traces and observed limits of agent incident summaries.'}\",\n    \"Audit coverage mismatch, missing ['aitw-001', 'aitw-003', 'aitw-006', 'aitw-008', 'aitw-010', 'aitw-011', 'aitw-013', 'aitw-015', 'aitw-018', 'aitw-020', 'aitw-022', 'aitw-023', 'aitw-025', 'aitw-029', 'aitw-031', 'aitw-033', 'aitw-035', 'aitw-036', 'aitw-038', 'aitw-041', 'aitw-043', 'aitw-045', 'aitw-046', 'aitw-048', 'aitw-050', 'aitw-054', 'aitw-056', 'aitw-057', 'aitw-059', 'aitw-061', 'aitw-064', 'aitw-066', 'aitw-068', 'aitw-069', 'aitw-071', 'aitw-073', 'aitw-076', 'aitw-078', 'aitw-unconference-sf', 'aitw-workshop-nyc', 'extra-2026-04-11-unconf-sf'], extra [].\",\n    \"Design evals has fewer than 700 words.\",\n    \"Built atlas is absent.\"\n  ],\n  \"result\": \"FAIL\"\n}\n",
+        "stderr": ""
+      }
+    ],
+    "report_path": "research/durable-agents/verification.json",
+    "rerun_command": "python3 research/durable-agents/verify-guide.py",
+    "global_check_note": "Repository-wide validation exposes unrelated missing episode pages, incomplete guides, incomplete audit coverage, and absent built atlas. No writes outside owned paths were performed to resolve those gaps."
+  }
+}
