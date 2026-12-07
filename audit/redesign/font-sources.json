@@ -1,0 +1,37 @@
+{
+  "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/OFL.txt",
+  "fonts": {
+    "barlow-regular.ttf": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7EPCw.ttf",
+    "barlow-semibold.ttf": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8c4A.ttf",
+    "barlow-bold.ttf": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3t-4c4A.ttf",
+    "barlow-condensed-semibold.ttf": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3E.ttf"
+  },
+  "shipped_files": [
+    {
+      "path": "site/fonts/OFL.txt",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "bytes": 4377
+    },
+    {
+      "path": "site/fonts/barlow-bold.ttf",
+      "sha256": "74103fd6d41bc32c63aa2e6eb3db619ddb80ce9ca1b1420d5548a23b8ee5d154",
+      "bytes": 85776
+    },
+    {
+      "path": "site/fonts/barlow-condensed-semibold.ttf",
+      "sha256": "0d85af813fc3ed87db0c6265515689b2eef5cbaf7aab17922528dfc95a2cd73f",
+      "bytes": 86636
+    },
+    {
+      "path": "site/fonts/barlow-regular.ttf",
+      "sha256": "a35caa4687f434d66453c1fe423d7074cfa9fd7ab80c19b0780f3862887d2fc9",
+      "bytes": 82624
+    },
+    {
+      "path": "site/fonts/barlow-semibold.ttf",
+      "sha256": "c15439e7a03af5714282ec1780ff7b0214ec6a7db96300b54928dbcd2569ca0c",
+      "bytes": 85876
+    }
+  ],
+  "license": "SIL Open Font License 1.1, preserved as site/fonts/OFL.txt"
+}

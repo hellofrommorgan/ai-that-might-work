@@ -90,7 +90,8 @@ const reviewedIds = new Set([...audits.values()].filter(row => row.review_status
 const coverage = { total: manifest.entries.length, episodes: manifest.entries.filter(e => e.kind === 'episode').length, workshops: manifest.entries.filter(e => e.kind === 'workshop').length, supplements: manifest.entries.filter(e => e.kind === 'supplement').length, transcripts: manifest.entries.filter(e => e.transcripts.length).length, upcoming: manifest.entries.filter(e => e.status === 'upcoming').length, reviewed: manifest.entries.filter(e => reviewedIds.has(e.id)).length, gaps: manifest.entries.filter(e => e.status !== 'upcoming' && recovery.get(e.id)?.result === 'no-recording' && !e.transcripts.length).map(e => e.id) };
 const atlas = { meta: { as_of: '2026-10-11', upstream_commit: manifest.commit, retrieved_at: manifest.retrieved_at, coverage }, pages, edges };
 await mkdir(path.join(root, 'dist'), { recursive: true });
-for (const file of ['index.html', 'style.css', 'app.js', 'favicon.svg']) await cp(path.join(root, 'site', file), path.join(root, 'dist', file));
+for (const file of ['index.html', 'style.css', 'app.js', 'visualizations.js', 'favicon.svg']) await cp(path.join(root, 'site', file), path.join(root, 'dist', file));
+await cp(path.join(root, 'site/fonts'), path.join(root, 'dist/fonts'), { recursive: true });
 await writeFile(path.join(root, 'dist/atlas.json'), JSON.stringify(atlas));
 await writeFile(path.join(root, 'data/graph.json'), JSON.stringify({ nodes: pages.map(({ markdown, html, ...page }) => page), edges }, null, 2) + '\n');
 await writeFile(path.join(root, 'data/coverage.json'), JSON.stringify(coverage, null, 2) + '\n');

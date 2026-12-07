@@ -1,0 +1,401 @@
+{
+  "scope": "dimensions and nonblank pixel checks, not visual review",
+  "screenshots": [
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-graph.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 6097.73,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-edge-evidence.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 6009.5,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-record-list.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 5318.62,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-matrix.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 5442.17,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-archive.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 5343.96,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-empty.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 5248.92,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-reader.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 5827.04,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-gap-reader.png",
+      "size": [
+        1440,
+        1000
+      ],
+      "variance": 5987.93,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-graph.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 6516.5,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-matrix.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 5918.75,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-archive.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 5841.34,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-reader.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 6305.6,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-gap-reader.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 6464.76,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-graph.png",
+      "size": [
+        768,
+        1024
+      ],
+      "variance": 8224.09,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-matrix.png",
+      "size": [
+        768,
+        1024
+      ],
+      "variance": 7715.87,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-archive.png",
+      "size": [
+        768,
+        1024
+      ],
+      "variance": 7681.17,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-reader.png",
+      "size": [
+        768,
+        1024
+      ],
+      "variance": 8420.73,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-gap-reader.png",
+      "size": [
+        768,
+        1024
+      ],
+      "variance": 8500.95,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-graph.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 7743.08,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-graph-working.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 4728.02,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-edge-evidence.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 7743.08,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-record-list.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 7627.49,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-matrix.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 7914.53,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-matrix-working.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 2557.1,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-archive.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 7683.99,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-archive-working.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 2400.88,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-empty.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 7506.65,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-empty-working.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 2750.89,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-reader.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 8386.7,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-reader-working.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 2991.17,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-gap-reader.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 8611.24,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-gap-reader-working.png",
+      "size": [
+        375,
+        812
+      ],
+      "variance": 3368.25,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-graph.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 7810.29,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-graph-working.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 5192.74,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-matrix.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 8018.06,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-matrix-working.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 2341.79,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-archive.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 7757.47,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-archive-working.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 2377.94,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-reader.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 8393.88,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-reader-working.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 2930.46,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-gap-reader.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 8641.06,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-gap-reader-working.png",
+      "size": [
+        320,
+        800
+      ],
+      "variance": 3377.56,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/states-loading.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 5616.63,
+      "blank": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/states-error.png",
+      "size": [
+        1280,
+        900
+      ],
+      "variance": 5621.03,
+      "blank": false
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "overview": "Existing atlas baseline rendered in isolated headless Chrome. App and research content were not changed.",
+  "evidenceReport": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/evidence.json",
+  "rerunCommand": "TMPDIR=/Users/morgan/.hermes/cache/scratch node audit/redesign/baseline/capture-baseline.mjs",
+  "capture": {
+    "startedAt": "2026-10-12T17:17:02.255Z",
+    "finishedAt": "2026-10-12T17:17:41.084Z",
+    "browser": {
+      "name": "Google Chrome",
+      "version": "156.0.8078.12",
+      "headless": true,
+      "isolatedProfile": true,
+      "transport": "Playwright launch pipe",
+      "requestTransport": "Unchanged dist files fulfilled at the original local HTTP origin"
+    },
+    "server": {
+      "reachable": false,
+      "error": "fetch failed",
+      "cause": "other side closed",
+      "fallback": "Playwright fulfills same-origin requests with unchanged dist files. No server was started or modified."
+    },
+    "viewports": {
+      "desktop": [
+        1440,
+        1000
+      ],
+      "mobile": [
+        375,
+        812
+      ]
+    },
+    "mobileFraming": "Primary mobile screenshots start at main content. mobile-home-entry.png records navigation above the fold.",
+    "browserClosed": true
+  },
+  "dataInvariants": {
+    "pages": 99,
+    "uniquePageIDs": 99,
+    "edges": 537,
+    "catalog": 83,
+    "pageTypes": {
+      "concept": 10,
+      "design": 6,
+      "episode": 83
+    },
+    "catalogKinds": {
+      "episode": 79,
+      "supplement": 1,
+      "workshop": 3
+    },
+    "transcripts": 75,
+    "upcoming": 2,
+    "statusEvidenceGaps": [
+      "aitw-workshop-sf",
+      "extra-2026-04-11-unconf-sf",
+      "aitw-059",
+      "aitw-077"
+    ],
+    "coverageGapIDs": [
+      "aitw-workshop-nyc",
+      "aitw-workshop-sf",
+      "aitw-unconference-sf",
+      "extra-2026-04-11-unconf-sf",
+      "aitw-059",
+      "aitw-077"
+    ],
+    "gapDefinitions": "Coverage metadata lists six missing-transcript/gap records. Only four pages have evidence-gap status. Do not merge these counts.",
+    "relationshipTypes": {
+      "challenges": 9,
+      "contrasts-with": 22,
+      "depends-on": 61,
+      "discusses": 263,
+      "implements": 73,
+      "supersedes": 1,
+      "supports": 108
+    },
+    "invalidEdgeEndpoints": [],
+    "sourceTargets": 493,
+    "emptySourceTargets": [
+      "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md",
+      "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts"
+    ],
+    "defaultFocusedMap": {
+      "nodes": 26,
+      "edges": 159,
+      "note": "A selected neighborhood, not the entire atlas."
+    },
+    "assetHashes": {
+      "index.html": "dabe667ccc3efdf86d151b5eb78fb1bd32093110947d0ad170e8f22752506a16",
+      "app.js": "07520595c66c92a74a5740e293e3121fe46584e58cdfcaec0e0d2c3aae688399",
+      "style.css": "25913de7819435d18d996b5a40d9131b27e04aa597d11e07af667cd4a3027912",
+      "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f"
+    }
+  },
+  "behaviorPreservationContract": {
+    "routes": {
+      "map": "#/map/{encoded-page-id}?rel={relationship-type}&display=list&edge={atlas-edge-index}",
+      "archive": "#/archive?q={query}&type={collection}&status={status}&evidence={evidence}&topic={design-route-id}&sort={newest|oldest|title}",
+      "reader": "#/page/{encoded-page-id}",
+      "evidenceGaps": "#/archive?status=evidence-gap&type=all",
+      "capturedSource": "./source/{segment-encoded-source-path}",
+      "defaults": "Empty hash opens Autonomous agents. Default archive is the complete catalog. Search defaults to all research pages."
+    },
+    "graph": "Station pointer, Enter, and Space select the real page ID and update inspector and aria-pressed. Relationship filters expose only matching atlas-edge types. Actual SVG hit paths select edge indices and literal evidence. Expanded evidence and filters survive deep-link reload. Inspector resets stale scroll on new render.",
+    "presentation": "Map and Station list share selected page and rel state. Station list links retain display=list and rel=supports. Zoom in/out changes SVG viewBox reversibly. Reset restores 0 0 800 612. On mobile, horizontal wheel input scrolls only the graph frame, not the document.",
+    "archive": "Default archive renders all 83 unique catalog IDs. Collection, status, evidence, six topic filters, and combinations equal literal source-record sets. Reset returns the default catalog. Oldest chronology and title sort are correct. Filter state survives reload.",
+    "search": "Slash focuses search. The index includes titles, summaries, DOM text of compiled HTML, tags, source paths, and source notes. cumulative budgets matches only autonomous-agents. Arbitrary HTML-like queries are escaped and produce a no-result state. Escape clears search and restores the archive.",
+    "reader": "All 99 pages render exact source titles at both widths. Compiled reading HTML keeps valid normalized internal links, one body table, and two code blocks. Wikilink to workflow-state, backlink to aitw-004, and reader reload were exercised. Captured source opens the real local file in a popup. External source links retain http/https, _blank, noopener, and noreferrer.",
+    "navigationAndAccessibility": "Browser back restores 83-row archive and forward restores reader. First Tab reaches skip link on a fresh reader. Enter focuses main-content without changing #/page/mcp. Filter and graph keyboard focus remain visible after rerender. Preserve main aria-busy, navigation aria-current, station aria-pressed, relationship aria-expanded, and the polite live announcer.",
+    "evidenceHonesty": "Preserve status, confidence, provenance paths, source notes, original URLs, and relationship evidence without invention. Gap reader aitw-059 explicitly distinguishes announcement metadata from unavailable recording/transcript and speaker claims. Upcoming records remain non-evidence.",
+    "failureRecovery": "Unknown and malformed reader IDs show a recovery state. Browse archive returns the complete catalog.",
+    "selectorCompatibility": "Keep these selectors or update the verification script with behavior-equivalent assertions. The existing scripts/verify-browser.mjs was read but not changed.",
+    "selectors": {
+      "ready": "#main-content[aria-busy=\"false\"]",
+      "main": "#main-content",
+      "announcer": "#announcer",
+      "search": "#search",
+      "searchForm": "#search-form",
+      "skip": ".skip-link",
+      "navigation": "[data-view], [data-route]",
+      "map": "#graph",
+      "station": "[data-node]",
+      "graphEdge": "[data-graph-edge]",
+      "relationshipFilter": "#relationship-filter",
+      "presentation": "[data-display]",
+      "zoom": "[data-zoom]",
+      "stationList": ".station-list a",
+      "inspector": "#inspector",
+      "relationship": ".relationship-button[data-edge]",
+      "evidence": ".edge-evidence",
+      "archiveRow": ".archive-title",
+      "archiveCount": "#archive-count",
+      "gapCount": "#gap-count",
+      "filter": "#filter-{type|status|evidence|topic|sort}",
+      "resultSummary": ".result-summary",
+      "emptyState": ".empty-state",
+      "readerTitle": ".reader-header h2",
+      "readerBody": "#reader-content",
+      "sources": ".reader-end .source-links a",
+      "backlinks": ".backlink-list a"
+    }
+  },
+  "verification": {
+    "summary": {
+      "passed": 36,
+      "failed": 1,
+      "primaryScreenshots": 8,
+      "screenshots": 18,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "httpErrors": 0,
+      "uniqueTestedRoutes": 216
+    },
+    "appBehaviorFailures": 0,
+    "sourceContentFailures": 1,
+    "allReadersPerViewport": 99,
+    "readerDocumentOverflow": 0,
+    "invalidInternalReaderTargets": 0,
+    "assetHashesUnchanged": true,
+    "sourceCheck": "All 493 unique captured target files exist. Two are zero-byte upstream captures. The nonempty-source assertion is the sole failure, not a UI interaction failure.",
+    "nativeSelectNote": "Playwright selectOption triggered change events. Actual Tab focus was checked. Native macOS select popup key handling was not claimed.",
+    "originalSourceWebsitesVisited": false
+  },
+  "primaryScreenshots": [
+    {
+      "viewport": "desktop",
+      "route": "http://127.0.0.1:4173/#/map/autonomous-agents",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-map.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "http://127.0.0.1:4173/#/archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-archive.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "http://127.0.0.1:4173/#/page/autonomous-agents",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-canonical.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "http://127.0.0.1:4173/#/page/aitw-059",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-evidence-gap.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "http://127.0.0.1:4173/#/map/autonomous-agents",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "http://127.0.0.1:4173/#/archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-archive.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "http://127.0.0.1:4173/#/page/autonomous-agents",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-canonical.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "http://127.0.0.1:4173/#/page/aitw-059",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-evidence-gap.png"
+    }
+  ],
+  "supplementalScreenshots": [
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-edge-evidence.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-station-list.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-gaps-archive.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-search.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-home-entry.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-edge-evidence.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-station-list.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-gaps-archive.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-search.png",
+    "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map-scrolled.png"
+  ],
+  "visualObservations": [
+    {
+      "evidence": "desktop-map.png",
+      "fact": "The three-column layout shows a dark navigation rail, a focused SVG graph, and a white selected-page inspector. The initial graph has 26 stations and 159 edges. Many curves overlap, while labels remain readable."
+    },
+    {
+      "evidence": "mobile-map.png, mobile-map-scrolled.png",
+      "fact": "The 640-pixel graph clips inside its 341-pixel frame. Horizontal wheel input moves scrollLeft from 0 to 299. The document stays 375 pixels wide. The right column is not visible until horizontal scrolling."
+    },
+    {
+      "evidence": "desktop-archive.png, mobile-archive.png",
+      "fact": "Desktop has five filter controls and a three-column Date/Record/Evidence table. Mobile keeps three table columns and wraps long descriptions, so about two records fit in the captured viewport."
+    },
+    {
+      "evidence": "desktop-reader-canonical.png, mobile-reader-canonical.png",
+      "fact": "Reader title, Current and Medium confidence badges, summary, and source claims precede the text. Desktop repeats page metadata in the inspector. Mobile is one reading column. No visible collisions were reported."
+    },
+    {
+      "evidence": "desktop-reader-evidence-gap.png, mobile-reader-evidence-gap.png",
+      "fact": "The gap reader clearly discloses missing recording/transcript and Low confidence. Evidence gap appears twice in its badge group because status and evidence label repeat. This is an existing presentation redundancy, not a requirement to preserve."
+    }
+  ],
+  "risks": [
+    {
+      "category": "environment",
+      "message": "Existing PID 78075 listens on port 4173 but closes HTTP connections without a response. Screenshots and assertions render exact dist files through read-only Playwright route fulfillment, not the broken server."
+    },
+    {
+      "category": "data",
+      "message": "Coverage gap metadata has six IDs while evidence-gap status/navigation/filter count is four. Both were verified from actual data."
+    },
+    {
+      "category": "source-content",
+      "message": "Two preserved upstream captures are empty. No research content was repaired."
+    },
+    {
+      "category": "verification",
+      "message": "Source HTTP status, server behavior, and MIME headers could not be verified through the broken server. Same-origin route fulfillment supplied unchanged built file bytes. All browser interaction assertions apply to those exact assets."
+    },
+    {
+      "category": "visual-tool",
+      "message": "Three initial desktop image-analysis requests failed due to service or connection errors. Retried successfully. All eight primary screenshots were visually inspected."
+    }
+  ],
+  "resources": {
+    "createdFiles": [
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/capture-baseline.mjs",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/evidence.json",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline.json",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-map.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-canonical.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-evidence-gap.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-edge-evidence.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-station-list.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-gaps-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-search.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-home-entry.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-canonical.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-evidence-gap.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-edge-evidence.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-station-list.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-gaps-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-search.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map-scrolled.png"
+    ],
+    "browserProfiles": "Playwright temporary isolated profiles. Removed by browser.close().",
+    "serversCreated": [],
+    "existingServerPID": 78075,
+    "existingServerLeftRunning": true,
+    "scratchDirectory": "/Users/morgan/.hermes/cache/scratch"
+  },
+  "principlesApplied": [
+    {
+      "name": "Prove It Works",
+      "choice": "Assertions and screenshots inspect the actual Chrome-rendered built assets."
+    },
+    {
+      "name": "Model the Domain",
+      "choice": "Checks and artifact records use one structured report keyed by viewport and named behavior."
+    }
+  ],
+  "whereThingsLive": {
+    "app": "site/app.js, site/index.html, site/style.css",
+    "builtAtlas": "dist/atlas.json",
+    "behaviorVerification": "scripts/verify-browser.mjs",
+    "baseline": "audit/redesign/baseline/",
+    "compactReport": "audit/redesign/baseline.json"
+  },
+  "scope": "Only audit/redesign/baseline/ and audit/redesign/baseline.json were written. No server was created. Existing PID 78075 was left running."
+}

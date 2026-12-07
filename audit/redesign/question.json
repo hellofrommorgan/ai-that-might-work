@@ -1,0 +1,224 @@
+{
+  "title": "Choose the research workbench",
+  "question": "Choose a complete visual direction for the app and its visualizations. These previews use the actual research corpus.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Analysis bench",
+      "kicker": "THE ROLL",
+      "lineage": "Scientific measurement instruments and engineering analysis software",
+      "thesis": "An instrument-like workbench that makes the selected design and its evidence neighborhood the center of the screen.",
+      "palette": [
+        "#142544",
+        "#f3f6f7",
+        "#08776b",
+        "#a66b20"
+      ],
+      "materials": [
+        "Cobalt control band",
+        "Pale plotting field",
+        "Condensed engineering typography"
+      ],
+      "viewport": "A navigation band, large labeled relationship plot, and a persistent evidence record.",
+      "risk": "The structure is intentionally technical. Dense source records still need a quiet reader.",
+      "raised": [
+        {
+          "from": "exposure record",
+          "raise": "Selection and conflict stay legible without relying on color."
+        },
+        {
+          "from": "streaming catalog",
+          "raise": "The selected record gets space without hiding the rest of the corpus."
+        },
+        {
+          "from": "consumer surface",
+          "raise": "Mobile navigation remains reachable with generous controls."
+        },
+        {
+          "from": "botanical folio",
+          "raise": "Every evidence state keeps the same position across surfaces."
+        },
+        {
+          "from": "timetable rack",
+          "raise": "The archive gains disciplined row alignment and tabular data."
+        },
+        {
+          "from": "airport signs",
+          "raise": "Every transition repeats its destination and clear next action."
+        }
+      ],
+      "comp": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/assigned-desktop.png"
+    },
+    {
+      "id": "model-pick",
+      "label": "Evidence ledger",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "Engineering review tables and research finding aids",
+      "thesis": "A light, indexed research desk that exposes the relationship matrix before asking you to navigate a graph.",
+      "palette": [
+        "#fbfbfd",
+        "#242532",
+        "#5b49a3",
+        "#dddde8"
+      ],
+      "materials": [
+        "Lavender-gray index",
+        "Flat tables",
+        "Bold working typography"
+      ],
+      "viewport": "A compact index, truthful concept-by-design matrix, and a source-first reading record.",
+      "risk": "Familiar and efficient. It is closer to a conventional research application than the other directions.",
+      "comp": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/model-pick-desktop.png"
+    },
+    {
+      "id": "challenger-exposure",
+      "label": "Exposure record",
+      "verdict": "competitive",
+      "lineage": "Darkroom exposure sheets translated into an evidence workspace",
+      "thesis": "A dark field of aligned evidence panes, with quiet light text and a single magenta selection color.",
+      "palette": [
+        "#15181d",
+        "#292d34",
+        "#f1f2ed",
+        "#e995c3"
+      ],
+      "materials": [
+        "Eleven-step neutral ramp",
+        "Overlapping record sheets",
+        "Tabular evidence labels"
+      ],
+      "viewport": "A dark relationship field with a raised selected record and fixed-position source annotations.",
+      "case": "Strong research-record identity. Lighter prose panes are clearer for sustained reading.",
+      "risk": "This is the most atmospheric option. Literal exposure scores or decorative hatching would misstate the data.",
+      "comp": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/challenger-exposure-desktop.png"
+    },
+    {
+      "id": "challenger-streaming",
+      "label": "Streaming catalog wall",
+      "verdict": "declined",
+      "lineage": "Streaming title-card navigation",
+      "thesis": "Browse episodes in horizontal poster rows.",
+      "palette": [
+        "#15171a",
+        "#f0f0ed",
+        "#d9b763"
+      ],
+      "materials": [
+        "Poster rails",
+        "Focus expansion"
+      ],
+      "viewport": "Topic rows of episode covers open a selected record.",
+      "case": "Loses audience fit and graph clarity. Source records do not contain reliable poster assets.",
+      "kept": "Give the selected record more space without losing its context.",
+      "risk": "Treats evidence as entertainment."
+    },
+    {
+      "id": "challenger-consumer",
+      "label": "Warm consumer surface",
+      "verdict": "declined",
+      "lineage": "Comfortable card-first consumer applications",
+      "thesis": "One clear research task in each broad rounded card.",
+      "palette": [
+        "#f1ede7",
+        "#ffffff",
+        "#245ee8"
+      ],
+      "materials": [
+        "Soft cards",
+        "Reachable bottom navigation"
+      ],
+      "viewport": "Single-column design cards with an action-only accent.",
+      "case": "Readable, but weaker on source comparison and the engineering audience.",
+      "kept": "Large mobile controls and plain labels.",
+      "risk": "Hides the relationship structure behind cards."
+    },
+    {
+      "id": "challenger-botanical",
+      "label": "Botanical folio",
+      "verdict": "declined",
+      "lineage": "Fixed-scale seasonal scientific plates",
+      "thesis": "Compare historical arguments and current guides as aligned plates.",
+      "palette": [
+        "#ede5d2",
+        "#415946",
+        "#9a3d39"
+      ],
+      "materials": [
+        "Aligned plates",
+        "Registered overlays"
+      ],
+      "viewport": "Chronological evidence plates beside current designs.",
+      "case": "The seasonal stages imply a lifecycle the research does not have.",
+      "kept": "Stable geometry when comparing evidence states.",
+      "risk": "Implies maturity or linear progress without evidence."
+    },
+    {
+      "id": "challenger-timetable",
+      "label": "Timetable slide rack",
+      "verdict": "declined",
+      "lineage": "Airline timetable columns and tinted slide racks",
+      "thesis": "Research records align in compact chronological strips.",
+      "palette": [
+        "#c29b39",
+        "#f5f0df",
+        "#26333a",
+        "#35614c"
+      ],
+      "materials": [
+        "Raked slide rack",
+        "Fixed-cell marks"
+      ],
+      "viewport": "Lateral slides with a one-size type system.",
+      "case": "The rake and single type size cost sustained reading and mobile clarity.",
+      "kept": "Exact row alignment and visible record states.",
+      "risk": "Constrain text unnecessarily."
+    },
+    {
+      "id": "challenger-wayfinding",
+      "label": "Airport wayfinding",
+      "verdict": "declined",
+      "lineage": "Yellow airport destination signs",
+      "thesis": "Research paths become a chain of clear next decisions.",
+      "palette": [
+        "#f0d434",
+        "#111517",
+        "#ffffff"
+      ],
+      "materials": [
+        "Destination bands",
+        "Fixed arrow rules"
+      ],
+      "viewport": "A large selected topic signs the way to related records.",
+      "case": "Decision signs do not carry nuanced provenance or long reading well.",
+      "kept": "Clear destination cues after each navigation.",
+      "risk": "Simplifies a research network into a single path."
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": false
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "Conventional research app",
+    "thesis": "A neutral sidebar, tabular archive, and a standard graph canvas.",
+    "palette": [
+      "#ffffff",
+      "#1c2330",
+      "#2a61bc"
+    ],
+    "materials": [
+      "Standard navigation",
+      "Neutral panels"
+    ],
+    "viewport": "The familiar documentation and graph-tool arrangement.",
+    "risk": "Least distinctive. Prioritizes familiarity."
+  },
+  "steer": true
+}

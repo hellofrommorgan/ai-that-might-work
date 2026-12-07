@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142d47">
+  <meta name="theme-color" content="#142544">
   <meta name="description" content="An evidence-backed research atlas of AI That Works episodes, workshops, and agent system designs.">
   <title>AI that might work</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/barlow-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/barlow-condensed-semibold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./style.css">
+  <script src="./visualizations.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to the atlas</a>
+  <a class="skip-link" href="#main-content">Skip to the research</a>
   <header class="masthead">
-    <a class="brand" href="#/map/autonomous-agents" aria-label="AI that might work, evidence map">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24V9h18v15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="7" cy="24" r="4" fill="currentColor"/><circle cx="25" cy="24" r="4" fill="currentColor"/><circle cx="16" cy="9" r="4" fill="#edf3f5" stroke="currentColor" stroke-width="3"/></svg>
-      <h1>AI that might work</h1>
+    <a class="brand" href="#/map/autonomous-agents" aria-label="AI that might work, evidence workbench">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="currentColor" stroke="none"/><path d="M9 22V12h14v10M9 17h14" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="9" cy="22" r="2" fill="#ffffff" stroke="none"/><circle cx="23" cy="12" r="2" fill="#ffffff" stroke="none"/></svg>
+      <h1>AI that <span>might work</span></h1>
     </a>
-    <p class="masthead-description">Agent systems, traced to evidence.</p>
-    <div class="snapshot" id="snapshot">Loading source snapshot</div>
+    <p class="masthead-description" id="view-context">Evidence workbench</p>
+    <div class="snapshot" id="snapshot">Reading the source snapshot</div>
   </header>
   <div class="workspace">
-    <aside class="sidebar" aria-label="Atlas navigation">
+    <aside class="sidebar" aria-label="Research navigation">
       <form class="search-form" id="search-form" role="search">
         <label for="search">Search the research</label>
         <div class="search-field">
@@ -31,25 +34,27 @@
         </div>
       </form>
       <nav class="view-nav" aria-label="Views">
-        <a href="#/map/autonomous-agents" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM5 12h14M12 5v14"/><circle cx="12" cy="12" r="3"/></svg>Evidence map</a>
+        <a href="#/map/autonomous-agents" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8 7 7 0M7 8l4 7m6-6-4 6"/></svg>Knowledge graph</a>
         <a href="#/archive" data-view="archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5"/></svg>Episode archive<span id="archive-count" class="nav-count"></span></a>
-        <a href="#/archive?status=evidence-gap&type=all" data-view="gaps"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 8v5m0 3v1"/></svg>Evidence gaps<span id="gap-count" class="nav-count"></span></a>
+        <a href="#/archive?availability=missing" data-view="gaps"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 8v5m0 3v1"/></svg>Recording gaps<span id="gap-count" class="nav-count"></span></a>
       </nav>
-      <section class="route-navigation" aria-labelledby="routes-heading">
-        <h2 id="routes-heading">Design routes</h2>
-        <div id="route-nav" class="route-nav"></div>
-      </section>
-      <details class="coverage" open>
-        <summary>Archive coverage</summary>
-        <dl id="coverage-stats"><div><dt>Source records</dt><dd>Loading</dd></div></dl>
-        <p>Upcoming sessions are not evidence. Missing transcripts stay visible.</p>
-      </details>
-      <p class="sidebar-note">Historical episodes preserve what was said. Design guides separate source claims from recommendations.</p>
+      <button class="navigation-toggle" data-toggle-navigation aria-controls="expanded-navigation" aria-expanded="true">Current designs and coverage<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="expanded-navigation">
+        <section class="route-navigation" aria-labelledby="routes-heading">
+          <h2 id="routes-heading">Current designs</h2>
+          <div id="route-nav" class="route-nav"></div>
+        </section>
+        <details class="coverage" open>
+          <summary>Corpus coverage</summary>
+          <div id="coverage-stats"><p>Reading the coverage ledger.</p></div>
+        </details>
+        <p class="sidebar-note">Historical arguments and current recommendations are separate. Upcoming records are not evidence.</p>
+      </div>
     </aside>
     <main id="main-content" class="main-panel" tabindex="-1" aria-busy="true">
-      <div class="load-state" role="status"><div class="loading-station" aria-hidden="true"></div><h2>Loading the research atlas</h2><p>Reading the captured source index.</p></div>
+      <div class="load-state" role="status"><div class="loading-plot" aria-hidden="true"><span></span><span></span><span></span></div><h2>Opening the research.</h2><p>Reading the preserved records and their evidence.</p></div>
     </main>
-    <aside id="inspector" class="inspector" aria-label="Selected page and evidence"><div class="inspector-placeholder"><h2>Follow the evidence</h2><p>Select a station to inspect its sources and relationships.</p></div></aside>
+    <aside id="inspector" class="inspector" aria-label="Selected record and evidence"><div class="inspector-placeholder"><h2>The evidence record.</h2><p>Select a record to inspect its sources and relationships.</p></div></aside>
   </div>
   <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <noscript><p class="noscript">This atlas needs JavaScript for search and graph navigation. Captured source files remain available in the source directory.</p></noscript>

@@ -1,0 +1,59 @@
+{
+  "report": [
+    {
+      "name": "assigned",
+      "viewport": 1440,
+      "capture": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/assigned-desktop.png",
+      "errors": [],
+      "width": 1440,
+      "title": "Analysis bench direction study",
+      "bodyText": "a\nAI that might work\n\nResearch you can trace.\n\nSource snapshot · 2026-10-11\nSearch the research\n/\nKnowledge graph\nEpisode archive\n83\nEvidence gaps\n6\n\n"
+    },
+    {
+      "name": "assigned",
+      "viewport": 375,
+      "capture": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/assigned-mobile.png",
+      "errors": [],
+      "width": 375,
+      "title": "Analysis bench direction study",
+      "bodyText": "a\nAI that might work\nSource snapshot · 2026-10-11\nSearch the research\n/\nKnowledge graph\nEpisode archive\n83\nEvidence gaps\n6\nFollow the evidence.\n\nExplo"
+    },
+    {
+      "name": "model-pick",
+      "viewport": 1440,
+      "capture": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/model-pick-desktop.png",
+      "errors": [],
+      "width": 1440,
+      "title": "Evidence ledger direction study",
+      "bodyText": "a\nAI that might work\n\nResearch you can trace.\n\nSource snapshot · 2026-10-11\nSearch the research\n/\nKnowledge graph\nEpisode archive\n83\nEvidence gaps\n6\n\n"
+    },
+    {
+      "name": "model-pick",
+      "viewport": 375,
+      "capture": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/model-pick-mobile.png",
+      "errors": [],
+      "width": 375,
+      "title": "Evidence ledger direction study",
+      "bodyText": "a\nAI that might work\nSource snapshot · 2026-10-11\nSearch the research\n/\nKnowledge graph\nEpisode archive\n83\nEvidence gaps\n6\nFollow the evidence.\n\nExplo"
+    },
+    {
+      "name": "challenger-exposure",
+      "viewport": 1440,
+      "capture": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/challenger-exposure-desktop.png",
+      "errors": [],
+      "width": 1440,
+      "title": "Exposure record direction study",
+      "bodyText": "a\nAI that might work\n\nResearch you can trace.\n\nSource snapshot · 2026-10-11\nSearch the research\n/\nKnowledge graph\nEpisode archive\n83\nEvidence gaps\n6\n\n"
+    },
+    {
+      "name": "challenger-exposure",
+      "viewport": 375,
+      "capture": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/challenger-exposure-mobile.png",
+      "errors": [],
+      "width": 375,
+      "title": "Exposure record direction study",
+      "bodyText": "a\nAI that might work\nSource snapshot · 2026-10-11\nSearch the research\n/\nKnowledge graph\nEpisode archive\n83\nEvidence gaps\n6\nFollow the evidence.\n\nExplo"
+    }
+  ],
+  "browserClosed": true
+}

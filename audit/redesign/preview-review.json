@@ -1,0 +1,12 @@
+{
+  "scope": "Rendered Analysis bench direction study, before application implementation",
+  "reference": ".impeccable/mocks/decision/assigned-desktop.png",
+  "method": "vision_analyze on a reduced 900px capture after full-resolution requests timed out",
+  "findings": [
+    "Small secondary evidence and sidebar text need stronger contrast and minimum 12px size.",
+    "The graph must label the displayed subset beside its total.",
+    "Use one clear reading-action label and a native labeled relationship select.",
+    "Coverage needs written counts and a partial-transcript caveat."
+  ],
+  "limits": "This is a direction-study review, not a finished-app verdict. Full-resolution catalog image analysis failed with HTTP408. The chosen own-world HTML preview rendered in real Chrome on desktop and mobile without JS errors or page overflow."
+}

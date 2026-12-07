@@ -12,6 +12,26 @@ bun run serve
 
 Open http://127.0.0.1:4173. The site uses only the generated files in `dist/`. Search, filtering, graph navigation, backlinks, the reader, and the episode archive do not need an API, database, or model at runtime.
 
+## Explore the evidence
+
+The Analysis bench interface has a directed neighborhood graph, a relationship matrix, and a complete nonspatial record list. Graph batches label the edges displayed against the matching total. A matrix cell counts recorded edges in either direction, not semantic similarity or confidence.
+
+The episode archive has dated month groups and a tabular index. Search includes compiled page text and source metadata. Page links, filters, and graph selections stay in the URL. The reader includes section navigation, backlinks, separate captured and original sources, and literal evidence states.
+
+Recording availability is separate from page status. The recording-gap view includes all six IDs in the coverage ledger, including records that still have useful notes or code. Transcript presence and review coverage are independent measures. Neither establishes a complete audiovisual capture.
+
+Fonts are self-hosted under `site/fonts/`, with their SIL Open Font License. No external font service is called at runtime.
+
+## Verify the interface
+
+After `bun run check`, start the local server and run:
+
+```sh
+node scripts/verify-redesign.mjs
+```
+
+The browser check uses installed Google Chrome and Playwright. `CHROME_PATH`, `PLAYWRIGHT_MODULE`, and `ATLAS_URL` override their local defaults. The report and screenshots live under `audit/redesign/`. Set `QA_ROUND` to choose a report directory. The check exercises the real static site, all readers at five widths, graph batches and filters, matrix edge identities, source links, search, browser history, keyboard focus, and load failure recovery.
+
 ## Content model
 
 - `raw/upstream/` preserves authored source text at the commit in `data/manifest.json`.

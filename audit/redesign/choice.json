@@ -1,0 +1,18 @@
+{
+  "question_key": "9eac2955",
+  "seed_key": "2dbbcd05",
+  "optionId": "assigned",
+  "direction": "Analysis bench",
+  "steer": "",
+  "comp": "/Users/morgan/Developer/ai-that-might-work/.impeccable/mocks/decision/assigned-desktop.png",
+  "buildPath": "code",
+  "buildPathFlipped": false,
+  "authority": "User selected this option in the local visual Q&A. The screenshot is a critique reference, not a pixel-exact comp contract.",
+  "observed_preview_findings": [
+    "Place the displayed subset count beside the graph, not only in a footer.",
+    "Raise small evidence text contrast and use at least 12px UI text.",
+    "Use one unambiguous reading action with an authored icon.",
+    "Make the relationship filter a real labeled native select.",
+    "Coverage must retain counts, text labels, and the partial-transcript caveat."
+  ]
+}

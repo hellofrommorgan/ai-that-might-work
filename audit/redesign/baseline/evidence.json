@@ -1,0 +1,1801 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "startedAt": "2026-10-12T17:17:02.255Z",
+  "throughputCheckpoint": "n/a, read-only investigation",
+  "overview": "Rendered baseline of the existing built atlas. App and research content are read-only.",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "156.0.8078.12",
+    "headless": true,
+    "isolatedProfile": true,
+    "transport": "Playwright launch pipe",
+    "requestTransport": "Unchanged dist files fulfilled at the original local HTTP origin"
+  },
+  "data": {
+    "pages": 99,
+    "uniquePageIDs": 99,
+    "edges": 537,
+    "catalog": 83,
+    "pageTypes": {
+      "concept": 10,
+      "design": 6,
+      "episode": 83
+    },
+    "catalogKinds": {
+      "episode": 79,
+      "supplement": 1,
+      "workshop": 3
+    },
+    "statuses": {
+      "current": 6,
+      "evidence-gap": 4,
+      "historical": 87,
+      "upcoming": 2
+    },
+    "catalogStatuses": {
+      "evidence-gap": 4,
+      "historical": 77,
+      "upcoming": 2
+    },
+    "transcripts": 75,
+    "upcoming": 2,
+    "statusEvidenceGaps": [
+      "aitw-workshop-sf",
+      "extra-2026-04-11-unconf-sf",
+      "aitw-059",
+      "aitw-077"
+    ],
+    "coverage": {
+      "total": 83,
+      "episodes": 79,
+      "workshops": 3,
+      "supplements": 1,
+      "transcripts": 75,
+      "upcoming": 2,
+      "reviewed": 83,
+      "gaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ]
+    },
+    "relationshipTypes": {
+      "challenges": 9,
+      "contrasts-with": 22,
+      "depends-on": 61,
+      "discusses": 263,
+      "implements": 73,
+      "supersedes": 1,
+      "supports": 108
+    },
+    "invalidEdgeEndpoints": [],
+    "assetHashes": {
+      "index.html": "dabe667ccc3efdf86d151b5eb78fb1bd32093110947d0ad170e8f22752506a16",
+      "app.js": "07520595c66c92a74a5740e293e3121fe46584e58cdfcaec0e0d2c3aae688399",
+      "style.css": "25913de7819435d18d996b5a40d9131b27e04aa597d11e07af667cd4a3027912",
+      "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f"
+    }
+  },
+  "routeContracts": {
+    "map": "#/map/{encoded-page-id}?rel={relationship-type}&display=list&edge={atlas-edge-index}",
+    "archive": "#/archive?q={query}&type={collection}&status={status}&evidence={evidence}&topic={design-route-id}&sort={newest|oldest|title}",
+    "reader": "#/page/{encoded-page-id}",
+    "evidenceGaps": "#/archive?status=evidence-gap&type=all",
+    "capturedSource": "./source/{segment-encoded-source-path}",
+    "defaults": "Empty hash opens Autonomous agents. Default archive is the complete catalog. Search defaults to all research pages."
+  },
+  "selectors": {
+    "ready": "#main-content[aria-busy=\"false\"]",
+    "main": "#main-content",
+    "announcer": "#announcer",
+    "search": "#search",
+    "searchForm": "#search-form",
+    "skip": ".skip-link",
+    "navigation": "[data-view], [data-route]",
+    "map": "#graph",
+    "station": "[data-node]",
+    "graphEdge": "[data-graph-edge]",
+    "relationshipFilter": "#relationship-filter",
+    "presentation": "[data-display]",
+    "zoom": "[data-zoom]",
+    "stationList": ".station-list a",
+    "inspector": "#inspector",
+    "relationship": ".relationship-button[data-edge]",
+    "evidence": ".edge-evidence",
+    "archiveRow": ".archive-title",
+    "archiveCount": "#archive-count",
+    "gapCount": "#gap-count",
+    "filter": "#filter-{type|status|evidence|topic|sort}",
+    "resultSummary": ".result-summary",
+    "emptyState": ".empty-state",
+    "readerTitle": ".reader-header h2",
+    "readerBody": "#reader-content",
+    "sources": ".reader-end .source-links a",
+    "backlinks": ".backlink-list a"
+  },
+  "checks": [
+    {
+      "viewport": "desktop",
+      "name": "Primary rendered baseline screenshots",
+      "passed": true,
+      "captures": 4,
+      "evidenceGapID": "aitw-059"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Initial graph, station pointer and keyboard selection",
+      "passed": true,
+      "nodes": 26,
+      "edges": 159,
+      "active": {
+        "node": "mcp",
+        "visible": true,
+        "stroke": "rgb(0, 104, 160)"
+      },
+      "spaceSelects": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "Map zoom reverses and resets its viewBox",
+      "passed": true,
+      "initial": "0 0 800 612",
+      "zoomed": "80 61.19999999999999 640 489.6"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Every relationship type filters actual atlas edges",
+      "passed": true,
+      "visibleEdgesByFilter": {
+        "challenges": 3,
+        "contrasts-with": 12,
+        "depends-on": 47,
+        "discusses": 25,
+        "implements": 15,
+        "supersedes": 0,
+        "supports": 43
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Graph line pointer selection exposes typed source evidence",
+      "passed": true,
+      "index": 329,
+      "source": "aitw-065",
+      "target": "software-factories",
+      "type": "challenges",
+      "evidence": "Editorial classification of concerns about repeated agent changes and long-term maintainability [28]."
+    },
+    {
+      "viewport": "desktop",
+      "name": "Inspector relationship evidence survives reload and resets scroll",
+      "passed": true,
+      "index": 5,
+      "deepLink": "#/map/autonomous-agents?edge=5",
+      "inspectorScrollBefore": 600,
+      "inspectorScrollAfter": 0
+    },
+    {
+      "viewport": "desktop",
+      "name": "Station list selection preserves list mode and relationship filter",
+      "passed": true,
+      "count": 21,
+      "destination": "#/map/software-factories?rel=supports&display=list",
+      "hash": "#/map/software-factories?rel=supports&display=list"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Archive is complete, unique, and filters equal source-record sets",
+      "passed": true,
+      "catalogRows": 83,
+      "filters": [
+        {
+          "filter": "type",
+          "value": "episode",
+          "count": 79
+        },
+        {
+          "filter": "type",
+          "value": "workshop",
+          "count": 3
+        },
+        {
+          "filter": "type",
+          "value": "supplement",
+          "count": 1
+        },
+        {
+          "filter": "type",
+          "value": "design",
+          "count": 6
+        },
+        {
+          "filter": "type",
+          "value": "concept",
+          "count": 10
+        },
+        {
+          "filter": "status",
+          "value": "historical",
+          "count": 77
+        },
+        {
+          "filter": "status",
+          "value": "upcoming",
+          "count": 2
+        },
+        {
+          "filter": "status",
+          "value": "evidence-gap",
+          "count": 4
+        },
+        {
+          "filter": "evidence",
+          "value": "transcript",
+          "count": 75
+        },
+        {
+          "filter": "evidence",
+          "value": "notes",
+          "count": 3
+        },
+        {
+          "filter": "evidence",
+          "value": "metadata-only",
+          "count": 5
+        },
+        {
+          "filter": "topic",
+          "value": "autonomous-agents",
+          "count": 29
+        },
+        {
+          "filter": "topic",
+          "value": "software-factories",
+          "count": 24
+        },
+        {
+          "filter": "topic",
+          "value": "mcp",
+          "count": 10
+        },
+        {
+          "filter": "topic",
+          "value": "durable-agents",
+          "count": 9
+        },
+        {
+          "filter": "topic",
+          "value": "observability",
+          "count": 31
+        },
+        {
+          "filter": "topic",
+          "value": "evals",
+          "count": 40
+        }
+      ],
+      "combinedCount": 1
+    },
+    {
+      "viewport": "desktop",
+      "name": "Evidence gaps navigation preserves all research scope and disclosures",
+      "passed": true,
+      "statusGapRows": 4,
+      "coverageGapIDs": 6,
+      "hash": "#/archive?status=evidence-gap&type=all"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Archive ordering and filtered URL survive reload",
+      "passed": true,
+      "oldestFirst": "aitw-001",
+      "filteredHash": "#/archive?type=workshop&sort=oldest"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Full-text search, slash focus, escaped no-results, and Escape reset",
+      "passed": true,
+      "query": "cumulative budgets",
+      "matchingIDs": [
+        "autonomous-agents"
+      ],
+      "escapedQuery": true,
+      "escapeResets": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "Reader wikilinks, backlinks, original-source attributes, and captured file popup",
+      "passed": true,
+      "capturedHref": "./source/research/autonomous-agents/01-running_agents-2026-10-11.md",
+      "sourceURL": "http://127.0.0.1:4173/source/research/autonomous-agents/01-running_agents-2026-10-11.md",
+      "originalSourceLinks": 19,
+      "wikilink": "#/page/workflow-state",
+      "backlink": "#/page/aitw-004",
+      "popupClosed": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "Browser back and forward restore archive and reader",
+      "passed": true,
+      "destination": "#/page/aitw-079",
+      "restoredArchiveCount": 83
+    },
+    {
+      "viewport": "desktop",
+      "name": "Unknown and malformed page routes recover without crashing",
+      "passed": true,
+      "recoveredCount": 83,
+      "malformedHandled": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "Keyboard filter focus stays visible after rerender",
+      "passed": true,
+      "active": {
+        "id": "filter-status",
+        "visible": true,
+        "outline": "solid"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Skip link focuses main without changing a reader deep link",
+      "passed": true,
+      "active": "main-content",
+      "preservedRoute": "#/page/mcp"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Every reader renders its real title without overflow or invalid internal targets",
+      "passed": true,
+      "rendered": 99,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflowPages": [],
+      "invalidLinks": []
+    },
+    {
+      "viewport": "mobile",
+      "name": "Primary rendered baseline screenshots",
+      "passed": true,
+      "captures": 4,
+      "evidenceGapID": "aitw-059"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Initial graph, station pointer and keyboard selection",
+      "passed": true,
+      "nodes": 26,
+      "edges": 159,
+      "active": {
+        "node": "mcp",
+        "visible": true,
+        "stroke": "rgb(0, 104, 160)"
+      },
+      "spaceSelects": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "Map zoom reverses and resets its viewBox",
+      "passed": true,
+      "initial": "0 0 800 612",
+      "zoomed": "80 61.19999999999999 640 489.6"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Every relationship type filters actual atlas edges",
+      "passed": true,
+      "visibleEdgesByFilter": {
+        "challenges": 3,
+        "contrasts-with": 12,
+        "depends-on": 47,
+        "discusses": 25,
+        "implements": 15,
+        "supersedes": 0,
+        "supports": 43
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Graph line pointer selection exposes typed source evidence",
+      "passed": true,
+      "index": 329,
+      "source": "aitw-065",
+      "target": "software-factories",
+      "type": "challenges",
+      "evidence": "Editorial classification of concerns about repeated agent changes and long-term maintainability [28]."
+    },
+    {
+      "viewport": "mobile",
+      "name": "Inspector relationship evidence survives reload and resets scroll",
+      "passed": true,
+      "index": 5,
+      "deepLink": "#/map/autonomous-agents?edge=5",
+      "inspectorScrollBefore": 0,
+      "inspectorScrollAfter": 0
+    },
+    {
+      "viewport": "mobile",
+      "name": "Station list selection preserves list mode and relationship filter",
+      "passed": true,
+      "count": 21,
+      "destination": "#/map/software-factories?rel=supports&display=list",
+      "hash": "#/map/software-factories?rel=supports&display=list"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Archive is complete, unique, and filters equal source-record sets",
+      "passed": true,
+      "catalogRows": 83,
+      "filters": [
+        {
+          "filter": "type",
+          "value": "episode",
+          "count": 79
+        },
+        {
+          "filter": "type",
+          "value": "workshop",
+          "count": 3
+        },
+        {
+          "filter": "type",
+          "value": "supplement",
+          "count": 1
+        },
+        {
+          "filter": "type",
+          "value": "design",
+          "count": 6
+        },
+        {
+          "filter": "type",
+          "value": "concept",
+          "count": 10
+        },
+        {
+          "filter": "status",
+          "value": "historical",
+          "count": 77
+        },
+        {
+          "filter": "status",
+          "value": "upcoming",
+          "count": 2
+        },
+        {
+          "filter": "status",
+          "value": "evidence-gap",
+          "count": 4
+        },
+        {
+          "filter": "evidence",
+          "value": "transcript",
+          "count": 75
+        },
+        {
+          "filter": "evidence",
+          "value": "notes",
+          "count": 3
+        },
+        {
+          "filter": "evidence",
+          "value": "metadata-only",
+          "count": 5
+        },
+        {
+          "filter": "topic",
+          "value": "autonomous-agents",
+          "count": 29
+        },
+        {
+          "filter": "topic",
+          "value": "software-factories",
+          "count": 24
+        },
+        {
+          "filter": "topic",
+          "value": "mcp",
+          "count": 10
+        },
+        {
+          "filter": "topic",
+          "value": "durable-agents",
+          "count": 9
+        },
+        {
+          "filter": "topic",
+          "value": "observability",
+          "count": 31
+        },
+        {
+          "filter": "topic",
+          "value": "evals",
+          "count": 40
+        }
+      ],
+      "combinedCount": 1
+    },
+    {
+      "viewport": "mobile",
+      "name": "Evidence gaps navigation preserves all research scope and disclosures",
+      "passed": true,
+      "statusGapRows": 4,
+      "coverageGapIDs": 6,
+      "hash": "#/archive?status=evidence-gap&type=all"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Archive ordering and filtered URL survive reload",
+      "passed": true,
+      "oldestFirst": "aitw-001",
+      "filteredHash": "#/archive?type=workshop&sort=oldest"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Full-text search, slash focus, escaped no-results, and Escape reset",
+      "passed": true,
+      "query": "cumulative budgets",
+      "matchingIDs": [
+        "autonomous-agents"
+      ],
+      "escapedQuery": true,
+      "escapeResets": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "Reader wikilinks, backlinks, original-source attributes, and captured file popup",
+      "passed": true,
+      "capturedHref": "./source/research/autonomous-agents/01-running_agents-2026-10-11.md",
+      "sourceURL": "http://127.0.0.1:4173/source/research/autonomous-agents/01-running_agents-2026-10-11.md",
+      "originalSourceLinks": 19,
+      "wikilink": "#/page/workflow-state",
+      "backlink": "#/page/aitw-004",
+      "popupClosed": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "Browser back and forward restore archive and reader",
+      "passed": true,
+      "destination": "#/page/aitw-079",
+      "restoredArchiveCount": 83
+    },
+    {
+      "viewport": "mobile",
+      "name": "Unknown and malformed page routes recover without crashing",
+      "passed": true,
+      "recoveredCount": 83,
+      "malformedHandled": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "Keyboard filter focus stays visible after rerender",
+      "passed": true,
+      "active": {
+        "id": "filter-status",
+        "visible": true,
+        "outline": "solid"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Skip link focuses main without changing a reader deep link",
+      "passed": true,
+      "active": "main-content",
+      "preservedRoute": "#/page/mcp"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Mobile horizontal map scroll stays inside its frame",
+      "passed": true,
+      "before": {
+        "left": 0,
+        "width": 341,
+        "total": 640
+      },
+      "after": {
+        "left": 299,
+        "width": 341,
+        "total": 640
+      },
+      "dimensions": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Every reader renders its real title without overflow or invalid internal targets",
+      "passed": true,
+      "rendered": 99,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflowPages": [],
+      "invalidLinks": []
+    },
+    {
+      "viewport": "shared",
+      "name": "Every unique captured-source target exists and contains bytes in the actual build",
+      "passed": false,
+      "sources": 493,
+      "failures": [
+        {
+          "path": "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md",
+          "error": "Empty captured source"
+        },
+        {
+          "path": "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts",
+          "error": "Empty captured source"
+        }
+      ]
+    },
+    {
+      "viewport": "shared",
+      "name": "Built assets did not change during capture",
+      "passed": true,
+      "finalHashes": {
+        "index.html": "dabe667ccc3efdf86d151b5eb78fb1bd32093110947d0ad170e8f22752506a16",
+        "app.js": "07520595c66c92a74a5740e293e3121fe46584e58cdfcaec0e0d2c3aae688399",
+        "style.css": "25913de7819435d18d996b5a40d9131b27e04aa597d11e07af667cd4a3027912",
+        "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-map.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 0,
+      "primary": true,
+      "title": "Evidence map",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-archive.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/archive",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 0,
+      "primary": true,
+      "title": "Episode archive",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-canonical.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 0,
+      "primary": true,
+      "title": "Autonomous agents",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-evidence-gap.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 0,
+      "primary": true,
+      "title": "No Vibes Allowed: Performance Engineering",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-edge-evidence.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/map/aitw-065?rel=challenges&edge=329",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 0,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-station-list.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/map/software-factories?rel=supports&display=list",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 1,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-gaps-archive.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/archive?status=evidence-gap&type=all",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 1,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-search.png",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/archive?q=cumulative+budgets",
+      "width": 1440,
+      "height": 1000,
+      "scrollY": 1,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-home-entry.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents",
+      "width": 375,
+      "height": 812,
+      "scrollY": 0,
+      "primary": false,
+      "description": "Top-of-document mobile navigation."
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents",
+      "width": 375,
+      "height": 812,
+      "scrollY": 487,
+      "primary": true,
+      "title": "Evidence map",
+      "dimensions": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-archive.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/archive",
+      "width": 375,
+      "height": 812,
+      "scrollY": 487,
+      "primary": true,
+      "title": "Episode archive",
+      "dimensions": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-canonical.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents",
+      "width": 375,
+      "height": 812,
+      "scrollY": 487,
+      "primary": true,
+      "title": "Autonomous agents",
+      "dimensions": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-evidence-gap.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059",
+      "width": 375,
+      "height": 812,
+      "scrollY": 487,
+      "primary": true,
+      "title": "No Vibes Allowed: Performance Engineering",
+      "dimensions": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375
+      }
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-edge-evidence.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/aitw-065?rel=challenges&edge=329",
+      "width": 375,
+      "height": 812,
+      "scrollY": 1510,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-station-list.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/software-factories?rel=supports&display=list",
+      "width": 375,
+      "height": 812,
+      "scrollY": 196,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-gaps-archive.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/archive?status=evidence-gap&type=all",
+      "width": 375,
+      "height": 812,
+      "scrollY": 487,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-search.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/archive?q=cumulative+budgets",
+      "width": 375,
+      "height": 812,
+      "scrollY": 381,
+      "primary": false
+    },
+    {
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map-scrolled.png",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents",
+      "width": 375,
+      "height": 812,
+      "scrollY": 487,
+      "primary": false
+    }
+  ],
+  "testedRoutes": [
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents?rel=challenges"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents?rel=supports"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/archive?status=upcoming&topic=evals"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/archive?type=workshop&sort=oldest"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/not-a-real-atlas-page"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/%E0%A4%A"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/mcp"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-001"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-002"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-003"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-004"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-workshop-nyc"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-005"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-workshop-sf"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-006"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-007"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-008"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-009"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-010"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-011"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-012"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-013"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-014"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-015"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-016"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-017"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-018"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-019"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-020"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-021"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-022"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-023"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-024"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-025"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-026"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-unconference-sf"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-027"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-028"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-029"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-030"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-031"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-032"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-033"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-035"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-034"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-036"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-037"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-038"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-039"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-040"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-041"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-042"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-043"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-044"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-045"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-046"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-047"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-048"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-049"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-050"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-051"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-052"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/extra-2026-04-11-unconf-sf"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-053"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-054"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-055"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-056"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-057"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-058"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-060"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-061"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-062"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-063"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-064"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-065"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-066"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-067"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-068"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-069"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-070"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-071"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-072"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-073"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-074"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-075"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-076"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-077"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-078"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/aitw-079"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/agent-security"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/context-engineering"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/human-approval"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/memory-systems"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/model-selection"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/multimodal-systems"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/structured-output"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/tool-boundaries"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/verification-gates"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/workflow-state"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/durable-agents"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/evals"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/observability"
+    },
+    {
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:4173/#/page/software-factories"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents?rel=challenges"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents?rel=supports"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/archive?status=upcoming&topic=evals"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/archive?type=workshop&sort=oldest"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/not-a-real-atlas-page"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/%E0%A4%A"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/mcp"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-001"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-002"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-003"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-004"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-workshop-nyc"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-005"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-workshop-sf"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-006"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-007"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-008"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-009"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-010"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-011"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-012"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-013"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-014"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-015"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-016"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-017"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-018"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-019"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-020"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-021"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-022"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-023"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-024"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-025"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-026"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-unconference-sf"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-027"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-028"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-029"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-030"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-031"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-032"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-033"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-035"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-034"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-036"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-037"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-038"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-039"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-040"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-041"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-042"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-043"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-044"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-045"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-046"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-047"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-048"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-049"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-050"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-051"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-052"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/extra-2026-04-11-unconf-sf"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-053"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-054"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-055"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-056"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-057"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-058"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-060"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-061"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-062"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-063"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-064"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-065"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-066"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-067"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-068"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-069"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-070"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-071"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-072"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-073"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-074"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-075"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-076"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-077"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-078"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/aitw-079"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/agent-security"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/context-engineering"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/human-approval"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/memory-systems"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/model-selection"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/multimodal-systems"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/structured-output"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/tool-boundaries"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/verification-gates"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/workflow-state"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/durable-agents"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/evals"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/observability"
+    },
+    {
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:4173/#/page/software-factories"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "risks": [
+    {
+      "category": "environment",
+      "message": "Existing PID 78075 listens on port 4173 but closes HTTP connections without a response. Screenshots and assertions render exact dist files through read-only Playwright route fulfillment, not the broken server."
+    }
+  ],
+  "resources": {
+    "createdFiles": [
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/capture-baseline.mjs",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/evidence.json",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline.json",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-map.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-canonical.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-reader-evidence-gap.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-edge-evidence.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-station-list.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-gaps-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/desktop-search.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-home-entry.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-canonical.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-reader-evidence-gap.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-edge-evidence.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-station-list.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-gaps-archive.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-search.png",
+      "/Users/morgan/Developer/ai-that-might-work/audit/redesign/baseline/mobile-map-scrolled.png"
+    ],
+    "browserProfiles": "Playwright temporary isolated profiles. Removed by browser.close().",
+    "serversCreated": [],
+    "existingServerPID": 78075,
+    "existingServerLeftRunning": true,
+    "scratchDirectory": "/Users/morgan/.hermes/cache/scratch"
+  },
+  "principlesApplied": [
+    {
+      "name": "Prove It Works",
+      "choice": "Assertions and screenshots inspect the actual Chrome-rendered built assets."
+    },
+    {
+      "name": "Model the Domain",
+      "choice": "Checks and artifact records use one structured report keyed by viewport and named behavior."
+    }
+  ],
+  "notes": [
+    "Reuses behavior assertions and selectors from scripts/verify-browser.mjs without editing it.",
+    "External original-source websites are not crawled. Actual captured-source links are opened and local source bytes are checked.",
+    "Native select changes use Playwright selectOption. Keyboard Tab focus is tested separately."
+  ],
+  "server": {
+    "reachable": false,
+    "error": "fetch failed",
+    "cause": "other side closed",
+    "fallback": "Playwright fulfills same-origin requests with unchanged dist files. No server was started or modified."
+  },
+  "browserClosed": true,
+  "finishedAt": "2026-10-12T17:17:41.084Z",
+  "summary": {
+    "passed": 36,
+    "failed": 1,
+    "primaryScreenshots": 8,
+    "screenshots": 18,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "httpErrors": 0,
+    "uniqueTestedRoutes": 216
+  }
+}

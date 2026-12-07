@@ -1,0 +1,1170 @@
+{
+  "startedAt": "2026-10-12T17:44:30.931Z",
+  "baseURL": "http://127.0.0.1:4173/",
+  "round": "round-1",
+  "checks": [
+    {
+      "viewport": "desktop",
+      "name": "Initial view, coverage, fonts, graph identity and reflow",
+      "passed": true,
+      "edges": 9,
+      "matching": 45,
+      "dimensions": {
+        "width": 1440,
+        "content": 1440,
+        "main": 926
+      },
+      "fonts": {
+        "body": "Barlow, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+        "heading": "\"Barlow Condensed\", Barlow, sans-serif",
+        "loaded": true
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Graph pointer and native keyboard selection retain focus",
+      "passed": true,
+      "focus": {
+        "id": "durable-agents",
+        "visible": true,
+        "outline": "3px"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "All relation filters and batches cover every matching edge exactly once",
+      "passed": true,
+      "results": [
+        {
+          "relation": "all",
+          "edges": 45,
+          "batches": 6
+        },
+        {
+          "relation": "challenges",
+          "edges": 1,
+          "batches": 1
+        },
+        {
+          "relation": "contrasts-with",
+          "edges": 1,
+          "batches": 1
+        },
+        {
+          "relation": "depends-on",
+          "edges": 14,
+          "batches": 2
+        },
+        {
+          "relation": "discusses",
+          "edges": 17,
+          "batches": 3
+        },
+        {
+          "relation": "implements",
+          "edges": 6,
+          "batches": 1
+        },
+        {
+          "relation": "supersedes",
+          "edges": 0,
+          "batches": 1
+        },
+        {
+          "relation": "supports",
+          "edges": 6,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "Literal edge evidence survives pointer, keyboard and reload",
+      "passed": true,
+      "index": 460,
+      "otherIndex": 480,
+      "visible": {
+        "top": 172.96875,
+        "bottom": 522.109375,
+        "viewport": 1000
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Zoom is reversible and graph contains native link controls",
+      "passed": true,
+      "initial": "0 0 760 596",
+      "zoomed": "76 59.599999999999994 608 476.8"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Complete list preserves selected page and relationship filter",
+      "passed": true,
+      "records": 99,
+      "destination": "#/map/aitw-064?rel=supports&display=list"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Matrix uses every real row and exact cell edge identities",
+      "passed": true,
+      "rows": 99,
+      "positiveCells": 183,
+      "selectedEdges": [
+        460
+      ],
+      "dimensions": {
+        "width": 1440,
+        "content": 1440,
+        "main": 926
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "Archive chronology and index each render the complete catalog",
+      "passed": true,
+      "count": 83,
+      "months": 20,
+      "dimensions": {
+        "width": 1440,
+        "content": 1440,
+        "main": 926
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "All collection, status, evidence, topic and recording filters match the corpus",
+      "passed": true,
+      "results": [
+        {
+          "key": "type",
+          "value": "episode",
+          "count": 79
+        },
+        {
+          "key": "type",
+          "value": "workshop",
+          "count": 3
+        },
+        {
+          "key": "type",
+          "value": "supplement",
+          "count": 1
+        },
+        {
+          "key": "type",
+          "value": "design",
+          "count": 6
+        },
+        {
+          "key": "type",
+          "value": "concept",
+          "count": 10
+        },
+        {
+          "key": "status",
+          "value": "historical",
+          "count": 77
+        },
+        {
+          "key": "status",
+          "value": "upcoming",
+          "count": 2
+        },
+        {
+          "key": "status",
+          "value": "evidence-gap",
+          "count": 4
+        },
+        {
+          "key": "evidence",
+          "value": "transcript",
+          "count": 75
+        },
+        {
+          "key": "evidence",
+          "value": "notes",
+          "count": 3
+        },
+        {
+          "key": "evidence",
+          "value": "metadata-only",
+          "count": 5
+        },
+        {
+          "key": "availability",
+          "value": "missing",
+          "count": 6
+        },
+        {
+          "key": "topic",
+          "value": "autonomous-agents",
+          "count": 29
+        },
+        {
+          "key": "topic",
+          "value": "software-factories",
+          "count": 24
+        },
+        {
+          "key": "topic",
+          "value": "mcp",
+          "count": 10
+        },
+        {
+          "key": "topic",
+          "value": "durable-agents",
+          "count": 9
+        },
+        {
+          "key": "topic",
+          "value": "observability",
+          "count": 31
+        },
+        {
+          "key": "topic",
+          "value": "evals",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "Ordering, month navigation, filter focus and browser history work",
+      "passed": true,
+      "oldest": "aitw-001",
+      "focus": {
+        "id": "filter-status",
+        "visible": true
+      },
+      "destination": "#/page/aitw-079"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Search includes body text, escapes query markup and supports shortcuts",
+      "passed": true,
+      "matchingIDs": [
+        "autonomous-agents"
+      ],
+      "escaped": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "All 99 reader pages preserve literal titles, provenance and responsive reflow",
+      "passed": true,
+      "readers": 99,
+      "internalLinks": 553,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflow": []
+    },
+    {
+      "viewport": "desktop",
+      "name": "Gap records and upcoming entries preserve their different evidence limits",
+      "passed": true,
+      "recordingGaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ],
+      "statusGaps": 4,
+      "upcoming": 2
+    },
+    {
+      "viewport": "desktop",
+      "name": "Reader links, source popup, section navigation and skip link work",
+      "passed": true,
+      "section": "section-0",
+      "destination": "#/page/autonomous-agents",
+      "skipRoute": "#/page/mcp"
+    },
+    {
+      "viewport": "desktop",
+      "name": "Visible control sizing, text contrast and reduced motion",
+      "passed": true,
+      "lowContrast": [],
+      "undersized": [],
+      "measured": 566,
+      "transition": "0s",
+      "minimumUIText": 12
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "Initial view, coverage, fonts, graph identity and reflow",
+      "passed": true,
+      "edges": 9,
+      "matching": 45,
+      "dimensions": {
+        "width": 1280,
+        "content": 1280,
+        "main": 766
+      },
+      "fonts": {
+        "body": "Barlow, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+        "heading": "\"Barlow Condensed\", Barlow, sans-serif",
+        "loaded": true
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "Matrix uses every real row and exact cell edge identities",
+      "passed": true,
+      "rows": 99,
+      "positiveCells": 183,
+      "selectedEdges": [
+        460
+      ],
+      "dimensions": {
+        "width": 1280,
+        "content": 1280,
+        "main": 766
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "Archive chronology and index each render the complete catalog",
+      "passed": true,
+      "count": 83,
+      "months": 20,
+      "dimensions": {
+        "width": 1280,
+        "content": 1280,
+        "main": 766
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "All 99 reader pages preserve literal titles, provenance and responsive reflow",
+      "passed": true,
+      "readers": 99,
+      "internalLinks": 553,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflow": []
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "Gap records and upcoming entries preserve their different evidence limits",
+      "passed": true,
+      "recordingGaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ],
+      "statusGaps": 4,
+      "upcoming": 2
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "Visible control sizing, text contrast and reduced motion",
+      "passed": true,
+      "lowContrast": [],
+      "undersized": [],
+      "measured": 566,
+      "transition": "0s",
+      "minimumUIText": 12
+    },
+    {
+      "viewport": "tablet",
+      "name": "Initial view, coverage, fonts, graph identity and reflow",
+      "passed": true,
+      "edges": 9,
+      "matching": 45,
+      "dimensions": {
+        "width": 768,
+        "content": 768,
+        "main": 563
+      },
+      "fonts": {
+        "body": "Barlow, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+        "heading": "\"Barlow Condensed\", Barlow, sans-serif",
+        "loaded": true
+      }
+    },
+    {
+      "viewport": "tablet",
+      "name": "Matrix uses every real row and exact cell edge identities",
+      "passed": true,
+      "rows": 99,
+      "positiveCells": 183,
+      "selectedEdges": [
+        460
+      ],
+      "dimensions": {
+        "width": 768,
+        "content": 768,
+        "main": 563
+      }
+    },
+    {
+      "viewport": "tablet",
+      "name": "Archive chronology and index each render the complete catalog",
+      "passed": true,
+      "count": 83,
+      "months": 20,
+      "dimensions": {
+        "width": 768,
+        "content": 768,
+        "main": 563
+      }
+    },
+    {
+      "viewport": "tablet",
+      "name": "All 99 reader pages preserve literal titles, provenance and responsive reflow",
+      "passed": true,
+      "readers": 99,
+      "internalLinks": 553,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflow": []
+    },
+    {
+      "viewport": "tablet",
+      "name": "Gap records and upcoming entries preserve their different evidence limits",
+      "passed": true,
+      "recordingGaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ],
+      "statusGaps": 4,
+      "upcoming": 2
+    },
+    {
+      "viewport": "tablet",
+      "name": "Visible control sizing, text contrast and reduced motion",
+      "passed": true,
+      "lowContrast": [],
+      "undersized": [],
+      "measured": 563,
+      "transition": "0s",
+      "minimumUIText": 12
+    },
+    {
+      "viewport": "mobile",
+      "name": "Initial view, coverage, fonts, graph identity and reflow",
+      "passed": true,
+      "edges": 9,
+      "matching": 45,
+      "dimensions": {
+        "width": 375,
+        "content": 375,
+        "main": 375
+      },
+      "fonts": {
+        "body": "Barlow, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+        "heading": "\"Barlow Condensed\", Barlow, sans-serif",
+        "loaded": true
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Graph pointer and native keyboard selection retain focus",
+      "passed": true,
+      "focus": {
+        "id": "durable-agents",
+        "visible": true,
+        "outline": "3px"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "All relation filters and batches cover every matching edge exactly once",
+      "passed": true,
+      "results": [
+        {
+          "relation": "all",
+          "edges": 45,
+          "batches": 6
+        },
+        {
+          "relation": "challenges",
+          "edges": 1,
+          "batches": 1
+        },
+        {
+          "relation": "contrasts-with",
+          "edges": 1,
+          "batches": 1
+        },
+        {
+          "relation": "depends-on",
+          "edges": 14,
+          "batches": 2
+        },
+        {
+          "relation": "discusses",
+          "edges": 17,
+          "batches": 3
+        },
+        {
+          "relation": "implements",
+          "edges": 6,
+          "batches": 1
+        },
+        {
+          "relation": "supersedes",
+          "edges": 0,
+          "batches": 1
+        },
+        {
+          "relation": "supports",
+          "edges": 6,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "Literal edge evidence survives pointer, keyboard and reload",
+      "passed": true,
+      "index": 460,
+      "otherIndex": 480,
+      "visible": {
+        "top": 24.25,
+        "bottom": 332.15625,
+        "viewport": 812
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Zoom is reversible and graph contains native link controls",
+      "passed": true,
+      "initial": "0 0 760 596",
+      "zoomed": "76 59.599999999999994 608 476.8"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Complete list preserves selected page and relationship filter",
+      "passed": true,
+      "records": 99,
+      "destination": "#/map/aitw-064?rel=supports&display=list"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Matrix uses every real row and exact cell edge identities",
+      "passed": true,
+      "rows": 99,
+      "positiveCells": 183,
+      "selectedEdges": [
+        460
+      ],
+      "dimensions": {
+        "width": 375,
+        "content": 375,
+        "main": 375
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "Archive chronology and index each render the complete catalog",
+      "passed": true,
+      "count": 83,
+      "months": 20,
+      "dimensions": {
+        "width": 375,
+        "content": 375,
+        "main": 375
+      }
+    },
+    {
+      "viewport": "mobile",
+      "name": "All collection, status, evidence, topic and recording filters match the corpus",
+      "passed": true,
+      "results": [
+        {
+          "key": "type",
+          "value": "episode",
+          "count": 79
+        },
+        {
+          "key": "type",
+          "value": "workshop",
+          "count": 3
+        },
+        {
+          "key": "type",
+          "value": "supplement",
+          "count": 1
+        },
+        {
+          "key": "type",
+          "value": "design",
+          "count": 6
+        },
+        {
+          "key": "type",
+          "value": "concept",
+          "count": 10
+        },
+        {
+          "key": "status",
+          "value": "historical",
+          "count": 77
+        },
+        {
+          "key": "status",
+          "value": "upcoming",
+          "count": 2
+        },
+        {
+          "key": "status",
+          "value": "evidence-gap",
+          "count": 4
+        },
+        {
+          "key": "evidence",
+          "value": "transcript",
+          "count": 75
+        },
+        {
+          "key": "evidence",
+          "value": "notes",
+          "count": 3
+        },
+        {
+          "key": "evidence",
+          "value": "metadata-only",
+          "count": 5
+        },
+        {
+          "key": "availability",
+          "value": "missing",
+          "count": 6
+        },
+        {
+          "key": "topic",
+          "value": "autonomous-agents",
+          "count": 29
+        },
+        {
+          "key": "topic",
+          "value": "software-factories",
+          "count": 24
+        },
+        {
+          "key": "topic",
+          "value": "mcp",
+          "count": 10
+        },
+        {
+          "key": "topic",
+          "value": "durable-agents",
+          "count": 9
+        },
+        {
+          "key": "topic",
+          "value": "observability",
+          "count": 31
+        },
+        {
+          "key": "topic",
+          "value": "evals",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "Ordering, month navigation, filter focus and browser history work",
+      "passed": true,
+      "oldest": "aitw-001",
+      "focus": {
+        "id": "filter-status",
+        "visible": true
+      },
+      "destination": "#/page/aitw-079"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Search includes body text, escapes query markup and supports shortcuts",
+      "passed": true,
+      "matchingIDs": [
+        "autonomous-agents"
+      ],
+      "escaped": true
+    },
+    {
+      "viewport": "mobile",
+      "name": "All 99 reader pages preserve literal titles, provenance and responsive reflow",
+      "passed": true,
+      "readers": 99,
+      "internalLinks": 553,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflow": []
+    },
+    {
+      "viewport": "mobile",
+      "name": "Gap records and upcoming entries preserve their different evidence limits",
+      "passed": true,
+      "recordingGaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ],
+      "statusGaps": 4,
+      "upcoming": 2
+    },
+    {
+      "viewport": "mobile",
+      "name": "Reader links, source popup, section navigation and skip link work",
+      "passed": true,
+      "section": "section-0",
+      "destination": "#/page/autonomous-agents",
+      "skipRoute": "#/page/mcp"
+    },
+    {
+      "viewport": "mobile",
+      "name": "Visible control sizing, text contrast and reduced motion",
+      "passed": true,
+      "lowContrast": [],
+      "undersized": [],
+      "measured": 435,
+      "transition": "0s",
+      "minimumUIText": 12
+    },
+    {
+      "viewport": "reflow",
+      "name": "Initial view, coverage, fonts, graph identity and reflow",
+      "passed": true,
+      "edges": 9,
+      "matching": 45,
+      "dimensions": {
+        "width": 320,
+        "content": 320,
+        "main": 320
+      },
+      "fonts": {
+        "body": "Barlow, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+        "heading": "\"Barlow Condensed\", Barlow, sans-serif",
+        "loaded": true
+      }
+    },
+    {
+      "viewport": "reflow",
+      "name": "Matrix uses every real row and exact cell edge identities",
+      "passed": true,
+      "rows": 99,
+      "positiveCells": 183,
+      "selectedEdges": [
+        460
+      ],
+      "dimensions": {
+        "width": 320,
+        "content": 320,
+        "main": 320
+      }
+    },
+    {
+      "viewport": "reflow",
+      "name": "Archive chronology and index each render the complete catalog",
+      "passed": true,
+      "count": 83,
+      "months": 20,
+      "dimensions": {
+        "width": 320,
+        "content": 320,
+        "main": 320
+      }
+    },
+    {
+      "viewport": "reflow",
+      "name": "All 99 reader pages preserve literal titles, provenance and responsive reflow",
+      "passed": true,
+      "readers": 99,
+      "internalLinks": 553,
+      "tables": 1,
+      "codeBlocks": 2,
+      "overflow": []
+    },
+    {
+      "viewport": "reflow",
+      "name": "Gap records and upcoming entries preserve their different evidence limits",
+      "passed": true,
+      "recordingGaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ],
+      "statusGaps": 4,
+      "upcoming": 2
+    },
+    {
+      "viewport": "reflow",
+      "name": "Visible control sizing, text contrast and reduced motion",
+      "passed": true,
+      "lowContrast": [],
+      "undersized": [],
+      "measured": 434,
+      "transition": "0s",
+      "minimumUIText": 12
+    },
+    {
+      "viewport": "states",
+      "name": "Loading and error states are real and retry restores the atlas",
+      "passed": true,
+      "loading": true,
+      "error": true,
+      "retry": true
+    },
+    {
+      "viewport": "shared",
+      "name": "Every captured source resolves over the real local server",
+      "passed": true,
+      "total": 493,
+      "failed": [],
+      "empty": [
+        "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md",
+        "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts"
+      ]
+    },
+    {
+      "viewport": "shared",
+      "name": "All tested assets stayed unchanged and equal source build output",
+      "passed": true,
+      "hashes": {
+        "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f",
+        "app.js": "e8ab023a223f24015b124a6c7e7ff53395633e0065b4963a495316249f62e8ab",
+        "style.css": "67e5ad4b628657dbf4e53ba32468d96268e7cadb796add036206e77c09086623",
+        "index.html": "90e319d4726d46900b42385b6f1b1f02b23ac372e664f25085b2858f132a23b8",
+        "visualizations.js": "e95f5a11221717d1f88de9457181f71121e636b198a1bccbe4134a4eac614f78"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "viewport": "desktop",
+      "name": "graph",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-graph.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "desktop",
+      "name": "edge-evidence",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-edge-evidence.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents?edge=480"
+    },
+    {
+      "viewport": "desktop",
+      "name": "record-list",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-record-list.png",
+      "url": "http://127.0.0.1:4173/#/map/aitw-064?rel=supports&display=list"
+    },
+    {
+      "viewport": "desktop",
+      "name": "matrix",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-matrix.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "desktop",
+      "name": "archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-archive.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "desktop",
+      "name": "empty",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-empty.png",
+      "url": "http://127.0.0.1:4173/#/archive?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E"
+    },
+    {
+      "viewport": "desktop",
+      "name": "reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "desktop",
+      "name": "gap-reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-gap-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "graph",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-graph.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "matrix",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-matrix.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-archive.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "desktop-1280",
+      "name": "gap-reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/desktop-1280-gap-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "tablet",
+      "name": "graph",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-graph.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "tablet",
+      "name": "matrix",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-matrix.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "tablet",
+      "name": "archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-archive.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "tablet",
+      "name": "reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "tablet",
+      "name": "gap-reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/tablet-gap-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "mobile",
+      "name": "graph",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-graph.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "name": "graph-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-graph-working.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "name": "edge-evidence",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-edge-evidence.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents?edge=480"
+    },
+    {
+      "viewport": "mobile",
+      "name": "record-list",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-record-list.png",
+      "url": "http://127.0.0.1:4173/#/map/aitw-064?rel=supports&display=list"
+    },
+    {
+      "viewport": "mobile",
+      "name": "matrix",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-matrix.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "name": "matrix-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-matrix-working.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "name": "archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-archive.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "mobile",
+      "name": "archive-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-archive-working.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "mobile",
+      "name": "empty",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-empty.png",
+      "url": "http://127.0.0.1:4173/#/archive?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E"
+    },
+    {
+      "viewport": "mobile",
+      "name": "empty-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-empty-working.png",
+      "url": "http://127.0.0.1:4173/#/archive?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E"
+    },
+    {
+      "viewport": "mobile",
+      "name": "reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "name": "reader-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-reader-working.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "mobile",
+      "name": "gap-reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-gap-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "mobile",
+      "name": "gap-reader-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/mobile-gap-reader-working.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "reflow",
+      "name": "graph",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-graph.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "reflow",
+      "name": "graph-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-graph-working.png",
+      "url": "http://127.0.0.1:4173/#/map/autonomous-agents"
+    },
+    {
+      "viewport": "reflow",
+      "name": "matrix",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-matrix.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "reflow",
+      "name": "matrix-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-matrix-working.png",
+      "url": "http://127.0.0.1:4173/#/map/evals?display=matrix&matrix=autonomous-agents"
+    },
+    {
+      "viewport": "reflow",
+      "name": "archive",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-archive.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "reflow",
+      "name": "archive-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-archive-working.png",
+      "url": "http://127.0.0.1:4173/#/archive"
+    },
+    {
+      "viewport": "reflow",
+      "name": "reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "reflow",
+      "name": "reader-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-reader-working.png",
+      "url": "http://127.0.0.1:4173/#/page/autonomous-agents"
+    },
+    {
+      "viewport": "reflow",
+      "name": "gap-reader",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-gap-reader.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "reflow",
+      "name": "gap-reader-working",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/reflow-gap-reader-working.png",
+      "url": "http://127.0.0.1:4173/#/page/aitw-059"
+    },
+    {
+      "viewport": "states",
+      "name": "loading",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/states-loading.png",
+      "url": "http://127.0.0.1:4173/"
+    },
+    {
+      "viewport": "states",
+      "name": "error",
+      "path": "/Users/morgan/Developer/ai-that-might-work/audit/redesign/round-1/states-error.png",
+      "url": "http://127.0.0.1:4173/"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "type": "preserved-upstream-empty-file",
+      "source": "raw/upstream/2025-08-26-claude-for-non-code-workflows/.claude/commands/monthly_update.md"
+    },
+    {
+      "type": "preserved-upstream-empty-file",
+      "source": "raw/upstream/2025-08-26-claude-for-non-code-workflows/tools/slice-files.ts"
+    }
+  ],
+  "browser": {
+    "name": "Google Chrome",
+    "version": "156.0.8078.12",
+    "isolatedProfile": true,
+    "headless": true,
+    "transport": "Playwright pipe"
+  },
+  "assetHashes": {
+    "atlas.json": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f",
+    "app.js": "e8ab023a223f24015b124a6c7e7ff53395633e0065b4963a495316249f62e8ab",
+    "style.css": "67e5ad4b628657dbf4e53ba32468d96268e7cadb796add036206e77c09086623",
+    "index.html": "90e319d4726d46900b42385b6f1b1f02b23ac372e664f25085b2858f132a23b8",
+    "visualizations.js": "e95f5a11221717d1f88de9457181f71121e636b198a1bccbe4134a4eac614f78"
+  },
+  "atlas": {
+    "pages": 99,
+    "edges": 537,
+    "coverage": {
+      "total": 83,
+      "episodes": 79,
+      "workshops": 3,
+      "supplements": 1,
+      "transcripts": 75,
+      "upcoming": 2,
+      "reviewed": 83,
+      "gaps": [
+        "aitw-workshop-nyc",
+        "aitw-workshop-sf",
+        "aitw-unconference-sf",
+        "extra-2026-04-11-unconf-sf",
+        "aitw-059",
+        "aitw-077"
+      ]
+    },
+    "sha256": "e01093654ac5a369284294f35de3ebcd52bbf5965341d7fe26590401318cac0f"
+  },
+  "browserClosed": true,
+  "finishedAt": "2026-10-12T17:44:48.073Z",
+  "summary": {
+    "passed": 51,
+    "failed": 0,
+    "errors": 0,
+    "screenshots": 44
+  }
+}
